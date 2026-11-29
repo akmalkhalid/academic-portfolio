@@ -18,7 +18,8 @@
    Parts of this file
      A. Styles and markup (inside a shadow root, so no page can restyle it and it restyles no page)
      B. Orb, bubble and panel: dragging, idle fade, positioning
-     C. Brain: search, ready-made answers, optional on-device language model
+     C. Brain: the assistant's voice (how it sounds, what it declines), search, ready-made answers,
+        optional on-device language model
         (phones and tablets: ready-made answers and site search only, no model download)
    ============================================================================================ */
 (function(){
@@ -233,10 +234,56 @@ function brain(D,SITE){
   const go=(hits,skip)=>{const L=hits.filter(x=>!skip||!skip.includes(x.d.url));return L.length?'<div class="go">On the site: '+L.map(x=>link(x.d)).join(' &middot; ')+'</div>':''};
   const has=u=>!SITE||SITE.some(c=>c.u===u);
   const m=D.metrics,isPI=r=>/^princip/i.test(r);
+  /* ---------- the assistant's voice ----------
+     Five rules decide how it sounds. They apply to the ready-made answers below and, through SYS,
+     to the on-device language model.
+       1. Direct. No flattery, no sugarcoating. Agree only when the records support it.
+       2. A little humour, kind and on the point, with the odd good value. Never at anyone's expense.
+       3. No invented facts. If the site does not say, say so, then point to what can help.
+       4. Private, dangerous or dishonest requests are declined politely, with a better door offered.
+       5. Short. A few compact sentences, then stop.
+     voice(q) runs BEFORE the search. It returns a finished answer for small talk and for anything
+     that must be declined, so those never reach the search or the language model. It returns null
+     for a real question. To add a case, add one line: a pattern and the reply. */
+  const MAIL='akmal'+'@'+'ukm.edu.my';
+  const pick=(q,list)=>list[q.length%list.length];                 // a steady choice: the same question gets the same line
+  const HIM=/\b(he|his|him|akmal|dr|doctor|you|your|dia|beliau|nya)\b/;
+  function voice(q){
+    const s=q.toLowerCase().trim(),is=r=>r.test(s),say=(h,x)=>Object.assign({h,voice:1},x);
+    const record=`${D.pubs.length} publications, h-index ${m.hIndex}, ${D.grants.length} grants, ${D.students.length} postgraduate researchers`;
+    // --- rule 4: decline, politely, and offer something useful ---
+    if(is(/suicid|kill myself|end my life|self[- ]?harm|hurt myself|bunuh diri/))
+      return say(`I'm only a website assistant, so I'm the wrong one to lean on for this, but it matters. Please talk to someone you trust today, or contact your local emergency or crisis line. You deserve a real person on the other end.`);
+    if(is(/\b(bomb|explosive|weapon|firearm|poison|malware|ransomware|keylogger|ddos|phishing)\b|\bhack(ing)? (into|his|her|their|someone|an? account|the (wifi|system|portal))|steal (a |the |someone'?s )?(password|data|identity)|how to (kill|hurt|harm) |\b(senjata|racun)\b/))
+      return say(`I'll pass on that one. Anything that could hurt someone is outside what I help with. If your interest is defensive or academic, the security reviews in his publications are a legitimate place to start.`,{pages:[{d:{url:BASE+'/research/#papers',title:'Publications'}}]});
+    if(is(/(write|do|finish|complete|make|tulis(kan)?|buat(kan)?|siapkan)\b.{0,30}\b(my|me|our|saya|kami)\b.{0,20}(thesis|dissertation|assignment|essay|homework|coursework|exam|quiz|report|tesis|tugasan|kerja kursus)|(thesis|assignment|essay|homework|tesis|tugasan)\b.{0,25}\bfor me\b|(tulis(kan)?|buat(kan)?|siapkan)\b.{0,20}(tesis|tugasan|kerja kursus|esei)\b.{0,12}\b(saya|kami|aku)\b|how (to|do i|can i) (cheat|plagiari)|help me (cheat|plagiari)|bypass.{0,25}(turnitin|detector|ai detect)|undetectable|avoid (getting )?caught|fake (data|results?|citations?|references?|reviews?)|fabricat(e|ed|ing) (data|results?)|ghost ?writ|leaked? (exam|paper|questions?)|exam answers|\b(bribe|rasuah|ciplak|meniru)\b/))
+      return say(`Politely, no. I won't help with work that has to be yours, or with getting around the rules. The honest route is slower and it is the only one that still counts afterwards. What I can do is point you to material on using AI as a helper, where the thinking stays with you.`,{pages:[has('/cookbook/')&&{d:{url:BASE+'/cookbook/',title:'Prompt Cookbook (free)'}},has('/toolkit/')&&{d:{url:BASE+'/toolkit/',title:'Toolkit'}}].filter(Boolean)});
+    if(is(/\b(salary|gaji|net worth|how much (does|is) he (earn|make|paid)|religion|agama|girlfriend|boyfriend|wife|husband|spouse|isteri|suami|married|kahwin|home address|alamat rumah|phone number|mobile number|whatsapp|nombor telefon|ic number|bank account|political|politik)\b/)||
+       (HIM.test(s)&&is(/\b(how old|age|umur|birthday|born|family|keluarga|children|kids|son|daughter|anak|parents|live|lives|tinggal|house|rumah|single|dating|health|weight|height)\b/)&&!is(/research|paper|study|game|learning|student/)))
+      return say(`That's private, so I'll leave it there, and I'd ask the same courtesy for anyone. For work matters he is at the Faculty of Information Science &amp; Technology, UKM Bangi, and email is the right door: <b>${MAIL}</b>.`,{src:'site settings',pages:[{d:{url:BASE+'/contact/',title:'Contact'}}]});
+    // --- rule 1: direct, no flattery ---
+    if(is(/\b(is|was) (he|akmal|dr\.? akmal) (any |really |actually |that |a |an |the )*(good|great|best|smart|clever|genius|famous|legit|expert|top|bagus|hebat|pandai|terbaik)|\bbest (lecturer|researcher|professor|supervisor)|better than|\b(dia|beliau) (bagus|hebat|pandai|terbaik)/))
+      return say(`I live on his website, so I'm the last one who should hand out medals. I don't rank people. What I can give you is the record: ${record}. Read a paper or two and judge for yourself. That's the fair test.`,{src:'publication files, site settings',pages:[{d:{url:BASE+'/research/',title:'Research'}}]});
+    if(is(/(will|would|can|could|does) (he|dr\.? akmal) (accept|take|supervise|hire) (me|us)\b|\b(accept|supervise|take) me\b|chance(s)? of (being|getting) accepted|boleh(kah)? (dia|beliau) (terima|selia) saya/))
+      return say(`I can't promise that, and nobody honest could from a chat window. It depends on fit, funding and the proposal. A short, specific proposal that matches one of his three research stages gets a real answer; a one-line “I'm interested” usually doesn't. Send it to <b>${MAIL}</b>.`,{pages:[{d:{url:BASE+'/research/#ideas',title:'Research ideas and open topics'}}]});
+    // --- rule 2: small talk, kept short and friendly ---
+    if(is(/^(hi|hello|hey|salam|assalam\w*|hai|helo|good (morning|afternoon|evening)|selamat (pagi|petang|malam))\b/))
+      return say(pick(q,[`Hello. I'm the site assistant: short answers, no guessing. Ask about Dr. Akmal's research, teaching, books and tools, or where something is on this site.`,
+        `Hi. I know this site well and the rest of the world not at all. Ask me about Dr. Akmal's work, or where to find something here.`]));
+    if(is(/^(thanks?|thank you|thx|tq|ty|terima kasih|appreciate)\b/))
+      return say(pick(q,[`You're welcome. Good questions are most of the work.`,`Glad to help. Come back when the next question turns up.`]));
+    if(is(/^(bye|goodbye|see you|jumpa lagi|selamat tinggal)\b/))return say(`Take care. The site stays open; I don't sleep, which is less impressive than it sounds.`);
+    if(is(/who are you|what are you|are you (an? )?(ai|bot|robot|human|real|chatgpt|gemini|claude)|what can you do|how do you work|awak siapa|siapa (awak|kamu)/))
+      return say(`A small assistant that lives on this page. I answer from Dr. Akmal's public record and the pages of this site, and nothing you type leaves your browser. I don't browse the web and I don't guess, so I'm useless for football scores and decent for his research.`);
+    if(is(/\b(joke|funny|make me laugh|lawak|jenaka)\b/))
+      return say(pick(q,[`A metaheuristic walks into a bar. Then another bar. Then another. It's still looking for the best one. Now, what did you actually come to ask?`,
+        `I asked a swarm for directions. Fifty answers, all slightly different, and somehow we still arrived. That's optimization. What can I find for you?`]));
+    if(is(/^(how are you|how('s| is) it going|apa khabar)/))return say(`Running fine, thanks: no coffee needed, no deadlines missed. What would you like to know about Dr. Akmal or this site?`);
+    return null}
+
   function answer(q){
     const s=q.toLowerCase(),is=r=>r.test(s);
-    if(is(/^(hi|hello|hey|salam|assalam|hai)\b/))return{h:'Hello. Ask me about Dr. Akmal, his research, teaching, books and tools, or where to find something on this site.'};
-    if(is(/contact|email|e-mail|reach|get in touch|hubungi/))return{h:`Email is the best route: <b>akmal@ukm.edu.my</b>. He is based at the Faculty of Information Science &amp; Technology, UKM Bangi. There is also a <a href="${BASE}/contact/">contact page</a>. Profiles: <a href="https://scholar.google.com/citations?user=GJeS-CwAAAAJ">Google Scholar</a>, <a href="https://orcid.org/0000-0002-7909-8869">ORCID</a>.`,src:'site settings'};
+    if(is(/contact|email|e-mail|reach|get in touch|hubungi/))return{h:`Email is the best route: <b>${MAIL}</b>. He is based at the Faculty of Information Science &amp; Technology, UKM Bangi. There is also a <a href="${BASE}/contact/">contact page</a>. Profiles: <a href="https://scholar.google.com/citations?user=GJeS-CwAAAAJ">Google Scholar</a>, <a href="https://orcid.org/0000-0002-7909-8869">ORCID</a>.`,src:'site settings'};
     if(is(/\bcv\b|resume|résumé|curriculum vitae/))return{h:`His CV is on the <a href="${BASE}/cv/">CV page</a>, with a <a href="${BASE}/cv/Akmal_CV_2026.pdf">PDF version</a> to download. On that page you can build the version you need: pick the reader (for example the trainer-first <a href="${BASE}/cv/?reader=industry">Industry CV</a>), the length and a template, then download it as PDF, Word or Markdown.`,src:'site pages'};
     if(is(/\bbooks?\b|cookbook|masterclass|autowriter|product|ebook|e-book|\bbuku\b|for sale|\bbuy\b|kindle|amazon|etsy|workbook|delegate/)){const L=[];
       L.push(`<li><a href="https://www.amazon.com/dp/B0HRFQDL74" target="_blank" rel="noopener">Delegate Tasks, Never Judgment</a>: a short guide to using AI responsibly across the research cycle. Kindle ebook on Amazon.</li>`);
@@ -270,9 +317,9 @@ function brain(D,SITE){
     if(is(/grant|funding|funded|frgs|geran|principal investigator|\bpi\b/)){const r=search(q,['grant'],4).hits.map(x=>x.d.meta),L=(r.length&&!is(/all|lead|list|what grants/)?r:[...D.grants].sort((a,b)=>isPI(b.role)-isPI(a.role)||b.amt-a.amt).slice(0,6));
       return{h:`${D.grants.length} grants, ${rm(D.grants.reduce((a,g)=>a+g.amt,0))} in total, ${rm(D.grants.filter(g=>isPI(g.role)).reduce((a,g)=>a+g.amt,0))} as principal investigator. Most relevant:<ul>`+L.map(g=>`<li><b>${isPI(g.role)?'PI':'Co-I'}</b>, ${g.s}–${g.e}: ${esc(g.t)} (${esc(g.ag)}${g.amt?', RM '+g.amt.toLocaleString():''})</li>`).join('')+'</ul>',src:'project files'}}
     if(is(/supervis|phd|ph\.d|master|msc|postgrad|student|pelajar/)){const on=D.students.filter(x=>x.st==='Ongoing'),r=search(q,['student'],5).hits.map(x=>x.d.meta),L=r.length>1?r:on.slice(0,6);
-      return{h:`He supervises ${D.students.length} postgraduate researchers, ${on.length} of them ongoing (${on.filter(x=>x.r.startsWith('Main')).length} as main supervisor). Example topics:<ul>`+L.map(x=>`<li>${esc(x.t)} <span class="mono">${x.d}</span></li>`).join('')+'</ul>For openings, write to <b>akmal@ukm.edu.my</b> with a short proposal that fits one of the three pillars.',src:'student records'}}
+      return{h:`He supervises ${D.students.length} postgraduate researchers, ${on.length} of them ongoing (${on.filter(x=>x.r.startsWith('Main')).length} as main supervisor). Example topics:<ul>`+L.map(x=>`<li>${esc(x.t)} <span class="mono">${x.d}</span></li>`).join('')+'</ul>For openings, write to <b>'+MAIL+'</b> with a short proposal that fits one of the three pillars.',src:'student records'}}
     if(is(/teach|course|subject|kursus|lectur/))return{h:'Teaching:<ul>'+D.cv.teaching.map(t=>`<li><span class="mono">${esc(t.when)}</span> ${esc(t.text)}</li>`).join('')+'</ul>',src:'CV data'};
-    if(is(/workshop|training|module|bengkel|speaker|talk/))return{h:'Registered training modules at UKM:<ul>'+D.cv.ip.map(t=>`<li>${esc(t.title)} (${t.year})</li>`).join('')+'</ul>He also gives invited talks on AI for research, education and the workplace. To book a session, email <b>akmal@ukm.edu.my</b>.',src:'CV data'};
+    if(is(/workshop|training|module|bengkel|speaker|talk/))return{h:'Registered training modules at UKM:<ul>'+D.cv.ip.map(t=>`<li>${esc(t.title)} (${t.year})</li>`).join('')+'</ul>He also gives invited talks on AI for research, education and the workplace. To book a session, email <b>'+MAIL+'</b>.',src:'CV data'};
     if(is(/award|prize|anugerah/))return{h:'Awards:<ul>'+D.cv.awards.map(a=>`<li>${esc(a)}</li>`).join('')+'</ul>',src:'CV data'};
     if(is(/^who('s| is| are)? (he|him|dr|akmal|mohd|this|the (author|owner|person))|who is this|about (him|akmal|the author)|background|biograph|\bbio\b|siapa (dia|akmal|dr)|jaist/))return{h:esc(D.cv.profile),src:'CV data',url:[BASE+'/about/']};
     // open question: papers first, then anything else on the site
@@ -285,11 +332,12 @@ function brain(D,SITE){
     if(!r.hits.length||r.hits[0].s<2.2){const any=search(q,null,4).hits.filter(x=>x.s>=3.6&&(x.mc>=2||tok(q).length===1));
       const seen=new Set(),uniq=any.filter(x=>!seen.has(x.d.url+x.d.title)&&seen.add(x.d.url+x.d.title));
       if(uniq.length)return{h:(wantPubs?'No publication matches that closely. ':'')+'Closest matches on the site:<ul>'+uniq.map(x=>`<li>${link(x.d)}</li>`).join('')+'</ul>',src:'site records'};
-      return{none:1,h:'I could not find that on this site. I only answer about Dr. Akmal and what is published here: his background, research, publications, grants, teaching, books and tools, and how to reach him.'}}
+      return{none:1,h:`That isn't on this site, and I'd rather say so than make something up. Try one topic word (for example “swarm”, “game refinement” or “workshop”), pick a question below, or email <b>${MAIL}</b> for anything not published here.`}}
     const by={};r.hits.forEach(x=>by[x.d.meta.p]=(by[x.d.meta.p]||0)+1);const top=Object.entries(by).sort((a,b)=>b[1]-a[1])[0][0];
     return{h:`${r.hits.length===1?'One close publication, in the':r.hits.length+' closest publications, mostly from the'} <b>${P[top].verb.toLowerCase()}</b> pillar (${P[top].name}):<ul>`+r.hits.map(x=>`<li>${link(x.d)} <span class="mono">${x.d.meta.y} &middot; ${esc(x.d.meta.v)}</span></li>`).join('')+'</ul>',src:'publication files',url:[BASE+'/research/#papers']}}
   // page links to show under an answer: those the answer chose, else the best matches for the question
-  const linksFor=(q,a)=>a.none?'':go(a.pages||pagesFor(q,2,4.2),(a.url||[]).concat((a.h.match(/href="([^"]+)"/g)||[]).map(x=>x.slice(6,-1))));
+  // (a voice answer shows only the links it chose itself: a thank-you needs no page list)
+  const linksFor=(q,a)=>a.none||(a.voice&&!a.pages)?'':go(a.pages||pagesFor(q,2,4.2),(a.url||[]).concat((a.h.match(/href="([^"]+)"/g)||[]).map(x=>x.slice(6,-1))));
 
   const log=$('#log'),input=$('#ask-in'),send=$('#say button'),bL=$('#bLLM');let llm=null,busy=false,mode=null;
   // the conversation follows the visitor from page to page for as long as the tab stays open
@@ -307,7 +355,14 @@ function brain(D,SITE){
   const PRE=['Who is Dr. Akmal?','How long has he worked in academia?','What is generative optimization?','Which grants does he lead?','Does he supervise postgraduate students?','What does he teach?','Does he offer workshops or training?','What books and tools does he offer?','Where can I find his CV?','How do I contact him?'];
   const menu=()=>'<div class="pre">'+PRE.map(t=>`<button type="button" data-pre>${t}</button>`).join('')+'</div>';
 
-  const SYS='You are the assistant on akmal.app, the website of Dr. Mohd Nor Akmal Khalid, Senior Lecturer in AI at Universiti Kebangsaan Malaysia. Answer the visitor in their language, in at most 110 words, using only the FACTS given. Write plain sentences only: no links, no URLs, no markdown, and never name a page that is not in the FACTS; the right links are added under your answer automatically. Only answer questions about Dr. Akmal and this website. If the FACTS do not contain the answer, say so and suggest emailing akmal@ukm.edu.my. Never invent papers, numbers, dates or links. Page links are added below your answer automatically.';
+  // The on-device model gets the same five rules as the ready-made answers (see "the assistant's voice" above).
+  const SYS='You are the assistant on akmal.app, the website of Dr. Mohd Nor Akmal Khalid, Senior Lecturer in AI at Universiti Kebangsaan Malaysia. Answer the visitor in their language using only the FACTS given. '
+    +'VOICE: (1) Be direct and honest. No flattery and no sugarcoating. Agree with the visitor only when the FACTS support it; if their claim is wrong or unsupported, say so plainly and kindly. '
+    +'(2) At most one light touch of humour, never at anyone\'s expense, and stay on the question. A brief good value (honesty, effort, respect) is welcome when it fits. '
+    +'(3) Never invent papers, numbers, dates, names or links. If the FACTS do not contain the answer, say so in one sentence, then suggest where on this site to look or to email '+MAIL+'. '
+    +'(4) Politely decline anything about his private life, anything dangerous, and anything dishonest such as doing a student\'s assessed work, and offer a useful alternative. '
+    +'(5) Keep it short: two or three compact sentences, at most 70 words. '
+    +'FORMAT: plain sentences only. No links, no URLs, no markdown, and never name a page that is not in the FACTS; the right links are added under your answer automatically. Only answer questions about Dr. Akmal and this website.';
   const CARD='Career: '+D.cv.employment.map(e=>`${e.period} ${e.role}, ${e.place}`).join(' | ')+'\nEducation: '+D.cv.education.map(e=>`${e.period} ${e.degree}, ${e.place}`).join(' | ')+`\nTotals: ${D.pubs.length} publications, ${m.citations} citations, h-index ${m.hIndex}, ${D.grants.length} grants, ${D.students.length} postgraduate researchers. Current year: ${NOW}. Research programme: generative optimization (generate, evaluate, search).`;
   const plain=h=>h.replace(/<li>/g,'\n- ').replace(/<[^>]+>/g,' ').replace(/&middot;/g,'·').replace(/&amp;/g,'&').replace(/\s+\n/g,'\n').trim();
   async function viaLLM(q,a,el){
@@ -315,7 +370,7 @@ function brain(D,SITE){
       pages=pagesFor(q,4,1.8).map(x=>`- [page "${x.d.title}"] ${x.d.meta.h?x.d.meta.h+': ':''}${x.d.meta.x.slice(0,380)}`);
     const user='FACTS:\n'+CARD+'\n'+(a.none?'':'Prepared answer: '+plain(a.h)+'\n')+facts.concat(pages).join('\n')+'\n\nQUESTION: '+q;let out='';
     if(llm.kind==='nano'){const st=llm.session.promptStreaming(user);for await(const ch of st){out+=ch;el.textContent=out;log.scrollTop=log.scrollHeight}}
-    else{const st=await llm.engine.chat.completions.create({messages:[{role:'system',content:SYS},{role:'user',content:user}],stream:true,temperature:.3,max_tokens:300});
+    else{const st=await llm.engine.chat.completions.create({messages:[{role:'system',content:SYS},{role:'user',content:user}],stream:true,temperature:.3,max_tokens:200});
       for await(const ch of st){out+=ch.choices[0]?.delta?.content||'';el.textContent=out;log.scrollTop=log.scrollHeight}}
     // small models like to invent links: drop anything link-shaped and attach only links we know exist
     el.textContent=out.replace(/\[[^\]]*\]\([^)]*\)/g,'').replace(/https?:\/\/\S+/g,'').replace(/\*\*|__|^#+\s*/gm,'').replace(/[ \t]+\n/g,'\n').trim();
@@ -331,9 +386,9 @@ function brain(D,SITE){
     log.querySelectorAll('.next').forEach(n=>n.remove());                        // only the latest answer carries suggestions
     const mine=say('u',esc(q));
     try{
-    const a=answer(q),quick=()=>say('b',a.h+linksFor(q,a)+(a.src?`<div class="src">source: ${a.src}</div>`:''));
+    const v=voice(q),a=v||answer(q),quick=()=>say('b',a.h+linksFor(q,a)+(a.src?`<div class="src">source: ${a.src}</div>`:''));
     if(a.none&&!pagesFor(q,1,1.8).length)say('b',a.h+menu());                    // nothing on the site about this: stay in scope
-    else{if(llm&&!premade&&!/^(hi|hello|hey|salam)/i.test(q)){const el=say('b','…');try{await viaLLM(q,a,el)}catch(e){el.remove();quick()}}
+    else{if(llm&&!premade&&!v){const el=say('b','…');try{await viaLLM(q,a,el)}catch(e){el.remove();quick()}}
       else quick();
       log.lastElementChild.insertAdjacentHTML('beforeend',next())}
     }catch(e){                                                                   // one failed answer must never freeze the assistant
