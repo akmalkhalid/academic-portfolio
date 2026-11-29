@@ -206,6 +206,27 @@
       body.bm [data-bm] { display: revert; }
       body.bm .eyebrow[data-bm] { display: flex; }
 
+
+      /* ---------- kit finder (filter chips) and the classification lines on each card ---------- */
+      .finder { margin: 22px 0 0; padding: 16px 18px 12px; border: 1px solid var(--line); border-radius: 14px; background: var(--glass); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+      .finder-rows { display: grid; gap: 10px; }
+      .finder-row { display: grid; grid-template-columns: 96px 1fr; gap: 10px; align-items: baseline; }
+      .finder-row > b { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--ink3); }
+      .finder-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+      .chip { font-family: 'Inter', system-ui, sans-serif; font-size: 12.5px; color: var(--ink2); background: rgba(255,255,255,.035); border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; cursor: pointer; transition: border-color .2s, color .2s, background .2s; }
+      .chip:hover { color: #fff; border-color: rgba(56,225,255,.5); }
+      .chip[aria-pressed="true"] { color: #021018; background: var(--cy); border-color: var(--cy); font-weight: 600; }
+      .chip i { font-style: normal; font-family: 'JetBrains Mono', monospace; font-size: 10px; opacity: .65; margin-left: 5px; }
+      .chip:focus-visible, #finder-reset:focus-visible { outline: 2px solid var(--cy); outline-offset: 2px; }
+      .finder-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 12px 0 0; padding-top: 10px; border-top: 1px solid var(--line); font-size: 11px; color: var(--ink3); }
+      #finder-reset { font: inherit; color: var(--cy); background: none; border: none; cursor: pointer; padding: 0; }
+      .finder-none { margin: 22px 0 0; padding: 18px; border: 1px dashed var(--line); border-radius: 12px; color: var(--ink2); font-size: 14px; }
+      .card[hidden] { display: none !important; }
+      .klass { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin: 0 0 16px; max-width: 640px; position: relative; z-index: 2; }
+      .klass dt { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink3); padding-top: 2px; }
+      .klass dd { margin: 0; font-size: 13px; color: var(--ink); line-height: 1.45; }
+      @media (max-width: 760px) { .finder-row { grid-template-columns: 1fr; gap: 6px; } }
+
       @media (max-width: 760px) {
         .card { padding: 26px 22px 24px; }
         .holo { position: relative; right: auto; top: auto; margin: -8px 0 4px auto; width: 120px; height: 120px; display: block; float: right; }
@@ -289,12 +310,36 @@
     </section>
 
     <main class="wrap">
-      <p class="sec"><span>//</span> <span data-en>Kits · newest first</span><span data-bm>Kit · terbaharu dahulu</span></p>
+      <p class="sec"><span>//</span> <span data-en>Find a kit · newest first</span><span data-bm>Cari kit · terbaharu dahulu</span></p>
+
+      <!-- ================= Find a kit: four ways to classify the kits =================
+           Each card below carries four attributes:
+             data-for     who it is for      researchers | lecturers | officers | students
+             data-focus   what it is about   research | writing | teaching | prompting | automation | prototyping
+             data-time    how long it takes  half | day | multi | self
+             data-covers  how far it goes    skill | deliverable | pathway
+           A card may list more than one value, separated by a space.
+           The script at the bottom (section "classification") reads these attributes, draws the
+           filter chips here and the four labelled lines on every card, and hides the cards that do
+           not match. To classify a new kit, add the four attributes to its card. To add a new value,
+           add one line to VOCAB in the script. The choice is kept in the page address
+           (for example ?for=officers&time=multi), so a filtered list can be shared as one link. -->
+      <div class="finder" id="finder" hidden>
+        <div class="finder-rows" id="finder-rows"></div>
+        <p class="finder-foot mono">
+          <span id="finder-count"></span>
+          <button type="button" id="finder-reset" hidden><span data-en>Reset</span><span data-bm>Set semula</span></button>
+        </p>
+      </div>
+      <p class="finder-none" id="finder-none" hidden>
+        <span data-en>No kit matches all of these choices. Remove one of them.</span>
+        <span data-bm>Tiada kit yang sepadan dengan semua pilihan ini. Buang salah satu pilihan.</span>
+      </p>
 
       <section class="cards">
         <!-- AI-Assisted Automation of ICT Workflows (full day, 7 modules, bilingual deck).
              Multi-link card: slides (title link) + 101-ticket dataset. -->
-        <div class="card card-multi" style="--acc: #7c5cf0">
+        <div class="card card-multi" style="--acc: #7c5cf0" data-for="officers" data-focus="automation prompting" data-time="day" data-covers="pathway">
           <span class="arrow" aria-hidden="true">→</span>
           <span class="idx" aria-hidden="true">01</span>
           <canvas class="holo" aria-hidden="true"></canvas>
@@ -341,7 +386,7 @@
 
         <!-- Boosting Your Research with AI (2-day, 8 sessions, systematic review).
              Multi-link card: slides (title link), Prompt Studio, practice CSV. -->
-        <div class="card card-multi" style="--acc: #1aa3d9">
+        <div class="card card-multi" style="--acc: #1aa3d9" data-for="researchers" data-focus="research" data-time="multi" data-covers="deliverable">
           <span class="arrow" aria-hidden="true">→</span>
           <span class="idx" aria-hidden="true">02</span>
           <canvas class="holo" aria-hidden="true"></canvas>
@@ -388,7 +433,7 @@
         </div>
 
         <!-- Bengkel Penyelidikan AI: From Zero To Hero (3-day, 9 slots + case study) -->
-        <a class="card" href="/workshops/bengkel-penyelidikan-ai/" style="--acc: #0f766e">
+        <a class="card" href="/workshops/bengkel-penyelidikan-ai/" style="--acc: #0f766e" data-for="officers" data-focus="research" data-time="multi" data-covers="deliverable">
           <span class="arrow" aria-hidden="true">→</span>
           <span class="idx" aria-hidden="true">03</span>
           <canvas class="holo" aria-hidden="true"></canvas>
@@ -429,7 +474,7 @@
         </a>
 
         <!-- Kit Penulisan Jurnal Berimpak / Impact Journal Writing Kit -->
-        <a class="card" href="/workshops/penulisan-berimpak/" style="--acc: #4338a8">
+        <a class="card" href="/workshops/penulisan-berimpak/" style="--acc: #4338a8" data-for="researchers lecturers" data-focus="writing" data-time="day" data-covers="deliverable">
           <span class="arrow" aria-hidden="true">→</span>
           <span class="idx" aria-hidden="true">04</span>
           <canvas class="holo" aria-hidden="true"></canvas>
@@ -471,7 +516,7 @@
         </a>
 
         <!-- MVP Sprint: AI-Powered Prototyping -->
-        <a class="card" href="/workshops/mvp-sprint/" style="--acc: #e8833a">
+        <a class="card" href="/workshops/mvp-sprint/" style="--acc: #e8833a" data-for="students" data-focus="prototyping" data-time="half" data-covers="deliverable">
           <span class="arrow" aria-hidden="true">→</span>
           <span class="idx" aria-hidden="true">05</span>
           <canvas class="holo" aria-hidden="true"></canvas>
@@ -509,7 +554,7 @@
         </a>
 
         <!-- Bengkel Kajian Literatur AI (FSSK x PTSL, 20 Oct 2026) -->
-        <a class="card" href="/workshops/bengkel-kajian-literatur-ai/" style="--acc: #2f8f5b">
+        <a class="card" href="/workshops/bengkel-kajian-literatur-ai/" style="--acc: #2f8f5b" data-for="researchers" data-focus="research" data-time="half" data-covers="skill">
           <span class="arrow" aria-hidden="true">→</span>
           <span class="idx" aria-hidden="true">06</span>
           <canvas class="holo" aria-hidden="true"></canvas>
@@ -552,7 +597,7 @@
         <!-- Ollama + Hermes Agent: local AI assistant (half-day, hands-on).
              A <div> rather than an <a> because the card carries two links (deck +
              practice pack); the title link is stretched to cover the whole panel. -->
-        <div class="card card-multi" style="--acc: #d4a017">
+        <div class="card card-multi" style="--acc: #d4a017" data-for="lecturers researchers" data-focus="automation" data-time="half" data-covers="pathway">
           <span class="arrow" aria-hidden="true">→</span>
           <span class="idx" aria-hidden="true">07</span>
           <canvas class="holo" aria-hidden="true"></canvas>
@@ -594,7 +639,7 @@
         </div>
 
         <!-- Sumitomo Grant Kit FY2026 -->
-        <a class="card" href="/workshops/sumitomo-grant-kit/" style="--acc: #d9485f">
+        <a class="card" href="/workshops/sumitomo-grant-kit/" style="--acc: #d9485f" data-for="researchers" data-focus="writing" data-time="self" data-covers="deliverable">
           <span class="arrow" aria-hidden="true">→</span>
           <span class="idx" aria-hidden="true">08</span>
           <canvas class="holo" aria-hidden="true"></canvas>
@@ -632,7 +677,7 @@
         </a>
 
         <!-- SIM Builder -->
-        <a class="card" href="/workshops/sim-builder/" style="--acc: #21b3a0">
+        <a class="card" href="/workshops/sim-builder/" style="--acc: #21b3a0" data-for="lecturers" data-focus="teaching" data-time="self" data-covers="pathway">
           <span class="arrow" aria-hidden="true">→</span>
           <span class="idx" aria-hidden="true">09</span>
           <canvas class="holo" aria-hidden="true"></canvas>
@@ -667,7 +712,7 @@
       
 
         <!-- Integrating AI into Research & Pedagogy -->
-        <a class="card" href="/workshops/ai-research-pedagogy/" style="--acc: #4d8df0">
+        <a class="card" href="/workshops/ai-research-pedagogy/" style="--acc: #4d8df0" data-for="researchers lecturers" data-focus="research teaching" data-time="day" data-covers="pathway">
           <span class="arrow" aria-hidden="true">→</span>
           <span class="idx" aria-hidden="true">10</span>
           <canvas class="holo" aria-hidden="true"></canvas>
@@ -702,7 +747,7 @@
         </a>
 
         <!-- Prompt Engineering Architect -->
-        <a class="card" href="/workshops/prompt-engineering-architect/" style="--acc: #8b7bf0">
+        <a class="card" href="/workshops/prompt-engineering-architect/" style="--acc: #8b7bf0" data-for="researchers lecturers officers students" data-focus="prompting" data-time="half self" data-covers="skill">
           <span class="arrow" aria-hidden="true">→</span>
           <span class="idx" aria-hidden="true">11</span>
           <canvas class="holo" aria-hidden="true"></canvas>
@@ -800,6 +845,105 @@
 
   var cards = Array.prototype.slice.call(document.querySelectorAll('.cards .card'))
   var n = document.getElementById('kit-count'); if (n) n.textContent = cards.length
+
+  // ---------- classification: who each kit is for, its focus, its length and how far it goes ----------
+  // VOCAB is the only place the wording lives. Each group has a key (the name used in the page
+  // address and, with "data-", on the cards), a label, and its values in display order.
+  var VOCAB = [
+    { key: 'for', en: 'For', bm: 'Untuk', values: [
+      ['researchers', 'Researchers & postgraduates', 'Penyelidik & pascasiswazah'],
+      ['lecturers', 'Lecturers', 'Pensyarah'],
+      ['officers', 'Officers & support staff', 'Pegawai & staf sokongan'],
+      ['students', 'Students', 'Pelajar'] ] },
+    { key: 'focus', en: 'Focus', bm: 'Fokus', values: [
+      ['research', 'Research & literature review', 'Penyelidikan & sorotan literatur'],
+      ['writing', 'Academic & grant writing', 'Penulisan akademik & geran'],
+      ['teaching', 'Teaching & course design', 'Pengajaran & reka bentuk kursus'],
+      ['prompting', 'Prompting & AI basics', 'Prom & asas AI'],
+      ['automation', 'Automation & AI agents', 'Automasi & ejen AI'],
+      ['prototyping', 'Prototyping', 'Pemprototaipan'] ] },
+    { key: 'time', en: 'Duration', bm: 'Tempoh', values: [
+      ['half', 'Up to half a day', 'Sehingga setengah hari'],
+      ['day', 'One day', 'Sehari'],
+      ['multi', 'Two days or more', 'Dua hari atau lebih'],
+      ['self', 'Self-paced', 'Kendiri'] ] },
+    { key: 'covers', en: 'Coverage', bm: 'Liputan', values: [
+      ['skill', 'One skill', 'Satu kemahiran'],
+      ['deliverable', 'One finished piece of work', 'Satu hasil kerja yang siap'],
+      ['pathway', 'A full pathway, start to finish', 'Laluan penuh, dari mula hingga akhir'] ] }
+  ]
+  function two(tag, enText, bmText) {          // an element holding both languages; CSS shows one
+    var el = document.createElement(tag)
+    var a = document.createElement('span'); a.setAttribute('data-en', ''); a.textContent = enText
+    var b = document.createElement('span'); b.setAttribute('data-bm', ''); b.textContent = bmText
+    el.appendChild(a); el.appendChild(b); return el
+  }
+  function has(card, key, value) { return (' ' + (card.getAttribute('data-' + key) || '') + ' ').indexOf(' ' + value + ' ') >= 0 }
+
+  // (1) the four labelled lines on every card, built from its attributes
+  cards.forEach(function (card) {
+    var dl = document.createElement('dl'); dl.className = 'klass'
+    VOCAB.forEach(function (group) {
+      var mine = group.values.filter(function (v) { return has(card, group.key, v[0]) })
+      if (!mine.length) return
+      dl.appendChild(two('dt', group.en, group.bm))
+      dl.appendChild(two('dd', mine.map(function (v) { return v[1] }).join(' · '), mine.map(function (v) { return v[2] }).join(' · ')))
+    })
+    var facts = card.querySelector('.facts')
+    if (dl.children.length && facts) facts.parentNode.insertBefore(dl, facts)
+  })
+
+  // (2) the filter: one choice per group; a kit is shown when it matches every group that has a choice
+  var chosen = {}, chipsOf = {}
+  var finder = document.getElementById('finder'), rows = document.getElementById('finder-rows')
+  var countEl = document.getElementById('finder-count'), resetEl = document.getElementById('finder-reset'), noneEl = document.getElementById('finder-none')
+  function matches(card, except) {
+    return VOCAB.every(function (g) { return g.key === except || !chosen[g.key] || has(card, g.key, chosen[g.key]) })
+  }
+  function apply() {
+    var shown = 0
+    cards.forEach(function (card) { var ok = matches(card); card.hidden = !ok; if (ok) shown++ })
+    // each chip shows how many kits it would leave, given the other groups' choices
+    VOCAB.forEach(function (g) {
+      chipsOf[g.key].forEach(function (chip) {
+        var v = chip.getAttribute('data-value')
+        var n = cards.filter(function (c) { return matches(c, g.key) && (!v || has(c, g.key, v)) }).length
+        chip.setAttribute('aria-pressed', String((chosen[g.key] || '') === v))
+        chip.querySelector('i').textContent = n
+        chip.disabled = !n && (chosen[g.key] || '') !== v
+        chip.style.opacity = chip.disabled ? '.35' : ''
+      })
+    })
+    countEl.textContent = ''
+    countEl.appendChild(two('span', 'Showing ' + shown + ' of ' + cards.length + ' kits', 'Memaparkan ' + shown + ' daripada ' + cards.length + ' kit'))
+    var any = VOCAB.some(function (g) { return chosen[g.key] })
+    resetEl.hidden = !any; noneEl.hidden = shown > 0
+    // keep the choice in the address, next to ?lang= if it is there
+    var q = new URLSearchParams(location.search)
+    VOCAB.forEach(function (g) { if (chosen[g.key]) q.set(g.key, chosen[g.key]); else q.delete(g.key) })
+    var text = q.toString()
+    history.replaceState(null, '', location.pathname + (text ? '?' + text : '') + location.hash)
+  }
+  if (finder && rows) {
+    var start = new URLSearchParams(location.search)
+    VOCAB.forEach(function (g) {
+      var wanted = start.get(g.key)
+      if (wanted && g.values.some(function (v) { return v[0] === wanted })) chosen[g.key] = wanted
+      var row = document.createElement('div'); row.className = 'finder-row'
+      row.appendChild(two('b', g.en, g.bm))
+      var box = document.createElement('div'); box.className = 'finder-chips'; box.setAttribute('role', 'group')
+      chipsOf[g.key] = [['', 'All', 'Semua']].concat(g.values).map(function (v) {
+        var chip = two('button', v[1], v[2]); chip.type = 'button'; chip.className = 'chip'; chip.setAttribute('data-value', v[0])
+        chip.appendChild(document.createElement('i'))
+        chip.addEventListener('click', function () { chosen[g.key] = chosen[g.key] === v[0] ? '' : v[0]; apply() })
+        box.appendChild(chip); return chip
+      })
+      row.appendChild(box); rows.appendChild(row)
+    })
+    resetEl.addEventListener('click', function () { chosen = {}; apply() })
+    finder.hidden = false
+    apply()
+  }
 
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
   var DPR = Math.min(window.devicePixelRatio || 1, 2)
