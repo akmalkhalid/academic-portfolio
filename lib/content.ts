@@ -175,6 +175,13 @@ export function getStudents(): Student[] {
   return students.filter((s) => s.showPublicly)
 }
 
+// ---- Research topics (the AI-proposed list behind the topic map on /research) ----
+export type ResearchTopic = { id: string; short: string; name: string; summary: string; seeds: string[] }
+export function getResearchTopics(): ResearchTopic[] {
+  const raw = fs.readFileSync(path.join(CONTENT_DIR, 'research-topics.yml'), 'utf-8')
+  return yaml.load(raw) as ResearchTopic[]
+}
+
 // ---- Research slots -------------------------------------------------------
 
 export type ResearchSlot = {
