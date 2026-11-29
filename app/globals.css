@@ -1054,3 +1054,54 @@ main input[style*='var(--panel)'], main textarea[style*='var(--panel)'], main se
 @media (max-width: 620px) { .tm-wide { display: none; } .tm-tall { display: block; } }
 @media (prefers-reduced-motion: reduce) { .tm-dot, .tm-topic { transition: none; } }
 .tm-term sup { font-family: 'JetBrains Mono', monospace; font-size: 9px; color: #9b96aa; margin-left: 4px; }
+
+/* ---- /research "Connected to this" panel (components/ConnectedPanel.tsx) -------------------
+   Glass cards over two drifting lights. --cx is the colour of the research stage in focus.
+   cx-float = the slow drift of each card      cx-in = the entrance when the focus changes */
+.cx { position: relative; margin-top: 30px; padding: 20px 20px 22px; border-radius: 18px; overflow: hidden; border: 1px solid rgba(255,255,255,.08); background: rgba(255,255,255,.015); }
+.cx-aura { position: absolute; width: 46%; aspect-ratio: 1; border-radius: 50%; background: var(--cx); filter: blur(70px); opacity: .28; pointer-events: none; transition: background .6s ease; animation: cx-drift 18s ease-in-out infinite alternate; }
+.cx-a1 { left: -12%; top: -55%; }
+.cx-a2 { right: -10%; bottom: -70%; opacity: .2; animation-duration: 23s; animation-direction: alternate-reverse; }
+.cx-top { position: relative; display: flex; align-items: baseline; justify-content: space-between; gap: 6px 16px; flex-wrap: wrap; margin-bottom: 14px; }
+.cx-top h2 { font-weight: 600; font-size: 19px; letter-spacing: -.01em; color: #ECEAF3; margin: 0; min-width: 0; }
+.cx-top h2 em { font-style: normal; color: var(--cx); filter: brightness(1.25); transition: color .4s ease; }
+.cx-top > span { font-size: 11px; color: #6f6a82; }
+.cx-grid { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; align-items: start; }
+.cx-card { display: flex; flex-direction: column; gap: 8px; padding: 14px 14px 12px; border-radius: 14px; min-width: 0;
+  background: linear-gradient(155deg, rgba(255,255,255,.11), rgba(255,255,255,.03) 55%); border: 1px solid rgba(255,255,255,.16);
+  -webkit-backdrop-filter: blur(16px) saturate(150%); backdrop-filter: blur(16px) saturate(150%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.16), 0 18px 36px -22px rgba(0,0,0,.75);
+  animation: cx-in .5s cubic-bezier(.2,.7,.2,1) backwards, cx-float 9s ease-in-out infinite alternate; }
+.cx-card:nth-child(2) { animation-delay: .06s, -2s; } .cx-card:nth-child(3) { animation-delay: .12s, -4s; } .cx-card:nth-child(4) { animation-delay: .18s, -6s; }
+.cx-card:hover { border-color: rgba(255,255,255,.3); }
+.cx-head { display: flex; align-items: center; justify-content: space-between; font-family: 'JetBrains Mono', monospace; font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: #9b96aa; }
+.cx-head b { font-weight: 600; color: #ECEAF3; background: rgba(255,255,255,.1); border-radius: 999px; padding: 1px 8px; letter-spacing: 0; }
+.cx-body { display: flex; flex-direction: column; gap: 6px; }
+.cx-item { display: flex; flex-direction: column; gap: 3px; text-align: left; padding: 8px 9px; border-radius: 9px; border: 1px solid transparent; background: rgba(0,0,0,.16); cursor: pointer; color: inherit; font: inherit; min-width: 0; }
+.cx-item:hover { border-color: rgba(255,255,255,.22); background: rgba(255,255,255,.06); }
+.cx-t { font-size: 12.5px; line-height: 1.35; color: #ECEAF3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.cx-m { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #9b96aa; line-height: 1.4; }
+.cx-why { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 1px; }
+.cx-why i { font-style: normal; font-family: 'JetBrains Mono', monospace; font-size: 9.5px; color: #b4afc6; border: 1px solid rgba(255,255,255,.18); border-radius: 999px; padding: 0 6px; line-height: 1.6; }
+.cx-none, .cx-foot { font-size: 12px; color: #8f8aa3; margin: 0; line-height: 1.5; }
+.cx-foot { font-family: 'JetBrains Mono', monospace; font-size: 9.5px; color: #6f6a82; }
+.cx-more { align-self: flex-start; background: none; border: none; padding: 2px 0; font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: #cfcad9; cursor: pointer; }
+.cx-more:hover { color: #fff; }
+.cx-people { display: flex; flex-wrap: wrap; gap: 5px; }
+.cx-person { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: #ECEAF3; background: rgba(0,0,0,.18); border: 1px solid rgba(255,255,255,.14); border-radius: 999px; padding: 3px 5px 3px 10px; cursor: pointer; }
+.cx-person b { font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600; background: rgba(255,255,255,.12); border-radius: 999px; padding: 0 6px; line-height: 1.7; }
+.cx-person:hover { border-color: var(--cx); }
+.cx-idea { font-size: 12.5px; line-height: 1.5; color: #cfcad9; margin: 0; }
+.cx-idea span { color: #9b96aa; }
+.cx-link { display: flex; flex-direction: column; gap: 2px; text-align: left; text-decoration: none; padding: 8px 9px; border-radius: 9px; border: 1px solid transparent; background: rgba(0,0,0,.16); font-size: 12.5px; line-height: 1.35; color: #ECEAF3; cursor: pointer; font-family: inherit; }
+.cx-link span { font-family: 'JetBrains Mono', monospace; font-size: 9.5px; letter-spacing: .08em; text-transform: uppercase; color: #9b96aa; }
+.cx-link:hover { border-color: rgba(255,255,255,.22); background: rgba(255,255,255,.06); }
+.cx-item:focus-visible, .cx-link:focus-visible, .cx-person:focus-visible, .cx-more:focus-visible, .tm-year:focus-visible { outline: 2px solid #8b7bf0; outline-offset: 2px; }
+.tm-year { cursor: pointer; outline: none; }
+.tm-year:hover text { fill: #fff; }
+@keyframes cx-float { from { translate: 0 -3px; } to { translate: 0 3px; } }
+@keyframes cx-in { from { opacity: 0; transform: translateY(10px) scale(.985); } to { opacity: 1; transform: none; } }
+@keyframes cx-drift { from { transform: translate(0, 0) scale(1); } to { transform: translate(9%, 6%) scale(1.12); } }
+@media (max-width: 1000px) { .cx-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 620px) { .cx { padding: 16px 14px; } .cx-grid { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .cx-card, .cx-aura { animation: none; } }
