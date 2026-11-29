@@ -83,7 +83,10 @@ export function TopicAtlas({ layout, size, near, ...sh }: Shared & { layout: 'wi
 
 /* ---------------- Constellation: topics in time ---------------- */
 
-export function TopicStreams({ layout, width, years, links, ...sh }: Shared & { layout: 'wide' | 'tall'; width: number; years: [number, number]; links: CLink[] }) {
+export function TopicStreams({ layout, width, years, links, year, onYear, ...sh }: Shared & {
+  layout: 'wide' | 'tall'; width: number; years: [number, number]; links: CLink[]
+  year?: number | null; onYear?: (y: number) => void        // the page's year filter: click a year label to set or clear it
+}) {
   const [Y0, Y1] = years, N = Y1 - Y0 + 1
   const LABEL = layout === 'wide' ? 122 : 100, TOP = 6, AXIS = 20, STEP = 5.6
   const colW = (width - LABEL - 8) / N
@@ -120,8 +123,13 @@ export function TopicStreams({ layout, width, years, links, ...sh }: Shared & { 
     <svg viewBox={`0 0 ${width} ${H}`} className={'tm-svg tm-' + layout} role="group" aria-label="Topics over time" onClick={() => sh.onTopic(null)}>
       {Array.from({ length: N }, (_, n) => (
         <g key={n}>
-          {n % 2 === 0 ? <rect x={LABEL + n * colW} y={TOP} width={colW} height={H - TOP - AXIS} fill="rgba(255,255,255,.022)" /> : null}
-          <text x={LABEL + (n + 0.5) * colW} y={H - 6} textAnchor="middle" fontFamily={MONO} fontSize="9" fill={Y0 + n === sh.upTo ? TEXT : FAINT}>{layout === 'wide' ? Y0 + n : "'" + String(Y0 + n).slice(2)}</text>
+          {n % 2 === 0 || year === Y0 + n ? <rect x={LABEL + n * colW} y={TOP} width={colW} height={H - TOP - AXIS} fill={year === Y0 + n ? 'rgba(255,255,255,.09)' : 'rgba(255,255,255,.022)'} /> : null}
+          <g className="tm-year" role="button" tabIndex={0} aria-pressed={year === Y0 + n} aria-label={`Show only ${Y0 + n}`}
+            onClick={(e) => { e.stopPropagation(); onYear?.(Y0 + n) }} onKeyDown={key(() => onYear?.(Y0 + n))}>
+            <rect x={LABEL + n * colW} y={H - AXIS} width={colW} height={AXIS} fill="transparent" />
+            <text x={LABEL + (n + 0.5) * colW} y={H - 6} textAnchor="middle" fontFamily={MONO} fontSize="9" fontWeight={year === Y0 + n ? 700 : 400}
+              fill={year === Y0 + n ? '#fff' : Y0 + n === sh.upTo ? TEXT : FAINT}>{layout === 'wide' ? Y0 + n : "'" + String(Y0 + n).slice(2)}</text>
+          </g>
         </g>
       ))}
       {order.map((k, n) => {
