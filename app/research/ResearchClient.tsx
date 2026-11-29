@@ -290,7 +290,7 @@ export default function ResearchClient({
           <p style={s(`${MONO}font-size:10.5px;color:#6f6a82;margin:10px 0 0;line-height:1.6`)}>
             {view === 'atlas'
               ? <>● one paper, coloured by stage · gold ring JCR Q1, grey ring Q2 · oldest paper in the middle of each topic · dashed line: topics that share vocabulary</>
-              : <>one row per topic, one column per year · line: first to last paper{linkCounts.cite ? <> · curves: {linkCounts.cite} citations between these papers{citeUpdated ? ` (OpenAlex, ${citeUpdated})` : ''}</> : null}</>}
+              : <>one row per topic, one column per year · line: first to last paper{linkCounts.cite ? <> · pick a topic or a paper to draw its citations ({linkCounts.cite} between these papers{citeUpdated ? `, OpenAlex ${citeUpdated}` : ''})</> : null}</>}
           </p>
 
           {/* 2b. WHAT THE MAP SAYS: the topic in focus (or an overview) beside the terms used so far */}
