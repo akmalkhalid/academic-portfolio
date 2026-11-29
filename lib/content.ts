@@ -182,6 +182,17 @@ export function getResearchTopics(): ResearchTopic[] {
   return yaml.load(raw) as ResearchTopic[]
 }
 
+// ---- Research links (which grants, students and demos go with which topic) ----
+export type ResearchLinks = {
+  grants: { match: string; topics: string[] }[]
+  students: { match: string; topics: string[] }[]
+  demos: Record<string, { href: string; label: string }>
+}
+export function getResearchLinks(): ResearchLinks {
+  const raw = fs.readFileSync(path.join(CONTENT_DIR, 'research-links.yml'), 'utf-8')
+  return yaml.load(raw) as ResearchLinks
+}
+
 // ---- Research slots -------------------------------------------------------
 
 export type ResearchSlot = {
