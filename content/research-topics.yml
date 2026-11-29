@@ -1,0 +1,114 @@
+# Research topics for the topic map on /research.
+#
+# WHERE THIS LIST CAME FROM
+#   Step 1 of the map (lib/topic-map.ts explains all four steps). A generative AI model
+#   (Claude) read the title of every paper and every stored abstract and proposed these
+#   topics: a name, a short label for the map, a plain summary, and "seed" terms.
+#   Elicited 2026-11-29 from 113 papers (75 with abstracts).
+#
+# HOW IT IS USED
+#   The build does NOT trust this list blindly. Each paper is assigned to the topic whose
+#   terms it shares most (step 2), so a new paper finds its own place without editing
+#   this file. You only edit here to rename a topic, reword a summary, add or remove a
+#   topic, or steer the assignment by changing seeds.
+#
+# FIELDS
+#   id       stable key (used in the page address and for manual overrides)
+#   short    label drawn on the map (keep it under 18 characters)
+#   name     full name shown in the panel
+#   summary  one or two sentences; say what the papers study, not more than they show
+#   seeds    words or two-word phrases typical of the topic (lower case)
+#
+# MANUAL OVERRIDE
+#   To force one paper into a topic, add   topic: "<id>"   to that paper's front matter
+#   in content/publications/.
+
+- id: scheduling
+  short: "Scheduling"
+  name: "Production scheduling under maintenance"
+  summary: "Distributed production scheduling for flexible manufacturing and semiconductor assembly, where machines must also be taken down for maintenance. Harmony search, immune and chemical-reaction algorithms are compared on makespan."
+  seeds: [scheduling, production scheduling, flexible manufacturing, maintenance, machine, harmony search, semiconductor, distributed, makespan, machine loading, chemical reaction, allocation]
+
+- id: line-balancing
+  short: "Line balancing"
+  name: "Assembly line balancing"
+  summary: "Type-E assembly line balancing: choosing the number of workstations and the cycle time together. An artificial immune system is given problem-specific knowledge such as bottleneck identification, and later work looks at solution diversity."
+  seeds: [assembly line, line balancing, assembly line balancing, type-e, bottleneck, workstation, cycle time, problem-specific, knowledge-intensive, shifting bottleneck, solution diversity]
+
+- id: evacuation
+  short: "Crowd evacuation"
+  name: "Crowd evacuation and route planning"
+  summary: "Planning emergency routes for crowds, including group cohesion and conditions that change during the evacuation. Immune-based optimisation is tested on case studies; related work simulates crowds at terminals and optimises bus routes."
+  seeds: [crowd, evacuation, emergency, route planning, emergency route, route, guidance, cellular automata, bus, transportation, group cohesion, dynamism]
+
+- id: swarm
+  short: "Swarm design"
+  name: "Swarm algorithm design"
+  summary: "The design of swarm-based optimisers themselves: a systematic review of the sand cat swarm algorithm and a hybrid initialisation and multi-operator framework. The newest thread in the Search stage."
+  seeds: [swarm, sand cat, sand cat swarm, initialization, multi-operator, swarm-based, enhancements, exploration, exploitation, benchmark]
+
+- id: refinement
+  short: "Game refinement"
+  name: "Game refinement and attractiveness"
+  summary: "What makes a game attractive, measured with game refinement theory. Case studies cover board games, card games, puzzles, arcade and video game series, and how games evolved toward a comfortable level of uncertainty."
+  seeds: [game refinement, refinement, game refinement theory, attractiveness, sophistication, uncertainty, board, board size, card, puzzle, evolution, series, arcade, entertainment, informational, informatical, multiplayer]
+
+- id: motion-in-mind
+  short: "Motion in mind"
+  name: "Motion in mind: engagement, comfort and addiction"
+  summary: "A physics-like model of the player's mind (velocity, mass, momentum, potential energy, jerk) used to explain engagement, comfort, objectivity and subjectivity in play, and where engagement turns into addiction, as in gacha mechanics."
+  seeds: [motion in mind, law of motions, mind, motion, addiction, addictive, comfort, jerk, objectivity, subjectivity, momentum, energy, reinforcement, flow, gacha, velocity, engagement, enjoyment]
+
+- id: game-search
+  short: "Game-tree search"
+  name: "Game-tree search and solvers"
+  summary: "Search inside games: conspiracy numbers and proof-number search to find critical positions and predict outcomes, and solvers for puzzles such as Minesweeper. It links search performance to entertainment."
+  seeds: [conspiracy number, conspiracy, proof number, proof number search, critical position, critical, solver, search, single conspiracy, play outcome, speculative play, stochastic, computing]
+
+- id: fairness
+  short: "Fairness & balance"
+  name: "Fairness and balance in game design"
+  summary: "How to make a game fair and keep it alive: compensation (komi) for the advantage of moving first, tournament structures, and using self-playing AI to find good settings for a newly designed game."
+  seeds: [fairness, fair, komi, scrabble, advantage of initiative, initiative, tournament, self-playing, settings, near-dying, competitiveness, balance]
+
+- id: beyond-games
+  short: "Sport & auctions"
+  name: "Engagement beyond games: sport, auctions and rides"
+  summary: "The same engagement measures applied outside games: soccer and table tennis, livestream auctions, and ride comfort. The papers ask when an activity becomes exciting and how its rules or pacing shape that."
+  seeds: [soccer, sports, sport, table tennis, auction, livestream, bidding, ride, scoring, game length, customer experience, antagonistic]
+
+- id: game-business
+  short: "Game business"
+  name: "Game business and platforms"
+  summary: "Games as products: business models on PC and mobile, the Steam publishing platform, retention devices such as login systems, and what users value when a game moves between platforms."
+  seeds: [business model, business, platform, steam, mobile, publishing, login, active user, review, meta-gaming, user-centered, transformation, realm of valor]
+
+- id: learning
+  short: "Play for learning"
+  name: "Play for learning"
+  summary: "Game thinking applied to education and public information: edutainment, gamified quizzes, multiple-choice questions, digital game-based learning, and a serious game against health rumours."
+  seeds: [learning, learner, edutainment, gamification, gamified, quiz, classroom, multiple choice, serious game, game-based learning, literacy, curiosity, rumors, education]
+
+- id: generative
+  short: "Generative AI"
+  name: "Generative models and language models"
+  summary: "Generative adversarial networks for text-to-image and text-to-video generation, large language models for knowledge management, human and AI collaboration in puzzle generation, and the governance questions AI raises."
+  seeds: [generative, generative adversarial, adversarial, text-to-video, text-driven, generation, large language models, language models, llm, knowledge management, ai-human, collaborative, sudoku, governance, innovation governance, empowerment, youth, legal]
+
+- id: knowledge-systems
+  short: "Expert & fuzzy"
+  name: "Knowledge-based and fuzzy systems"
+  summary: "Early applied AI: an expert system for smallholder oil palm cultivation, fuzzy-logic selection of players and students, a Bayesian network for detecting Alzheimer's patients, and content-based recommendation."
+  seeds: [expert system, knowledge-based, fuzzy, fuzzy logic, selection, bayesian, bayesian network, content-based, filtering, recommendation, palm oil, reasoning]
+
+- id: applied-ml
+  short: "Forecasting & ML"
+  name: "Forecasting and applied machine learning"
+  summary: "Machine learning on real data: time-series forecasting with Prophet and LSTM, imbalanced classification for fraud, anomaly and fake-news detection, and deep models for image and manufacturing data."
+  seeds: [forecasting, time series, lstm, long short-term memory, prophet, classification, imbalanced, oversampling, deep learning, detection, anomalies, fake news, image classification, neural, depressive]
+
+- id: security
+  short: "Security"
+  name: "Security and networks"
+  summary: "Reviews and methods for securing connected systems: advanced persistent threats, authentication in the Internet of Things and satellite networks, clone-node detection in sensor networks, and chaos-based communication."
+  seeds: [security, threats, advanced persistent, apt, authentication, internet of things, iot, satellite, wireless sensor, clone node, attack, defense, hyperchaotic, communication, networks]
