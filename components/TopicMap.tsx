@@ -7,7 +7,8 @@
 //                in the middle and newer ones spiral outward, so a topic visibly grows.
 //   TopicStreams WHEN each topic was alive. One row per topic, one column per year; a line
 //                runs from a topic's first paper to its last. Curves are citations between
-//                the author's own papers.
+//                the author's own papers; they appear only for the topic or paper in focus,
+//                because all of them at once (about 150) hide the rows.
 //
 // Both are plain SVG: no 3D library, no canvas. The positions are not decided here. They
 // come from lib/topic-map.ts, which works them out at build time (see the four steps in
@@ -140,9 +141,12 @@ export function TopicStreams({ layout, width, years, links, ...sh }: Shared & { 
       {cites.map((l, n) => {
         const a = sh.papers[l.a], b = sh.papers[l.b]
         if (a.y > sh.upTo || b.y > sh.upTo) return null
-        const [x1, y1] = pos[l.a], [x2, y2] = pos[l.b], hot = sh.selected === l.a || sh.selected === l.b
+        const hot = sh.selected === l.a || sh.selected === l.b                      // a citation of the paper in focus
+        const inTopic = sh.topic != null && (a.tp === sh.topic || b.tp === sh.topic)   // a citation into or out of the topic in focus
+        if (!hot && !inTopic) return null
+        const [x1, y1] = pos[l.a], [x2, y2] = pos[l.b]
         const mx = (x1 + x2) / 2 + (y2 - y1) * 0.18, my = (y1 + y2) / 2 - Math.abs(x2 - x1) * 0.12 - 6
-        return <path key={n} d={`M${x1} ${y1} Q${mx} ${my} ${x2} ${y2}`} fill="none" stroke={hot ? '#fff' : 'rgba(255,255,255,.2)'} strokeWidth={hot ? 1.3 : 0.7} pointerEvents="none" />
+        return <path key={n} d={`M${x1} ${y1} Q${mx} ${my} ${x2} ${y2}`} fill="none" stroke={hot ? '#fff' : 'rgba(255,255,255,.34)'} strokeWidth={hot ? 1.3 : 0.7} pointerEvents="none" />
       })}
       {sh.papers.map((p, i) => (rowOf.has(p.tp) ? <Dot key={i} p={p} i={i} x={pos[i][0]} y={pos[i][1]} r={2.4} sh={sh} /> : null))}
     </svg>
