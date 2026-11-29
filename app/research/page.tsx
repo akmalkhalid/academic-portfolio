@@ -10,12 +10,15 @@
 //   content/publications/*.md   one file per paper (jcr: is the quartile shown)
 //   content/projects/*.md       one file per grant
 //   content/students/students.yml
+//   content/research-topics.yml the topics of the topic map (see lib/topic-map.ts)
 import type { Metadata } from 'next'
-import { getAllPublications, getAllProjects, getStudents } from '@/lib/content'
+import { getAllPublications, getAllProjects, getStudents, getResearchTopics } from '@/lib/content'
 import { codesFromTags, catCode, isPI } from '@/lib/view'
 import { pillarOf } from '@/lib/pillars'
 import { chicago } from '@/lib/cite'
 import { buildLinks } from '@/lib/pub-links'
+import { buildTopicMap } from '@/lib/topic-map'
+import abstracts from '@/content/abstracts.auto.json'
 import ResearchClient from './ResearchClient'
 
 export const metadata: Metadata = {
@@ -34,7 +37,17 @@ const frac = (ym: string) => { const [y, m] = ym.split('-'); return +y + ((+m ||
 export default function Page() {
   const pubs = getAllPublications()
 
-  const papers = pubs.map((p) => ({
+  // The topic map: which topic each paper belongs to, its key terms and where its dot sits.
+  // A paper that shares no words with any topic falls back to the broadest topic of its stage.
+  const FALLBACK = { gen: 'generative', eva: 'refinement', sea: 'swarm' } as const
+  const slugOf = (p: { _slug: string }) => p._slug.replace(/^md_files_/, '')
+  const map = buildTopicMap(getResearchTopics(), pubs.map((p) => ({
+    title: p.title || '', year: p.year, abstract: (abstracts as Record<string, string>)[slugOf(p)],
+    forced: (p as { topic?: string }).topic, group: pillarOf(p.topicTags), fallback: FALLBACK[pillarOf(p.topicTags)],
+  })))
+
+  const papers = pubs.map((p, i) => ({
+    ...map.papers[i],                          // tp (topic), alt, kw (key terms), dx, dy
     t: (p.title || '').replace(/\.\s*$/, ''),
     y: p.year,
     pl: pillarOf(p.topicTags),                 // the one pillar this paper counts under
@@ -43,7 +56,7 @@ export default function Page() {
     cat: catCode(p.category),
     v: (p.venueShort || p.venue || '—').replace(/[{}]/g, ''),
     au: p.authors || '',
-    slug: p._slug.replace(/^md_files_/, ''),
+    slug: slugOf(p),
     citation: chicago(p),
     scholar: 'https://scholar.google.com/scholar?q=' + encodeURIComponent(p.title || ''),
   }))
@@ -80,6 +93,7 @@ export default function Page() {
       papers={papers} grants={grants} students={students}
       links={links} linkCounts={counts} citeUpdated={citeSource.updated}
       stats={stats}
+      topics={map.topics} terms={map.terms} near={map.near} mapSize={map.size} mapFit={map.fit}
       years={[yearMin, yearMax]} today={now.getFullYear() + now.getMonth() / 12}
     />
   )

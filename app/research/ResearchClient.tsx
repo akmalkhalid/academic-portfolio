@@ -5,13 +5,15 @@
 //     pillar (Generate / Evaluate / Search)  ·  year  ·  search text
 //
 // Change any of the three (from the buttons, the timeline, the atlas or the search box) and
-// the headline numbers, the 3D header, the timeline and the lists all follow, because they
+// the headline numbers, the topic map, the timeline and the lists all follow, because they
 // are all computed from the same three arrays below: pm, gm and sm ("paper / grant /
 // student matches the selection").
 //
 // Page order:
 //   1. banner
-//   2. header: 3D overview (Atlas or Constellation, switchable) beside the headline numbers
+//   2. header: 2D topic map (Atlas = topics in space, Constellation = topics in time) beside
+//      the headline numbers, then the topic in focus and the terms used so far.
+//      Topics and positions come from lib/topic-map.ts; a topic narrows the papers only.
 //   3. timeline: one band per pillar; bars = papers, lines = grants, squares = students
 //   4. detail panel: Papers / Grants / People / Ideas for the current selection
 //   5. full publication list (collapsed) and the collaboration call
@@ -21,14 +23,15 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { s } from '@/lib/style'
 import PageBanner from '@/components/PageBanner'
-import Constellation3D, { type CLink } from '@/components/Constellation3D'
-import ResearchAtlas from '@/components/ResearchAtlas'
+import { TopicAtlas, TopicStreams, type CLink } from '@/components/TopicMap'
+import type { Topic } from '@/lib/topic-map'
 import ImpactBridge, { type PillarStats } from '@/components/ImpactBridge'
 import Glyph from '@/components/Glyph'
 import { PCOL, PNAME, QCOL, CATNAME, type Code } from '@/lib/view'
 import type { Pillar } from '@/lib/pillars'
 
-type Paper = { t: string; y: number; pl: Pillar; pills: Code[]; q: string; cat: string; v: string; au: string; slug: string; citation: string; scholar: string }
+type Paper = { t: string; y: number; pl: Pillar; pills: Code[]; q: string; cat: string; v: string; au: string; slug: string; citation: string; scholar: string
+  tp: number; alt: number; kw: [number, number][]; ph: number[]; dx: number; dy: number }   // topic, a second close topic, key terms, phrases, dot position
 type Grant = { t: string; agency: string; code: string; amt: number; pi: boolean; s0: string; s1: string; y0: number; y1: number; status: string; pl: Pillar; pills: Code[] }
 type Student = { name: string; thesis: string; degree: string; status: string; y0: number; y1: number | null; role: string; pl: Pillar }
 type Tab = 'papers' | 'grants' | 'people' | 'ideas'
@@ -86,8 +89,9 @@ const rm = (n: number) => 'RM ' + (n >= 1e6 ? (n / 1e6).toFixed(2) + 'M' : n ? M
 const TABS: Tab[] = ['papers', 'grants', 'people', 'ideas']
 
 export default function ResearchClient({
-  papers, grants, students, links, linkCounts, citeUpdated, years, today, stats,
+  papers, grants, students, links, linkCounts, citeUpdated, years, today, stats, topics, terms, near, mapSize, mapFit,
 }: {
+  topics: Topic[]; terms: string[]; near: [number, number][]; mapSize: { wide: [number, number]; tall: [number, number] }; mapFit: number
   stats: PillarStats
   papers: Paper[]; grants: Grant[]; students: Student[]
   links: CLink[]; linkCounts: Record<CLink['kind'], number>; citeUpdated: string | null
@@ -100,10 +104,14 @@ export default function ResearchClient({
   const [pillar, setPillar] = useState<Pillar | null>(null)
   const [year, setYear] = useState<number | null>(null)
   const [query, setQuery] = useState('')
+  const [topic, setTopic] = useState<number | null>(null)   // a topic of the topic map (narrows papers only)
   const [quart, setQuart] = useState<string[]>([])     // Papers tab only: JCR quartile chips
   const [cats, setCats] = useState<string[]>([])       // Papers tab only: journal / conference / chapter
   // ---- the view -------------------------------------------------------------------------
   const [view, setView] = useState<'atlas' | 'constellation'>('atlas')
+  const PY1 = Math.max(...papers.map((p) => p.y))        // year of the newest paper
+  const [upTo, setUpTo] = useState(PY1)                  // header only: show the map as of this year
+  const [playing, setPlaying] = useState(false)
   const [tab, setTab] = useState<Tab>('papers')
   const [selected, setSelected] = useState<number | null>(null)   // index of the paper in focus
   const [copied, setCopied] = useState(false)
@@ -127,17 +135,19 @@ export default function ResearchClient({
   const { pmBar, pmAny, pm, gm, sm } = useMemo(() => {
     const q = query.trim().toLowerCase()
     const hit = (...text: string[]) => !q || text.join(' ').toLowerCase().includes(q)
+    const words = (p: Paper) => [...p.kw.map(([k]) => k), ...p.ph].map((k) => terms[k]).join(' | ')   // so a search also finds a paper by its key terms and phrases (these come from the abstract too)
+    const inT = (p: Paper) => topic == null || p.tp === topic
     const inP = (pl: Pillar) => !pillar || pl === pillar
     // pmAny ignores the year, so the timeline can still show every year's bar
     // pmBar ignores pillar and year: it feeds the timeline bars (a dimmed band still shows its bars)
-    const pmBar = papers.map((p) => hit(p.t, p.v, p.au, String(p.y)) && (!quart.length || quart.includes(p.q)) && (!cats.length || cats.includes(p.cat)))
-    const pmAny = papers.map((p) => inP(p.pl) && hit(p.t, p.v, p.au, String(p.y)) && (!quart.length || quart.includes(p.q)) && (!cats.length || cats.includes(p.cat)))
+    const pmBar = papers.map((p) => inT(p) && hit(p.t, p.v, p.au, String(p.y), words(p)) && (!quart.length || quart.includes(p.q)) && (!cats.length || cats.includes(p.cat)))
+    const pmAny = papers.map((p) => inP(p.pl) && inT(p) && hit(p.t, p.v, p.au, String(p.y), words(p)) && (!quart.length || quart.includes(p.q)) && (!cats.length || cats.includes(p.cat)))
     const pm = papers.map((p, i) => pmAny[i] && (year == null || p.y === year))
     // a grant or student matches a year if it was running in that year
     const gm = grants.map((g) => inP(g.pl) && hit(g.t, g.agency, g.code) && (year == null || (g.y0 < year + 1 && g.y1 >= year)))
     const sm = students.map((st) => inP(st.pl) && hit(st.name, st.thesis, st.degree) && (year == null || (st.y0 <= year && year <= (st.y1 ?? thisYear))))
     return { pmBar, pmAny, pm, gm, sm }
-  }, [papers, grants, students, pillar, year, query, quart, cats, thisYear])
+  }, [papers, grants, students, pillar, year, query, quart, cats, thisYear, topic, terms])
 
   const shownP = papers.map((p, i) => ({ p, i })).filter((x) => pm[x.i]).sort((a, b) => b.p.y - a.p.y || a.p.t.localeCompare(b.p.t))
   const shownG = grants.filter((_, i) => gm[i])
@@ -150,8 +160,47 @@ export default function ResearchClient({
     { n: String(shownG.length), label: 'Grants', hint: `${shownG.filter((g) => g.status === 'Active').length} active now`, tab: 'grants' as Tab },
     { n: String(shownS.length), label: 'Students', hint: `${shownS.filter((x) => x.status === 'Graduated').length} graduated`, tab: 'people' as Tab },
   ]
-  const narrowed = pillar || year != null || query || quart.length || cats.length
-  const clearAll = () => { setPillar(null); setYear(null); setQuery(''); setQuart([]); setCats([]); pick(null) }
+  const narrowed = pillar || year != null || query || quart.length || cats.length || topic != null
+  const clearAll = () => { setPillar(null); setYear(null); setQuery(''); setQuart([]); setCats([]); setTopic(null); setPlaying(false); setUpTo(PY1); pick(null) }
+
+  // ---- the topic map ----------------------------------------------------------------------
+  // a topic takes the colour of the stage most of its papers belong to (worked out in lib/topic-map.ts)
+  const topicPl = useMemo(() => topics.map((t) => (t.group || 'sea') as Pillar), [topics])
+  const tsel = topic != null ? topics[topic] : null
+  const withPapers = topics.map((_, k) => k).filter((k) => topics[k].n)
+  const big = withPapers.reduce((a, b) => (topics[b].n > topics[a].n ? b : a))
+  const long = withPapers.reduce((a, b) => (topics[b].last - topics[b].first > topics[a].last - topics[a].first ? b : a))
+  const fresh = withPapers.reduce((a, b) => (topics[b].first > topics[a].first ? b : a))
+  const sparkMax = tsel ? Math.max(1, ...Array.from({ length: PY1 - Y0 + 1 }, (_, k) => papers.filter((p) => p.tp === topic && p.y === Y0 + k).length)) : 1
+  // Cumulative terms: for every phrase, count the matching papers published up to the slider year
+  // that use it in their title or abstract. Of two phrases that overlap ("game refinement",
+  // "refinement theory") only the more used one is shown.
+  const { topTerms, newTerms } = useMemo(() => {
+    const uses = new Map<number, number>(), firstYear = new Map<number, number>()
+    papers.forEach((p, i) => p.ph.forEach((k) => {
+      firstYear.set(k, Math.min(firstYear.get(k) ?? 9999, p.y))
+      if (pmAny[i] && p.y <= upTo) uses.set(k, (uses.get(k) || 0) + 1)
+    }))
+    const ranked = [...uses.entries()].sort((a, b) => b[1] - a[1] || terms[a[0]].localeCompare(terms[b[0]]))
+    const wordsOf = (k: number) => terms[k].split(' ').filter((w) => w.length > 2)
+    const top: [number, number][] = []
+    for (const [k, n] of ranked) {
+      if (top.length === 14) break
+      const overlaps = top.some(([k2, n2]) => n >= 0.6 * n2 && wordsOf(k).some((w) => wordsOf(k2).includes(w)))
+      if (!overlaps) top.push([k, n])
+    }
+    return { topTerms: top, newTerms: ranked.filter(([k]) => firstYear.get(k) === upTo).slice(0, 5).map(([k]) => k) }
+  }, [papers, pmAny, upTo, terms])
+  // Play: walk the slider from the first year to the last, one year every 0.7 s.
+  useEffect(() => {
+    if (!playing) return
+    if (upTo >= PY1) { setPlaying(false); return }
+    const timer = setTimeout(() => setUpTo((y) => y + 1), 700)
+    return () => clearTimeout(timer)
+  }, [playing, upTo, PY1])
+  const play = () => { if (playing) { setPlaying(false); return } if (upTo >= PY1) setUpTo(Y0); setPlaying(true) }
+  const pickTopic = (k: number | null) => { setTopic(k); pick(null) }
+  const shared = { papers, topics, topicPl, matched: pm, upTo, topic, selected, onTopic: pickTopic, onSelect: pick }
 
   // ---- timeline geometry: a year is one column, X() is a position in percent ----------------
   const X = (f: number) => ((f - Y0) / N) * 100
@@ -177,10 +226,10 @@ export default function ResearchClient({
       <section className="rs-dark">
         <div className="rs-wrap">
 
-          {/* 2. HEADER: 3D overview + headline numbers */}
+          {/* 2. HEADER: topic map + headline numbers */}
           <div className="rs-top">
             <div className="rs-stage">
-              <div style={s('position:absolute;top:12px;left:12px;z-index:4;display:flex;gap:4px;padding:4px;border-radius:999px;background:rgba(20,18,28,.8);border:1px solid rgba(255,255,255,.12)')} role="group" aria-label="Choose the 3D view">
+              <div style={s('display:inline-flex;margin:12px 0 4px 12px;gap:4px;padding:4px;border-radius:999px;background:rgba(20,18,28,.8);border:1px solid rgba(255,255,255,.12)')} role="group" aria-label="Choose the 3D view">
                 {(['atlas', 'constellation'] as const).map((v) => (
                   <button key={v} type="button" aria-pressed={view === v} onClick={() => setView(v)}
                     style={s(`${MONO}font-size:11.5px;padding:6px 13px;border-radius:999px;border:none;cursor:pointer;background:${view === v ? '#ECEAF3' : 'transparent'};color:${view === v ? '#0f0e14' : '#9b96aa'}`)}>
@@ -188,17 +237,20 @@ export default function ResearchClient({
                   </button>
                 ))}
               </div>
-              {/* Both stay mounted so switching is instant; the hidden one is paused. */}
-              <div style={s('display:' + (view === 'atlas' ? 'block' : 'none'))}>
-                <ResearchAtlas
-                  papers={papers} grants={grants.map((g) => ({ t: g.t, y0: g.y0, y1: g.y1, pl: g.pl, amt: g.amt, pi: g.pi }))}
-                  students={students.map((st) => ({ t: st.name, y: st.y0, pl: st.pl }))}
-                  pm={pm} gm={gm} sm={sm} year={year} selected={selected} onSelect={pick} onYear={toggleYear}
-                  years={years} active={view === 'atlas'} height={410}
-                />
-              </div>
-              <div style={s('display:' + (view === 'constellation' ? 'block' : 'none'))}>
-                <Constellation3D nodes={papers} links={links} matched={pm} selected={selected} onSelect={pick} active={view === 'constellation'} height={410} />
+              {/* Each picture is drawn twice, for a wide and for a narrow screen; CSS shows one (.tm-wide / .tm-tall). */}
+              {view === 'atlas' ? (<>
+                <TopicAtlas layout="wide" size={mapSize.wide} near={near} {...shared} />
+                <TopicAtlas layout="tall" size={mapSize.tall} near={near} {...shared} />
+              </>) : (<>
+                <TopicStreams layout="wide" width={mapSize.wide[0]} years={[Y0, PY1]} links={links} {...shared} />
+                <TopicStreams layout="tall" width={mapSize.tall[0]} years={[Y0, PY1]} links={links} {...shared} />
+              </>)}
+              {/* the year slider: "show the map as it stood in this year" */}
+              <div className="tm-bar">
+                <button type="button" onClick={play} aria-label={playing ? 'Pause' : 'Play the years from the start'} className="tm-play">{playing ? '❚❚' : '▶'}</button>
+                <input type="range" min={Y0} max={PY1} step={1} value={upTo} aria-label="Show papers up to this year"
+                  onChange={(e) => { setPlaying(false); setUpTo(+e.target.value) }} />
+                <span style={s(`${MONO}font-size:11px;color:#cfcad9;white-space:nowrap`)}>up to <b style={s('color:#ECEAF3')}>{upTo}</b> · {papers.filter((p) => p.y <= upTo).length} papers</span>
               </div>
             </div>
 
@@ -235,7 +287,59 @@ export default function ResearchClient({
               </div>
             </div>
           </div>
-          {view === 'constellation' ? <p style={s(`${MONO}font-size:10.5px;color:#56516a;margin:10px 0 0`)}>{linkCounts.cite} citation streams (particles flow from citing to cited paper{citeUpdated ? `, OpenAlex · ${citeUpdated}` : ''}) · {linkCounts.coauthor} shared co-author links · {linkCounts.similar} topic-similarity links</p> : null}
+          <p style={s(`${MONO}font-size:10.5px;color:#6f6a82;margin:10px 0 0;line-height:1.6`)}>
+            {view === 'atlas'
+              ? <>● one paper, coloured by stage · gold ring JCR Q1, grey ring Q2 · oldest paper in the middle of each topic · dashed line: topics that share vocabulary</>
+              : <>one row per topic, one column per year · line: first to last paper{linkCounts.cite ? <> · curves: {linkCounts.cite} citations between these papers{citeUpdated ? ` (OpenAlex, ${citeUpdated})` : ''}</> : null}</>}
+          </p>
+
+          {/* 2b. WHAT THE MAP SAYS: the topic in focus (or an overview) beside the terms used so far */}
+          <div className="tm-info">
+            <div className="tm-card" style={s(tsel ? `border-color:${PIL[topicPl[topic!]].col}66` : '')}>
+              {tsel ? (<>
+                <div style={s('display:flex;gap:8px;align-items:center;flex-wrap:wrap')}>
+                  <span style={s(`${MONO}font-size:10.5px;font-weight:600;padding:3px 9px;border-radius:6px;background:${PIL[topicPl[topic!]].col}33;color:${PIL[topicPl[topic!]].col}`)}>{PIL[topicPl[topic!]].verb}</span>
+                  <span style={s(`${MONO}font-size:11px;color:#9b96aa`)}>{tsel.n} papers · {tsel.first === tsel.last ? tsel.first : `${tsel.first} to ${tsel.last}`}</span>
+                  <button type="button" onClick={() => setTopic(null)} aria-label="Show all topics" style={s('margin-left:auto;width:26px;height:26px;border:none;border-radius:8px;background:rgba(255,255,255,.08);color:#cfcad9;cursor:pointer;font-size:14px')}>✕</button>
+                </div>
+                <h3 style={s(`${HEAD}font-weight:600;font-size:18px;line-height:1.3;color:#ECEAF3;margin:10px 0 6px`)}>{tsel.name}</h3>
+                <p style={s('font-size:13.5px;line-height:1.6;color:#c9c4d6;margin:0 0 12px;text-wrap:pretty')}>{tsel.summary}</p>
+                {/* papers per year in this topic */}
+                <div className="tm-spark" aria-hidden="true">
+                  {Array.from({ length: PY1 - Y0 + 1 }, (_, k) => {
+                    const c = papers.filter((p) => p.tp === topic && p.y === Y0 + k).length
+                    return <i key={k} title={`${Y0 + k}: ${c}`} style={s(`height:${c ? 4 + (c / sparkMax) * 26 : 2}px;background:${c ? PIL[topicPl[topic!]].col : 'rgba(255,255,255,.12)'};opacity:${Y0 + k <= upTo ? 1 : 0.25}`)} />
+                  })}
+                </div>
+                <div style={s(`display:flex;justify-content:space-between;${MONO}font-size:10px;color:#6f6a82;margin-top:4px`)}><span>{Y0}</span><span>{PY1}</span></div>
+                <button type="button" onClick={() => { openTab('papers'); panelRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }) }}
+                  style={s(`${MONO}font-size:12px;font-weight:600;cursor:pointer;color:#0f0e14;background:#ECEAF3;border:none;padding:9px 14px;border-radius:8px;margin-top:12px`)}>See its {shownP.length} papers ↓</button>
+              </>) : (<>
+                <span style={s(label)}>What the papers are about</span>
+                <h3 style={s(`${HEAD}font-weight:600;font-size:18px;line-height:1.3;color:#ECEAF3;margin:8px 0 6px`)}>{topics.filter((t) => t.n).length} topics from {papers.length} papers</h3>
+                <p style={s('font-size:13.5px;line-height:1.6;color:#c9c4d6;margin:0 0 10px;text-wrap:pretty')}>
+                  Largest: <button type="button" className="tm-link" onClick={() => setTopic(big)}>{topics[big].name}</button> ({topics[big].n} papers).
+                  {' '}Longest-running: <button type="button" className="tm-link" onClick={() => setTopic(long)}>{topics[long].name}</button> ({topics[long].first} to {topics[long].last}).
+                  {' '}Newest: <button type="button" className="tm-link" onClick={() => setTopic(fresh)}>{topics[fresh].name}</button> (since {topics[fresh].first}).
+                  {' '}Click a topic on the map to read what it covers.
+                </p>
+                <details className="tm-how">
+                  <summary>How this map was made</summary>
+                  <p>The map is built with the programme&rsquo;s own loop. <b>Generate:</b> a generative AI model read every title and stored abstract and proposed the topics, with a name, a summary and seed terms. <b>Evaluate:</b> each paper is scored against each topic by the terms they share (TF-IDF weights, cosine similarity). <b>Search:</b> seeded k-means assigns each paper to its best topic, and simulated annealing arranges the topics so that those sharing vocabulary sit together. Average paper-to-topic fit: {mapFit.toFixed(2)} on a 0 to 1 scale. The topic names and summaries are AI-drafted; the counts and positions are computed.</p>
+                </details>
+              </>)}
+            </div>
+            <div className="tm-card">
+              <span style={s(label)}>Phrases used most, up to {upTo}{tsel ? ` · ${tsel.short}` : ''}</span>
+              <div className="tm-terms">
+                {topTerms.length ? topTerms.map(([k, w]) => (
+                  <button key={k} type="button" className="tm-term" title="Number of papers that use this term. Click to search for it." onClick={() => setQuery(terms[k])}
+                    style={s(`font-size:${(11.5 + 5.5 * (w / topTerms[0][1])).toFixed(1)}px;opacity:${(0.6 + 0.4 * (w / topTerms[0][1])).toFixed(2)}`)}>{terms[k]}<sup>{w}</sup></button>
+                )) : <span style={s('font-size:13px;color:#9b96aa')}>No papers in this selection yet.</span>}
+              </div>
+              {newTerms.length ? <p style={s(`${MONO}font-size:11px;color:#9b96aa;margin:12px 0 0;line-height:1.7`)}><span style={s('color:#21b3a0')}>First used in {upTo}:</span> {newTerms.map((k) => terms[k]).join(' · ')}</p> : null}
+            </div>
+          </div>
 
           {/* 3. TIMELINE */}
           <div style={s('display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:34px 0 10px')}>
@@ -290,7 +394,7 @@ export default function ResearchClient({
                   style={s(`${HEAD}font-weight:600;font-size:14.5px;padding:8px 15px;border-radius:9px;border:none;cursor:pointer;scroll-margin-top:90px;background:${tab === t ? '#ECEAF3' : 'rgba(255,255,255,.05)'};color:${tab === t ? '#0f0e14' : '#cfcad9'}`)}>{text}</button>
               ))}
               <span style={s(`${MONO}font-size:11px;color:#6f6a82;margin-left:auto`)}>
-                {[pillar ? PIL[pillar].verb + ' stage' : 'All stages', year ?? `${Y0}–${Y1}`, query ? `“${query}”` : ''].filter(Boolean).join(' · ')}
+                {[pillar ? PIL[pillar].verb + ' stage' : 'All stages', tsel ? tsel.short : '', year ?? `${Y0}–${Y1}`, query ? `“${query}”` : ''].filter(Boolean).join(' · ')}
               </span>
             </div>
 
@@ -312,6 +416,13 @@ export default function ResearchClient({
                   </div>
                   <h3 style={s(`${HEAD}font-weight:600;font-size:19px;line-height:1.3;color:#ECEAF3;margin:0 0 8px;text-wrap:pretty`)}>{sel.t}</h3>
                   <p style={s("font-family:Georgia,'Times New Roman',serif;font-size:13.5px;line-height:1.6;color:#c9c4d6;margin:0 0 14px;text-wrap:pretty")}>{sel.citation}</p>
+                  <div style={s('display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:0 0 14px')}>
+                    <span style={s(label)}>Topic</span>
+                    <button type="button" className="tm-chip" onClick={() => setTopic(sel.tp)}>{topics[sel.tp].name}</button>
+                    {sel.alt >= 0 ? <><span style={s(`${MONO}font-size:11px;color:#6f6a82`)}>also close to</span><button type="button" className="tm-chip" onClick={() => setTopic(sel.alt)}>{topics[sel.alt].short}</button></> : null}
+                    <span style={s(label + ';margin-left:10px')}>Key terms</span>
+                    <span style={s(`${MONO}font-size:11.5px;color:#c9c4d6`)}>{sel.kw.slice(0, 6).map(([k]) => terms[k]).join(' · ')}</span>
+                  </div>
                   <div style={s('display:flex;gap:8px;flex-wrap:wrap')}>
                     <a href={`/publications/${sel.slug}/`} style={s(`${MONO}font-size:12px;font-weight:600;text-decoration:none;color:#fff;background:${PIL[sel.pl].col};padding:9px 14px;border-radius:8px`)}>Open the paper's page →</a>
                     <a href={sel.scholar} target="_blank" rel="noopener noreferrer" style={s(`${MONO}font-size:12px;font-weight:600;text-decoration:none;color:#0f0e14;background:#ECEAF3;padding:9px 14px;border-radius:8px`)}>Google Scholar ↗</a>
@@ -325,7 +436,7 @@ export default function ResearchClient({
                     <span style={s(`${MONO}font-size:11px;font-weight:600;flex-shrink:0;width:30px;text-align:center;padding:3px 0;border-radius:5px;align-self:center;background:${p.q === 'NA' ? 'rgba(255,255,255,.06)' : QCOL[p.q] + '26'};color:${p.q === 'NA' ? '#7d7890' : QCOL[p.q]}`)}>{p.q === 'NA' ? '·' : p.q}</span>
                     <div style={s('flex:1;min-width:0')}>
                       <a href={`/publications/${p.slug}/`} onClick={(e) => e.stopPropagation()} style={s('font-size:14.5px;color:#e4e0ec;line-height:1.4;text-decoration:none')}>{p.t}</a>
-                      <div style={s(`${MONO}font-size:11.5px;color:#7d7890;margin-top:4px;font-style:italic`)}>{p.v}</div>
+                      <div style={s(`${MONO}font-size:11.5px;color:#7d7890;margin-top:4px`)}><i>{p.v}</i> · {topics[p.tp].short}</div>
                     </div>
                     <span title={PIL[p.pl].verb} style={s(`width:9px;height:9px;border-radius:50%;flex-shrink:0;align-self:center;background:${PIL[p.pl].col}`)} />
                     <span style={s(`${MONO}font-size:12px;color:#6f6a82;flex-shrink:0;width:38px;text-align:right`)}>{p.y}</span>
