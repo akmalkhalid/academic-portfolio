@@ -1,0 +1,55 @@
+# Which grants, students and demos belong with which research topic.
+# Used by the "Connected to this" panel on /research (components/ConnectedPanel.tsx).
+#
+# WHERE THIS LIST CAME FROM
+#   A generative AI model (Claude) read the grant titles and thesis titles and proposed these
+#   links on 2026-11-29. Matching by shared words was tried first and rejected: several titles
+#   are in Malay or on new subjects, and it paired some with the wrong topic. So the links
+#   are written down here, where they can be read and corrected.
+#
+# HOW TO EDIT
+#   match   a few words from the grant title or the thesis title (lower case is fine; it only
+#           has to be found inside the title, and must not fit two titles in the same list)
+#   topics  one or two topic ids from content/research-topics.yml, the closest first
+#   A grant or student that is not listed here is still shown by its research stage.
+#   A match that fits two titles, or a topic id that does not exist, stops the build with a
+#   message, so a typing slip cannot go live unnoticed. A match that fits no title is only
+#   reported in the build log (the grant or student may be hidden from the site).
+
+grants:
+  - { match: "swarm-based-enhanced hyperparameter", topics: [swarm, applied-ml] }
+  - { match: "generative adversarial network and map-elites", topics: [generative, learning] }
+  - { match: "wahana rintis semantik", topics: [generative] }
+  - { match: "model asas bahasa besar", topics: [generative] }
+  - { match: "teras--stem", topics: [generative, learning] }
+  - { match: "komuniti guru sekolah", topics: [learning, generative] }
+  - { match: "pain assessment", topics: [applied-ml] }
+  - { match: "liquid neural network", topics: [applied-ml] }
+  - { match: "modul itap", topics: [generative] }
+  - { match: "braille literacy", topics: [learning] }
+
+students:
+  - { match: "surgical operation patient prioritization", topics: [swarm, applied-ml] }
+  - { match: "discrete chaotic maps", topics: [security] }
+  - { match: "large-scale differential evolution", topics: [scheduling, swarm] }
+  - { match: "cognitive augmented reality learning", topics: [learning] }
+  - { match: "shap analysis", topics: [applied-ml, swarm] }
+  - { match: "kawanan kucing pasir", topics: [swarm, scheduling] }
+  - { match: "misinformation detection", topics: [applied-ml] }
+  - { match: "historical place image classification", topics: [applied-ml] }
+  - { match: "proto-moe", topics: [applied-ml] }
+  - { match: "pelajar pekak tvet", topics: [learning] }
+  - { match: "urban air quality", topics: [applied-ml] }
+  - { match: "pemikiran kreatif", topics: [generative, learning] }
+  - { match: "finch autoencoder", topics: [applied-ml] }
+  - { match: "climate change to depression", topics: [applied-ml] }
+
+# A live demo that shows a topic's method. Topics without one use the demo of their stage.
+demos:
+  scheduling: { href: "/demos/production-scheduling/", label: "Production scheduling" }
+  line-balancing: { href: "/demos/assembly-line-balancing/", label: "Assembly line balancing" }
+  evacuation: { href: "/demos/crowd-evacuation/", label: "Crowd evacuation" }
+  swarm: { href: "/demos/swarm-landscape/", label: "Swarm on a fitness landscape" }
+  refinement: { href: "/demos/game-refinement/", label: "Game refinement, self-play" }
+  motion-in-mind: { href: "/demos/game-refinement/", label: "Game refinement, self-play" }
+  generative: { href: "/demos/quest-generation/", label: "Agentic quest generation" }
