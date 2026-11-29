@@ -108,7 +108,11 @@
       .sec span { color: var(--cy); }
 
       /* ---------- cards ---------- */
-      .cards { display: flex; flex-direction: column; gap: 22px; padding: 26px 0 10px; perspective: 1400px; }
+      /* The 3D depth is set on each card (see .card transform), not on this list. With one shared
+         perspective here, its vanishing point sat in the middle of the whole list, so the raised
+         parts of the first card (its number and its hologram) were drawn about 120px too high,
+         on top of whatever was above the list. */
+      .cards { display: flex; flex-direction: column; gap: 22px; padding: 26px 0 10px; }
       .card {
         --acc: #38e1ff;
         --acc-hi: color-mix(in srgb, var(--acc) 62%, white);
@@ -120,7 +124,7 @@
           var(--glass);
         border: 1px solid color-mix(in srgb, var(--acc) 28%, rgba(148,170,255,.12));
         box-shadow: 0 30px 60px -40px rgba(0,0,0,.9), inset 0 1px 0 rgba(255,255,255,.06);
-        transform: rotateX(var(--rx)) rotateY(var(--ry));
+        transform: perspective(1400px) rotateX(var(--rx)) rotateY(var(--ry));
         transform-style: preserve-3d;
         transition: transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .3s ease, border-color .3s ease, opacity .7s ease, translate .7s cubic-bezier(.2,.8,.2,1), scale .7s cubic-bezier(.2,.8,.2,1);
       }
