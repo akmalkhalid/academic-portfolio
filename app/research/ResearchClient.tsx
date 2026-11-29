@@ -4,7 +4,7 @@
 //
 //     pillar (Generate / Evaluate / Search)  ·  year  ·  search text
 //
-// Change any of the three (from the buttons, the timeline, the atlas or the search box) and
+// Change any of the three (from the buttons, the topic map or the search box) and
 // the headline numbers, the topic map, the timeline and the lists all follow, because they
 // are all computed from the same three arrays below: pm, gm and sm ("paper / grant /
 // student matches the selection").
@@ -14,7 +14,8 @@
 //   2. header: 2D topic map (Atlas = topics in space, Constellation = topics in time) beside
 //      the headline numbers, then the topic in focus and the terms used so far.
 //      Topics and positions come from lib/topic-map.ts; a topic narrows the papers only.
-//   3. timeline: one band per pillar; bars = papers, lines = grants, squares = students
+//   3. connected to this: the grants, students, co-authors and idea that belong with the
+//      focus (components/ConnectedPanel.tsx; links in content/research-links.yml)
 //   4. detail panel: Papers / Grants / People / Ideas for the current selection
 //   5. full publication list (collapsed) and the collaboration call
 //
@@ -25,6 +26,7 @@ import { s } from '@/lib/style'
 import PageBanner from '@/components/PageBanner'
 import { TopicAtlas, TopicStreams, type CLink } from '@/components/TopicMap'
 import type { Topic } from '@/lib/topic-map'
+import ConnectedPanel, { type Focus } from '@/components/ConnectedPanel'
 import ImpactBridge, { type PillarStats } from '@/components/ImpactBridge'
 import Glyph from '@/components/Glyph'
 import { PCOL, PNAME, QCOL, CATNAME, type Code } from '@/lib/view'
@@ -32,8 +34,8 @@ import type { Pillar } from '@/lib/pillars'
 
 type Paper = { t: string; y: number; pl: Pillar; pills: Code[]; q: string; cat: string; v: string; au: string; slug: string; citation: string; scholar: string
   tp: number; alt: number; kw: [number, number][]; ph: number[]; dx: number; dy: number }   // topic, a second close topic, key terms, phrases, dot position
-type Grant = { t: string; agency: string; code: string; amt: number; pi: boolean; s0: string; s1: string; y0: number; y1: number; status: string; pl: Pillar; pills: Code[] }
-type Student = { name: string; thesis: string; degree: string; status: string; y0: number; y1: number | null; role: string; pl: Pillar }
+type Grant = { t: string; agency: string; code: string; amt: number; pi: boolean; s0: string; s1: string; y0: number; y1: number; status: string; pl: Pillar; pills: Code[]; tps: number[] }   // tps: linked topics (content/research-links.yml)
+type Student = { name: string; thesis: string; degree: string; status: string; y0: number; y1: number | null; role: string; pl: Pillar; tps: number[] }
 type Tab = 'papers' | 'grants' | 'people' | 'ideas'
 
 // ---- the three pillars: one per stage of the loop ---------------------------------------
@@ -89,8 +91,9 @@ const rm = (n: number) => 'RM ' + (n >= 1e6 ? (n / 1e6).toFixed(2) + 'M' : n ? M
 const TABS: Tab[] = ['papers', 'grants', 'people', 'ideas']
 
 export default function ResearchClient({
-  papers, grants, students, links, linkCounts, citeUpdated, years, today, stats, topics, terms, near, mapSize, mapFit,
+  papers, grants, students, links, linkCounts, citeUpdated, years, today, stats, topics, terms, near, mapSize, mapFit, topicDemos,
 }: {
+  topicDemos: ({ href: string; label: string } | null)[]
   topics: Topic[]; terms: string[]; near: [number, number][]; mapSize: { wide: [number, number]; tall: [number, number] }; mapFit: number
   stats: PillarStats
   papers: Paper[]; grants: Grant[]; students: Student[]
@@ -132,21 +135,19 @@ export default function ResearchClient({
   const flip = (list: string[], v: string) => (list.includes(v) ? list.filter((x) => x !== v) : [...list, v])
 
   // ---- which records match --------------------------------------------------------------
-  const { pmBar, pmAny, pm, gm, sm } = useMemo(() => {
+  const { pmAny, pm, gm, sm } = useMemo(() => {
     const q = query.trim().toLowerCase()
     const hit = (...text: string[]) => !q || text.join(' ').toLowerCase().includes(q)
     const words = (p: Paper) => [...p.kw.map(([k]) => k), ...p.ph].map((k) => terms[k]).join(' | ')   // so a search also finds a paper by its key terms and phrases (these come from the abstract too)
     const inT = (p: Paper) => topic == null || p.tp === topic
     const inP = (pl: Pillar) => !pillar || pl === pillar
-    // pmAny ignores the year, so the timeline can still show every year's bar
-    // pmBar ignores pillar and year: it feeds the timeline bars (a dimmed band still shows its bars)
-    const pmBar = papers.map((p) => inT(p) && hit(p.t, p.v, p.au, String(p.y), words(p)) && (!quart.length || quart.includes(p.q)) && (!cats.length || cats.includes(p.cat)))
+    // pmAny ignores the year: the phrase panel counts across all years up to the slider
     const pmAny = papers.map((p) => inP(p.pl) && inT(p) && hit(p.t, p.v, p.au, String(p.y), words(p)) && (!quart.length || quart.includes(p.q)) && (!cats.length || cats.includes(p.cat)))
     const pm = papers.map((p, i) => pmAny[i] && (year == null || p.y === year))
     // a grant or student matches a year if it was running in that year
     const gm = grants.map((g) => inP(g.pl) && hit(g.t, g.agency, g.code) && (year == null || (g.y0 < year + 1 && g.y1 >= year)))
     const sm = students.map((st) => inP(st.pl) && hit(st.name, st.thesis, st.degree) && (year == null || (st.y0 <= year && year <= (st.y1 ?? thisYear))))
-    return { pmBar, pmAny, pm, gm, sm }
+    return { pmAny, pm, gm, sm }
   }, [papers, grants, students, pillar, year, query, quart, cats, thisYear, topic, terms])
 
   const shownP = papers.map((p, i) => ({ p, i })).filter((x) => pm[x.i]).sort((a, b) => b.p.y - a.p.y || a.p.t.localeCompare(b.p.t))
@@ -200,12 +201,18 @@ export default function ResearchClient({
   }, [playing, upTo, PY1])
   const play = () => { if (playing) { setPlaying(false); return } if (upTo >= PY1) setUpTo(Y0); setPlaying(true) }
   const pickTopic = (k: number | null) => { setTopic(k); pick(null) }
+  // What the "Connected to this" panel is about: the paper in focus, else the topic, stage, year or search.
+  const selP = selected != null ? papers[selected] : null
+  const focus: Focus = selP
+    ? { kind: 'paper', label: selP.t.length > 64 ? selP.t.slice(0, 62) + '…' : selP.t, topic: selP.tp, pl: selP.pl, year: selP.y }
+    : topic != null ? { kind: 'topic', label: topics[topic].name, topic, pl: topicPl[topic], year }
+    : pillar ? { kind: 'stage', label: `the ${PIL[pillar].verb} stage`, topic: null, pl: pillar, year }
+    : year != null ? { kind: 'year', label: String(year), topic: null, pl: null, year }
+    : query.trim() ? { kind: 'search', label: `“${query.trim()}”`, topic: null, pl: null, year: null }
+    : { kind: 'all', label: 'the whole programme', topic: null, pl: null, year: null }
   const shared = { papers, topics, topicPl, matched: pm, upTo, topic, selected, onTopic: pickTopic, onSelect: pick }
 
-  // ---- timeline geometry: a year is one column, X() is a position in percent ----------------
-  const X = (f: number) => ((f - Y0) / N) * 100
-  const count = (pl: Pillar, y: number) => papers.filter((p, i) => pmBar[i] && p.pl === pl && p.y === y).length
-  const peak = Math.max(...ORDER.flatMap((pl) => Array.from({ length: N }, (_, k) => papers.filter((p) => p.pl === pl && p.y === Y0 + k).length)))
+  // every year from the first paper to the last grant end (used by the full publication list)
   const yearList = Array.from({ length: N }, (_, k) => Y0 + k)
 
   const sel = selected != null ? papers[selected] : null
@@ -242,8 +249,8 @@ export default function ResearchClient({
                 <TopicAtlas layout="wide" size={mapSize.wide} near={near} {...shared} />
                 <TopicAtlas layout="tall" size={mapSize.tall} near={near} {...shared} />
               </>) : (<>
-                <TopicStreams layout="wide" width={mapSize.wide[0]} years={[Y0, PY1]} links={links} {...shared} />
-                <TopicStreams layout="tall" width={mapSize.tall[0]} years={[Y0, PY1]} links={links} {...shared} />
+                <TopicStreams layout="wide" width={mapSize.wide[0]} years={[Y0, PY1]} links={links} year={year} onYear={toggleYear} {...shared} />
+                <TopicStreams layout="tall" width={mapSize.tall[0]} years={[Y0, PY1]} links={links} year={year} onYear={toggleYear} {...shared} />
               </>)}
               {/* the year slider: "show the map as it stood in this year" */}
               <div className="tm-bar">
@@ -290,7 +297,7 @@ export default function ResearchClient({
           <p style={s(`${MONO}font-size:10.5px;color:#6f6a82;margin:10px 0 0;line-height:1.6`)}>
             {view === 'atlas'
               ? <>● one paper, coloured by stage · gold ring JCR Q1, grey ring Q2 · oldest paper in the middle of each topic · dashed line: topics that share vocabulary</>
-              : <>one row per topic, one column per year · line: first to last paper{linkCounts.cite ? <> · pick a topic or a paper to draw its citations ({linkCounts.cite} between these papers{citeUpdated ? `, OpenAlex ${citeUpdated}` : ''})</> : null}</>}
+              : <>one row per topic, one column per year · click a year to focus it · line: first to last paper{linkCounts.cite ? <> · pick a topic or a paper to draw its citations ({linkCounts.cite} between these papers{citeUpdated ? `, OpenAlex ${citeUpdated}` : ''})</> : null}</>}
           </p>
 
           {/* 2b. WHAT THE MAP SAYS: the topic in focus (or an overview) beside the terms used so far */}
@@ -341,50 +348,15 @@ export default function ResearchClient({
             </div>
           </div>
 
-          {/* 3. TIMELINE */}
-          <div style={s('display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:34px 0 10px')}>
-            <h2 style={s(`${HEAD}font-weight:600;font-size:19px;letter-spacing:-.01em;color:#ECEAF3;margin:0`)}>{Y0} to {Y1}, by stage</h2>
-            <span style={s(`${MONO}font-size:11px;color:#6f6a82`)}>▮ papers per year · ━ grant (● led as PI) · ■ student start · click a year to focus it</span>
-          </div>
-          <div className="rs-time">
-            {ORDER.map((pl) => {
-              const dim = pillar && pillar !== pl
-              let lane = 0; const seen: Record<number, number> = {}
-              return (
-                <div key={pl} className="rs-band" style={s(`opacity:${dim ? '.28' : '1'}`)}>
-                  <span style={s(`position:absolute;left:8px;top:7px;${MONO}font-size:10.5px;font-weight:600;letter-spacing:.1em;color:${PIL[pl].col}`)}>{PIL[pl].verb.toUpperCase()}</span>
-                  {grants.map((g, i) => g.pl !== pl ? null : (
-                    <span key={'g' + i} title={`${g.t} · ${rm(g.amt)} · ${g.s0.slice(0, 4)}–${g.s1.slice(0, 4)}`}
-                      style={s(`position:absolute;left:${X(g.y0)}%;width:${X(g.y1) - X(g.y0)}%;top:${7 + (lane++) * 7}px;height:${Math.round(2 + Math.min(3, g.amt / 150000))}px;border-radius:3px;background:${PIL[pl].col};opacity:${gm[i] ? '.95' : '.22'}`)}>
-                      {g.pi ? <i style={s(`position:absolute;left:-4px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:#0f0e14;border:2px solid ${PIL[pl].col};box-sizing:border-box`)} /> : null}
-                    </span>
-                  ))}
-                  {yearList.map((y) => {
-                    const c = count(pl, y)
-                    return c ? (
-                      <span key={y} style={s(`position:absolute;bottom:16px;left:${X(y + 0.2)}%;width:${(0.6 / N) * 100}%;height:${Math.max(3, (c / peak) * 46)}px;border-radius:3px 3px 0 0;background:${PIL[pl].col};opacity:${year == null || year === y ? '.92' : '.3'}`)}>
-                        <b style={s(`position:absolute;left:0;right:0;top:-14px;text-align:center;${MONO}font-size:9.5px;font-weight:500;color:#9b96aa`)}>{c}</b>
-                      </span>
-                    ) : null
-                  })}
-                  {students.map((st, i) => {
-                    if (st.pl !== pl) return null
-                    const k = (seen[st.y0] = (seen[st.y0] || 0) + 1) - 1
-                    return <span key={'s' + i} title={`${st.name} · ${st.degree} · from ${st.y0}`} style={s(`position:absolute;bottom:4px;left:calc(${X(st.y0 + 0.2)}% + ${k * 9}px);width:7px;height:7px;background:#ECEAF3;border:1.5px solid ${PIL[pl].col};box-sizing:border-box;opacity:${sm[i] ? '1' : '.25'}`)} />
-                  })}
-                </div>
-              )
-            })}
-            <span aria-hidden="true" title="today" style={s(`position:absolute;top:0;bottom:22px;left:${X(today)}%;border-left:1px dashed rgba(236,234,243,.4);pointer-events:none`)} />
-            <div className="rs-axis">
-              {yearList.map((y) => (<span key={y} style={s(`color:${year === y ? '#ECEAF3' : '#6f6a82'};font-weight:${year === y ? '600' : '400'}`)}><i className="rs-yy">{String(y).slice(0, 2)}</i>{String(y).slice(2)}</span>))}
-            </div>
-            {/* one invisible button per year, laid over the whole chart */}
-            {yearList.map((y) => (
-              <button key={y} type="button" className="rs-col" aria-pressed={year === y} aria-label={`${y}: ${papers.filter((p, i) => pmAny[i] && p.y === y).length} papers`} onClick={() => toggleYear(y)}
-                style={s(`left:${X(y)}%;width:${100 / N}%;${year === y ? 'background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)' : ''}`)} />
-            ))}
-          </div>
+          {/* 3. CONNECTED TO THIS: grants, students, co-authors and the idea that belong with the focus */}
+          <ConnectedPanel
+            focus={focus} focusKey={[focus.kind, selected, topic, pillar, year, query].join('|')}
+            grants={grants} students={students} papers={papers} matched={pm}
+            selectedAuthors={sel ? sel.au : null} stages={PIL} demo={focus.topic != null ? topicDemos[focus.topic] : null}
+            thisYear={thisYear} topicName={focus.kind === 'topic' && tsel ? tsel.short : null}
+            onOpen={(t) => { openTab(t); panelRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }) }}
+            onStage={(k) => setPillar(k)} onSearch={(text) => { pick(null); setQuery(text) }}
+          />
 
           {/* 4. DETAIL PANEL */}
           <div ref={panelRef} id="detail" style={s('margin-top:30px;scroll-margin-top:84px')}>

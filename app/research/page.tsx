@@ -11,8 +11,9 @@
 //   content/projects/*.md       one file per grant
 //   content/students/students.yml
 //   content/research-topics.yml the topics of the topic map (see lib/topic-map.ts)
+//   content/research-links.yml  which grants, students and demos go with which topic
 import type { Metadata } from 'next'
-import { getAllPublications, getAllProjects, getStudents, getResearchTopics } from '@/lib/content'
+import { getAllPublications, getAllProjects, getStudents, getResearchTopics, getResearchLinks } from '@/lib/content'
 import { codesFromTags, catCode, isPI } from '@/lib/view'
 import { pillarOf } from '@/lib/pillars'
 import { chicago } from '@/lib/cite'
@@ -62,21 +63,41 @@ export default function Page() {
   }))
   const { links, counts, citeSource } = buildLinks(pubs)
 
+  // Topic links for grants and students, read from content/research-links.yml.
+  // linksFor(title, list) returns the topic indexes of the one entry whose `match` is found in the title.
+  const linkFile = getResearchLinks()
+  const topicIndex = (id: string) => {
+    const k = map.topics.findIndex((t) => t.id === id)
+    if (k < 0) throw new Error(`research-links.yml: unknown topic id "${id}"`)
+    return k
+  }
+  const linksFor = (title: string, list: { match: string; topics: string[] }[]) => {
+    const hits = list.filter((l) => title.toLowerCase().includes(l.match.toLowerCase()))
+    if (hits.length > 1) throw new Error(`research-links.yml: more than one entry matches "${title}"`)
+    return hits.length ? hits[0].topics.map(topicIndex) : []
+  }
+  const unused = (list: { match: string }[], titles: string[], what: string) => list.forEach((l) => {
+    if (!titles.some((t) => t.toLowerCase().includes(l.match.toLowerCase()))) console.warn(`research-links.yml: no ${what} title contains "${l.match}"`)
+  })
+
   const grants = getAllProjects().map((g) => {
     const s0 = (g.startDate || '').slice(0, 7), s1 = (g.endDate || '').slice(0, 7)
     return {
       t: g.title, agency: g.fundingAgency, code: g.grantCode || '', amt: g.amountMyr || 0,
       pi: isPI(g.role), s0, s1, y0: frac(s0), y1: frac(s1), status: g.status,
-      pl: pillarOf(g.researchTags), pills: codesFromTags(g.researchTags),
+      pl: pillarOf(g.researchTags), pills: codesFromTags(g.researchTags), tps: linksFor(g.title, linkFile.grants),
     }
   }).sort((a, b) => a.y0 - b.y0 || b.amt - a.amt)
 
   const students = getStudents().map((st) => ({
     name: st.studentName, thesis: st.thesisTitle, degree: st.degree, status: st.status,
-    y0: st.startYear, y1: st.completionYear || null, role: st.role, pl: pillarOf(st.researchTags),
+    y0: st.startYear, y1: st.completionYear || null, role: st.role, pl: pillarOf(st.researchTags), tps: linksFor(st.thesisTitle, linkFile.students),
   })).sort((a, b) => a.y0 - b.y0)
 
-  // The timeline runs from the first paper to the last grant end.
+  unused(linkFile.grants, grants.map((g) => g.t), 'grant'); unused(linkFile.students, students.map((st) => st.thesis), 'thesis')
+  const topicDemos = map.topics.map((t) => linkFile.demos?.[t.id] || null)
+
+  // The year range runs from the first paper to the last grant end.
   const yearMin = Math.min(...papers.map((p) => p.y))
   const yearMax = Math.max(...papers.map((p) => p.y), ...grants.map((g) => Math.floor(g.y1)))
 
@@ -93,7 +114,7 @@ export default function Page() {
       papers={papers} grants={grants} students={students}
       links={links} linkCounts={counts} citeUpdated={citeSource.updated}
       stats={stats}
-      topics={map.topics} terms={map.terms} near={map.near} mapSize={map.size} mapFit={map.fit}
+      topics={map.topics} terms={map.terms} near={map.near} mapSize={map.size} mapFit={map.fit} topicDemos={topicDemos}
       years={[yearMin, yearMax]} today={now.getFullYear() + now.getMonth() / 12}
     />
   )
