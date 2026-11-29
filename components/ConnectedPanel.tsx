@@ -99,14 +99,32 @@ export default function ConnectedPanel({
   const S = rank(students, focus, (st, y) => st.y0 <= y && y <= (st.y1 ?? thisYear), (st) => st.y0, (st) => st.status === 'Ongoing')
 
   // co-authors: of the paper in focus, or the most frequent across the papers in the selection
-  // (one person can be spelled two ways across papers, so people are counted by their displayed name)
-  const who = (a: string) => display(a).toLowerCase()
+  // One person can be spelled several ways across papers ("Yusof, Umi Kalsom", "Yusof, U. K.").
+  // personKey() gives every spelling of a person the same key:
+  //   - the same words in the name, in any order              -> the same person
+  //   - an initials-only spelling ("Yusof, U. K.") joins a full spelling with the same surname
+  //     and the same initials, but only if exactly one such person exists (otherwise it stays apart)
+  // The card then shows the SHORTER spelling of each person.
+  const split = (a: string) => { const [last, given = ''] = a.split(',').map((x) => x.trim()); return { last: last.toLowerCase(), words: given.toLowerCase().split(/[\s.]+/).filter(Boolean) } }
+  // full names are compared as a bag of words, so "Kader, Nur Izzati Ab" and "Ab Kader, Nur Izzati" are one person
+  const fullKey = (a: string) => { const x = split(a); return [...x.last.split(/\s+/), ...x.words].sort().join(' ') }
+  const initialsKey = (a: string) => { const x = split(a); return x.last + '|' + x.words.map((w) => w[0]).join('') }
+  const initialsOnly = (a: string) => split(a).words.every((w) => w.length === 1)
+  const fullByInitials = new Map<string, Set<string>>()          // "yusof|uk" -> the full spellings it could mean
+  papers.forEach((p) => authorsOf(p.au).forEach((a) => { if (!initialsOnly(a)) fullByInitials.set(initialsKey(a), (fullByInitials.get(initialsKey(a)) || new Set<string>()).add(fullKey(a))) }))
+  const personKey = (a: string) => {
+    if (!initialsOnly(a)) return fullKey(a)
+    const candidates = fullByInitials.get(initialsKey(a))
+    return candidates && candidates.size === 1 ? [...candidates][0] : fullKey(a)
+  }
   const joint = new Map<string, number>(), inFocus = new Map<string, number>(), spelled = new Map<string, string>()
-  papers.forEach((p, i) => new Set(authorsOf(p.au).map((a) => { if (!spelled.has(who(a))) spelled.set(who(a), a); return who(a) })).forEach((k) => {
-    joint.set(k, (joint.get(k) || 0) + 1); if (matched[i]) inFocus.set(k, (inFocus.get(k) || 0) + 1)
-  }))
+  papers.forEach((p, i) => new Set(authorsOf(p.au).map((a) => {
+    const k = personKey(a), now = spelled.get(k)
+    if (!now || display(a).length < display(now).length) spelled.set(k, a)      // keep the shorter spelling
+    return k
+  })).forEach((k) => { joint.set(k, (joint.get(k) || 0) + 1); if (matched[i]) inFocus.set(k, (inFocus.get(k) || 0) + 1) }))
   const A: [string, number][] = (selectedAuthors != null
-    ? [...new Set(authorsOf(selectedAuthors).map(who))].map((k) => [k, joint.get(k) || 1] as [string, number])
+    ? [...new Set(authorsOf(selectedAuthors).map(personKey))].map((k) => [k, joint.get(k) || 1] as [string, number])
     : [...inFocus.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
   ).map(([k, n]) => [spelled.get(k) || k, n] as [string, number])
 
@@ -148,7 +166,7 @@ export default function ConnectedPanel({
           {A.length ? (
             <div className="cx-people">
               {A.slice(0, 6).map(([name, n]) => (
-                <button key={name} type="button" className="cx-person" title="Show the papers written with this co-author" onClick={() => onSearch(name)}>
+                <button key={name} type="button" className="cx-person" title="Show the papers written with this co-author (searches surname and first initial, so every spelling is found)" onClick={() => onSearch(name.replace(/^([^,]+),\s*(\S).*$/, '$1, $2'))}>
                   <span>{display(name)}</span><b>{n}</b>
                 </button>
               ))}
