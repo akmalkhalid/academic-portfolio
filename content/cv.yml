@@ -15,7 +15,6 @@ meta:
   affiliation: "Faculty of Information Science & Technology · Center for AI Technology (CAIT) · Universiti Kebangsaan Malaysia"
   contacts:
     - { label: "email",        value: "akmal@ukm.edu.my",                 href: "mailto:akmal@ukm.edu.my" }
-    - { label: "phone",        value: "+6011-5662 0079",                  href: "tel:+601156620079" }
     - { label: "web",          value: "akmal.app",                        href: "https://akmal.app" }
     - { label: "ORCID",        value: "0000-0002-7909-8869",              href: "https://orcid.org/0000-0002-7909-8869" }
     - { label: "Scopus",       value: "55488603600",                      href: "https://www.scopus.com/authid/detail.uri?authorId=55488603600" }
