@@ -1,0 +1,18 @@
+{
+  "name": "masterclass-pay",
+  "version": "1.0.0",
+  "description": "Stripe checkout + delivery Worker for Prompt Culinary Masterclass",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "test": "node --test test/*.test.js",
+    "listen": "stripe listen --forward-to localhost:8787/webhook"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "wrangler": "^4.168.0",
+    "stripe": "^23.2.0"
+  },
+  "private": true,
+  "type": "module"
+}

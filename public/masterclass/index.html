@@ -3,142 +3,398 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Prompt Culinary Masterclass · Coming soon</title>
-<meta name="description" content="Prompt Culinary Masterclass: 47 plain-language recipes for turning prompts into reusable assistants, tools and agent briefs. By Mohd Nor Akmal Khalid. Coming soon.">
+<title>Prompt Culinary Masterclass · The Craft and Science of Building with AI</title>
+<meta name="description" content="Prompt Culinary Masterclass: 47 plain-language recipes for turning prompts into reusable assistants, tools and agent briefs, told through one lecturer's semester. By Mohd Nor Akmal Khalid. Ebook (PDF).">
 <link rel="canonical" href="https://akmal.app/masterclass/">
+<!-- Payment backend (Cloudflare Worker). Paste your Worker URL here after `wrangler deploy`.
+     While it still says REPLACE_ME, the buy box shows a "notify me" form instead. -->
+<meta name="pay-api" content="https://masterclass-pay.akmal104041.workers.dev">
+<!-- Launch moment (Malaysia time). Before it, the page shows a countdown and a reminder form; from it, the buy box.
+     Add ?launch=now to the address to preview the live buy box early (for your own test purchase). -->
+<meta name="launch" content="2026-12-14T00:00:00+08:00">
 <meta property="og:type" content="book">
 <meta property="og:site_name" content="akmal.app">
 <meta property="og:title" content="Prompt Culinary Masterclass · The Craft and Science of Building with AI">
-<meta property="og:description" content="47 plain-language recipes for turning prompts into reusable assistants, tools and agent briefs. Coming soon.">
+<meta property="og:description" content="47 plain-language recipes for turning prompts into reusable assistants, tools and agent briefs. No programming needed.">
 <meta property="og:url" content="https://akmal.app/masterclass/">
 <meta property="og:image" content="https://akmal.app/masterclass/og.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,400;1,9..144,600&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Book","name":"Prompt Culinary Masterclass: The Craft and Science of Building with AI","author":{"@type":"Person","name":"Mohd Nor Akmal Khalid","url":"https://akmal.app/"},"bookFormat":"https://schema.org/EBook","numberOfPages":88,"isbn":"9786299425816","inLanguage":"en","image":"https://akmal.app/masterclass/cover.jpg","url":"https://akmal.app/masterclass/","bookEdition":"First Edition","datePublished":"2026-12-14"}
+</script>
 <style>
-:root{--ink:#07060f;--navy:#0d1230;--gold:#d4a94e;--paper:#f4f2ff;--mute:#a9a4bd;--line:rgba(255,255,255,.12);color-scheme:dark}
+:root{--ink:#07060f;--navy:#0d1230;--night:#070a1f;--gold:#d4a94e;--goldl:#f1dda9;--paper:#f4f2ff;--cream:#fbf7ee;--mute:#a9a4bd;--line:rgba(255,255,255,.12);--teal:#1aa391;--coral:#e0603a;--violet:#7b6bf0;color-scheme:dark}
 *{box-sizing:border-box}
+html{scroll-behavior:smooth}
 body{margin:0;background:var(--ink);color:var(--paper);font:400 16px/1.6 Inter,system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased}
 body::before{content:'';position:fixed;inset:0;pointer-events:none;background:radial-gradient(45% 38% at 14% 6%,rgba(123,107,240,.22),transparent 70%),radial-gradient(40% 34% at 90% 30%,rgba(26,163,145,.15),transparent 70%),radial-gradient(50% 40% at 50% 105%,rgba(212,169,78,.12),transparent 70%)}
 a{color:inherit}
-.wrap{position:relative;max-width:1080px;margin:0 auto;padding:0 24px}
+.wrap{position:relative;max-width:1100px;margin:0 auto;padding:0 24px}
 nav{display:flex;align-items:center;justify-content:space-between;height:60px;font:600 13px 'JetBrains Mono',monospace}
 nav a{text-decoration:none;color:var(--mute)}nav a:hover{color:#fff}
-.hero{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,4fr);gap:56px;align-items:center;padding:44px 0 72px}
-.soon{display:inline-block;font:600 11px 'JetBrains Mono',monospace;letter-spacing:.14em;color:var(--gold);border:1px solid var(--gold);border-radius:99px;padding:6px 14px}
-h1{font:700 clamp(40px,6.4vw,72px)/1.02 'Space Grotesk',sans-serif;letter-spacing:-.035em;margin:20px 0 14px;color:var(--gold)}
-h1 small{display:block;font-size:.42em;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#fff;margin-bottom:8px}
-.sub{font:500 clamp(19px,2.4vw,25px)/1.3 'Space Grotesk',sans-serif;color:#fff;margin:0 0 20px}
-.lede{color:rgba(214,208,240,.84);font-size:17px;max-width:54ch;margin:0 0 28px}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:9px;font-weight:500;font-size:15px;text-decoration:none;cursor:pointer;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.04);color:#e4e0f5;transition:transform .18s,background .18s}
+.serif{font-family:Fraunces,Georgia,serif}
+.hero{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,4fr);gap:56px;align-items:center;padding:40px 0 76px}
+.tag{display:inline-block;font:600 11px 'JetBrains Mono',monospace;letter-spacing:.14em;color:var(--gold);border:1px solid var(--gold);border-radius:99px;padding:6px 14px}
+.kicker{font:600 clamp(14px,1.7vw,18px) 'Space Grotesk',sans-serif;letter-spacing:.32em;text-transform:uppercase;color:#fff;margin:22px 0 0}
+h1{font:italic 600 clamp(54px,8.4vw,98px)/1 Fraunces,Georgia,serif;letter-spacing:-.01em;margin:6px 0 16px;color:var(--gold);text-shadow:0 6px 30px rgba(212,169,78,.25)}
+.sub{font:italic 400 clamp(20px,2.5vw,26px)/1.3 Fraunces,Georgia,serif;color:#fff;margin:0 0 20px}
+.lede{color:rgba(214,208,240,.86);font-size:17px;max-width:54ch;margin:0 0 28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 22px;border-radius:9px;font:500 15px Inter,system-ui,sans-serif;text-decoration:none;cursor:pointer;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.04);color:#e4e0f5;transition:transform .18s,background .18s}
 .btn:hover{transform:translateY(-2px);background:rgba(255,255,255,.1)}
-.btn.pri{background:var(--gold);border-color:var(--gold);color:#0a0812;box-shadow:0 14px 40px -18px var(--gold)}
+.btn.pri{background:var(--gold);border-color:var(--gold);color:#0a0812;font-weight:600;box-shadow:0 14px 40px -18px var(--gold)}
 .btn.pri:hover{background:#e3bb63}
+.btn[disabled]{opacity:.6;cursor:wait;transform:none}
 .row{display:flex;flex-wrap:wrap;gap:12px}
-.cover{justify-self:center;width:min(340px,78vw);height:auto;border-radius:6px;transform:rotate(2.5deg);box-shadow:0 40px 90px -30px rgba(0,0,0,.9),0 0 80px -30px rgba(212,169,78,.6);transition:transform .4s}
+.cover{justify-self:center;width:min(350px,78vw);height:auto;border-radius:6px;transform:rotate(2.5deg);box-shadow:0 40px 90px -30px rgba(0,0,0,.9),0 0 90px -30px rgba(212,169,78,.65);transition:transform .4s}
 .cover:hover{transform:rotate(0) scale(1.02)}
-h2{font:600 clamp(26px,3.4vw,38px)/1.1 'Space Grotesk',sans-serif;letter-spacing:-.02em;margin:0 0 10px}
+.facts{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:24px;font:500 13px 'JetBrains Mono',monospace;color:var(--mute)}
+.facts b{color:#fff}
+h2{font:600 clamp(28px,3.6vw,42px)/1.1 Fraunces,Georgia,serif;letter-spacing:-.01em;margin:0 0 12px}
+h2 em{color:var(--gold)}
 .eyebrow{font:600 11.5px 'JetBrains Mono',monospace;letter-spacing:.16em;text-transform:uppercase;color:rgba(214,208,240,.6);margin:0 0 12px}
-section{padding:64px 0;border-top:1px solid var(--line)}
+.intro{color:rgba(214,208,240,.84);max-width:62ch;margin:0}
+section{padding:72px 0;border-top:1px solid var(--line)}
+/* ladder */
 .ladder{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;align-items:end;margin-top:30px}
 .rung{background:rgba(20,18,28,.7);border:1px solid var(--line);border-top:2px solid var(--gold);border-radius:10px;padding:14px}
 .rung b{display:block;font:600 17px 'Space Grotesk',sans-serif}
 .rung span{font-size:13.5px;color:var(--mute)}
 .rung i{font:600 11px 'JetBrains Mono',monospace;font-style:normal;color:var(--gold)}
+.rung small{display:block;margin-top:8px;font:500 11.5px 'JetBrains Mono',monospace;color:rgba(214,208,240,.55)}
 .rung:nth-child(1){padding-bottom:14px}.rung:nth-child(2){padding-bottom:30px}.rung:nth-child(3){padding-bottom:46px}.rung:nth-child(4){padding-bottom:62px}.rung:nth-child(5){padding-bottom:78px}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:28px}
-.card{background:rgba(20,18,28,.7);border:1px solid var(--line);border-radius:12px;padding:18px}
-.card i{font:600 11px 'JetBrains Mono',monospace;font-style:normal;color:var(--gold)}
-.card b{display:block;font:600 17px 'Space Grotesk',sans-serif;margin:6px 0 4px}
-.card span{font-size:14px;color:var(--mute)}
-.facts{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:22px;font:500 13px 'JetBrains Mono',monospace;color:var(--mute)}
-.facts b{color:#fff}
-form{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;margin-top:22px;max-width:760px}
-label{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--mute)}
-input{font:inherit;color:#fff;padding:12px 13px;border-radius:9px;border:1px solid var(--line);background:rgba(7,6,15,.7)}
-input:focus-visible,.btn:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-form .btn{align-self:end}
+/* story */
+.story{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px;align-items:start;margin-top:30px}
+.page{background:var(--cream);color:#23233a;border-radius:14px;padding:30px 32px 26px;position:relative;box-shadow:0 30px 70px -40px rgba(0,0,0,.9)}
+.page::after{content:'\201C';position:absolute;right:22px;top:-6px;font:600 90px Fraunces,serif;color:rgba(212,169,78,.3)}
+.page .lbl{font:600 10.5px 'Space Grotesk',sans-serif;letter-spacing:.2em;color:#8c6b1f;margin:0 0 10px}
+.page p{font:400 17px/1.65 Fraunces,Georgia,serif;margin:0 0 12px}
+.page p.dc::first-letter{float:left;font:600 58px/0.9 Fraunces,serif;color:#8c6b1f;margin:6px 10px 0 0}
+.page em{font-style:italic}
+.arc{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.arc li{display:grid;grid-template-columns:42px 1fr;gap:12px;align-items:start;background:rgba(20,18,28,.7);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.arc b{display:block;font:600 15px 'Space Grotesk',sans-serif}
+.arc span{font-size:13.5px;color:var(--mute)}
+.arc i{font:italic 600 22px Fraunces,serif;color:var(--gold);line-height:1.2}
+/* look inside */
+.peek{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:30px}
+.peek figure{margin:0}
+.peek button{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;border-radius:8px;overflow:hidden;box-shadow:0 26px 60px -30px rgba(0,0,0,.9),0 0 0 1px var(--line);transition:transform .25s}
+.peek button:hover{transform:translateY(-4px)}
+.peek img{display:block;width:100%;height:auto}
+.peek figcaption{font-size:13.5px;color:var(--mute);margin-top:10px}
+.peek figcaption b{color:#fff;font-weight:600}
+dialog{border:0;padding:0;background:transparent;max-width:min(720px,94vw)}
+dialog::backdrop{background:rgba(4,3,10,.85)}
+dialog img{display:block;width:100%;height:auto;border-radius:8px}
+dialog form{text-align:right;margin-bottom:8px}
+dialog .btn{padding:8px 14px}
+/* before & after */
+.ba{margin-top:28px;background:rgba(20,18,28,.7);border:1px solid var(--line);border-radius:16px;padding:22px}
+.tabs{display:inline-flex;background:rgba(255,255,255,.06);border-radius:99px;padding:4px;gap:4px}
+.tabs button{font:600 13px 'Space Grotesk',sans-serif;letter-spacing:.06em;border:0;border-radius:99px;padding:8px 18px;background:transparent;color:var(--mute);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--gold);color:#0a0812}
+.term{margin-top:16px;background:var(--navy);border-radius:12px;padding:16px 18px;font:400 14px/1.7 'JetBrains Mono',monospace;color:#ece6d6;min-height:170px}
+.term .bar{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.12);padding-bottom:10px;margin-bottom:12px}
+.term .dots i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
+.term .bar span{font:600 10px 'Space Grotesk',sans-serif;letter-spacing:.18em;color:var(--gold)}
+.ph{color:var(--gold)}
+.why{margin:14px 0 0;font-size:14.5px;color:rgba(214,208,240,.86)}
+.why b{font:600 11px 'Space Grotesk',sans-serif;letter-spacing:.16em;color:var(--gold);margin-right:8px}
+/* menu */
+.menu{list-style:none;margin:30px 0 0;padding:0;columns:2;column-gap:40px}
+.menu li{break-inside:avoid;display:grid;grid-template-columns:52px 1fr auto;gap:12px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--line)}
+.menu .n{font:600 26px Fraunces,serif;color:var(--gold)}
+.menu b{display:block;font:600 18px Fraunces,serif}
+.menu span{font:italic 400 14.5px Fraunces,serif;color:var(--mute)}
+.menu small{font:500 11.5px 'JetBrains Mono',monospace;color:rgba(214,208,240,.55);white-space:nowrap}
+.extras{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.extras span{font:500 12.5px 'JetBrains Mono',monospace;color:var(--goldl);border:1px solid rgba(212,169,78,.4);border-radius:99px;padding:6px 12px}
+/* buy */
+.buy{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:28px;align-items:stretch;margin-top:26px}
+.offer{background:linear-gradient(160deg,rgba(212,169,78,.14),rgba(20,18,28,.75) 55%);border:1px solid rgba(212,169,78,.45);border-radius:16px;padding:28px}
+.price{font:700 clamp(38px,5vw,52px)/1 'Space Grotesk',sans-serif;color:#fff;margin:4px 0 6px;min-height:1em}
+.price small{font:500 14px Inter,sans-serif;color:var(--mute);margin-left:8px}
+.offer ul{list-style:none;margin:18px 0 24px;padding:0;display:grid;gap:9px}
+.offer li{padding-left:26px;position:relative;font-size:15px;color:rgba(228,224,245,.9)}
+.offer li::before{content:'';position:absolute;left:2px;top:.5em;width:12px;height:7px;border-left:2px solid var(--gold);border-bottom:2px solid var(--gold);transform:rotate(-45deg)}
+.offer form .btn{width:100%;font-size:16px;padding:15px 22px}
+.secure{margin:12px 0 0;font-size:12.5px;color:var(--mute);text-align:center}
+#notify{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#notify label{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--mute)}
+#notify input{font:inherit;color:#fff;padding:12px 13px;border-radius:9px;border:1px solid var(--line);background:rgba(7,6,15,.7)}
+#notify .btn{grid-column:1/-1;width:100%}
 .trap{position:absolute;left:-9999px}
-#st{grid-column:1/-1;min-height:22px;font-size:14px;color:var(--gold);margin:0}
-.fine{grid-column:1/-1;font-size:12.5px;color:var(--mute);margin:0}
+.count{display:flex;gap:10px;margin:14px 0 4px}
+.count div{flex:1;text-align:center;background:rgba(7,6,15,.55);border:1px solid rgba(212,169,78,.35);border-radius:10px;padding:10px 4px 8px}
+.count b{display:block;font:700 clamp(24px,3.4vw,32px)/1 'Space Grotesk',sans-serif;color:#fff;font-variant-numeric:tabular-nums}
+.count span{font:600 10px 'JetBrains Mono',monospace;letter-spacing:.14em;color:var(--mute)}
+.when{font:500 13.5px Inter,sans-serif;color:var(--goldl);margin:0 0 16px}
+.fine{font-size:12.5px;color:var(--mute);margin:10px 0 0;text-align:center}
+.faq{display:grid;gap:10px;align-content:start}
+details{background:rgba(20,18,28,.7);border:1px solid var(--line);border-radius:12px;padding:14px 18px}
+summary{cursor:pointer;font:600 15px 'Space Grotesk',sans-serif;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:'+';float:right;color:var(--gold)}
+details[open] summary::after{content:'–'}
+details p{margin:8px 0 0;font-size:14px;color:var(--mute)}
+#st{min-height:22px;font-size:14px;color:var(--gold);margin:10px 0 0;text-align:center}
+/* author */
+.author{display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:start;margin-top:24px}
+.author .mono{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--gold);font:italic 600 30px Fraunces,serif;color:var(--gold);background:rgba(212,169,78,.08)}
+.author p{margin:0 0 10px;color:rgba(214,208,240,.86);max-width:70ch}
+[hidden]{display:none!important}
+input:focus-visible,.btn:focus-visible,a:focus-visible,summary:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 footer{padding:36px 0 60px;border-top:1px solid var(--line);color:var(--mute);font-size:13px;display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between}
-@media(max-width:860px){.hero{grid-template-columns:1fr;gap:36px;padding-top:20px}.cover{order:-1;width:min(240px,60vw)}.ladder{grid-template-columns:1fr}.rung{padding-bottom:14px!important}.grid{grid-template-columns:1fr}form{grid-template-columns:1fr}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:860px){.hero{grid-template-columns:1fr;gap:34px;padding-top:18px}.cover{order:-1;width:min(240px,60vw)}.ladder{grid-template-columns:1fr}.rung{padding-bottom:14px!important}.story,.buy{grid-template-columns:1fr}.menu{columns:1}.peek{grid-template-columns:1fr 1fr}.peek figure:last-child{display:none}#notify{grid-template-columns:1fr}.author{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 <div class="wrap">
-<nav><a href="/">← akmal.app</a><span><a href="/cookbook/">Prompt Cookbook (free)</a> &nbsp;·&nbsp; <a href="/autowriter/">AutoWriterAI</a></span></nav>
+<nav><a href="/">← akmal.app</a><a href="/autowriter/">AutoWriterAI</a></nav>
 
 <header class="hero">
   <div>
-    <span class="soon">COMING SOON</span>
-    <h1><small>Prompt Culinary</small>Masterclass</h1>
+    <span class="tag" id="tag">NEW · EBOOK</span>
+    <p class="kicker">Prompt Culinary</p>
+    <h1>Masterclass</h1>
     <p class="sub">The Craft and Science of Building with AI</p>
-    <p class="lede">Good wording is only the first rung. This book takes you up the next four: preparing context, saving what works as a reusable assistant, describing a tool until it exists, and briefing AI that acts on your behalf.</p>
-    <div class="row"><a class="btn pri" href="#notify">Tell me when it is out</a><a class="btn" href="#inside">See what is inside</a></div>
-    <div class="facts"><span><b>47</b> recipes</span><span><b>10</b> chapters</span><span>No programming needed</span></div>
-    <p style="margin:18px 0 0;font-size:14.5px;color:var(--mute)">New to prompting? Start with the first book, the <a href="/cookbook/" style="color:var(--gold)">Prompt Cookbook</a>. It is free.</p>
+    <p class="lede">Good wording is only the first rung. Follow one lecturer through a semester of real problems as she climbs the next four: preparing context, saving what works as a reusable assistant, describing a tool until it exists, and briefing AI that acts on her behalf.</p>
+    <div class="row"><a class="btn pri" href="#buy" id="hero-cta">Get the ebook<span class="js-price-inline"></span></a><a class="btn" href="#inside">Look inside</a></div>
+    <div class="facts"><span><b>47</b> recipes</span><span><b>10</b> chapters</span><span><b>88</b> pages · PDF</span><span>No programming needed</span><span>eISBN <b>978-629-94258-1-6</b></span></div>
   </div>
-  <img class="cover" src="cover.jpg" width="720" height="1018" alt="Cover of Prompt Culinary Masterclass: gold title on a night-sky background, with five rising rungs labelled prompt, context, assistant, tool and agent">
+  <img class="cover" src="cover.jpg" width="720" height="1018" alt="Cover of Prompt Culinary Masterclass: gold italic title on a night sky, above a gold-rimmed plate holding five rising bars labelled prompt, context, assistant, tool and agent">
 </header>
 
 <section>
   <p class="eyebrow">/ the idea</p>
-  <h2>Five rungs. Each keeps what is below and adds one thing.</h2>
+  <h2>Five rungs. Each keeps what is below <em>and adds one thing.</em></h2>
+  <p class="intro">Most frustration with AI comes from standing on the wrong rung: trying to fix a missing-context problem by rewording, or rebuilding the same preparation every week when an assistant could hold it for you.</p>
   <div class="ladder">
-    <div class="rung"><i>01</i><b>Prompt</b><span>One good request</span></div>
-    <div class="rung"><i>02</i><b>Context</b><span>What the model needs to know</span></div>
-    <div class="rung"><i>03</i><b>Assistant</b><span>Memory of how you work</span></div>
-    <div class="rung"><i>04</i><b>Tool</b><span>Something others can use without you</span></div>
-    <div class="rung"><i>05</i><b>Agent</b><span>Steps taken on your behalf</span></div>
+    <div class="rung"><i>01</i><b>Prompt</b><span>One good request</span><small>Ch 1, 3</small></div>
+    <div class="rung"><i>02</i><b>Context</b><span>What the model needs to know</span><small>Ch 2, 3</small></div>
+    <div class="rung"><i>03</i><b>Assistant</b><span>Memory of how you work</span><small>Ch 4, 5</small></div>
+    <div class="rung"><i>04</i><b>Tool</b><span>Something others can use without you</span><small>Ch 6, 7</small></div>
+    <div class="rung"><i>05</i><b>Agent</b><span>Steps taken on your behalf</span><small>Ch 8</small></div>
+  </div>
+</section>
+
+<section>
+  <p class="eyebrow">/ the story</p>
+  <h2>Meet Aina. <em>Too many tabs open.</em></h2>
+  <p class="intro">Every chapter opens with a scene from one working week and closes with what she did about it. The methods stay tied to real work, and you can see each recipe fail before it succeeds.</p>
+  <div class="story">
+    <div class="page">
+      <p class="lbl">FROM THE KITCHEN · CHAPTER 1</p>
+      <p class="dc">It is Tuesday evening, and Aina is writing feedback on forty-two reflective essays. She opens a chat and types what she typed last semester, or something like it: <em>Give feedback on this essay using the rubric.</em> The feedback is polite, long and vague. It praises the “clear structure” of an essay that has none.</p>
+      <p>None of this is a failure of wording. Aina writes clearly. She is standing on the wrong rung.</p>
+    </div>
+    <ul class="arc">
+      <li><i>2</i><div><b>The summary that missed the point</b><span>Context files, and why the goal does most of the work.</span></div></li>
+      <li><i>4</i><div><b>The prompt that argued with itself</b><span>Letting the model critique, test and halve her own prompt.</span></div></li>
+      <li><i>6</i><div><b>A reference checker, built without code</b><span>Spec, build, test, fix, and the faculty asks to use it.</span></div></li>
+      <li><i>8</i><div><b>The agent that signed her up</b><span>Prompt injection, and where an agent must stop and ask.</span></div></li>
+    </ul>
   </div>
 </section>
 
 <section id="inside">
-  <p class="eyebrow">/ inside</p>
-  <h2>What the recipes cover</h2>
-  <div class="grid">
-    <div class="card"><i>CH 2</i><b>Mise en place</b><span>Context briefs, sample matching, context files and handover notes.</span></div>
-    <div class="card"><i>CH 3</i><b>Kitchen hacks</b><span>Ten workarounds, each matched to a specific failure.</span></div>
-    <div class="card"><i>CH 4</i><b>Recipes that write recipes</b><span>Prompts that write, critique, test and shorten other prompts.</span></div>
-    <div class="card"><i>CH 5</i><b>The house chef</b><span>Reusable assistants, with four complete sets of instructions.</span></div>
-    <div class="card"><i>CH 6–7</i><b>Your own utensils</b><span>Describe a tool until it exists, then assemble tools into a toolkit.</span></div>
-    <div class="card"><i>CH 8–9</i><b>Running the line</b><span>Briefing agents safely, checking output and disclosing AI use.</span></div>
+  <p class="eyebrow">/ look inside</p>
+  <h2>Designed to be <em>used at the stove.</em></h2>
+  <p class="intro">Every recipe has the same parts: when to use it, what to prepare, a prompt you can paste, and a taste test to check it worked. Gold brackets mark what you replace.</p>
+  <div class="peek">
+    <figure><button type="button" data-full="inside-1.jpg" aria-label="Enlarge: chapter opener"><img src="inside-1.jpg" width="640" height="906" loading="lazy" alt="Chapter 2 opener, Mise en Place: a dark page with six gold bowls labelled goal, reader, material, example, limits and done, and a menu of the chapter's recipes"></button><figcaption><b>Chapter openers</b> with the rung you are on and the recipes on the menu.</figcaption></figure>
+    <figure><button type="button" data-full="inside-2.jpg" aria-label="Enlarge: story and lesson page"><img src="inside-2.jpg" width="640" height="906" loading="lazy" alt="A page with a story card from Aina's week followed by the six ingredients of context"></button><figcaption><b>Scenes from the kitchen</b> that set up each lesson.</figcaption></figure>
+    <figure><button type="button" data-full="inside-3.jpg" aria-label="Enlarge: recipe card page"><img src="inside-3.jpg" width="640" height="906" loading="lazy" alt="A recipe card for the context brief with a dark prompt box, followed by a before-and-after comparison"></button><figcaption><b>Recipe cards and before &amp; after</b> comparisons.</figcaption></figure>
+  </div>
+  <dialog id="zoom"><form method="dialog"><button class="btn">Close ✕</button></form><img alt="" id="zoom-img"></dialog>
+
+  <div class="ba">
+    <div class="tabs" role="tablist" aria-label="Before and after">
+      <button role="tab" id="t-weak" aria-selected="true" aria-controls="ba-panel">Weak</button>
+      <button role="tab" id="t-strong" aria-selected="false" aria-controls="ba-panel">Strong</button>
+    </div>
+    <div class="term" id="ba-panel" role="tabpanel" aria-live="polite">
+      <div class="bar"><span class="dots"><i style="background:var(--coral)"></i><i style="background:var(--gold)"></i><i style="background:var(--teal)"></i></span><span>PROMPT · COPY &amp; ADAPT</span></div>
+      <div id="ba-weak">Give specific, constructive, concise feedback on this essay using the rubric.<br><br><span class="ph">[essay pasted]</span></div>
+      <div id="ba-strong" hidden>Rubric attached. Students are first-year, writing in their second language. For each criterion, quote the sentence that best shows the level, then give one change that would raise it. Three criteria maximum, 120 words.<br><br><span class="ph">[essay pasted]</span></div>
+    </div>
+    <p class="why"><b>WHAT CHANGED</b><span id="ba-why">Press <em>Strong</em> to see the same request one rung higher.</span></p>
   </div>
 </section>
 
-<section id="notify">
-  <p class="eyebrow">/ get notified</p>
-  <h2>Be told when it is released.</h2>
-  <p class="lede" style="margin:0">Leave your name and email. You will get one email when the book is available.</p>
-  <form id="f" novalidate data-key="23f2a62f-3654-4a8e-83a5-8e2634920f17">
-    <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none">
-    <div class="trap" aria-hidden="true"><label for="f-web">Website</label><input type="text" id="f-web" name="website" tabindex="-1" autocomplete="off"></div>
-    <label for="f-name">Name<input type="text" id="f-name" name="name" autocomplete="name" required maxlength="100"></label>
-    <label for="f-email">Email<input type="email" id="f-email" name="email" autocomplete="email" required maxlength="200"></label>
-    <button class="btn pri" type="submit" id="f-send">Notify me</button>
-    <p id="st" role="status" aria-live="polite"></p>
-    <p class="fine">Your email is used for this notice only.</p>
-  </form>
+<section>
+  <p class="eyebrow">/ the menu</p>
+  <h2>Ten chapters, <em>from prompts to agents.</em></h2>
+  <ol class="menu">
+    <li><span class="n">01</span><div><b>Beyond the Single Prompt</b><span>Why good wording is no longer enough</span></div><small>1 recipe</small></li>
+    <li><span class="n">02</span><div><b>Mise en Place</b><span>Preparing context before you ask</span></div><small>5 recipes</small></li>
+    <li><span class="n">03</span><div><b>Kitchen Hacks</b><span>Clever workarounds for stubborn problems</span></div><small>10 recipes</small></li>
+    <li><span class="n">04</span><div><b>Recipes That Write Recipes</b><span>Getting the model to build your prompts</span></div><small>5 recipes</small></li>
+    <li><span class="n">05</span><div><b>The House Chef</b><span>Reusable assistants that already know how you work</span></div><small>5 recipes</small></li>
+    <li><span class="n">06</span><div><b>Making Your Own Utensils</b><span>Prompting a tool into existence</span></div><small>7 recipes</small></li>
+    <li><span class="n">07</span><div><b>From Utensil to Kitchen</b><span>Assembling tools into a toolkit</span></div><small>5 recipes</small></li>
+    <li><span class="n">08</span><div><b>Running the Line</b><span>Briefing AI that acts on your behalf</span></div><small>5 recipes</small></li>
+    <li><span class="n">09</span><div><b>The Taste Test</b><span>Checking, trust and saying what you used</span></div><small>4 recipes</small></li>
+    <li><span class="n">10</span><div><b>The Pantry</b><span>Templates to keep within reach</span></div><small>templates</small></li>
+  </ol>
+  <div class="extras"><span>4 ready-made assistants</span><span>Before &amp; after examples</span><span>Kitchen notes per chapter</span><span>A seven-day starter menu</span><span>Glossary</span></div>
 </section>
 
-<footer><span>© Mohd Nor Akmal Khalid · FTSM, UKM</span><span><a href="/">akmal.app</a> · <a href="/cookbook/">Prompt Cookbook</a> · <a href="/autowriter/">AutoWriterAI</a> · <a href="/newsletter/kopi-prompt/">Kopi &amp; Prompt</a></span></footer>
+<section id="buy">
+  <p class="eyebrow">/ get your copy</p>
+  <h2 id="buy-h">Download it today.</h2>
+  <div class="buy">
+    <div class="offer">
+      <p class="eyebrow" style="margin:0">Prompt Culinary Masterclass · ebook</p>
+      <p class="price" id="price" aria-live="polite"></p>
+      <div class="count" id="count" hidden aria-hidden="true"><div><b id="c-d">0</b><span>DAYS</span></div><div><b id="c-h">00</b><span>HOURS</span></div><div><b id="c-m">00</b><span>MIN</span></div><div><b id="c-s">00</b><span>SEC</span></div></div>
+      <p class="when" id="when" hidden>Out on Monday, 14 December 2026. Leave your email and I will send one note when it is ready to download.</p>
+      <ul>
+        <li>The full book as a PDF: 10 chapters, 47 copy-ready recipes, 88 pages</li>
+        <li>Works with ChatGPT, Gemini, Claude, Copilot and others</li>
+        <li>Registered with Perpustakaan Negara Malaysia, eISBN 978-629-94258-1-6</li>
+        <li>Blank templates and a seven-day starter menu, ready to copy</li>
+        <li id="li-instant">Instant download after payment, plus a receipt by email</li>
+      </ul>
+      <form id="buy-form" method="post" action="#">
+        <button class="btn pri" type="submit" id="buy-btn">Buy the ebook</button>
+      </form>
+      <p id="st" role="status" aria-live="polite"></p>
+      <p class="secure" id="secure">Secure checkout by Stripe: cards, Apple Pay, Google Pay and GrabPay. Card details never touch this site.</p>
+
+      <form id="notify" novalidate hidden data-key="23f2a62f-3654-4a8e-83a5-8e2634920f17">
+        <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none">
+        <div class="trap" aria-hidden="true"><label for="f-web">Website</label><input type="text" id="f-web" name="website" tabindex="-1" autocomplete="off"></div>
+        <label for="f-name">Name<input type="text" id="f-name" name="name" autocomplete="name" required maxlength="100"></label>
+        <label for="f-email">Email<input type="email" id="f-email" name="email" autocomplete="email" required maxlength="200"></label>
+        <button class="btn pri" type="submit" id="f-send">Tell me when it is out</button>
+        <p class="fine" style="grid-column:1/-1" id="f-fine">One email when the book is available. Nothing else.</p>
+      </form>
+    </div>
+    <div class="faq">
+      <details><summary>How do I receive the book?</summary><p>After payment Stripe sends you straight to a download page. Bookmark that page: its link lets you download again later on another device (up to 10 downloads). Stripe also emails you a receipt; if you lose the link, email <a href="mailto:akmal@ukm.edu.my">akmal@ukm.edu.my</a> with your receipt number and I will send it again.</p></details>
+      <details><summary>Do I need to know how to program?</summary><p>No. Every recipe is plain language you paste into the assistant you already use. The chapters on building tools show how to describe, test and fix a tool without writing code yourself.</p></details>
+      <details><summary>Which payment methods can I use?</summary><p>Visa, Mastercard and other cards, Apple Pay, Google Pay and GrabPay. FPX online banking is not available yet. Prices are in Malaysian ringgit; overseas cards are converted by your bank.</p></details>
+      <details><summary>I need an invoice for my university or company.</summary><p>Stripe emails a receipt automatically. If your finance office needs a formal invoice or purchase-order process, email <a href="mailto:akmal@ukm.edu.my">akmal@ukm.edu.my</a>.</p></details>
+      <details><summary>Can I get a refund?</summary><p>Because the book is an instant digital download, sales are normally final. If the file will not open, you were charged twice, or you bought by mistake and have not downloaded it, email <a href="mailto:akmal@ukm.edu.my">akmal@ukm.edu.my</a> within 14 days and I will refund you in full.</p></details>
+      <details><summary>Can I share the PDF?</summary><p>The recipes are yours to use and adapt in your own work. Please do not resell or redistribute the book as a collection; point colleagues to this page instead.</p></details>
+      <details><summary>Something went wrong with my order.</summary><p>Email <a href="mailto:akmal@ukm.edu.my">akmal@ukm.edu.my</a> with your receipt and I will sort it out.</p></details>
+    </div>
+  </div>
+</section>
+
+<section>
+  <p class="eyebrow">/ the chef</p>
+  <div class="author">
+    <div class="mono" aria-hidden="true">A</div>
+    <div>
+      <h2 style="font-size:clamp(24px,3vw,32px)">Mohd Nor Akmal Khalid</h2>
+      <p>Senior Lecturer at the Center for Artificial Intelligence Technology, Faculty of Information Science and Technology, Universiti Kebangsaan Malaysia, and a Google AI Champion at UKM. He teaches AI and agentic AI, writes the weekly <a href="/newsletter/kopi-prompt/">Kopi &amp; Prompt</a> newsletter, and is the author of the <em>Prompt Cookbook</em>.</p>
+      <p>The recipes come from workshops, supervision meetings and committee rooms: requests that hold up on real tasks, not only in a demonstration.</p>
+    </div>
+  </div>
+</section>
+
+<footer><span>© Mohd Nor Akmal Khalid · FTSM, UKM</span><span><a href="/">akmal.app</a> · <a href="/autowriter/">AutoWriterAI</a> · <a href="/newsletter/kopi-prompt/">Kopi &amp; Prompt</a></span></footer>
 </div>
 <script>
 (function(){
-  var f=document.getElementById('f'),st=document.getElementById('st'),send=document.getElementById('f-send');
-  f.addEventListener('submit',function(e){e.preventDefault();
-    var name=f.elements.name.value.trim(),email=f.elements.email.value.trim();
-    if(f.elements.website.value||f.elements.botcheck.checked)return;            // bot trap
-    if(!name){st.textContent='Please enter your name.';f.elements.name.focus();return}
-    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){st.textContent='Please enter a valid email address.';f.elements.email.focus();return}
-    send.disabled=true;send.textContent='Sending';st.textContent='';
+  var $=function(x){return document.getElementById(x)};
+
+  // Look inside: enlarge a page.
+  var dlg=$('zoom'),zi=$('zoom-img');
+  document.querySelectorAll('.peek button').forEach(function(b){
+    b.addEventListener('click',function(){
+      var img=b.querySelector('img');zi.src=b.dataset.full;zi.alt=img.alt;
+      if(dlg.showModal)dlg.showModal();else window.open(b.dataset.full,'_blank');
+    });
+  });
+  dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close()});
+
+  // Before & after tabs.
+  var why={weak:'Press <em>Strong</em> to see the same request one rung higher.',
+    strong:'It names the reader, hands over the rubric, defines “specific” as a quoted sentence and sets a limit. None of the new words are adjectives.'};
+  function pick(k){
+    $('t-weak').setAttribute('aria-selected',k==='weak');$('t-strong').setAttribute('aria-selected',k==='strong');
+    $('ba-weak').hidden=k!=='weak';$('ba-strong').hidden=k!=='strong';$('ba-why').innerHTML=why[k];
+  }
+  $('t-weak').addEventListener('click',function(){pick('weak')});
+  $('t-strong').addEventListener('click',function(){pick('strong')});
+
+  // Buy box. The form posts to the Worker, which redirects to Stripe Checkout.
+  var api=(document.querySelector('meta[name="pay-api"]')||{}).content||'';
+  var ready=api.indexOf('REPLACE_ME')<0&&/^https:\/\//.test(api);
+  var form=$('buy-form'),btn=$('buy-btn'),st=$('st');
+  var priceEl=$('price'),inline=document.querySelector('.js-price-inline');
+
+  // Launch gate. Before the launch moment: countdown + reminder form. From it: the buy box (switches over live, no reload).
+  var launchAt=Date.parse((document.querySelector('meta[name="launch"]')||{}).content||'')||0;
+  var early=/[?&]launch=now\b/.test(location.search);
+  function prelaunch(){return !early&&Date.now()<launchAt}
+  function hero(t){$('hero-cta').firstChild.nodeValue=t}
+
+  function showNotify(){form.hidden=true;$('secure').hidden=true;$('notify').hidden=false}
+  function fetchPrice(onText){
+    fetch(api.replace(/\/$/,'')+'/price').then(function(r){return r.json()}).then(function(p){
+      if(!p||typeof p.amount!=='number')return;
+      var cur=(p.currency||'myr').toUpperCase();
+      onText(new Intl.NumberFormat('en-MY',{style:'currency',currency:cur,minimumFractionDigits:p.amount%100?2:0}).format(p.amount/100).replace(/^MYR\s?/,'RM '));
+    }).catch(function(){});
+  }
+
+  if(!ready){
+    // Checkout not connected yet: show the notify form in place of the buy button.
+    showNotify();$('li-instant').hidden=true;
+    $('tag').textContent='COMING SOON';$('buy-h').textContent='Be told when it is released.';
+    hero('Tell me when it is out');
+    priceEl.innerHTML='Coming soon<small>ebook · PDF</small>';
+  }else if(prelaunch()){
+    showNotify();
+    $('tag').textContent='OUT 14 DECEMBER 2026';$('buy-h').textContent='Out on 14 December.';
+    hero('Remind me on launch day');
+    $('f-send').textContent='Email me on launch day';$('f-fine').textContent='One email on 14 December, when the book is out. Nothing else.';
+    $('count').hidden=false;$('when').hidden=false;
+    priceEl.innerHTML='&nbsp;';
+    fetchPrice(function(t){priceEl.innerHTML=t+'<small>from 14 Dec · instant PDF</small>'});
+    var pad=function(n){return(n<10?'0':'')+n};
+    (function tick(){
+      var ms=launchAt-Date.now();
+      if(ms<=0){location.reload();return}
+      var t=Math.floor(ms/1000);
+      $('c-d').textContent=Math.floor(t/86400);$('c-h').textContent=pad(Math.floor(t/3600)%24);
+      $('c-m').textContent=pad(Math.floor(t/60)%60);$('c-s').textContent=pad(t%60);
+      setTimeout(tick,1000-(Date.now()%1000));
+    })();
+  }else{
+    form.action=api.replace(/\/$/,'')+'/checkout';
+    form.addEventListener('submit',function(){
+      btn.disabled=true;btn.textContent='Opening secure checkout…';
+      window.addEventListener('pageshow',function(){btn.disabled=false;btn.textContent='Buy the ebook'},{once:true});
+    });
+    // Price comes from Stripe, so changing it in the Stripe Dashboard updates this page.
+    fetchPrice(function(txt){
+      priceEl.innerHTML=txt+'<small>one-time · instant PDF</small>';
+      inline.textContent=' · '+txt;btn.textContent='Buy the ebook · '+txt;
+    });
+  }
+
+  // Notify form (used only while checkout is not connected).
+  var nf=$('notify'),send=$('f-send');
+  nf.addEventListener('submit',function(e){e.preventDefault();
+    var name=nf.elements.name.value.trim(),email=nf.elements.email.value.trim();
+    if(nf.elements.website.value||nf.elements.botcheck.checked)return;
+    if(!name){st.textContent='Please enter your name.';nf.elements.name.focus();return}
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){st.textContent='Please enter a valid email address.';nf.elements.email.focus();return}
+    send.dataset.label=send.dataset.label||send.textContent;send.disabled=true;send.textContent='Sending';st.textContent='';
     fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
-      body:JSON.stringify({access_key:f.dataset.key,subject:"Prompt Culinary Masterclass: "+name+' wants to be notified',from_name:"Prompt Culinary Masterclass page",name:name,email:email,botcheck:false})})
-    .then(function(r){return r.json()}).then(function(j){if(!j.success)throw 0;f.reset();send.textContent='Done';st.textContent='Thank you. You will hear from me once, when the book is out.'})
-    .catch(function(){send.disabled=false;send.textContent='Notify me';st.textContent='That did not go through. Please try again, or email akmal@ukm.edu.my.'});
+      body:JSON.stringify({access_key:nf.dataset.key,subject:'Prompt Culinary Masterclass: '+name+' wants to be notified',from_name:'Prompt Culinary Masterclass page',name:name,email:email,botcheck:false})})
+    .then(function(r){return r.json()}).then(function(j){if(!j.success)throw 0;nf.reset();send.textContent='Done';st.textContent=prelaunch()?'Thank you. You will hear from me once, on 14 December.':'Thank you. You will hear from me once, when the book is out.'})
+    .catch(function(){send.disabled=false;send.textContent=send.dataset.label||'Tell me when it is out';st.textContent='That did not go through. Please try again, or email akmal@ukm.edu.my.'});
   });
 })();
 </script>

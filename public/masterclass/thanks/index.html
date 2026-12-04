@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Thank you · Prompt Culinary Masterclass</title>
+<!-- Must match the pay-api URL on /masterclass/ -->
+<meta name="pay-api" content="https://masterclass-pay.akmal104041.workers.dev">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&family=JetBrains+Mono:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#07060f;--gold:#d4a94e;--paper:#f4f2ff;--mute:#a9a4bd;--line:rgba(255,255,255,.12);color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--ink);color:var(--paper);font:400 16px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;display:flex;flex-direction:column}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;background:radial-gradient(45% 38% at 14% 6%,rgba(123,107,240,.22),transparent 70%),radial-gradient(50% 40% at 50% 105%,rgba(212,169,78,.14),transparent 70%)}
+nav{position:relative;max-width:980px;width:100%;margin:0 auto;padding:0 24px;height:60px;display:flex;align-items:center;font:600 13px 'JetBrains Mono',monospace}
+nav a{color:var(--mute);text-decoration:none}nav a:hover{color:#fff}
+main{position:relative;flex:1;display:grid;grid-template-columns:auto minmax(0,1fr);gap:48px;align-items:center;max-width:980px;width:100%;margin:0 auto;padding:24px 24px 64px}
+img{width:min(230px,50vw);height:auto;border-radius:6px;transform:rotate(-2deg);box-shadow:0 30px 70px -26px rgba(0,0,0,.9),0 0 70px -28px rgba(212,169,78,.6)}
+.tag{display:inline-block;font:600 11px 'JetBrains Mono',monospace;letter-spacing:.14em;color:var(--gold);border:1px solid var(--gold);border-radius:99px;padding:6px 14px}
+h1{font:700 clamp(32px,5vw,48px)/1.08 'Space Grotesk',sans-serif;letter-spacing:-.03em;margin:16px 0 12px}
+p{color:rgba(214,208,240,.86);max-width:56ch;margin:0 0 14px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:15px 24px;border-radius:9px;font-weight:600;font-size:16px;text-decoration:none;background:var(--gold);color:#0a0812;box-shadow:0 14px 40px -18px var(--gold);transition:transform .18s}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.note{font-size:13.5px;color:var(--mute);border-top:1px solid var(--line);padding-top:14px;margin-top:22px}
+.spin{display:inline-block;width:14px;height:14px;border:2px solid var(--gold);border-right-color:transparent;border-radius:50%;animation:s 0.8s linear infinite;vertical-align:-2px;margin-right:8px}
+@keyframes s{to{transform:rotate(1turn)}}
+[hidden]{display:none!important}
+a{color:var(--gold)}
+@media(max-width:720px){main{grid-template-columns:1fr;gap:28px;text-align:left}img{width:min(170px,44vw)}}
+@media(prefers-reduced-motion:reduce){.spin{animation:none}.btn{transition:none}}
+</style>
+</head>
+<body>
+<nav><a href="/masterclass/">← Prompt Culinary Masterclass</a></nav>
+<main>
+  <img src="../cover.jpg" width="720" height="1018" alt="Cover of Prompt Culinary Masterclass">
+  <div>
+    <div id="checking"><span class="tag">CONFIRMING PAYMENT</span><h1>One moment…</h1><p><span class="spin" aria-hidden="true"></span><span id="wait">Checking your payment with Stripe.</span></p></div>
+
+    <div id="paid" hidden>
+      <span class="tag">THANK YOU</span>
+      <h1 id="hello">Your book is ready.</h1>
+      <p>Thank you for buying <strong>Prompt Culinary Masterclass</strong>. A receipt is on its way to <strong id="email">your email</strong>.</p>
+      <p><a class="btn" id="dl" href="#">Download the PDF</a></p>
+      <p class="note"><strong>Bookmark this page.</strong> Its link is your key to the book: you can download again later or on another device (<span id="left">10</span> downloads left). Please keep it to yourself.</p>
+    </div>
+
+    <div id="pending" hidden>
+      <span class="tag">ALMOST THERE</span>
+      <h1>Your payment is still processing.</h1>
+      <p>Some bank transfers take a few minutes to confirm. Keep this page open; it checks again automatically. You can also bookmark it and come back later.</p>
+    </div>
+
+    <div id="problem" hidden>
+      <span class="tag">NEED A HAND?</span>
+      <h1 id="ptitle">We could not find this order.</h1>
+      <p id="pmsg">If you have paid, email <a href="mailto:akmal@ukm.edu.my">akmal@ukm.edu.my</a> with your Stripe receipt and I will send your copy.</p>
+    </div>
+  </div>
+</main>
+<script>
+(function(){
+  var api=((document.querySelector('meta[name="pay-api"]')||{}).content||'').replace(/\/$/,'');
+  var id=new URLSearchParams(location.search).get('session_id')||'';
+  var $=function(x){return document.getElementById(x)};
+  function show(which){['checking','paid','pending','problem'].forEach(function(k){$(k).hidden=k!==which})}
+  function problem(t,m){if(t)$('ptitle').textContent=t;if(m)$('pmsg').innerHTML=m;show('problem')}
+  if(!/^cs_(test|live)_[A-Za-z0-9]{10,200}$/.test(id))return problem('This link is incomplete.',null);
+
+  var tries=0;
+  function check(){
+    fetch(api+'/order?session_id='+encodeURIComponent(id),{cache:'no-store'}).then(function(r){return r.json()}).then(function(o){
+      if(o.status==='paid'){
+        if(o.name)$('hello').textContent='Your book is ready, '+o.name.split(' ')[0]+'.';
+        if(o.email)$('email').textContent=o.email;
+        $('left').textContent=o.remaining;
+        $('dl').href=api+'/download?session_id='+encodeURIComponent(id);
+        if(o.remaining<=0){$('dl').removeAttribute('href');$('dl').textContent='Download limit reached';$('left').textContent='0'}
+        show('paid');
+      }else if(o.status==='pending'){
+        show('pending');tries++;setTimeout(check,Math.min(30000,4000+tries*2000));
+      }else if(o.status==='revoked'){
+        problem('This order was refunded.','The download for this order has been switched off. Questions? Email <a href="mailto:akmal@ukm.edu.my">akmal@ukm.edu.my</a>.');
+      }else{problem(null,null)}
+    }).catch(function(){
+      tries++;
+      if(tries<4){$('wait').textContent='Still checking…';setTimeout(check,3000)}
+      else problem('We could not reach the download service.','Please refresh in a minute. If it keeps failing, email <a href="mailto:akmal@ukm.edu.my">akmal@ukm.edu.my</a> with your receipt.');
+    });
+  }
+  check();
+})();
+</script>
+</body>
+</html>
