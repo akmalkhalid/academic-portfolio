@@ -1,0 +1,23 @@
+# Cloudflare Worker for Prompt Culinary Masterclass payments.
+# Live at https://masterclass-pay.akmal104041.workers.dev (set up through the dashboard, 27 Nov 2026).
+# The code has no npm dependencies, so you can edit it in the dashboard or deploy from here:
+#   npx wrangler deploy
+# Secrets are NOT in this file. They live in Cloudflare (Worker > Settings > Variables and secrets):
+#   STRIPE_SECRET_KEY      restricted key, Checkout Sessions: Write + Prices: Read
+#   STRIPE_WEBHOOK_SECRET  whsec_... from the Stripe webhook "masterclass-pay worker"
+#   RESEND_API_KEY         optional, emails buyers their download link
+name = "masterclass-pay"
+main = "src/index.js"
+compatibility_date = "2026-11-27"
+
+# Plain settings have defaults in src/index.js (DEFAULTS). Override any of them here, e.g.:
+# [vars]
+# PRICE_ID = "price_live_..."
+
+# Orders and the PDF (key "file:pdf", base64) live here.
+[[kv_namespaces]]
+binding = "ORDERS"
+id = "cfc7f782896a48d2a5467288fc164fec"
+
+[observability]
+enabled = true

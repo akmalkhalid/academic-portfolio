@@ -2,7 +2,7 @@
 
 // Home — deliberately sparse. Six beats, in order:
 //   hero (the question + the record)
-//   → books and tools (research books on Amazon/Etsy, free Prompt Cookbook; AutoWriterAI and Prompt Culinary Masterclass coming soon)
+//   → books and tools (research books on Amazon/Etsy, free Prompt Cookbook; Prompt Culinary Masterclass ebook out 14 Dec 2026, see lib/launch.ts; AutoWriterAI coming soon)
 //   → the signature demo (the loop, running on two problems: Sudoku puzzles and game levels)
 //   → the three research pillars (one per stage of the loop, each with its record) + horizon
 //   → selected work → contact.
@@ -17,6 +17,7 @@ import { PCOL } from '@/lib/view'
 import LatentField from '@/components/LatentField'
 import DemoDeck from '@/components/DemoDeck'
 import { STORE_BOOKS } from '@/lib/books'
+import { useMasterclassPhase } from '@/lib/launch'
 
 type Stats = {
   pubs: number; citations: number; hIndex: number | null; i10Index: number | null
@@ -44,6 +45,9 @@ export default function HomeClient({
   hero: { headline: string; sub: string }; stats: Stats; articles: SelectedGroup[]
   pillars: Record<'gen' | 'eva' | 'sea', PillarStat>; years: [number, number]; simCount: number
 }) {
+  // Masterclass tile changes over on its own at launch (14 Dec 2026): soon → new (30 days) → out
+  const master = useMasterclassPhase()
+
   // Ringgit, short form: 1508350 → "RM 1.51M". Derived upstream, never typed.
   const fmtMYR = (n: number) =>
     n >= 1e6 ? `RM ${(n / 1e6).toFixed(2)}M` : n >= 1e3 ? `RM ${Math.round(n / 1e3)}k` : `RM ${n}`
@@ -186,16 +190,16 @@ export default function HomeClient({
           </a>
           <a href="/masterclass/" className="bt-tile bt-master">
             <div className="bt-stage">
-              <span className="bt-chip">47 recipes</span>
+              <span className="bt-chip">{master === 'soon' ? 'Out 14 Dec' : '47 recipes · PDF'}</span>
               <div className="bt-page bt-page-back" aria-hidden="true" />
               <div className="bt-page bt-page-mid" aria-hidden="true" />
               <img className="bt-cover" src="/masterclass/cover.jpg" alt="Prompt Culinary Masterclass cover" loading="lazy" />
             </div>
             <div className="bt-body">
-              <span className="bt-tag">Book · Coming soon</span>
+              <span className="bt-tag">{master === 'soon' ? 'Ebook · Out 14 December' : master === 'new' ? 'Ebook · New' : 'Ebook · PDF'}</span>
               <h3>Prompt Culinary Masterclass</h3>
               <p>The craft and science of building with AI: plain-language recipes for turning prompts into reusable assistants, tools and agent briefs.</p>
-              <span className="bt-cta">Get notified →</span>
+              <span className="bt-cta">{master === 'soon' ? 'Remind me on launch day →' : 'Get the ebook →'}</span>
             </div>
           </a>
         </div>
