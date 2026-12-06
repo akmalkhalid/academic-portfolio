@@ -690,7 +690,24 @@ main { background-image: linear-gradient(var(--grid) 1px, transparent 1px), line
 @media (prefers-reduced-motion: reduce) { .deck-card { transition: none; } .deck-turn svg { transition: none; } }
 
 /* ── Home: books and tools tiles ─────────────────────────────────────────── */
-.bt-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.bt-grid { display: flex; flex-direction: column; gap: 18px; }
+/* Rows of tiles that share the width by flex-grow. The tile being hovered or focused takes
+   --bt-wide shares and its neighbours one each; the change is animated. In the lead row the first
+   tile (the newest book) is wide until another tile in that row is hovered. */
+.bt-row { --bt-wide: 1.75; display: flex; gap: 18px; align-items: stretch; }
+.bt-row > .bt-tile { flex: 1 1 0; min-width: 0; transition: flex-grow .5s cubic-bezier(.2,.8,.2,1), transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s, border-color .35s; }
+.bt-row-lead > .bt-tile:first-child { flex-grow: var(--bt-wide); }
+.bt-row:has(> .bt-tile:hover) > .bt-tile,
+.bt-row:has(> .bt-tile:focus-within) > .bt-tile { flex-grow: 1; }
+.bt-row:has(> .bt-tile:hover) > .bt-tile:hover,
+.bt-row:not(:has(> .bt-tile:hover)):has(> .bt-tile:focus-within) > .bt-tile:focus-within { flex-grow: var(--bt-wide); }
+.bt-row > .bt-tile.fx-live { transition: flex-grow .5s cubic-bezier(.2,.8,.2,1), transform .08s linear, box-shadow .35s ease, border-color .35s ease; }
+/* the cover follows its tile's width (container query), so the wide tile shows a bigger book */
+.bt-row > .bt-tile { container-type: inline-size; }
+.bt-row .bt-cover, .bt-row .bt-page { transition: transform .45s cubic-bezier(.2,.8,.2,1), width .5s cubic-bezier(.2,.8,.2,1); }
+@container (min-width: 420px) { .bt-row .bt-cover, .bt-row .bt-page { width: 178px; } }
+/* keep the text block from reflowing while the width changes: wrap to the narrowest width */
+.bt-row .bt-body p { max-width: 34ch; }
 .bt-tile { display: flex; flex-direction: column; text-decoration: none; color: var(--ink); background: var(--panel);
   border: 1px solid var(--line); border-radius: 18px; overflow: hidden;
   transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s, border-color .35s; }
@@ -764,7 +781,7 @@ main { background-image: linear-gradient(var(--grid) 1px, transparent 1px), line
   border-bottom: 2px solid var(--bt-accent); padding-bottom: 2px; }
 .bt-cook .bt-tag { color: var(--tag-teal-fg); } .bt-master .bt-tag { color: var(--tag-amber-fg); } .bt-auto .bt-tag { color: var(--tag-purple-fg); }
 
-@media (max-width: 900px) { .bt-grid { grid-template-columns: 1fr; } .bt-stage { height: 230px; } }
+@media (max-width: 900px) { .bt-row { flex-direction: column; } .bt-row > .bt-tile, .bt-row-lead > .bt-tile:first-child { flex-grow: 1 !important; } .bt-stage { height: 230px; } }
 
 /* ── CV pages: the three versions as compact tiles (components/CVVariants.tsx) ──
    Built on the .bt-* tiles above; only size, palettes and the paper drawing differ. */
@@ -812,7 +829,7 @@ main { background-image: linear-gradient(var(--grid) 1px, transparent 1px), line
 }
 @media (prefers-reduced-motion: reduce) { .cvv-paper, .cvv-paper i, .cvv-dial b { animation: none !important; transition: none; } }
 @media print { .cvv-grid { display: none !important; } }
-@media (prefers-reduced-motion: reduce) { .bt-wires path, .bt-hint { animation: none; } .bt-tile, .bt-cover, .bt-page, .bt-win { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .bt-wires path, .bt-hint { animation: none; } .bt-tile, .bt-row > .bt-tile, .bt-cover, .bt-page, .bt-win { transition: none; } }
 
 /* ---- /research: one-page research record (app/research/ResearchClient.tsx) -------------
    rs-top   = 3D header beside the headline numbers      rs-time = the shared timeline

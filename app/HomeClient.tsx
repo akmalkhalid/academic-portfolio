@@ -2,7 +2,8 @@
 
 // Home — deliberately sparse. Six beats, in order:
 //   hero (the question + the record)
-//   → books and tools (research books on Amazon/Etsy, free Prompt Cookbook; Prompt Culinary Masterclass ebook released 6 Dec 2026, see lib/launch.ts; AutoWriterAI coming soon)
+//   → books and tools (newest first: Prompt Culinary Masterclass ebook, released 6 Dec 2026, see lib/launch.ts;
+//     then research books on Amazon/Etsy, free Prompt Cookbook, and AutoWriterAI coming soon)
 //   → the signature demo (the loop, running on two problems: Sudoku puzzles and game levels)
 //   → the three research pillars (one per stage of the loop, each with its record) + horizon
 //   → selected work → contact.
@@ -131,77 +132,84 @@ export default function HomeClient({
         <p style={eyebrow(false)}>/ books and tools</p>
         <h2 style={h2(false)}>Things I have built that you can use.</h2>
         <p style={s('font-size:15.5px;line-height:1.65;color:#57514b;max-width:680px;margin:14px 0 28px')}>
-          Two research books from my workshops, a free book to start with today, and a writing app and a second book on the way.
+          My newest book, out now; two research books from my workshops; a free book to start with today; and a writing app on the way.
         </p>
+        {/* Two rows. In each row the tile under the pointer (or holding keyboard focus) widens and its
+            neighbours narrow to make room; with nothing hovered, the first tile of the top row (the newest
+            book) is the wide one. Pure CSS: .bt-row / .bt-tile flex-grow in app/globals.css. */}
         <div className="bt-grid">
-          {/* Store books (KDP / Etsy): data in lib/books.ts. A div, not a link, because a book can have two stores. */}
-          {STORE_BOOKS.map((b) => (
-            <div key={b.slug} className={`bt-tile bt-store bt-${b.slug}`}>
-              <a className="bt-stage" href={b.links[0].href} target="_blank" rel="noopener noreferrer" aria-label={`${b.title}: ${b.links[0].label} (opens in a new tab)`}>
-                <span className="bt-chip">{b.format}</span>
+          <div className="bt-row bt-row-lead">
+            <a href="/masterclass/" className="bt-tile bt-master">
+              <div className="bt-stage">
+                <span className="bt-chip">47 recipes · PDF</span>
                 <div className="bt-page bt-page-back" aria-hidden="true" />
-                <img className="bt-cover" src={b.cover} alt={`${b.title} cover`} loading="lazy" referrerPolicy="no-referrer" />
-              </a>
-              <div className="bt-body">
-                <span className="bt-tag">{b.tag}</span>
-                <h3>{b.title}</h3>
-                <p>{b.blurb}</p>
-                <span className="bt-ctas">
-                  {b.links.map((l) => (
-                    <a key={l.href} className="bt-cta" href={l.href} target="_blank" rel="noopener noreferrer">{l.label} ↗</a>
-                  ))}
-                </span>
+                <div className="bt-page bt-page-mid" aria-hidden="true" />
+                <img className="bt-cover" src="/masterclass/cover.jpg" alt="Prompt Culinary Masterclass cover" loading="lazy" />
               </div>
-            </div>
-          ))}
-          <a href="/cookbook/" className="bt-tile bt-cook">
-            <div className="bt-stage">
-              <span className="bt-chip">PDF · 88 pages</span>
-              <div className="bt-page bt-page-back" aria-hidden="true" />
-              <img className="bt-cover" src="/cookbook/cover.jpg" alt="Prompt Cookbook cover" loading="lazy" />
-            </div>
-            <div className="bt-body">
-              <span className="bt-tag">Book · Free download</span>
-              <h3>Prompt Cookbook</h3>
-              <p>Recipes for AI innovation: prompt engineering for research and academic writing, with frameworks, templates and an ethics chapter.</p>
-              <span className="bt-cta">Download free →</span>
-            </div>
-          </a>
-          <a href="/autowriter/" className="bt-tile bt-auto">
-            <div className="bt-stage">
-              <span className="bt-chip">Desktop · EN / BM</span>
-              <div className="bt-win" aria-hidden="true">
-                <div className="bt-win-bar"><i /><i /><i /><b>AutoWriterAI</b></div>
-                <div className="bt-canvas">
-                  <svg viewBox="0 0 100 170" preserveAspectRatio="none" className="bt-wires"><path d="M41 22 C48 22 46 56 52 56" /><path d="M20 34 C20 70 24 70 24 104" /><path d="M66 68 C66 80 70 80 70 92" /></svg>
-                  <span className="bt-node" style={s('left:4%;top:10px')}>Research question</span>
-                  <span className="bt-node" style={s('left:52%;top:44px')}>1 · Methods</span>
-                  <span className="bt-node bt-node-hot" style={s('left:8%;top:104px')}>3 · Introduction</span>
-                  <span className="bt-hint"><em>LOGIC</em> “will eliminate” is stronger than your evidence.</span>
+              <div className="bt-body">
+                <span className="bt-tag">{master === 'out' ? 'Ebook · PDF' : 'Ebook · New'}</span>
+                <h3>Prompt Culinary Masterclass</h3>
+                <p>The craft and science of building with AI: plain-language recipes for turning prompts into reusable assistants, tools and agent briefs.</p>
+                <span className="bt-cta">Get the ebook →</span>
+              </div>
+            </a>
+            {/* Store books (KDP / Etsy): data in lib/books.ts. A div, not a link, because a book can have two stores. */}
+            {STORE_BOOKS.map((b) => (
+              <div key={b.slug} className={`bt-tile bt-store bt-${b.slug}`}>
+                <a className="bt-stage" href={b.links[0].href} target="_blank" rel="noopener noreferrer" aria-label={`${b.title}: ${b.links[0].label} (opens in a new tab)`}>
+                  <span className="bt-chip">{b.format}</span>
+                  <div className="bt-page bt-page-back" aria-hidden="true" />
+                  <img className="bt-cover" src={b.cover} alt={`${b.title} cover`} loading="lazy" referrerPolicy="no-referrer" />
+                </a>
+                <div className="bt-body">
+                  <span className="bt-tag">{b.tag}</span>
+                  <h3>{b.title}</h3>
+                  <p>{b.blurb}</p>
+                  <span className="bt-ctas">
+                    {b.links.map((l) => (
+                      <a key={l.href} className="bt-cta" href={l.href} target="_blank" rel="noopener noreferrer">{l.label} ↗</a>
+                    ))}
+                  </span>
                 </div>
               </div>
-            </div>
-            <div className="bt-body">
-              <span className="bt-tag">App · Coming soon</span>
-              <h3>AutoWriterAI</h3>
-              <p>A private desktop workspace for scientific writing, from first idea to published paper, with a built-in pen that runs on your own computer.</p>
-              <span className="bt-cta">Join the waitlist →</span>
-            </div>
-          </a>
-          <a href="/masterclass/" className="bt-tile bt-master">
-            <div className="bt-stage">
-              <span className="bt-chip">47 recipes · PDF</span>
-              <div className="bt-page bt-page-back" aria-hidden="true" />
-              <div className="bt-page bt-page-mid" aria-hidden="true" />
-              <img className="bt-cover" src="/masterclass/cover.jpg" alt="Prompt Culinary Masterclass cover" loading="lazy" />
-            </div>
-            <div className="bt-body">
-              <span className="bt-tag">{master === 'out' ? 'Ebook · PDF' : 'Ebook · New'}</span>
-              <h3>Prompt Culinary Masterclass</h3>
-              <p>The craft and science of building with AI: plain-language recipes for turning prompts into reusable assistants, tools and agent briefs.</p>
-              <span className="bt-cta">Get the ebook →</span>
-            </div>
-          </a>
+            ))}
+          </div>
+          <div className="bt-row">
+            <a href="/cookbook/" className="bt-tile bt-cook">
+              <div className="bt-stage">
+                <span className="bt-chip">PDF · 88 pages</span>
+                <div className="bt-page bt-page-back" aria-hidden="true" />
+                <img className="bt-cover" src="/cookbook/cover.jpg" alt="Prompt Cookbook cover" loading="lazy" />
+              </div>
+              <div className="bt-body">
+                <span className="bt-tag">Book · Free download</span>
+                <h3>Prompt Cookbook</h3>
+                <p>Recipes for AI innovation: prompt engineering for research and academic writing, with frameworks, templates and an ethics chapter.</p>
+                <span className="bt-cta">Download free →</span>
+              </div>
+            </a>
+            <a href="/autowriter/" className="bt-tile bt-auto">
+              <div className="bt-stage">
+                <span className="bt-chip">Desktop · EN / BM</span>
+                <div className="bt-win" aria-hidden="true">
+                  <div className="bt-win-bar"><i /><i /><i /><b>AutoWriterAI</b></div>
+                  <div className="bt-canvas">
+                    <svg viewBox="0 0 100 170" preserveAspectRatio="none" className="bt-wires"><path d="M41 22 C48 22 46 56 52 56" /><path d="M20 34 C20 70 24 70 24 104" /><path d="M66 68 C66 80 70 80 70 92" /></svg>
+                    <span className="bt-node" style={s('left:4%;top:10px')}>Research question</span>
+                    <span className="bt-node" style={s('left:52%;top:44px')}>1 · Methods</span>
+                    <span className="bt-node bt-node-hot" style={s('left:8%;top:104px')}>3 · Introduction</span>
+                    <span className="bt-hint"><em>LOGIC</em> “will eliminate” is stronger than your evidence.</span>
+                  </div>
+                </div>
+              </div>
+              <div className="bt-body">
+                <span className="bt-tag">App · Coming soon</span>
+                <h3>AutoWriterAI</h3>
+                <p>A private desktop workspace for scientific writing, from first idea to published paper, with a built-in pen that runs on your own computer.</p>
+                <span className="bt-cta">Join the waitlist →</span>
+              </div>
+            </a>
+          </div>
         </div>
       </section>
 
