@@ -289,9 +289,7 @@ function brain(D,SITE){
       L.push(`<li><a href="https://www.amazon.com/dp/B0HRFQDL74" target="_blank" rel="noopener">Delegate Tasks, Never Judgment</a>: a short guide to using AI responsibly across the research cycle. Kindle ebook on Amazon.</li>`);
       L.push(`<li><a href="https://www.amazon.com/dp/B0HRFGWH55" target="_blank" rel="noopener">From Idea to Proposal</a>: a 108-page thesis and research proposal workbook for Master's and PhD students. Paperback on Amazon, or as a <a href="https://www.etsy.com/listing/4627503337/thesis-and-research-proposal-workbook" target="_blank" rel="noopener">printable on Etsy</a>.</li>`);
       if(has('/cookbook/'))L.push(`<li><a href="${BASE}/cookbook/">Prompt Cookbook</a>: an 88-page guide to prompting for research and academic writing. Free download.</li>`);
-      if(has('/masterclass/'))L.push(Date.now()<Date.parse('2026-12-14T00:00:00+08:00')
-        ?`<li><a href="${BASE}/masterclass/">Prompt Culinary Masterclass</a>: the next book, on turning prompts into assistants, tools and agent briefs. Out on 14 December 2026 as an ebook; the page has a launch-day reminder.</li>`
-        :`<li><a href="${BASE}/masterclass/">Prompt Culinary Masterclass</a>: his new ebook (PDF, 88 pages, 47 recipes) on turning prompts into assistants, tools and agent briefs. Buy and download it on the page.</li>`);
+      if(has('/masterclass/'))L.push(`<li><a href="${BASE}/masterclass/">Prompt Culinary Masterclass</a>: his new ebook (PDF, 88 pages, 47 recipes) on turning prompts into assistants, tools and agent briefs. Buy and download it on the page.</li>`);
       if(has('/autowriter/'))L.push(`<li><a href="${BASE}/autowriter/">AutoWriterAI</a>: a private desktop workspace for scientific writing. Coming soon.</li>`);
       if(has('/toolkit/'))L.push(`<li><a href="${BASE}/toolkit/">Toolkit</a>: the AI tools he uses and recommends.</li>`);
       if(L.length)return{h:'Books and tools:<ul>'+L.join('')+'</ul>',src:'site pages'}}

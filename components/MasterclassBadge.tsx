@@ -1,6 +1,6 @@
 'use client'
 
-// Footer badge after "Masterclass": 14 DEC before launch, NEW for 30 days, then nothing.
+// Footer badge after "Masterclass": NEW for 30 days after release (6 Dec 2026), then nothing.
 import { s } from '@/lib/style'
 import { useMasterclassPhase } from '@/lib/launch'
 

@@ -110,7 +110,7 @@ form .btn{align-self:end;justify-content:center}
         <label for="f-email">Email<input type="email" id="f-email" name="email" autocomplete="email" required maxlength="200"></label>
         <button class="btn pri" type="submit" id="f-send">Download the PDF</button>
         <p id="st" role="status" aria-live="polite"></p>
-        <p class="fine" id="mc-fine">I will email you when the Masterclass (out 14 December) and AutoWriterAI are released. Nothing else.</p>
+        <p class="fine" id="mc-fine">I will email you when AutoWriterAI is released. Nothing else.</p>
       </form>
     </div>
     <div id="done" hidden>
@@ -137,8 +137,8 @@ form .btn{align-self:end;justify-content:center}
   <p class="eyebrow">/ what comes next</p>
   <h2>Finished the Cookbook?</h2>
   <a class="next" href="/masterclass/" style="text-decoration:none">
-    <div><b>Prompt Culinary Masterclass</b><p>The next book: 47 recipes for turning prompts into reusable assistants, tools and agent briefs. <span id="mc-when">Out 14 December 2026.</span></p></div>
-    <span class="btn" id="mc-cta">Remind me →</span>
+    <div><b>Prompt Culinary Masterclass</b><p>The next book: 47 recipes for turning prompts into reusable assistants, tools and agent briefs. <span id="mc-when">Out now as an ebook.</span></p></div>
+    <span class="btn" id="mc-cta">Get the ebook →</span>
   </a>
   <a class="next" href="/autowriter/" style="text-decoration:none;border-left-color:#8b7bf0">
     <div><b>AutoWriterAI</b><p>A private desktop workspace for scientific writing, from first idea to published paper. Coming soon.</p></div>
@@ -173,15 +173,6 @@ form .btn{align-self:end;justify-content:center}
     // If the sign-up service is down, do not hold the free book back.
     .catch(function(){unlock('Your details did not go through, but the book is yours. Your download should start now.',true)});
   });
-})();
-</script>
-<script>
-// Masterclass launch: same moment as <meta name="launch"> on /masterclass/ and lib/launch.ts.
-(function(){if(Date.now()<Date.parse('2026-12-14T00:00:00+08:00'))return;
-  var $=function(x){return document.getElementById(x)};
-  if($('mc-when'))$('mc-when').textContent='Out now as an ebook.';
-  if($('mc-cta'))$('mc-cta').textContent='Get the ebook →';
-  if($('mc-fine'))$('mc-fine').textContent='I will email you when AutoWriterAI is released. Nothing else.';
 })();
 </script>
 </body>
