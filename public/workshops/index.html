@@ -260,6 +260,73 @@
       .reads li span.d { font-size: 12.5px; line-height: 1.45; margin: 2px 0 4px; color: rgba(220,228,255,.65); }
       .reads a.s { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; font-weight: 600; margin-right: 12px;
         text-decoration: none; color: #9fe9ff; border-bottom: 1.5px solid #38e1ff; }
+
+      /* ============ Compact grid (Dec 2026): 3 / 2 / 1 columns, box-shaped animated cards ============ */
+      @property --ang { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+      .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; padding: 26px 0 10px; align-items: stretch; }
+      @media (max-width: 1000px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+      @media (max-width: 640px)  { .cards { grid-template-columns: 1fr; } }
+      .cards .card {
+        display: flex; flex-direction: column; min-height: 340px; padding: 22px 18px 18px; border-radius: 16px;
+        animation: boxfloat 7s ease-in-out infinite; animation-delay: calc(var(--i, 0) * -0.6s);
+      }
+      @keyframes boxfloat { 0%, 100% { translate: 0 0; } 50% { translate: 0 -4px; } }
+      .js .cards .card:not(.in) { animation: none; }
+      /* rotating light around the box edge (replaces the old top beam) */
+      .cards .card::after {
+        left: 0; right: 0; top: 0; bottom: 0; height: auto; border-radius: inherit; padding: 1px; box-shadow: none;
+        background: conic-gradient(from var(--ang), transparent 0deg, var(--acc-hi) 40deg, transparent 90deg, transparent 360deg);
+        -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+                mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+        opacity: .55; animation: edgespin 6s linear infinite;
+      }
+      @keyframes edgespin { to { --ang: 360deg; } }
+      .cards .card:hover::after, .cards .card:focus-within::after, .cards .card.zap::after { opacity: 1; animation-duration: 1.6s; }
+      /* glow + flash on hover, a stronger flash on click */
+      .cards .card:hover, .cards .card:focus-within { animation: boxfloat 7s ease-in-out infinite, glowflash 1.1s ease-out 1 both; }
+      .cards .card.zap { animation: zapflash .55s ease-out 1 both; }
+      @keyframes glowflash {
+        0%   { box-shadow: 0 0 0 1px color-mix(in srgb, var(--acc) 40%, transparent), 0 0 0 transparent; }
+        18%  { box-shadow: 0 0 0 2px var(--acc-hi), 0 0 38px var(--acc); }
+        36%  { box-shadow: 0 0 0 1px var(--acc), 0 0 10px color-mix(in srgb, var(--acc) 50%, transparent); }
+        54%  { box-shadow: 0 0 0 2px var(--acc-hi), 0 0 30px var(--acc); }
+        100% { box-shadow: 0 0 0 1px var(--acc-hi), 0 0 22px color-mix(in srgb, var(--acc) 70%, transparent), 0 30px 60px -40px var(--acc); }
+      }
+      @keyframes zapflash {
+        0%   { box-shadow: 0 0 0 2px #fff, 0 0 60px var(--acc-hi); filter: brightness(1.35); }
+        30%  { box-shadow: 0 0 0 1px var(--acc), 0 0 12px var(--acc); filter: brightness(1); }
+        60%  { box-shadow: 0 0 0 3px var(--acc-hi), 0 0 48px var(--acc); filter: brightness(1.2); }
+        100% { box-shadow: 0 0 0 1px var(--acc-hi), 0 0 22px var(--acc); filter: brightness(1); }
+      }
+      .cards .card .holo { position: absolute; right: 12px; top: 12px; width: 62px; height: 62px; margin: 0; float: none; display: block; }
+      .cards .card .holo-base { display: none; }
+      .cards .card .idx { left: 14px; top: -10px; }
+      .cards .card .kicker { padding-right: 64px; margin-bottom: 10px; gap: 6px; }
+      .cards .card .tag { font-size: 9.5px; padding: 3px 7px; }
+      .cards .card .tag.free { display: none; }
+      .cards .card h2 { font-size: 17.5px; line-height: 1.22; margin: 0 0 8px; padding-right: 30px; }
+      .cards .card p { font-size: 13px; line-height: 1.55; margin: 0 0 14px; max-width: none; }
+      .cards .card .facts, .cards .card .klass { display: none; }
+      .cards .card > .btn, .cards .card .actions { margin-top: auto; }
+      .cards .card .btn { font-size: 11.5px; padding: 8px 13px; align-self: flex-start; }
+      .cards .card .actions { gap: 6px; }
+      .cards .card .btn-ghost { font-size: 11px; padding: 6px 10px; }
+      @media (prefers-reduced-motion: reduce) {
+        .cards .card, .cards .card::after { animation: none !important; }
+        .cards .card:hover, .cards .card:focus-within { box-shadow: 0 0 0 1px var(--acc-hi), 0 0 18px var(--acc); }
+      }
+
+      /* ============ Companion books: four box tiles ============ */
+      .reads ul { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      @media (max-width: 1000px) { .reads ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+      @media (max-width: 560px)  { .reads ul { grid-template-columns: 1fr; } }
+      .reads li { flex-direction: column; align-items: flex-start; gap: 10px; padding: 14px; border-radius: 12px;
+        border: 1px solid rgba(148,170,255,.16); background: rgba(5,8,22,.45); transition: border-color .25s, box-shadow .25s; }
+      .reads li:hover { border-color: rgba(56,225,255,.55); box-shadow: 0 0 22px rgba(56,225,255,.25); }
+      .reads img { width: 76px; }
+      .reads .bt { font-family: 'JetBrains Mono', monospace; font-size: 9.5px; letter-spacing: .1em; text-transform: uppercase; color: #9fe9ff; }
+      .reads .bt.free { color: #5cf2a5; }
+      .reads .bt.new { color: #f6c95a; }
     </style>
   </head>
   <body>
@@ -355,23 +422,8 @@
           </div>
           <h2 data-en>Article Refinement Sessions: High-Impact Journal Articles with AI</h2>
           <h2 data-bm>Sesi Pemurnian Artikel: Artikel Jurnal Berimpak dengan AI</h2>
-          <p data-en>
-            Two days refining your own manuscript, from structure down to the sentence. The same draft is
-            read through four lenses (structure, paragraph, sentence, then word and evidence), wide first
-            and fine after, ending in a submission package and a 30-day plan. Each session pairs a scholar
-            from the Islamic intellectual tradition with a writing framework, a guided demo and a lab on
-            your own text. AI diagnoses and proposes changes in a change table; you keep the claims and
-            check every number and source.
-          </p>
-          <p data-bm>
-            Dua hari memurnikan manuskrip anda sendiri, daripada struktur hingga ke ayat. Draf yang sama
-            dibaca melalui empat lensa (struktur, perenggan, ayat, kemudian perkataan dan bukti), lensa
-            lebar dahulu dan lensa halus kemudian, berakhir dengan pakej penghantaran dan pelan 30 hari.
-            Setiap sesi menggandingkan seorang ilmuwan dalam tradisi intelektual Islam dengan satu
-            kerangka penulisan, demo berpandu dan amali pada teks anda sendiri. AI mendiagnosis dan
-            mencadangkan perubahan dalam jadual perubahan; anda mengekalkan dakwaan serta menyemak setiap
-            angka dan sumber.
-          </p>
+          <p data-en>Two days refining your manuscript, from structure down to the sentence. One draft is read through four lenses (structure, paragraph, sentence, word and evidence), wide first and fine after. AI diagnoses in a change table; you keep the claims and check every number and source. Ends with a submission package.</p>
+          <p data-bm>Dua hari memurnikan manuskrip anda sendiri, daripada struktur hingga ke ayat. Satu draf dibaca melalui empat lensa (struktur, perenggan, ayat, perkataan dan bukti), lebar dahulu dan halus kemudian. AI mendiagnosis dalam jadual perubahan; anda mengekalkan dakwaan dan menyemak setiap angka serta sumber. Berakhir dengan pakej penghantaran.</p>
           <div class="facts">
             <span class="fact" data-en>2 days · 8 sessions · 8 labs</span>
             <span class="fact" data-bm>2 hari · 8 sesi · 8 amali</span>
@@ -400,29 +452,8 @@
           </div>
           <h2 data-en><a class="stretch" href="/workshops/slr-publication-ai/">AI-Driven SLR Publication Workshop</a></h2>
           <h2 data-bm><a class="stretch" href="/workshops/slr-publication-ai/">Bengkel Penerbitan SLR Dipacu AI</a></h2>
-          <p data-en>
-            One systematic literature review manuscript, written by faculty administrators working in pairs
-            with a postgraduate student across four workshop days and three self-study weeks. Each series
-            closes one stage (protocol, search and screening, appraisal and synthesis, then writing, PRISMA
-            2020 reporting and submission) and produces the matching manuscript sections. Every hands-on
-            block compares three AI modes (manual prompting, semi-automated tools and fully automated
-            agents) with a strength, a weakness, an ethical risk and an audit duty for each: the more the AI
-            does, the more you audit. The deck's built-in Studio fills each lab prompt with your own
-            details, and the companion page holds the daily tasks, tools per week, recap videos and
-            self-checks.
-          </p>
-          <p data-bm>
-            Satu manuskrip sorotan literatur sistematik, ditulis oleh pentadbir fakulti secara berpasangan
-            dengan pelajar pascasiswazah sepanjang empat hari bengkel dan tiga minggu pembelajaran kendiri.
-            Setiap siri menyelesaikan satu peringkat (protokol, carian dan saringan, penilaian dan sintesis,
-            kemudian penulisan, pelaporan PRISMA 2020 dan penghantaran) serta menghasilkan bahagian
-            manuskrip yang sepadan. Setiap blok amali membandingkan tiga mod AI (prom manual, alat separa
-            automatik dan ejen automatik sepenuhnya), masing-masing dengan kekuatan, kelemahan, risiko etika
-            dan tanggungjawab audit: semakin banyak kerja AI, semakin banyak yang perlu diaudit. Studio
-            terbina dalam dek mengisi setiap prom makmal dengan butiran anda sendiri, manakala laman
-            pendamping memuatkan tugasan harian, alat bagi setiap minggu, video ulang kaji dan semakan
-            kendiri.
-          </p>
+          <p data-en>Faculty administrators and postgraduate partners write one systematic literature review across four workshop days and three self-study weeks, from protocol to PRISMA 2020 submission. Each hands-on block compares manual, semi-automated and fully automated AI, with an audit duty for each. Includes a built-in prompt studio and a companion page.</p>
+          <p data-bm>Pentadbir fakulti dan rakan pascasiswazah menulis satu sorotan literatur sistematik sepanjang empat hari bengkel dan tiga minggu kendiri, daripada protokol hingga penghantaran PRISMA 2020. Setiap blok amali membandingkan AI manual, separa automatik dan automatik sepenuhnya, dengan tanggungjawab audit masing-masing. Disertakan studio prom terbina dalam dan laman pendamping.</p>
           <div class="facts">
             <span class="fact" data-en>4 workshop days · 3 self-study weeks</span>
             <span class="fact" data-bm>4 hari bengkel · 3 minggu kendiri</span>
@@ -461,21 +492,8 @@
           </div>
           <h2 data-en><a class="stretch" href="/workshops/ai-automation-ict/">AI-Assisted Automation of ICT Workflows</a></h2>
           <h2 data-bm><a class="stretch" href="/workshops/ai-automation-ict/">Automasi Berbantukan AI untuk Aliran Kerja ICT</a></h2>
-          <p data-en>
-            From pasting things into a chatbot to running a small, safe, tested AI workflow in your unit.
-            Seven modules take you through how AI produces an answer, a safety gate for what may be pasted,
-            the six parts of a good prompt, patterns for everyday ICT paperwork, testing on a golden set,
-            safe automation with a named human sign-off, and a prompt pack a colleague can run without you.
-            No coding needed.
-          </p>
-          <p data-bm>
-            Daripada menampal sesuatu ke dalam chatbot kepada menjalankan aliran kerja AI yang kecil,
-            selamat dan teruji dalam unit anda. Tujuh modul membimbing anda melalui cara AI menghasilkan
-            jawapan, pintu keselamatan untuk menentukan apa yang boleh ditampal, enam bahagian prom yang
-            baik, corak untuk kerja kertas ICT harian, pengujian dengan set emas, automasi selamat dengan
-            kelulusan pegawai bernama, dan pek prom yang boleh dijalankan rakan sekerja tanpa anda. Tiada
-            pengekodan diperlukan.
-          </p>
+          <p data-en>From pasting into a chatbot to running a small, safe, tested AI workflow in your unit. Seven modules cover how AI answers, a safety gate for what may be pasted, good prompts, ICT paperwork patterns, golden-set testing and a named human sign-off. No coding needed.</p>
+          <p data-bm>Daripada menampal ke dalam chatbot kepada menjalankan aliran kerja AI yang kecil, selamat dan teruji dalam unit anda. Tujuh modul merangkumi cara AI menjawab, pintu keselamatan bagi bahan yang boleh ditampal, prom yang baik, corak kerja kertas ICT, pengujian set emas dan kelulusan pegawai bernama. Tiada pengekodan diperlukan.</p>
           <div class="facts">
             <span class="fact" data-en>Full day · 7 modules</span>
             <span class="fact" data-bm>Sehari penuh · 7 modul</span>
@@ -508,20 +526,8 @@
           </div>
           <h2 data-en><a class="stretch" href="/workshops/boosting-research-ai/">Boosting Your Research with AI: Tools, Techniques and Best Practices</a></h2>
           <h2 data-bm><a class="stretch" href="/workshops/boosting-research-ai/">Memperkasa Penyelidikan dengan AI: Alat, Teknik dan Amalan Terbaik</a></h2>
-          <p data-en>
-            Two days, eight sessions, one systematic review per participant. You move from a review
-            question through extraction, a repeatable search, descriptive analytics, synthesis, critical
-            appraisal and assembly to a submission-ready package, filling one review card as you go. Every
-            lab runs in three moves, with a verify step that catches what reviewers catch, and the Prompt
-            Studio fills each prompt with your own details.
-          </p>
-          <p data-bm>
-            Dua hari, lapan sesi, satu sorotan sistematik bagi setiap peserta. Anda bergerak daripada
-            soalan sorotan melalui pengekstrakan, carian yang boleh diulang, analitik deskriptif, sintesis,
-            penilaian kritis dan penyusunan hingga pakej sedia untuk dihantar, sambil mengisi satu kad
-            sorotan. Setiap makmal berjalan dalam tiga langkah, termasuk langkah semakan yang menangkap apa
-            yang ditangkap oleh penilai, dan Prompt Studio mengisi setiap prom dengan butiran anda sendiri.
-          </p>
+          <p data-en>Two days, eight sessions, one systematic review per participant: question, extraction, repeatable search, descriptive analytics, synthesis, appraisal and a submission-ready package. Every lab runs write, prompt, verify, and the Prompt Studio fills each prompt with your own details.</p>
+          <p data-bm>Dua hari, lapan sesi, satu sorotan sistematik bagi setiap peserta: soalan, pengekstrakan, carian yang boleh diulang, analitik deskriptif, sintesis, penilaian dan pakej sedia dihantar. Setiap makmal berjalan melalui tulis, prom dan sahkan, dan Prompt Studio mengisi setiap prom dengan butiran anda.</p>
           <div class="facts">
             <span class="fact" data-en>108 slides · 8 sessions · 16 labs</span>
             <span class="fact" data-bm>108 slaid · 8 sesi · 16 makmal</span>
@@ -555,20 +561,8 @@
           </div>
           <h2 data-en>AI Research Workshop: From Zero To Hero</h2>
           <h2 data-bm>Bengkel Penyelidikan AI: From Zero To Hero</h2>
-          <p data-en>
-            A hands-on workshop for officers who are new to research. Each participant brings one real
-            problem from their own unit and leaves with a research proposal for it, moving through nine
-            slots: research foundations, how AI fails, literature and systematic reviews, instrument
-            design and ethics, qualitative and quantitative analysis, and the proposal itself. A worked
-            case study shows every step from one sentence to a finished proposal.
-          </p>
-          <p data-bm>
-            Bengkel amali untuk pegawai yang baharu dalam penyelidikan. Setiap peserta membawa satu
-            masalah sebenar dari unit sendiri dan pulang dengan proposal kajian untuknya, melalui sembilan
-            slot: asas penyelidikan, cara AI gagal, sorotan literatur dan sorotan sistematik, reka bentuk
-            instrumen dan etika, analisis kualitatif dan kuantitatif, serta proposal itu sendiri. Satu
-            kajian kes menunjukkan setiap langkah, daripada satu ayat hingga proposal lengkap.
-          </p>
+          <p data-en>For officers new to research. Bring one real problem from your unit and leave with a research proposal, through nine slots: foundations, how AI fails, literature reviews, instruments and ethics, qualitative and quantitative analysis, and the proposal itself. A worked case study shows every step.</p>
+          <p data-bm>Untuk pegawai yang baharu dalam penyelidikan. Bawa satu masalah sebenar dari unit anda dan pulang dengan cadangan penyelidikan, melalui sembilan slot: asas penyelidikan, kegagalan AI, sorotan literatur, instrumen dan etika, analisis kualitatif dan kuantitatif, serta cadangan itu sendiri. Satu kajian kes menunjukkan setiap langkah.</p>
           <div class="facts">
             <span class="fact" data-en>3 days · 9 slots · 1 case study</span>
             <span class="fact" data-bm>3 hari · 9 slot · 1 kajian kes</span>
@@ -596,19 +590,8 @@
           </div>
           <h2 data-en>Impact Journal Writing Kit</h2>
           <h2 data-bm>Kit Penulisan Jurnal Berimpak</h2>
-          <p data-en>
-            The kit is the workshop. Each card takes you through writing one part of your manuscript,
-            from article blueprint and journal fit to introduction, method, results, discussion and
-            abstract, with rhetorical moves, sentence starters, a ready-built AI prompt and a self-check
-            gate. Your draft builds up as you go and exports as a single manuscript.
-          </p>
-          <p data-bm>
-            Kit ini ialah bengkel itu sendiri. Setiap kad membimbing anda menulis satu bahagian
-            manuskrip, daripada rangka artikel dan kesesuaian jurnal hingga pengenalan, kaedah, dapatan,
-            perbincangan dan abstrak, lengkap dengan langkah retorik, ayat permulaan, prom AI yang siap
-            dibina dan gerbang semakan kendiri. Draf anda terbina sepanjang proses dan boleh dieksport
-            sebagai satu manuskrip.
-          </p>
+          <p data-en>The kit is the workshop. Each card guides one part of your manuscript, from blueprint and journal fit to introduction, methods, results, discussion and abstract, with rhetorical moves, sentence starters, a ready AI prompt and a self-check. Your draft saves as you go and exports as one manuscript.</p>
+          <p data-bm>Kit ini ialah bengkel itu sendiri. Setiap kad membimbing satu bahagian manuskrip, daripada rangka dan kesesuaian jurnal hingga pengenalan, kaedah, dapatan, perbincangan dan abstrak, dengan langkah retorik, ayat permulaan, prom AI dan semakan kendiri. Draf anda disimpan sepanjang proses dan dieksport sebagai satu manuskrip.</p>
           <div class="facts">
             <span class="fact" data-en>6 planning cards · 7 manuscript sections</span>
             <span class="fact" data-bm>6 kad perancangan · 7 bahagian manuskrip</span>
@@ -638,17 +621,8 @@
           </div>
           <h2 data-en>MVP Sprint: AI-Powered Prototyping</h2>
           <h2 data-bm>MVP Sprint: Pemprototaipan Berkuasa AI</h2>
-          <p data-en>
-            One link for a whole hands-on build session. Groups shape their
-            idea in MVP Studio, write a prompt, build a working prototype with an AI builder, and peer-test
-            it, with the animated slides, workshop kit, facilitator guide and printable sheets alongside.
-          </p>
-          <p data-bm>
-            Satu pautan untuk keseluruhan sesi pembinaan secara langsung. Kumpulan
-            membentuk idea dalam MVP Studio, menulis prom, membina prototaip berfungsi dengan pembina AI,
-            dan menjalankan ujian rakan sebaya, disertai slaid beranimasi, kit bengkel, panduan fasilitator
-            dan helaian bercetak.
-          </p>
+          <p data-en>One link for a whole hands-on build session. Groups shape an idea in MVP Studio, write a prompt, build a working prototype with an AI builder and peer-test it, with animated slides, a workshop kit, a facilitator guide and printable sheets alongside.</p>
+          <p data-bm>Satu pautan untuk keseluruhan sesi bina secara amali. Kumpulan membentuk idea dalam MVP Studio, menulis prom, membina prototaip yang berfungsi dengan pembina AI dan mengujinya bersama rakan, disertai slaid beranimasi, kit bengkel, panduan fasilitator dan helaian bercetak.</p>
           <div class="facts">
             <span class="fact" data-en>Studio · Slides · Kit · Guide</span>
             <span class="fact" data-bm>Studio · Slaid · Kit · Panduan</span>
@@ -676,20 +650,8 @@
           </div>
           <h2 data-en>AI Literature Review Workshop</h2>
           <h2 data-bm>Bengkel Kajian Literatur AI</h2>
-          <p data-en>
-            Search, manage and write a literature review faster and ethically. Three hands-on blocks: search
-            (concept blocks, AI search engines, citation chasing, verifying every reference), manage and
-            analyse (PRISMA tracking, AI-assisted screening, asking your own PDFs), and write with integrity
-            (synthesis over summary, AI as critic, the UKM GenAI Guideline and disclosure). You leave with
-            five ready-to-use artefacts for your own topic.
-          </p>
-          <p data-bm>
-            Cari, urus dan tulis tinjauan literatur dengan lebih pantas dan beretika. Tiga blok amali:
-            carian (blok konsep, enjin carian AI, penjejakan sitasi, pengesahan setiap rujukan), pengurusan
-            dan analisis (penjejakan PRISMA, saringan berbantukan AI, menyoal PDF anda sendiri), dan penulisan
-            berintegriti (sintesis mengatasi ringkasan, AI sebagai pengkritik, Garis Panduan GenAI UKM dan
-            kenyataan pendedahan). Anda pulang dengan lima artifak sedia guna untuk topik anda sendiri.
-          </p>
+          <p data-en>Search, manage and write a literature review faster and ethically. Three hands-on blocks: search and verify every reference, manage and screen with PRISMA tracking and your own PDFs, then write with integrity under the UKM GenAI Guideline. Leave with five ready-to-use artefacts for your topic.</p>
+          <p data-bm>Cari, urus dan tulis sorotan literatur dengan lebih pantas dan beretika. Tiga blok amali: mencari dan mengesahkan setiap rujukan, mengurus dan menyaring dengan penjejakan PRISMA serta PDF anda sendiri, kemudian menulis dengan integriti berpandukan Garis Panduan GenAI UKM. Pulang dengan lima artifak sedia guna untuk topik anda.</p>
           <div class="facts">
             <span class="fact" data-en>51 slides</span>
             <span class="fact" data-bm>51 slaid</span>
@@ -719,17 +681,8 @@
           </div>
           <h2 data-en><a class="stretch" href="/workshops/ollama-hermes/">Your Own AI Assistant: Ollama + Hermes Agent</a></h2>
           <h2 data-bm><a class="stretch" href="/workshops/ollama-hermes/">Pembantu AI Anda Sendiri: Ollama + Hermes Agent</a></h2>
-          <p data-en>
-            Run an AI assistant entirely on your own laptop, so student records and unpublished manuscripts
-            never leave it. In three stops you build a chatbot, turn it into an agent that reads and writes
-            files, then automate everyday academic work with scheduled tasks and email.
-          </p>
-          <p data-bm>
-            Jalankan pembantu AI sepenuhnya pada komputer riba anda sendiri, supaya rekod pelajar dan
-            manuskrip yang belum diterbitkan tidak pernah meninggalkannya. Dalam tiga peringkat, anda membina
-            bot sembang, menjadikannya ejen yang boleh membaca dan menulis fail, kemudian mengautomasikan
-            kerja akademik harian melalui tugasan berjadual dan e-mel.
-          </p>
+          <p data-en>Run an AI assistant entirely on your own laptop, so student records and unpublished manuscripts never leave it. In three stops you build a chatbot, turn it into an agent that reads and writes files, then automate everyday academic work with scheduled tasks and email.</p>
+          <p data-bm>Jalankan pembantu AI sepenuhnya pada komputer riba anda sendiri, supaya rekod pelajar dan manuskrip yang belum diterbitkan tidak keluar daripadanya. Dalam tiga hentian, anda membina chatbot, menjadikannya ejen yang membaca dan menulis fail, kemudian mengautomasikan kerja akademik harian dengan tugasan berjadual dan e-mel.</p>
           <div class="facts">
             <span class="fact" data-en>Chatbot → Agent → Automation</span>
             <span class="fact" data-bm>Bot sembang → Ejen → Automasi</span>
@@ -761,17 +714,8 @@
           </div>
           <h2 data-en>Sumitomo Grant Kit FY2026</h2>
           <h2 data-bm>Kit Geran Sumitomo FY2026</h2>
-          <p data-en>
-            Win the Sumitomo Foundation Japan-Related Research Grant one form box at a time. Fill in each
-            section of the official 8-page form, get coached against the Foundation's own criteria, draft
-            with an on-device AI helper, check every box fits at 10 pt, and save a PDF ready to upload.
-          </p>
-          <p data-bm>
-            Menangi Geran Penyelidikan Berkaitan Jepun Yayasan Sumitomo, satu kotak borang pada satu masa.
-            Isi setiap bahagian borang rasmi 8 halaman, dapatkan bimbingan berdasarkan kriteria Yayasan
-            sendiri, buat draf dengan pembantu AI dalam peranti, semak setiap kotak muat pada saiz 10 pt,
-            dan simpan PDF yang sedia dimuat naik.
-          </p>
+          <p data-en>Win the Sumitomo Foundation Japan-Related Research Grant one form box at a time. Fill each section of the official form, get coached against the Foundation's criteria, draft with an on-device AI helper, check every box fits at 10 pt, and save an upload-ready PDF.</p>
+          <p data-bm>Menangi Geran Penyelidikan Berkaitan Jepun Yayasan Sumitomo satu kotak borang demi satu. Isi setiap bahagian borang rasmi, dapatkan bimbingan berdasarkan kriteria Yayasan, tulis draf dengan pembantu AI dalam peranti, pastikan setiap kotak muat pada saiz 10 pt, dan simpan PDF yang sedia dimuat naik.</p>
           <div class="facts">
             <span class="fact" data-en>8-page form · 10 sections</span>
             <span class="fact" data-bm>Borang 8 halaman · 10 bahagian</span>
@@ -799,16 +743,8 @@
           </div>
           <h2 data-en>SIM Builder</h2>
           <h2 data-bm>SIM Builder</h2>
-          <p data-en>
-            Build your own course SIMs — with AI, without losing the plot. Four units that take you from an
-            approved curriculum to a complete series of outcome-aligned, connectivist, self-instructional
-            weekly materials, using any AI tool, one small step at a time.
-          </p>
-          <p data-bm>
-            Bina SIM kursus anda sendiri — dengan AI, tanpa hilang jejak. Empat unit yang membawa anda
-            daripada kurikulum yang diluluskan kepada satu siri lengkap bahan mingguan yang terjajar dengan
-            hasil pembelajaran, bersifat konektivis dan boleh belajar sendiri, menggunakan mana-mana alat AI.
-          </p>
+          <p data-en>Build your course's self-instructional materials with AI without losing the plot. Four units take you from an approved curriculum to a complete series of outcome-aligned, connectivist weekly materials, using any AI tool, one small step at a time.</p>
+          <p data-bm>Bina bahan pengajaran kendiri (SIM) kursus anda dengan AI tanpa hilang arah. Empat unit membawa anda daripada kurikulum yang diluluskan kepada siri lengkap bahan mingguan yang sejajar dengan hasil pembelajaran dan berasaskan konektivisme, menggunakan sebarang alat AI, selangkah demi selangkah.</p>
           <div class="facts">
             <span class="fact" data-en>4 units · 56 screens</span>
             <span class="fact" data-bm>4 unit · 56 skrin</span>
@@ -834,17 +770,8 @@
           </div>
           <h2 data-en>Integrating AI into Research &amp; Pedagogy</h2>
           <h2 data-bm>Mengintegrasikan AI dalam Penyelidikan &amp; Pedagogi</h2>
-          <p data-en>
-            An outcome-based, problem-driven workshop for researchers, lecturers and postgraduates — built so
-            you can also work through it alone afterwards, at your own pace. Session A covers prompting,
-            teaching materials and evidence; Session B covers proposal writing, data analysis and integrity.
-          </p>
-          <p data-bm>
-            Bengkel berasaskan hasil dan berpacukan masalah untuk penyelidik, pensyarah dan pelajar
-            pascasiswazah — dibina supaya anda juga boleh mengikutinya sendiri selepas itu, mengikut kadar
-            anda. Sesi A merangkumi prompting, bahan pengajaran dan bukti; Sesi B merangkumi penulisan
-            cadangan, analisis data dan integriti.
-          </p>
+          <p data-en>An outcome-based, problem-driven workshop for researchers, lecturers and postgraduates, built so you can also work through it alone afterwards. Session A covers prompting, teaching materials and evidence; Session B covers proposal writing, data analysis and integrity.</p>
+          <p data-bm>Bengkel berasaskan hasil dan berpacukan masalah untuk penyelidik, pensyarah dan pascasiswazah, direka supaya boleh diikuti sendiri selepas itu. Sesi A merangkumi prom, bahan pengajaran dan bukti; Sesi B merangkumi penulisan cadangan, analisis data dan integriti.</p>
           <div class="facts">
             <span class="fact" data-en>Session A → B</span>
             <span class="fact" data-bm>Sesi A → B</span>
@@ -869,16 +796,8 @@
           </div>
           <h2 data-en>Prompt Engineering Architect</h2>
           <h2 data-bm>Arkitek Kejuruteraan Prompt</h2>
-          <p data-en>
-            The architecture of AI dialogue — generating precise, robust, hallucination-free output through
-            structured constraints and cognitive topologies. Interactive throughout: quizzes, drag-and-drop
-            exercises, live analytics and a global leaderboard.
-          </p>
-          <p data-bm>
-            Seni bina dialog AI — menjana output yang tepat, teguh dan bebas halusinasi melalui kekangan
-            berstruktur dan topologi kognitif. Interaktif sepenuhnya: kuiz, latihan seret-dan-lepas,
-            analitik langsung dan papan pendahulu global.
-          </p>
+          <p data-en>The architecture of AI dialogue: precise, robust output with fewer hallucinations through structured constraints and cognitive topologies. Interactive throughout, with quizzes, drag-and-drop exercises, live analytics and a global leaderboard.</p>
+          <p data-bm>Seni bina dialog AI: output yang tepat dan mantap dengan kurang halusinasi melalui kekangan berstruktur dan topologi kognitif. Interaktif sepanjang masa, dengan kuiz, latihan seret dan lepas, analitik langsung dan papan pendahulu global.</p>
           <div class="facts">
             <span class="fact">165 min TLT</span>
             <span class="fact">EN · BM</span>
@@ -891,16 +810,27 @@
         </a>
       </section>
 
-      <!-- ================= Companion books (KDP / Etsy) — keep in step with lib/books.ts ================= -->
+      <!-- ================= Companion books: Masterclass (/masterclass/), KDP/Etsy titles (lib/books.ts), free Prompt Cookbook (/cookbook/) ================= -->
       <section class="reads" aria-labelledby="reads-h">
-        <h3 id="reads-h" data-en>Take it further: two companion books</h3>
-        <h3 data-bm>Langkah seterusnya: dua buku pendamping</h3>
-        <p data-en>The sessions stay free. If you want the method on paper, I wrote these two from the same material.</p>
-        <p data-bm>Sesi-sesi ini kekal percuma. Jika anda mahukan kaedahnya dalam bentuk buku, saya menulis dua buku ini berdasarkan bahan yang sama.</p>
+        <h3 id="reads-h" data-en>Take it further: companion books</h3>
+        <h3 data-bm>Langkah seterusnya: buku pendamping</h3>
+        <p data-en>The sessions stay free. If you want the method in book form, these four grew from the same material: one free download and three paid titles, newest first.</p>
+        <p data-bm>Sesi-sesi ini kekal percuma. Jika anda mahukan kaedahnya dalam bentuk buku, empat buku ini lahir daripada bahan yang sama: satu muat turun percuma dan tiga judul berbayar, yang terbaharu dahulu.</p>
         <ul>
+          <li>
+            <img src="/masterclass/cover.jpg" alt="" loading="lazy" />
+            <span>
+              <span class="bt new" data-en>Ebook · PDF · New</span><span class="bt new" data-bm>E-buku · PDF · Baharu</span>
+              <b>Prompt Culinary Masterclass</b>
+              <span class="d" data-en>47 plain-language recipes for turning prompts into reusable assistants, tools and agent briefs.</span>
+              <span class="d" data-bm>47 resipi dalam bahasa mudah untuk menjadikan prom sebagai pembantu, alat dan taklimat ejen yang boleh diguna semula.</span>
+              <a class="s" href="/masterclass/"><span data-en>Get the ebook</span><span data-bm>Dapatkan e-buku</span> →</a>
+            </span>
+          </li>
           <li>
             <img src="https://m.media-amazon.com/images/I/719fFUKxH5L._SL600_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" />
             <span>
+              <span class="bt" data-en>Kindle · 38 pages</span><span class="bt" data-bm>Kindle · 38 halaman</span>
               <b>Delegate Tasks, Never Judgment</b>
               <span class="d" data-en>A short guide to using AI responsibly at every stage of research.</span>
               <span class="d" data-bm>Panduan ringkas menggunakan AI secara bertanggungjawab di setiap peringkat penyelidikan.</span>
@@ -910,11 +840,24 @@
           <li>
             <img src="https://m.media-amazon.com/images/I/51eoIrGllML._SL600_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" />
             <span>
+              <span class="bt" data-en>Workbook · 108 pages</span><span class="bt" data-bm>Buku kerja · 108 halaman</span>
               <b>From Idea to Proposal</b>
-              <span class="d" data-en>A 108-page thesis and research proposal workbook for Master's and PhD students.</span>
-              <span class="d" data-bm>Buku kerja cadangan tesis dan penyelidikan setebal 108 halaman untuk pelajar Sarjana dan PhD.</span>
-              <a class="s" href="https://www.amazon.com/dp/B0HRFGWH55" target="_blank" rel="noopener noreferrer"><span data-en>Paperback</span><span data-bm>Kulit lembut</span> ↗</a>
-              <a class="s" href="https://www.etsy.com/listing/4627503337/thesis-and-research-proposal-workbook" target="_blank" rel="noopener noreferrer"><span data-en>Printable (Etsy)</span><span data-bm>Boleh cetak (Etsy)</span> ↗</a>
+              <span class="d" data-en>A thesis and research proposal workbook for Master's and PhD students.</span>
+              <span class="d" data-bm>Buku kerja cadangan tesis dan penyelidikan untuk pelajar Sarjana dan PhD.</span>
+              <span>
+                <a class="s" href="https://www.amazon.com/dp/B0HRFGWH55" target="_blank" rel="noopener noreferrer"><span data-en>Paperback</span><span data-bm>Kulit lembut</span> ↗</a>
+                <a class="s" href="https://www.etsy.com/listing/4627503337/thesis-and-research-proposal-workbook" target="_blank" rel="noopener noreferrer"><span data-en>Printable (Etsy)</span><span data-bm>Boleh cetak (Etsy)</span> ↗</a>
+              </span>
+            </span>
+          </li>
+          <li>
+            <img src="/cookbook/cover.jpg" alt="" loading="lazy" />
+            <span>
+              <span class="bt free" data-en>Free · PDF · 88 pages</span><span class="bt free" data-bm>Percuma · PDF · 88 halaman</span>
+              <b>Prompt Cookbook</b>
+              <span class="d" data-en>Prompt engineering for research and academic writing, with frameworks, templates and an ethics chapter.</span>
+              <span class="d" data-bm>Kejuruteraan prom untuk penyelidikan dan penulisan akademik, dengan kerangka, templat dan satu bab etika.</span>
+              <a class="s" href="/cookbook/"><span data-en>Download free</span><span data-bm>Muat turun percuma</span> →</a>
             </span>
           </li>
         </ul>
@@ -1248,6 +1191,26 @@
   }
   if (reduce) { holos.forEach(function (h) { h.vis = true }); frame(t0 + 4000) } else requestAnimationFrame(frame)
 })()
-    </script>
+    
+  // ---------- compact grid: float stagger + flash on click ----------
+  ;(function () {
+    var cs = Array.prototype.slice.call(document.querySelectorAll('.cards .card'))
+    var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    cs.forEach(function (c, i) {
+      c.style.setProperty('--i', i % 3)
+      c.addEventListener('pointerdown', function () {
+        c.classList.remove('zap'); void c.offsetWidth; c.classList.add('zap')
+        setTimeout(function () { c.classList.remove('zap') }, 600)
+      })
+      // Let the flash show for a moment before a plain left-click leaves the page.
+      c.addEventListener('click', function (e) {
+        if (still || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
+        var a = e.target.closest('a'); if (!a || a.hasAttribute('download') || a.target === '_blank') return
+        var href = a.getAttribute('href'); if (!href || href.charAt(0) === '#') return
+        e.preventDefault(); setTimeout(function () { location.href = href }, 230)
+      })
+    })
+  })()
+</script>
   </body>
 </html>
