@@ -702,6 +702,25 @@ main { background-image: linear-gradient(var(--grid) 1px, transparent 1px), line
 .bt-row:has(> .bt-tile:hover) > .bt-tile:hover,
 .bt-row:not(:has(> .bt-tile:hover)):has(> .bt-tile:focus-within) > .bt-tile:focus-within { flex-grow: var(--bt-wide); }
 .bt-row > .bt-tile.fx-live { transition: flex-grow .5s cubic-bezier(.2,.8,.2,1), transform .08s linear, box-shadow .35s ease, border-color .35s ease; }
+/* "Recommended" corner ribbon on the newest product (Masterclass tile). The stage clips it to a
+   diagonal band across the top-right corner; it slides in once, then a light sweep crosses it every
+   few seconds. Hovering the tile lifts it slightly. Reduced motion: static ribbon. */
+.bt-ribbon { position: absolute; top: 26px; right: -46px; z-index: 4; width: 190px; padding: 7px 0;
+  transform: rotate(45deg); text-align: center; overflow: hidden; pointer-events: none;
+  background: linear-gradient(90deg, #a77d2c, #f3d68a 50%, #a77d2c);
+  box-shadow: 0 6px 18px -6px rgba(0,0,0,.65), 0 0 0 1px rgba(255,235,180,.35) inset;
+  font: 700 10.5px/1 'JetBrains Mono', monospace; letter-spacing: .16em; text-transform: uppercase; color: #2a1d05;
+  animation: btRibbonIn .9s cubic-bezier(.2,.9,.25,1.25) .4s both; transition: transform .45s cubic-bezier(.2,.8,.2,1); }
+.bt-ribbon::before, .bt-ribbon::after { content: ''; position: absolute; top: 3px; bottom: 3px; left: 0; right: 0;
+  border-top: 1px dashed rgba(42,29,5,.35); border-bottom: 1px dashed rgba(42,29,5,.35); }
+.bt-ribbon::after { border: 0; top: 0; bottom: 0; left: -60%; width: 45%;
+  background: linear-gradient(100deg, transparent, rgba(255,255,255,.75), transparent);
+  animation: btRibbonShine 3.8s ease-in-out 1.6s infinite; }
+.bt-ribbon > span { position: relative; z-index: 1; }
+.bt-tile:hover .bt-ribbon { transform: rotate(45deg) translateY(-2px) scale(1.04); }
+@keyframes btRibbonIn { 0% { opacity: 0; transform: rotate(45deg) translateY(-60px); } 100% { opacity: 1; transform: rotate(45deg); } }
+@keyframes btRibbonShine { 0%, 55% { left: -60%; } 85%, 100% { left: 120%; } }
+@media (prefers-reduced-motion: reduce) { .bt-ribbon, .bt-ribbon::after { animation: none; } .bt-ribbon::after { display: none; } }
 /* the cover follows its tile's width (container query), so the wide tile shows a bigger book */
 .bt-row > .bt-tile { container-type: inline-size; }
 .bt-row .bt-cover, .bt-row .bt-page { transition: transform .45s cubic-bezier(.2,.8,.2,1), width .5s cubic-bezier(.2,.8,.2,1); }
@@ -781,7 +800,7 @@ main { background-image: linear-gradient(var(--grid) 1px, transparent 1px), line
   border-bottom: 2px solid var(--bt-accent); padding-bottom: 2px; }
 .bt-cook .bt-tag { color: var(--tag-teal-fg); } .bt-master .bt-tag { color: var(--tag-amber-fg); } .bt-auto .bt-tag { color: var(--tag-purple-fg); }
 
-@media (max-width: 900px) { .bt-row { flex-direction: column; } .bt-row > .bt-tile, .bt-row-lead > .bt-tile:first-child { flex-grow: 1 !important; } .bt-stage { height: 230px; } }
+@media (max-width: 900px) { .bt-row { flex-direction: column; } .bt-row > .bt-tile, .bt-row-lead > .bt-tile:first-child { flex: 0 0 auto !important; } .bt-stage { height: 230px; } }
 
 /* ── CV pages: the three versions as compact tiles (components/CVVariants.tsx) ──
    Built on the .bt-* tiles above; only size, palettes and the paper drawing differ. */

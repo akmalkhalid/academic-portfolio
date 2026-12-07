@@ -142,6 +142,8 @@ export default function HomeClient({
             <a href="/masterclass/" className="bt-tile bt-master">
               <div className="bt-stage">
                 <span className="bt-chip">47 recipes · PDF</span>
+                {/* corner ribbon on the newest product; .bt-ribbon in app/globals.css */}
+                <span className="bt-ribbon"><span>Recommended</span></span>
                 <div className="bt-page bt-page-back" aria-hidden="true" />
                 <div className="bt-page bt-page-mid" aria-hidden="true" />
                 <img className="bt-cover" src="/masterclass/cover.jpg" alt="Prompt Culinary Masterclass cover" loading="lazy" />
