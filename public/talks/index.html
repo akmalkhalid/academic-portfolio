@@ -15,163 +15,178 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap"
     />
     <style>
-      /* Theme: same variables and saved choice ('akmal-theme') as the main site. Dark is the
-         default; the round button in the top bar switches. Pastel tags keep their colours. */
-      :root, [data-theme='dark'] { color-scheme: dark; --bg:#0a0911; --panel:#14131d; --panel-2:#1b1a27; --ink:#f1eff8; --body:#b4afc6; --faint:#6d6883; --line:rgba(255,255,255,.10); --nav-bg:rgba(12,11,19,.78); }
-      [data-theme='light'] { color-scheme: light; --bg:#f6f5f2; --panel:#fff; --panel-2:#f1eee9; --ink:#16142e; --body:#57514b; --faint:#978e83; --line:#e4dfd8; --nav-bg:rgba(246,245,242,.85); }
-      .theme-btn { width:32px; height:32px; border-radius:8px; border:1px solid var(--line); background:transparent; color:var(--ink); cursor:pointer; font-size:15px; line-height:1; }
+      /* =====================================================================================
+         Talks index. Same look as the main site: dark by default, violet / coral / teal lights,
+         glass panels, Space Grotesk headings. The saved theme choice ('akmal-theme') and the
+         round button in the top bar work as on every other page.
+
+         Each talk is one compact panel:
+           left   what it is (tags, title, one line of when and where, a few facts)
+           right  a small "hologram" of the deck itself: three real slides from that deck fade
+                  into one another on a screen that floats and turns slowly in 3D
+
+         How the hologram is built (all CSS, no script):
+           .holo            sets the 3D depth for ONE panel (perspective lives here, not on the
+                            whole list: a shared vanishing point would skew the first and last)
+           .screen          the turning sheet; `holo-turn` swings it left and right, `holo-float`
+                            lifts it up and down
+           .screen img      three slides stacked; `slide-cycle` shows each for a third of the loop
+           .screen::before  scan lines        .screen::after  a band of light that sweeps across
+           .glow            the same screen again, blurred, a little behind: the light it throws
+           .beam            the pool of light under it
+         --ac is the talk's own colour (from its deck). --d shifts each panel's timing so the
+         twelve do not move in step. All motion stops for prefers-reduced-motion.
+         To add a talk: copy a card, put three slide pictures in /talks/previews/ named
+         <folder>-1.webp, -2.webp, -3.webp (560 x 315), and set --ac.
+         ===================================================================================== */
+      :root, [data-theme='dark'] { color-scheme: dark; --bg:#0a0911; --panel:rgba(255,255,255,.04); --panel-2:rgba(255,255,255,.07); --ink:#f1eff8; --body:#b4afc6; --faint:#7d7890; --line:rgba(255,255,255,.11); --nav-bg:rgba(12,11,20,.78); --acc:#8b7bf0; --tagbg:22%; --lights:1; }
+      [data-theme='light'] { color-scheme: light; --bg:#f6f5f2; --panel:#fff; --panel-2:#f1eee9; --ink:#16142e; --body:#57514b; --faint:#8a8177; --line:#e4dfd8; --nav-bg:rgba(246,245,242,.85); --acc:#5b46d6; --tagbg:14%; --lights:.35; }
 
       * { box-sizing: border-box; }
       body {
-        margin: 0;
-        background: var(--bg);
-        color: var(--ink);
-        font-family: 'Inter', system-ui, sans-serif;
-        -webkit-font-smoothing: antialiased;
+        margin: 0; min-height: 100vh; color: var(--ink); background: var(--bg);
+        font-family: 'Inter', system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden;
       }
-      ::selection { background: #16142e; color: #fff; }
-      .wrap { max-width: 940px; margin: 0 auto; padding: 0 28px; }
+      /* the three soft lights of the main site's banner: Generate violet, Evaluate coral, Search teal */
+      body::before {
+        content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: var(--lights);
+        background:
+          radial-gradient(900px 560px at 82% -6%, rgba(139,123,240,.20), transparent 62%),
+          radial-gradient(760px 560px at -8% 34%, rgba(33,179,160,.13), transparent 60%),
+          radial-gradient(700px 520px at 64% 108%, rgba(242,104,63,.10), transparent 60%);
+      }
+      ::selection { background: var(--acc); color: #fff; }
+      .wrap { max-width: 1040px; margin: 0 auto; padding: 0 28px; }
       .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
-      h1, h2 { font-family: 'Space Grotesk', system-ui, sans-serif; letter-spacing: -0.02em; }
+      h1, h2, h3 { font-family: 'Space Grotesk', system-ui, sans-serif; letter-spacing: -0.02em; }
+      a { color: var(--acc); }
 
-      header.bar {
-        position: sticky; top: 0; z-index: 5;
-        background: var(--nav-bg);
-        backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-        border-bottom: 1px solid var(--line);
-      }
-      .bar-in {
-        max-width: 940px; margin: 0 auto; padding: 13px 28px;
-        display: flex; align-items: center; justify-content: space-between; gap: 16px;
-      }
-      .brand { display: flex; align-items: center; gap: 9px; text-decoration: none; color: var(--ink); font-weight: 600; font-size: 14px; }
-      .dot { width: 10px; height: 10px; border-radius: 50%; background: #16142e; }
+      header.bar { position: sticky; top: 0; z-index: 20; background: var(--nav-bg); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
+      header.bar::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: linear-gradient(90deg, transparent, #8b7bf0, #f2683f, #21b3a0, transparent); opacity: .6; }
+      .bar-in { max-width: 1040px; margin: 0 auto; padding: 12px 28px; display: flex; align-items: center; gap: 12px; }
+      .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font-weight: 600; font-size: 14px; margin-right: auto; }
+      .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--acc); box-shadow: 0 0 0 3px rgba(139,123,240,.18), 0 0 14px var(--acc); }
+      .theme-btn { width: 32px; height: 32px; border-radius: 8px; border: 1px solid var(--line); background: transparent; color: var(--ink); cursor: pointer; font-size: 15px; line-height: 1; }
+      .langs { display: flex; gap: 3px; padding: 3px; border: 1px solid var(--line); border-radius: 9px; background: var(--panel); }
+      .langs button { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600; letter-spacing: .06em; cursor: pointer; padding: 5px 11px; border-radius: 6px; border: none; background: transparent; color: var(--body); }
+      .langs button[aria-pressed='true'] { background: var(--ink); color: var(--bg); }
+      .langs button:focus-visible, .theme-btn:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
 
-      .langs { display: flex; gap: 4px; }
-      .langs button {
-        font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600;
-        letter-spacing: .06em; cursor: pointer; padding: 5px 11px; border-radius: 6px;
-        border: 1px solid #ddd6cc; background: var(--panel); color: var(--body);
-      }
-      .langs button[aria-pressed='true'] { background: #16142e; border-color: var(--ink); color: #fff; }
+      .intro { padding: 56px 0 6px; }
+      .eyebrow { font-size: 11.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--acc); margin: 0 0 16px; }
+      h1 { font-weight: 600; font-size: clamp(32px, 5.2vw, 52px); line-height: 1.04; margin: 0 0 16px; text-wrap: balance; }
+      .lede { font-size: 16.5px; line-height: 1.65; color: var(--body); max-width: 680px; margin: 0 0 22px; text-wrap: pretty; }
+      .note { font-size: 13.5px; line-height: 1.6; color: var(--body); max-width: 680px; margin: 0; padding: 14px 16px; border: 1px solid var(--line); border-left: 2px solid var(--acc); border-radius: 0 12px 12px 0; background: var(--panel); }
+      .note b { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink); }
+      .year { display: flex; align-items: center; gap: 14px; margin: 44px 0 0; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; letter-spacing: .14em; color: var(--faint); }
+      .year b { color: var(--acc); font-weight: 600; }
+      .year::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, var(--line), transparent); }
 
-      .intro { padding: 52px 0 8px; }
-      .eyebrow { font-size: 11.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--faint); margin: 0 0 14px; }
-      h1 { font-weight: 600; font-size: clamp(30px, 5vw, 46px); line-height: 1.05; margin: 0 0 16px; text-wrap: balance; }
-      .lede { font-size: 17px; line-height: 1.6; color: var(--body); max-width: 620px; margin: 0; }
-
-      .note {
-        margin: 26px 0 0; padding: 13px 16px; border-radius: 10px;
-        background: rgba(226,160,60,.14); border: 1px solid rgba(226,160,60,.35);
-        font-size: 13.5px; line-height: 1.55; color: var(--body);
-      }
-      .note b { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: #a8703a; }
-
-      /* Year rules break the reverse-chronological run into readable groups. */
-      .year {
-        display: flex; align-items: center; gap: 14px;
-        margin: 38px 0 2px; color: var(--faint);
-        font-family: 'JetBrains Mono', monospace; font-size: 11.5px;
-        letter-spacing: .14em; text-transform: uppercase;
-      }
-      .year::after { content: ''; flex: 1; height: 1px; background: #e7e3dd; }
-
-      /* Two per row: one card per row left most of the width empty. */
-      .cards {
-        display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 14px; padding: 18px 0 10px;
-      }
+      /* ---------- the list of panels ---------- */
+      .cards { display: flex; flex-direction: column; gap: 16px; padding: 22px 0 8px; }
       .card {
-        position: relative;
-        display: flex; flex-direction: column; text-decoration: none; color: var(--ink);
-        background: var(--panel); border: 1px solid var(--line); border-radius: 15px;
-        padding: 20px 22px; transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+        --acl: color-mix(in srgb, var(--ac) 58%, #fff);              /* the talk's colour, lightened for text on dark */
+        position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 8px 30px; align-items: center;
+        padding: 20px 24px 18px 26px; border: 1px solid var(--line); border-radius: 18px;
+        background: linear-gradient(140deg, var(--panel-2), var(--panel) 60%);
+        -webkit-backdrop-filter: blur(14px) saturate(140%); backdrop-filter: blur(14px) saturate(140%);
+        box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 22px 44px -30px rgba(0,0,0,.7);
+        transition: border-color .25s ease, transform .25s ease, box-shadow .25s ease;
       }
-      .card:hover { transform: translateY(-2px); box-shadow: 0 16px 36px -24px rgba(28, 25, 23, .5); }
-      .card:focus-visible { outline: 2px solid #8b7bf0; outline-offset: 3px; }
-      .kicker { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 10px; padding-right: 28px; }
-      .tag { font-size: 10px; font-weight: 600; letter-spacing: .07em; text-transform: uppercase; padding: 3px 8px; border-radius: 5px; }
-      .card h2 { font-weight: 600; font-size: clamp(17px, 2vw, 20px); line-height: 1.2; margin: 0 0 4px; }
-      .subtitle { font-size: 13px; line-height: 1.4; color: #7a736c; margin: 0 0 9px; font-style: italic; }
-      .card p.abstract { font-size: 13.5px; line-height: 1.55; color: var(--body); margin: 0 0 14px; }
+      [data-theme='light'] .card { --acl: color-mix(in srgb, var(--ac) 82%, #000); box-shadow: 0 14px 30px -24px rgba(30,20,60,.35); }
+      .card::before { content: ''; position: absolute; left: 0; top: 18px; bottom: 18px; width: 3px; border-radius: 0 3px 3px 0; background: var(--ac); box-shadow: 0 0 14px var(--ac); }
+      .card:hover, .card:focus-within { border-color: color-mix(in srgb, var(--ac) 70%, transparent); transform: translateY(-2px); box-shadow: inset 0 1px 0 rgba(255,255,255,.1), 0 26px 50px -28px color-mix(in srgb, var(--ac) 55%, #000); }
+      .idx { position: absolute; right: 16px; top: 12px; font-size: 10.5px; letter-spacing: .12em; color: var(--faint); z-index: 3; }
 
-      /* The record fields — what a panel or a host actually wants to read. */
-      .meta {
-        margin: 0 0 14px; padding: 12px 14px;
-        background: var(--bg); border: 1px solid var(--line); border-radius: 10px;
-        font-size: 12.5px; line-height: 1.45;
-      }
-      .meta dt {
-        font-family: 'JetBrains Mono', monospace; font-size: 9.5px;
-        letter-spacing: .08em; text-transform: uppercase; color: var(--faint);
-        margin: 0 0 1px;
-      }
-      .meta dd { margin: 0 0 8px; color: var(--body); }
-      .meta dd:last-of-type { margin-bottom: 0; }
+      .kicker { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
+      .tag { font-size: 10px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; padding: 3px 8px; border-radius: 6px; color: var(--acl); background: color-mix(in srgb, var(--ac) var(--tagbg), transparent); border: 1px solid color-mix(in srgb, var(--ac) 45%, transparent); }
+      .tag.lang { color: var(--body); background: transparent; border-color: var(--line); }
+      .card h2 { font-weight: 600; font-size: clamp(19px, 2.3vw, 23px); line-height: 1.2; margin: 0 0 4px; text-wrap: balance; }
+      /* the title is the link; ::after stretches it over the whole panel so any click opens the deck */
+      .card h2 a { color: var(--ink); text-decoration: none; }
+      .card h2 a::after { content: ''; position: absolute; inset: 0; border-radius: 18px; z-index: 1; }
+      .card h2 a:focus-visible { outline: none; }
+      .card h2 a:focus-visible::after { outline: 2px solid var(--acl); outline-offset: 2px; }
+      .subtitle { font-size: 14px; line-height: 1.45; color: var(--acl); margin: 0 0 10px; }
+      .when { font-family: 'JetBrains Mono', monospace; font-size: 11.5px; line-height: 1.5; color: var(--body); margin: 0 0 10px; }
+      .facts { display: flex; flex-wrap: wrap; gap: 5px; margin: 0 0 12px; }
+      .fact { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: var(--body); border: 1px solid var(--line); border-radius: 999px; padding: 2px 9px; background: var(--panel); }
+      .cta { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px; }
+      .btn { font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600; color: #fff; background: var(--ac); padding: 8px 14px; border-radius: 8px; box-shadow: 0 0 18px -4px var(--ac); }
+      .btn::after { content: ' →'; }
+      .rights { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--faint); }
+      /* "About this talk" opens the abstract and the event details in place; it sits above the stretched link */
+      .more { position: relative; z-index: 2; grid-column: 1 / -1; border-top: 1px solid var(--line); margin-top: 6px; padding-top: 10px; }
+      .more summary { cursor: pointer; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: var(--body); list-style: none; display: inline-flex; align-items: center; gap: 7px; }
+      .more summary::-webkit-details-marker { display: none; }
+      .more summary::before { content: '+'; display: inline-grid; place-items: center; width: 17px; height: 17px; border-radius: 5px; border: 1px solid var(--line); color: var(--acl); font-weight: 700; }
+      .more[open] summary::before { content: '\2212'; }
+      .more summary:hover { color: var(--ink); }
+      .more summary:focus-visible { outline: 2px solid var(--acl); outline-offset: 3px; border-radius: 4px; }
+      .abstract { font-size: 14px; line-height: 1.65; color: var(--body); margin: 12px 0 14px; max-width: 760px; text-wrap: pretty; }
+      .meta { display: grid; grid-template-columns: auto 1fr; gap: 5px 16px; margin: 0; font-size: 13px; line-height: 1.5; }
+      .meta dt { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--faint); padding-top: 3px; }
+      .meta dd { margin: 0; color: var(--body); }
 
-      .facts { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
-      .fact { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--body); background: var(--panel-2); border: 1px solid var(--line); padding: 3px 8px; border-radius: 5px; }
+      /* ---------- the hologram ---------- */
+      .holo { position: relative; height: 196px; display: grid; place-items: center; perspective: 900px; pointer-events: none; }
+      .screen, .glow { width: 264px; aspect-ratio: 16 / 9; border-radius: 9px; grid-area: 1 / 1; }
+      .screen {
+        position: relative; overflow: hidden; background: #0b0a14;
+        border: 1px solid color-mix(in srgb, var(--ac) 75%, #fff);
+        box-shadow: 0 0 0 1px rgba(255,255,255,.06), 0 0 26px -2px color-mix(in srgb, var(--ac) 80%, transparent), 0 26px 34px -22px rgba(0,0,0,.9);
+        animation: holo-turn 13s ease-in-out var(--d, 0s) infinite alternate, holo-float 6.5s ease-in-out var(--d, 0s) infinite alternate;
+      }
+      .glow { background: var(--ac); filter: blur(26px); opacity: .34; animation: holo-turn 13s ease-in-out var(--d, 0s) infinite alternate, holo-float 6.5s ease-in-out var(--d, 0s) infinite alternate; }
+      .screen img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; animation: slide-cycle 12s linear var(--d, 0s) infinite; }
+      .screen img:nth-of-type(2) { animation-delay: calc(var(--d, 0s) + 4s); }
+      .screen img:nth-of-type(3) { animation-delay: calc(var(--d, 0s) + 8s); }
+      .screen::before { content: ''; position: absolute; inset: 0; z-index: 2; background: repeating-linear-gradient(180deg, rgba(255,255,255,.055) 0 1px, transparent 1px 3px), linear-gradient(180deg, color-mix(in srgb, var(--ac) 22%, transparent), transparent 45%); mix-blend-mode: screen; }
+      .screen::after { content: ''; position: absolute; top: -20%; bottom: -20%; width: 34%; left: -50%; z-index: 3; background: linear-gradient(100deg, transparent, rgba(255,255,255,.2), transparent); animation: holo-sweep 7s ease-in-out var(--d, 0s) infinite; }
+      .cap { position: absolute; left: 7px; bottom: 6px; z-index: 4; font-family: 'JetBrains Mono', monospace; font-size: 8.5px; letter-spacing: .1em; text-transform: uppercase; color: #fff; background: rgba(6,6,14,.62); border: 1px solid rgba(255,255,255,.18); border-radius: 4px; padding: 1px 6px; }
+      .beam { position: absolute; left: 50%; bottom: 4px; width: 210px; height: 22px; translate: -50% 0; border-radius: 50%; background: radial-gradient(closest-side, color-mix(in srgb, var(--ac) 70%, transparent), transparent); opacity: .5; filter: blur(3px); animation: beam 6.5s ease-in-out var(--d, 0s) infinite alternate; }
+      .card:hover .screen, .card:hover .glow, .card:focus-within .screen, .card:focus-within .glow { animation-play-state: paused, running; }
+      .card:hover .screen { border-color: #fff; }
 
-      .cta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: auto; }
-      /* The whole panel is the link; the button is the affordance that says so. */
-      .btn {
-        display: inline-block; font-family: 'JetBrains Mono', monospace;
-        font-size: 12px; font-weight: 600; color: #fff; background: #16142e;
-        padding: 9px 16px; border-radius: 8px; transition: background .2s ease;
-      }
-      .card:hover .btn { background: #2a2650; }
-      .rights { font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: var(--faint); line-height: 1.5; }
+      @keyframes holo-turn { from { transform: rotateY(-26deg) rotateX(7deg); } to { transform: rotateY(26deg) rotateX(-5deg); } }
+      @keyframes holo-float { from { translate: 0 -7px; } to { translate: 0 6px; } }
+      @keyframes holo-sweep { 0%, 55% { left: -50%; } 85%, 100% { left: 130%; } }
+      @keyframes beam { from { opacity: .58; scale: 1.06 1; } to { opacity: .36; scale: .9 1; } }
+      @keyframes slide-cycle { 0% { opacity: 0; } 5% { opacity: 1; } 33.3% { opacity: 1; } 39% { opacity: 0; } 100% { opacity: 0; } }
 
-      /* Corner chevron — a second, quieter cue that the panel itself is clickable. */
-      .arrow {
-        position: absolute; top: 18px; right: 20px;
-        font-family: 'JetBrains Mono', monospace; font-size: 17px; line-height: 1;
-        color: #d5cec4; transition: transform .2s ease, color .2s ease;
-      }
-      .card:hover .arrow { transform: translateX(4px); }
-
-      .licence {
-        margin: 30px 0 0; padding: 16px 18px; border-radius: 12px;
-        background: var(--panel); border: 1px solid var(--line);
-        font-size: 13.5px; line-height: 1.6; color: var(--body);
-      }
-      .licence h3 {
-        font-family: 'JetBrains Mono', monospace; font-size: 10.5px; font-weight: 600;
-        letter-spacing: .08em; text-transform: uppercase; color: var(--faint);
-        margin: 0 0 8px;
-      }
-      .licence code {
-        font-family: 'JetBrains Mono', monospace; font-size: 12px;
-        background: var(--panel-2); border: 1px solid var(--line); border-radius: 5px; padding: 1px 6px;
-      }
-
-      footer { padding: 38px 0 64px; color: var(--faint); font-size: 12.5px; line-height: 1.6; }
+      /* ---------- the rest of the page ---------- */
+      .reads, .licence { margin: 30px 0 0; padding: 22px 24px; border: 1px solid var(--line); border-radius: 16px; background: var(--panel); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+      .reads h3, .licence h3 { font-size: 18px; font-weight: 600; margin: 0 0 6px; }
+      .reads > p, .licence p { margin: 0 0 16px; font-size: 14px; line-height: 1.65; color: var(--body); max-width: 760px; }
+      .licence p:last-child { margin-bottom: 0; }
+      .reads ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+      .reads li { display: flex; gap: 14px; align-items: center; }
+      .reads img { width: 52px; aspect-ratio: 720 / 1060; object-fit: cover; border-radius: 3px; flex-shrink: 0; background: #1b1b24; box-shadow: 0 6px 16px -8px rgba(0,0,0,.7); }
+      .reads b { font-size: 14.5px; line-height: 1.3; }
+      .reads li > span { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; }
+      .reads li span.d { font-size: 12.5px; line-height: 1.45; margin: 2px 0 4px; color: var(--body); }
+      .reads a.s { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; font-weight: 600; margin-right: 12px; }
+      .licence code { font-family: 'JetBrains Mono', monospace; font-size: 12px; background: var(--panel-2); border: 1px solid var(--line); border-radius: 5px; padding: 1px 6px; color: var(--ink); }
+      footer { padding: 34px 0 64px; color: var(--faint); font-size: 12.5px; line-height: 1.7; }
       footer a { color: var(--body); }
 
+      /* one language at a time */
       [data-bm] { display: none; }
       body.bm [data-en] { display: none; }
       body.bm [data-bm] { display: revert; }
 
-      @media (max-width: 780px) {
-        .cards { grid-template-columns: minmax(0, 1fr); }
+      @media (max-width: 800px) {
+        .wrap, .bar-in { padding-left: 18px; padding-right: 18px; }
+        .card { grid-template-columns: 1fr; padding: 16px 18px 16px 20px; }
+        .holo { order: -1; height: 190px; margin-bottom: 2px; }
+        .intro { padding-top: 40px; }
       }
-      @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
-    
-      /* Companion books (my KDP / Etsy titles) — same list as lib/books.ts */
-      .reads { margin: 34px 0 6px; padding: 22px 24px; border-radius: 14px;
-        border: 1px solid var(--line); background: var(--panel); color: var(--ink);
-         }
-      .reads h3 { font-family: 'Space Grotesk', system-ui, sans-serif; font-size: 18px; margin: 0 0 4px; }
-      .reads > p { margin: 0 0 16px; font-size: 14px; line-height: 1.6; color: var(--body); }
-      .reads ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
-      .reads li { display: flex; gap: 14px; align-items: center; }
-      .reads img { width: 52px; aspect-ratio: 720 / 1060; object-fit: cover; border-radius: 3px; flex-shrink: 0; background: #1b1b24;
-        box-shadow: 0 8px 18px -10px rgba(0,0,0,.6); }
-      .reads b { font-size: 14.5px; line-height: 1.3; }
-      .reads li > span { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; }
-      .reads li span.d { font-size: 12.5px; line-height: 1.45; margin: 2px 0 4px; color: var(--body); }
-      .reads a.s { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; font-weight: 600; margin-right: 12px;
-        text-decoration: none; color: var(--ink); border-bottom: 1.5px solid #4d8df0; }
+      @media (prefers-reduced-motion: reduce) {
+        .screen, .glow, .beam, .screen::after { animation: none; }
+        .screen img { animation: none; }
+        .screen img:first-of-type { opacity: 1; }
+        .card { transition: none; }
+      }
     </style>
   </head>
   <body>
@@ -220,643 +235,675 @@
         </p>
       </section>
 
-      <p class="year">2026</p>
+      <p class="year"><b>2026</b> · <span data-en>12 decks, newest first</span><span data-bm>12 dek, terbaharu dahulu</span></p>
 
-      <section class="cards">
+            <section class="cards">
+
         <!-- ================= 11 November 2026 · Internal Webinar on Cyber Sovereignty, Center for Cyber Security FTSM ================= -->
-        <a class="card" href="/talks/ai-sovereignty-malaysia/" style="border-top: 3px solid #0e7490">
-          <span class="arrow" aria-hidden="true" style="color: #8cc9d8">&#8594;</span>
-          <div class="kicker">
-            <span class="tag mono" style="background: #e0f2f7; color: #0c4a5e" data-en>Invited talk &middot; webinar</span>
-            <span class="tag mono" style="background: #e0f2f7; color: #0c4a5e" data-bm>Ceramah jemputan &middot; webinar</span>
-            <span class="tag mono" style="background: #f4f1ec; color: #6b6560">EN</span>
+        <div class="card" style="--ac: #0e7490; --d: -0.0s">
+          <span class="idx mono" aria-hidden="true">01</span>
+          <div class="body">
+            <div class="kicker">
+              <span class="tag mono" data-en>Invited talk &middot; webinar</span>
+              <span class="tag mono" data-bm>Ceramah jemputan &middot; webinar</span>
+              <span class="tag mono lang">EN</span>
+            </div>
+            <h2><a href="/talks/ai-sovereignty-malaysia/"><span data-en>Artificial Intelligence Sovereignty in Malaysia</span><span data-bm>Kedaulatan Kecerdasan Buatan di Malaysia</span></a></h2>
+            <p class="subtitle"><span data-en>Autonomous capability and strategic adoption</span><span data-bm>Keupayaan autonomi dan penerimagunaan strategik</span></p>
+            <p class="when"><span data-en>11 November 2026 &middot; webinar 9.00 am &ndash; 12.00 pm &middot; Online</span><span data-bm>11 November 2026 &middot; webinar 9.00 pagi &ndash; 12.00 tengah hari &middot; Dalam talian</span></p>
+            <div class="facts">
+              <span class="fact" data-en>15 min + 5 min Q&amp;A</span>
+              <span class="fact" data-bm>15 min + 5 min soal jawab</span>
+              <span class="fact">15 <span data-en>slides</span><span data-bm>slaid</span></span>
+              <span class="fact" data-en>2 live emulations</span>
+              <span class="fact" data-bm>2 emulasi langsung</span>
+              <span class="fact" data-en>Speaker notes &middot; timer &middot; offline-ready</span>
+              <span class="fact" data-bm>Nota penceramah &middot; pemasa &middot; sedia luar talian</span>
+            </div>
+            <div class="cta" aria-hidden="true">
+              <span class="btn" data-en>Open the deck</span><span class="btn" data-bm>Buka dek</span>
+              <span class="rights">&copy; 2026 Mohd Nor Akmal Khalid &middot; CC BY 4.0</span>
+            </div>
           </div>
-          <h2 data-en>Artificial Intelligence Sovereignty in Malaysia</h2>
-          <h2 data-bm>Kedaulatan Kecerdasan Buatan di Malaysia</h2>
-          <p class="subtitle" data-en>Autonomous capability and strategic adoption</p>
-          <p class="subtitle" data-bm>Keupayaan autonomi dan penerimagunaan strategik</p>
-          <p class="abstract" data-en>
-            It opens on a national AI launch that lasted 24 hours, then asks who really holds
-            sovereignty over a country&rsquo;s AI. Four moves follow: sovereignty as a spectrum from
-            dependency to autarky, the world&rsquo;s sovereign AI projects and chip chokepoints,
-            Malaysia read layer by layer &mdash; rules strong, silicon thin &mdash; and why AI
-            sovereignty is now a cyber problem, with two live emulations of an agentic attack and the
-            controls that change its ending.
-          </p>
-          <p class="abstract" data-bm>
-            Dibuka dengan pelancaran AI kebangsaan yang hanya bertahan 24 jam, lalu bertanya siapa
-            sebenarnya memegang kedaulatan ke atas AI sesebuah negara. Empat langkah menyusul:
-            kedaulatan sebagai spektrum daripada kebergantungan kepada autarki, projek AI berdaulat
-            dunia dan titik sekatan cip, Malaysia dibaca lapisan demi lapisan &mdash; peraturan kukuh,
-            silikon nipis &mdash; serta mengapa kedaulatan AI kini menjadi isu siber, dengan dua
-            emulasi langsung serangan beragen dan kawalan yang mengubah kesudahannya.
-          </p>
-          <dl class="meta">
-            <dt data-en>Date</dt><dt data-bm>Tarikh</dt>
-            <dd data-en>11 November 2026 &middot; webinar 9.00 am &ndash; 12.00 pm</dd>
-            <dd data-bm>11 November 2026 &middot; webinar 9.00 pagi &ndash; 12.00 tengah hari</dd>
-            <dt data-en>Venue</dt><dt data-bm>Tempat</dt>
-            <dd data-en>Online</dd>
-            <dd data-bm>Dalam talian</dd>
-            <dt data-en>Event</dt><dt data-bm>Acara</dt>
-            <dd data-en>Internal Webinar 2026 on Cyber Sovereignty &middot; Center for Cyber Security, FTSM UKM</dd>
-            <dd data-bm>Internal Webinar 2026 on Cyber Sovereignty &middot; Pusat Keselamatan Siber, FTSM UKM</dd>
-          </dl>
-          <div class="facts">
-            <span class="fact" data-en>15 min + 5 min Q&amp;A</span>
-            <span class="fact" data-bm>15 min + 5 min soal jawab</span>
-            <span class="fact">15 <span data-en>slides</span><span data-bm>slaid</span></span>
-            <span class="fact" data-en>2 live emulations</span>
-            <span class="fact" data-bm>2 emulasi langsung</span>
-            <span class="fact" data-en>Speaker notes &middot; timer &middot; offline-ready</span>
-            <span class="fact" data-bm>Nota penceramah &middot; pemasa &middot; sedia luar talian</span>
+          <!-- three real slides from this deck; decorative, so hidden from screen readers -->
+          <div class="holo" aria-hidden="true">
+            <span class="glow"></span>
+            <div class="screen">
+              <img src="/talks/previews/ai-sovereignty-malaysia-1.webp" width="560" height="315" alt="" decoding="async" />
+              <img src="/talks/previews/ai-sovereignty-malaysia-2.webp" width="560" height="315" alt="" loading="lazy" decoding="async" />
+              <img src="/talks/previews/ai-sovereignty-malaysia-3.webp" width="560" height="315" alt="" loading="lazy" decoding="async" />
+              <span class="cap"><span data-en>from the deck</span><span data-bm>daripada dek</span></span>
+            </div>
+            <span class="beam"></span>
           </div>
-          <div class="cta">
-            <span class="btn" data-en>Open the deck</span>
-            <span class="btn" data-bm>Buka dek</span>
-            <span class="rights">&copy; 2026 Mohd Nor Akmal Khalid &middot; CC BY 4.0</span>
-          </div>
-        </a>
+          <details class="more">
+            <summary><span data-en>About this talk</span><span data-bm>Tentang ceramah ini</span></summary>
+            <p class="abstract" data-en>It opens on a national AI launch that lasted 24 hours, then asks who really holds sovereignty over a country&rsquo;s AI. Four moves follow: sovereignty as a spectrum from dependency to autarky, the world&rsquo;s sovereign AI projects and chip chokepoints, Malaysia read layer by layer &mdash; rules strong, silicon thin &mdash; and why AI sovereignty is now a cyber problem, with two live emulations of an agentic attack and the controls that change its ending.</p>
+            <p class="abstract" data-bm>Dibuka dengan pelancaran AI kebangsaan yang hanya bertahan 24 jam, lalu bertanya siapa sebenarnya memegang kedaulatan ke atas AI sesebuah negara. Empat langkah menyusul: kedaulatan sebagai spektrum daripada kebergantungan kepada autarki, projek AI berdaulat dunia dan titik sekatan cip, Malaysia dibaca lapisan demi lapisan &mdash; peraturan kukuh, silikon nipis &mdash; serta mengapa kedaulatan AI kini menjadi isu siber, dengan dua emulasi langsung serangan beragen dan kawalan yang mengubah kesudahannya.</p>
+            <dl class="meta">
+              <dt data-en>Date</dt><dt data-bm>Tarikh</dt>
+              <dd data-en>11 November 2026 &middot; webinar 9.00 am &ndash; 12.00 pm</dd>
+              <dd data-bm>11 November 2026 &middot; webinar 9.00 pagi &ndash; 12.00 tengah hari</dd>
+              <dt data-en>Venue</dt><dt data-bm>Tempat</dt>
+              <dd data-en>Online</dd>
+              <dd data-bm>Dalam talian</dd>
+              <dt data-en>Event</dt><dt data-bm>Acara</dt>
+              <dd data-en>Internal Webinar 2026 on Cyber Sovereignty &middot; Center for Cyber Security, FTSM UKM</dd>
+              <dd data-bm>Internal Webinar 2026 on Cyber Sovereignty &middot; Pusat Keselamatan Siber, FTSM UKM</dd>
+            </dl>
+          </details>
+        </div>
 
         <!-- ================= 22 October 2026 · O&G Research Empowerment Workshop, HCTM ================= -->
-        <a class="card" href="/talks/ai-clinical-research/" style="border-top: 3px solid #be185d">
-          <span class="arrow" aria-hidden="true" style="color: #f0a6c8">&#8594;</span>
-          <div class="kicker">
-            <span class="tag mono" style="background: #fce7f3; color: #831843" data-en>Invited talk &middot; clinical research workshop</span>
-            <span class="tag mono" style="background: #fce7f3; color: #831843" data-bm>Ceramah jemputan &middot; bengkel penyelidikan klinikal</span>
-            <span class="tag mono" style="background: #f4f1ec; color: #6b6560">EN</span>
+        <div class="card" style="--ac: #be185d; --d: -1.9s">
+          <span class="idx mono" aria-hidden="true">02</span>
+          <div class="body">
+            <div class="kicker">
+              <span class="tag mono" data-en>Invited talk &middot; clinical research workshop</span>
+              <span class="tag mono" data-bm>Ceramah jemputan &middot; bengkel penyelidikan klinikal</span>
+              <span class="tag mono lang">EN</span>
+            </div>
+            <h2><a href="/talks/ai-clinical-research/"><span data-en>AI in Clinical Research: Dos &amp; Don&rsquo;ts</span><span data-bm>AI dalam Penyelidikan Klinikal: Lakukan &amp; Jangan</span></a></h2>
+            <p class="subtitle"><span data-en>AI can draft. Only you can sign.</span><span data-bm>AI boleh mendraf. Hanya anda boleh menandatangan.</span></p>
+            <p class="when"><span data-en>22 October 2026 &middot; 11.45 am &ndash; 12.30 pm &middot; Dewan Nafisah Adeeb, O&amp;G Department, HCTM</span><span data-bm>22 Oktober 2026 &middot; 11.45 pagi &ndash; 12.30 tengah hari &middot; Dewan Nafisah Adeeb, Jabatan O&amp;G, HCTM</span></p>
+            <div class="facts">
+              <span class="fact">45 min</span>
+              <span class="fact">29 <span data-en>slides</span><span data-bm>slaid</span></span>
+              <span class="fact" data-en>3 live demos</span>
+              <span class="fact" data-bm>3 demo langsung</span>
+              <span class="fact" data-en>Speaker notes &middot; offline-ready</span>
+              <span class="fact" data-bm>Nota penceramah &middot; sedia luar talian</span>
+            </div>
+            <div class="cta" aria-hidden="true">
+              <span class="btn" data-en>Open the deck</span><span class="btn" data-bm>Buka dek</span>
+              <span class="rights">&copy; 2026 Mohd Nor Akmal Khalid &middot; CC BY 4.0</span>
+            </div>
           </div>
-          <h2 data-en>AI in Clinical Research: Dos &amp; Don&rsquo;ts</h2>
-          <h2 data-bm>AI dalam Penyelidikan Klinikal: Lakukan &amp; Jangan</h2>
-          <p class="subtitle" data-en>AI can draft. Only you can sign.</p>
-          <p class="subtitle" data-bm>AI boleh mendraf. Hanya anda boleh menandatangan.</p>
-          <p class="abstract" data-en>
-            One fictional O&amp;G trainee, Dr Hana, carries her proposal through six stops &mdash;
-            question, literature, protocol, consent, data and publication &mdash; with a live demo at
-            three of them. Fabricated references, patient data, research integrity and AI disclosure
-            are treated as decisions the researcher signs for, not tasks to hand over, closing on a
-            single page of dos and don&rsquo;ts and a working toolbox.
-          </p>
-          <p class="abstract" data-bm>
-            Seorang pelatih O&amp;G rekaan, Dr Hana, membawa kertas cadangannya melalui enam hentian
-            &mdash; soalan, literatur, protokol, keizinan, data dan penerbitan &mdash; dengan demo
-            langsung di tiga daripadanya. Rujukan rekaan, data pesakit, integriti penyelidikan dan
-            pendedahan penggunaan AI dibincangkan sebagai keputusan yang ditandatangani oleh
-            penyelidik, bukan tugas untuk diserahkan, dan diakhiri dengan satu halaman perkara yang
-            perlu dan tidak perlu dilakukan serta kotak alat kerja.
-          </p>
-          <dl class="meta">
-            <dt data-en>Date</dt><dt data-bm>Tarikh</dt>
-            <dd data-en>22 October 2026 &middot; 11.45 am &ndash; 12.30 pm</dd>
-            <dd data-bm>22 Oktober 2026 &middot; 11.45 pagi &ndash; 12.30 tengah hari</dd>
-            <dt data-en>Venue</dt><dt data-bm>Tempat</dt>
-            <dd data-en>Dewan Nafisah Adeeb, O&amp;G Department, HCTM</dd>
-            <dd data-bm>Dewan Nafisah Adeeb, Jabatan O&amp;G, HCTM</dd>
-            <dt data-en>Event</dt><dt data-bm>Acara</dt>
-            <dd data-en>O&amp;G Research Empowerment Workshop 2026 &middot; Faculty of Medicine UKM</dd>
-            <dd data-bm>O&amp;G Research Empowerment Workshop 2026 &middot; Fakulti Perubatan UKM</dd>
-            <!-- CONFIRM: audience inferred from the deck's running example, not stated outright. -->
-            <dt data-en>Audience</dt><dt data-bm>Hadirin</dt>
-            <dd data-en>O&amp;G trainees and clinical researchers</dd>
-            <dd data-bm>Pelatih O&amp;G dan penyelidik klinikal</dd>
-          </dl>
-          <div class="facts">
-            <span class="fact">45 min</span>
-            <span class="fact">29 <span data-en>slides</span><span data-bm>slaid</span></span>
-            <span class="fact" data-en>3 live demos</span>
-            <span class="fact" data-bm>3 demo langsung</span>
-            <span class="fact" data-en>Speaker notes &middot; offline-ready</span>
-            <span class="fact" data-bm>Nota penceramah &middot; sedia luar talian</span>
+          <!-- three real slides from this deck; decorative, so hidden from screen readers -->
+          <div class="holo" aria-hidden="true">
+            <span class="glow"></span>
+            <div class="screen">
+              <img src="/talks/previews/ai-clinical-research-1.webp" width="560" height="315" alt="" decoding="async" />
+              <img src="/talks/previews/ai-clinical-research-2.webp" width="560" height="315" alt="" loading="lazy" decoding="async" />
+              <img src="/talks/previews/ai-clinical-research-3.webp" width="560" height="315" alt="" loading="lazy" decoding="async" />
+              <span class="cap"><span data-en>from the deck</span><span data-bm>daripada dek</span></span>
+            </div>
+            <span class="beam"></span>
           </div>
-          <div class="cta">
-            <span class="btn" data-en>Open the deck</span>
-            <span class="btn" data-bm>Buka dek</span>
-            <span class="rights">&copy; 2026 Mohd Nor Akmal Khalid &middot; CC BY 4.0</span>
-          </div>
-        </a>
+          <details class="more">
+            <summary><span data-en>About this talk</span><span data-bm>Tentang ceramah ini</span></summary>
+            <p class="abstract" data-en>One fictional O&amp;G trainee, Dr Hana, carries her proposal through six stops &mdash; question, literature, protocol, consent, data and publication &mdash; with a live demo at three of them. Fabricated references, patient data, research integrity and AI disclosure are treated as decisions the researcher signs for, not tasks to hand over, closing on a single page of dos and don&rsquo;ts and a working toolbox.</p>
+            <p class="abstract" data-bm>Seorang pelatih O&amp;G rekaan, Dr Hana, membawa kertas cadangannya melalui enam hentian &mdash; soalan, literatur, protokol, keizinan, data dan penerbitan &mdash; dengan demo langsung di tiga daripadanya. Rujukan rekaan, data pesakit, integriti penyelidikan dan pendedahan penggunaan AI dibincangkan sebagai keputusan yang ditandatangani oleh penyelidik, bukan tugas untuk diserahkan, dan diakhiri dengan satu halaman perkara yang perlu dan tidak perlu dilakukan serta kotak alat kerja.</p>
+            <dl class="meta">
+              <dt data-en>Date</dt><dt data-bm>Tarikh</dt>
+              <dd data-en>22 October 2026 &middot; 11.45 am &ndash; 12.30 pm</dd>
+              <dd data-bm>22 Oktober 2026 &middot; 11.45 pagi &ndash; 12.30 tengah hari</dd>
+              <dt data-en>Venue</dt><dt data-bm>Tempat</dt>
+              <dd data-en>Dewan Nafisah Adeeb, O&amp;G Department, HCTM</dd>
+              <dd data-bm>Dewan Nafisah Adeeb, Jabatan O&amp;G, HCTM</dd>
+              <dt data-en>Event</dt><dt data-bm>Acara</dt>
+              <dd data-en>O&amp;G Research Empowerment Workshop 2026 &middot; Faculty of Medicine UKM</dd>
+              <dd data-bm>O&amp;G Research Empowerment Workshop 2026 &middot; Fakulti Perubatan UKM</dd>
+              <!-- CONFIRM: audience inferred from the deck's running example, not stated outright. -->
+              <dt data-en>Audience</dt><dt data-bm>Hadirin</dt>
+              <dd data-en>O&amp;G trainees and clinical researchers</dd>
+              <dd data-bm>Pelatih O&amp;G dan penyelidik klinikal</dd>
+            </dl>
+          </details>
+        </div>
 
         <!-- ================= 21 October 2026 · NNND6673, Master of Clinical Nutrition, FSK UKM KL ================= -->
-        <a class="card" href="/talks/scientific-communication-ai/" style="border-top: 3px solid #0d9488">
-          <span class="arrow" aria-hidden="true" style="color: #8fd6cd">&#8594;</span>
-          <div class="kicker">
-            <span class="tag mono" style="background: #e0f5f2; color: #115e56" data-en>Guest lecture &middot; postgraduate course</span>
-            <span class="tag mono" style="background: #e0f5f2; color: #115e56" data-bm>Kuliah jemputan &middot; kursus pascasiswazah</span>
-            <span class="tag mono" style="background: #f4f1ec; color: #6b6560">EN</span>
+        <div class="card" style="--ac: #0d9488; --d: -3.8s">
+          <span class="idx mono" aria-hidden="true">03</span>
+          <div class="body">
+            <div class="kicker">
+              <span class="tag mono" data-en>Guest lecture &middot; postgraduate course</span>
+              <span class="tag mono" data-bm>Kuliah jemputan &middot; kursus pascasiswazah</span>
+              <span class="tag mono lang">EN</span>
+            </div>
+            <h2><a href="/talks/scientific-communication-ai/"><span data-en>Scientific Communication using AI</span><span data-bm>Komunikasi Saintifik Menggunakan AI</span></a></h2>
+            <p class="subtitle"><span data-en>Let AI carry the message. Never let it change the meaning.</span><span data-bm>Biar AI membawa mesej. Jangan biarkan ia mengubah maknanya.</span></p>
+            <p class="when"><span data-en>21 October 2026 &middot; 9.00 &ndash; 11.00 am &middot; Bilik Seminar 2, Blok D, Faculty of Health Sciences, UKM Kuala Lumpur</span><span data-bm>21 Oktober 2026 &middot; 9.00 &ndash; 11.00 pagi &middot; Bilik Seminar 2, Blok D, Fakulti Sains Kesihatan, UKM Kuala Lumpur</span></p>
+            <div class="facts">
+              <span class="fact">2 h</span>
+              <span class="fact">56 <span data-en>slides</span><span data-bm>slaid</span></span>
+              <span class="fact" data-en>4 live demos</span>
+              <span class="fact" data-bm>4 demo langsung</span>
+              <span class="fact" data-en>Speaker notes &middot; offline-ready</span>
+              <span class="fact" data-bm>Nota penceramah &middot; sedia luar talian</span>
+            </div>
+            <div class="cta" aria-hidden="true">
+              <span class="btn" data-en>Open the deck</span><span class="btn" data-bm>Buka dek</span>
+              <span class="rights">&copy; 2026 Mohd Nor Akmal Khalid &middot; CC BY 4.0</span>
+            </div>
           </div>
-          <h2 data-en>Scientific Communication using AI</h2>
-          <h2 data-bm>Komunikasi Saintifik Menggunakan AI</h2>
-          <p class="subtitle" data-en>Let AI carry the message. Never let it change the meaning.</p>
-          <p class="subtitle" data-bm>Biar AI membawa mesej. Jangan biarkan ia mengubah maknanya.</p>
-          <p class="abstract" data-en>
-            One clinical nutrition finding, followed by a fictional Master&rsquo;s student, Nurul, from
-            abstract to paper, figure, poster, talk and patient leaflet. Four blocks and four live demos
-            cover choosing the right AI tool for each audience, verifying every number, citation and
-            figure it touches, and disclosing its use the way UKM, ICMJE and journals expect &mdash;
-            opening with the spinach-and-iron myth as a lesson in unchecked sources.
-          </p>
-          <p class="abstract" data-bm>
-            Satu dapatan pemakanan klinikal diikuti oleh seorang pelajar Sarjana rekaan, Nurul, daripada
-            abstrak kepada kertas kerja, rajah, poster, pembentangan dan risalah pesakit. Empat blok dan
-            empat demo langsung merangkumi pemilihan alat AI yang sesuai bagi setiap khalayak, pengesahan
-            setiap angka, petikan dan rajah yang disentuhnya, serta pendedahan penggunaannya mengikut
-            kehendak UKM, ICMJE dan jurnal &mdash; dibuka dengan mitos bayam dan zat besi sebagai
-            pengajaran tentang sumber yang tidak disemak.
-          </p>
-          <dl class="meta">
-            <dt data-en>Date</dt><dt data-bm>Tarikh</dt>
-            <dd data-en>21 October 2026 &middot; 9.00 &ndash; 11.00 am</dd>
-            <dd data-bm>21 Oktober 2026 &middot; 9.00 &ndash; 11.00 pagi</dd>
-            <dt data-en>Venue</dt><dt data-bm>Tempat</dt>
-            <dd data-en>Bilik Seminar 2, Blok D, Faculty of Health Sciences, UKM Kuala Lumpur</dd>
-            <dd data-bm>Bilik Seminar 2, Blok D, Fakulti Sains Kesihatan, UKM Kuala Lumpur</dd>
-            <dt data-en>Course</dt><dt data-bm>Kursus</dt>
-            <dd data-en>NNND6673 Research Communication Skill &middot; Master of Clinical Nutrition</dd>
-            <dd data-bm>NNND6673 Research Communication Skill &middot; Sarjana Pemakanan Klinikal</dd>
-          </dl>
-          <div class="facts">
-            <span class="fact">2 h</span>
-            <span class="fact">56 <span data-en>slides</span><span data-bm>slaid</span></span>
-            <span class="fact" data-en>4 live demos</span>
-            <span class="fact" data-bm>4 demo langsung</span>
-            <span class="fact" data-en>Speaker notes &middot; offline-ready</span>
-            <span class="fact" data-bm>Nota penceramah &middot; sedia luar talian</span>
+          <!-- three real slides from this deck; decorative, so hidden from screen readers -->
+          <div class="holo" aria-hidden="true">
+            <span class="glow"></span>
+            <div class="screen">
+              <img src="/talks/previews/scientific-communication-ai-1.webp" width="560" height="315" alt="" decoding="async" />
+              <img src="/talks/previews/scientific-communication-ai-2.webp" width="560" height="315" alt="" loading="lazy" decoding="async" />
+              <img src="/talks/previews/scientific-communication-ai-3.webp" width="560" height="315" alt="" loading="lazy" decoding="async" />
+              <span class="cap"><span data-en>from the deck</span><span data-bm>daripada dek</span></span>
+            </div>
+            <span class="beam"></span>
           </div>
-          <div class="cta">
-            <span class="btn" data-en>Open the deck</span>
-            <span class="btn" data-bm>Buka dek</span>
-            <span class="rights">&copy; 2026 Mohd Nor Akmal Khalid &middot; CC BY 4.0</span>
-          </div>
-        </a>
+          <details class="more">
+            <summary><span data-en>About this talk</span><span data-bm>Tentang ceramah ini</span></summary>
+            <p class="abstract" data-en>One clinical nutrition finding, followed by a fictional Master&rsquo;s student, Nurul, from abstract to paper, figure, poster, talk and patient leaflet. Four blocks and four live demos cover choosing the right AI tool for each audience, verifying every number, citation and figure it touches, and disclosing its use the way UKM, ICMJE and journals expect &mdash; opening with the spinach-and-iron myth as a lesson in unchecked sources.</p>
+            <p class="abstract" data-bm>Satu dapatan pemakanan klinikal diikuti oleh seorang pelajar Sarjana rekaan, Nurul, daripada abstrak kepada kertas kerja, rajah, poster, pembentangan dan risalah pesakit. Empat blok dan empat demo langsung merangkumi pemilihan alat AI yang sesuai bagi setiap khalayak, pengesahan setiap angka, petikan dan rajah yang disentuhnya, serta pendedahan penggunaannya mengikut kehendak UKM, ICMJE dan jurnal &mdash; dibuka dengan mitos bayam dan zat besi sebagai pengajaran tentang sumber yang tidak disemak.</p>
+            <dl class="meta">
+              <dt data-en>Date</dt><dt data-bm>Tarikh</dt>
+              <dd data-en>21 October 2026 &middot; 9.00 &ndash; 11.00 am</dd>
+              <dd data-bm>21 Oktober 2026 &middot; 9.00 &ndash; 11.00 pagi</dd>
+              <dt data-en>Venue</dt><dt data-bm>Tempat</dt>
+              <dd data-en>Bilik Seminar 2, Blok D, Faculty of Health Sciences, UKM Kuala Lumpur</dd>
+              <dd data-bm>Bilik Seminar 2, Blok D, Fakulti Sains Kesihatan, UKM Kuala Lumpur</dd>
+              <dt data-en>Course</dt><dt data-bm>Kursus</dt>
+              <dd data-en>NNND6673 Research Communication Skill &middot; Master of Clinical Nutrition</dd>
+              <dd data-bm>NNND6673 Research Communication Skill &middot; Sarjana Pemakanan Klinikal</dd>
+            </dl>
+          </details>
+        </div>
 
         <!-- ================= 15 October 2026 · Minggu Digital UKM ================= -->
-        <a class="card" href="/talks/evolusi-ai/" style="border-top: 3px solid #9b6bff">
-          <span class="arrow" aria-hidden="true" style="color: #c9b3f7">&#8594;</span>
-          <div class="kicker">
-            <span class="tag mono" style="background: #efe8fd; color: #43218f" data-en>Invited talk &middot; campus digital week</span>
-            <span class="tag mono" style="background: #efe8fd; color: #43218f" data-bm>Ceramah jemputan &middot; minggu digital kampus</span>
-            <span class="tag mono" style="background: #f4f1ec; color: #6b6560">BM</span>
+        <div class="card" style="--ac: #9b6bff; --d: -5.7s">
+          <span class="idx mono" aria-hidden="true">04</span>
+          <div class="body">
+            <div class="kicker">
+              <span class="tag mono" data-en>Invited talk &middot; campus digital week</span>
+              <span class="tag mono" data-bm>Ceramah jemputan &middot; minggu digital kampus</span>
+              <span class="tag mono lang">BM</span>
+            </div>
+            <h2><a href="/talks/evolusi-ai/"><span data-en>Evolusi AI: From Expert Systems to Agentic AI</span><span data-bm>Evolusi AI: Dari Sistem Pakar ke Agentic AI</span></a></h2>
+            <p class="subtitle"><span data-en>Delivered in Bahasa Melayu</span><span data-bm>Disampaikan dalam Bahasa Melayu</span></p>
+            <p class="when"><span data-en>15 October 2026 &middot; 2.30 &ndash; 4.30 pm &middot; UKM, Bangi</span><span data-bm>15 Oktober 2026 &middot; 2.30 &ndash; 4.30 petang &middot; UKM, Bangi</span></p>
+            <div class="facts">
+              <span class="fact">2 h</span>
+              <span class="fact">87 <span data-en>slides</span><span data-bm>slaid</span></span>
+              <span class="fact">BM</span>
+              <span class="fact" data-en>Stepped reveals &middot; offline-ready</span>
+              <span class="fact" data-bm>Dedahan berperingkat &middot; sedia luar talian</span>
+            </div>
+            <div class="cta" aria-hidden="true">
+              <span class="btn" data-en>Open the deck</span><span class="btn" data-bm>Buka dek</span>
+              <span class="rights">&copy; 2026 Mohd Nor Akmal Khalid &middot; CC BY 4.0</span>
+            </div>
           </div>
-          <h2 data-en>Evolusi AI: From Expert Systems to Agentic AI</h2>
-          <h2 data-bm>Evolusi AI: Dari Sistem Pakar ke Agentic AI</h2>
-          <p class="subtitle" data-en>Delivered in Bahasa Melayu</p>
-          <p class="subtitle" data-bm>Disampaikan dalam Bahasa Melayu</p>
-          <p class="abstract" data-en>
-            Seven decades of AI told through one travel claim &mdash; receipt, policy check, total,
-            approval, payment &mdash; asking of each era who holds the knowledge, who decides, who acts,
-            and where the bottleneck sits. From expert systems through generative AI to agentic AI,
-            which is not a new layer but a generative model given tools and an action loop.
-          </p>
-          <p class="abstract" data-bm>
-            Tujuh dekad AI diceritakan melalui satu tuntutan perjalanan &mdash; resit, semakan polisi,
-            jumlah, kelulusan, bayaran &mdash; sambil bertanya bagi setiap zaman siapa memegang
-            pengetahuan, siapa membuat keputusan, siapa yang bertindak, dan di manakah kesesakannya.
-            Daripada sistem pakar kepada AI generatif hingga Agentic AI, yang bukan lapisan baharu
-            tetapi model generatif yang diberi alat dan gelung tindakan.
-          </p>
-          <dl class="meta">
-            <dt data-en>Date</dt><dt data-bm>Tarikh</dt>
-            <dd data-en>15 October 2026 &middot; 2.30 &ndash; 4.30 pm</dd>
-            <dd data-bm>15 Oktober 2026 &middot; 2.30 &ndash; 4.30 petang</dd>
-            <!-- CONFIRM: venue not stated in the deck. -->
-            <dt data-en>Venue</dt><dt data-bm>Tempat</dt>
-            <dd data-en>UKM, Bangi</dd>
-            <dd data-bm>UKM, Bangi</dd>
-            <dt data-en>Organiser</dt><dt data-bm>Penganjur</dt>
-            <dd data-en>Minggu Digital UKM 2026</dd>
-            <dd data-bm>Minggu Digital UKM 2026</dd>
-            <!-- CONFIRM: audience inferred from the event, not stated in the deck. -->
-            <dt data-en>Audience</dt><dt data-bm>Hadirin</dt>
-            <dd data-en>UKM staff and students</dd>
-            <dd data-bm>Staf dan pelajar UKM</dd>
-          </dl>
-          <div class="facts">
-            <span class="fact">2 h</span>
-            <span class="fact">87 <span data-en>slides</span><span data-bm>slaid</span></span>
-            <span class="fact">BM</span>
-            <span class="fact" data-en>Stepped reveals &middot; offline-ready</span>
-            <span class="fact" data-bm>Dedahan berperingkat &middot; sedia luar talian</span>
+          <!-- three real slides from this deck; decorative, so hidden from screen readers -->
+          <div class="holo" aria-hidden="true">
+            <span class="glow"></span>
+            <div class="screen">
+              <img src="/talks/previews/evolusi-ai-1.webp" width="560" height="315" alt="" decoding="async" />
+              <img src="/talks/previews/evolusi-ai-2.webp" width="560" height="315" alt="" loading="lazy" decoding="async" />
+              <img src="/talks/previews/evolusi-ai-3.webp" width="560" height="315" alt="" loading="lazy" decoding="async" />
+              <span class="cap"><span data-en>from the deck</span><span data-bm>daripada dek</span></span>
+            </div>
+            <span class="beam"></span>
           </div>
-          <div class="cta">
-            <span class="btn" data-en>Open the deck</span>
-            <span class="btn" data-bm>Buka dek</span>
-            <span class="rights">&copy; 2026 Mohd Nor Akmal Khalid &middot; CC BY 4.0</span>
-          </div>
-        </a>
+          <details class="more">
+            <summary><span data-en>About this talk</span><span data-bm>Tentang ceramah ini</span></summary>
+            <p class="abstract" data-en>Seven decades of AI told through one travel claim &mdash; receipt, policy check, total, approval, payment &mdash; asking of each era who holds the knowledge, who decides, who acts, and where the bottleneck sits. From expert systems through generative AI to agentic AI, which is not a new layer but a generative model given tools and an action loop.</p>
+            <p class="abstract" data-bm>Tujuh dekad AI diceritakan melalui satu tuntutan perjalanan &mdash; resit, semakan polisi, jumlah, kelulusan, bayaran &mdash; sambil bertanya bagi setiap zaman siapa memegang pengetahuan, siapa membuat keputusan, siapa yang bertindak, dan di manakah kesesakannya. Daripada sistem pakar kepada AI generatif hingga Agentic AI, yang bukan lapisan baharu tetapi model generatif yang diberi alat dan gelung tindakan.</p>
+            <dl class="meta">
+              <dt data-en>Date</dt><dt data-bm>Tarikh</dt>
+              <dd data-en>15 October 2026 &middot; 2.30 &ndash; 4.30 pm</dd>
+              <dd data-bm>15 Oktober 2026 &middot; 2.30 &ndash; 4.30 petang</dd>
+              <!-- CONFIRM: venue not stated in the deck. -->
+              <dt data-en>Venue</dt><dt data-bm>Tempat</dt>
+              <dd data-en>UKM, Bangi</dd>
+              <dd data-bm>UKM, Bangi</dd>
+              <dt data-en>Organiser</dt><dt data-bm>Penganjur</dt>
+              <dd data-en>Minggu Digital UKM 2026</dd>
+              <dd data-bm>Minggu Digital UKM 2026</dd>
+              <!-- CONFIRM: audience inferred from the event, not stated in the deck. -->
+              <dt data-en>Audience</dt><dt data-bm>Hadirin</dt>
+              <dd data-en>UKM staff and students</dd>
+              <dd data-bm>Staf dan pelajar UKM</dd>
+            </dl>
+          </details>
+        </div>
 
         <!-- ================= 1 October 2026 · kNovasi 2026, Sama-Sama Hotel ================= -->
-        <a class="card" href="/talks/learning-to-learn-with-ai/" style="border-top: 3px solid #533afd">
-          <span class="arrow" aria-hidden="true" style="color: #b9b9f9">&#8594;</span>
-          <div class="kicker">
-            <span class="tag mono" style="background: #eeedff; color: #2e2b8c" data-en>Keynote &middot; conference</span>
-            <span class="tag mono" style="background: #eeedff; color: #2e2b8c" data-bm>Ucaptama &middot; persidangan</span>
-            <span class="tag mono" style="background: #f4f1ec; color: #6b6560">EN &middot; BM</span>
+        <div class="card" style="--ac: #533afd; --d: -7.6s">
+          <span class="idx mono" aria-hidden="true">05</span>
+          <div class="body">
+            <div class="kicker">
+              <span class="tag mono" data-en>Keynote &middot; conference</span>
+              <span class="tag mono" data-bm>Ucaptama &middot; persidangan</span>
+              <span class="tag mono lang">EN &middot; BM</span>
+            </div>
+            <h2><a href="/talks/learning-to-learn-with-ai/"><span data-en>Learning to Learn with AI</span><span data-bm>Belajar untuk Belajar Bersama AI</span></a></h2>
+            <p class="subtitle"><span data-en>Meta-learning skills for the aspirational university</span><span data-bm>Kemahiran meta-pembelajaran untuk universiti beraspirasi</span></p>
+            <p class="when"><span data-en>Sama-Sama Hotel &middot; kNovasi 2026 &middot; Reimagining Higher Education in the AI Era</span><span data-bm>Hotel Sama-Sama &middot; kNovasi 2026 &middot; Pencitraan Semula Pendidikan Tinggi Era AI</span></p>
+            <div class="facts">
+              <span class="fact">22 <span data-en>slides</span><span data-bm>slaid</span></span>
+              <span class="fact">EN &middot; BM</span>
+              <span class="fact" data-en>Animated illustrations</span>
+              <span class="fact" data-bm>Ilustrasi beranimasi</span>
+            </div>
+            <div class="cta" aria-hidden="true">
+              <span class="btn" data-en>Open the deck</span><span class="btn" data-bm>Buka dek</span>
+              <span class="rights">&copy; 2026 Mohd Nor Akmal Khalid &middot; CC BY 4.0</span>
+            </div>
           </div>
-          <h2 data-en>Learning to Learn with AI</h2>
-          <h2 data-bm>Belajar untuk Belajar Bersama AI</h2>
-          <p class="subtitle" data-en>Meta-learning skills for the aspirational university</p>
-          <p class="subtitle" data-bm>Kemahiran meta-pembelajaran untuk universiti beraspirasi</p>
-          <p class="abstract" data-en>
-            AI can already pass the exams we set, so the case here is that a university exists to
-            cultivate thinking, not deliver answers. The keynote reframes AI as a collaborator that
-            provokes, scaffolds and strengthens judgement, grounds it in Digital Education Council data
-            and classroom evidence, and offers a plan&ndash;monitor&ndash;evaluate loop mapped onto UKM&rsquo;s
-            own guideline on generative AI. Aspiration, not automation.
-          </p>
-          <p class="abstract" data-bm>
-            AI sudah mampu lulus peperiksaan yang kita tetapkan, maka hujah di sini ialah universiti wujud
-            untuk memupuk pemikiran, bukan menyampaikan jawapan. Ucaptama ini membingkai semula AI sebagai
-            rakan yang mencetus, menyokong dan mengukuhkan pertimbangan, berasaskan data Digital Education
-            Council dan bukti bilik darjah, serta menawarkan gelung rancang&ndash;pantau&ndash;nilai yang
-            dipetakan kepada garis panduan AI generatif UKM sendiri. Aspirasi, bukan automasi.
-          </p>
-          <dl class="meta">
-            <dt data-en>Date</dt><dt data-bm>Tarikh</dt>
-            <dd>1 October 2026</dd>
-            <dt data-en>Venue</dt><dt data-bm>Tempat</dt>
-            <dd data-en>Sama-Sama Hotel</dd>
-            <dd data-bm>Hotel Sama-Sama</dd>
-            <dt data-en>Event</dt><dt data-bm>Acara</dt>
-            <dd data-en>kNovasi 2026 &middot; Reimagining Higher Education in the AI Era</dd>
-            <dd data-bm>kNovasi 2026 &middot; Pencitraan Semula Pendidikan Tinggi Era AI</dd>
-          </dl>
-          <div class="facts">
-            <span class="fact">22 <span data-en>slides</span><span data-bm>slaid</span></span>
-            <span class="fact">EN &middot; BM</span>
-            <span class="fact" data-en>Animated illustrations</span>
-            <span class="fact" data-bm>Ilustrasi beranimasi</span>
+          <!-- three real slides from this deck; decorative, so hidden from screen readers -->
+          <div class="holo" aria-hidden="true">
+            <span class="glow"></span>
+            <div class="screen">
+              <img src="/talks/previews/learning-to-learn-with-ai-1.webp" width="560" height="315" alt="" decoding="async" />
+              <img src="/talks/previews/learning-to-learn-with-ai-2.webp" width="560" height="315" alt="" loading="lazy" decoding="async" />
+              <img src="/talks/previews/learning-to-learn-with-ai-3.webp" width="560" height="315" alt="" loading="lazy" decoding="async" />
+              <span class="cap"><span data-en>from the deck</span><span data-bm>daripada dek</span></span>
+            </div>
+            <span class="beam"></span>
           </div>
-          <div class="cta">
-            <span class="btn" data-en>Open the deck</span>
-            <span class="btn" data-bm>Buka dek</span>
-            <span class="rights">&copy; 2026 Mohd Nor Akmal Khalid &middot; CC BY 4.0</span>
-          </div>
-        </a>
+          <details class="more">
+            <summary><span data-en>About this talk</span><span data-bm>Tentang ceramah ini</span></summary>
+            <p class="abstract" data-en>AI can already pass the exams we set, so the case here is that a university exists to cultivate thinking, not deliver answers. The keynote reframes AI as a collaborator that provokes, scaffolds and strengthens judgement, grounds it in Digital Education Council data and classroom evidence, and offers a plan&ndash;monitor&ndash;evaluate loop mapped onto UKM&rsquo;s own guideline on generative AI. Aspiration, not automation.</p>
+            <p class="abstract" data-bm>AI sudah mampu lulus peperiksaan yang kita tetapkan, maka hujah di sini ialah universiti wujud untuk memupuk pemikiran, bukan menyampaikan jawapan. Ucaptama ini membingkai semula AI sebagai rakan yang mencetus, menyokong dan mengukuhkan pertimbangan, berasaskan data Digital Education Council dan bukti bilik darjah, serta menawarkan gelung rancang&ndash;pantau&ndash;nilai yang dipetakan kepada garis panduan AI generatif UKM sendiri. Aspirasi, bukan automasi.</p>
+            <dl class="meta">
+              <dt data-en>Date</dt><dt data-bm>Tarikh</dt>
+              <dd>1 October 2026</dd>
+              <dt data-en>Venue</dt><dt data-bm>Tempat</dt>
+              <dd data-en>Sama-Sama Hotel</dd>
+              <dd data-bm>Hotel Sama-Sama</dd>
+              <dt data-en>Event</dt><dt data-bm>Acara</dt>
+              <dd data-en>kNovasi 2026 &middot; Reimagining Higher Education in the AI Era</dd>
+              <dd data-bm>kNovasi 2026 &middot; Pencitraan Semula Pendidikan Tinggi Era AI</dd>
+            </dl>
+          </details>
+        </div>
 
         <!-- ================= 27 September 2026 · MSR, Sepang ================= -->
-        <a class="card" href="/talks/ai-radiography/" style="border-top: 3px solid #0891b2">
-          <span class="arrow" aria-hidden="true" style="color: #8fcfe0">&#8594;</span>
-          <div class="kicker">
-            <span class="tag mono" style="background: #e0f3f8; color: #0b5567" data-en>Masterclass &middot; professional body</span>
-            <span class="tag mono" style="background: #e0f3f8; color: #0b5567" data-bm>Kelas induk &middot; badan profesional</span>
-            <span class="tag mono" style="background: #f4f1ec; color: #6b6560">EN</span>
+        <div class="card" style="--ac: #0891b2; --d: -9.5s">
+          <span class="idx mono" aria-hidden="true">06</span>
+          <div class="body">
+            <div class="kicker">
+              <span class="tag mono" data-en>Masterclass &middot; professional body</span>
+              <span class="tag mono" data-bm>Kelas induk &middot; badan profesional</span>
+              <span class="tag mono lang">EN</span>
+            </div>
+            <h2><a href="/talks/ai-radiography/"><span data-en>AI &amp; Health Science in Radiography</span><span data-bm>AI &amp; Sains Kesihatan dalam Radiografi</span></a></h2>
+            <p class="subtitle"><span data-en>The bleeding edge</span><span data-bm>Di barisan hadapan</span></p>
+            <p class="when"><span data-en>Holiday Inn Hotel, Sepang &middot; Malaysian Society of Radiographers (MSR)</span><span data-bm>Hotel Holiday Inn, Sepang &middot; Persatuan Juru X-ray Malaysia (MSR)</span></p>
+            <div class="facts">
+              <span class="fact">2 h</span>
+              <span class="fact">62 <span data-en>slides</span><span data-bm>slaid</span></span>
+              <span class="fact">EN</span>
+              <span class="fact">8 <span data-en>modules</span><span data-bm>modul</span></span>
+              <span class="fact" data-en>12+ live AI demos</span>
+              <span class="fact" data-bm>12+ demo AI langsung</span>
+            </div>
+            <div class="cta" aria-hidden="true">
+              <span class="btn" data-en>Open the deck</span><span class="btn" data-bm>Buka dek</span>
+              <span class="rights">&copy; 2026 Mohd Nor Akmal Khalid &middot; CC BY 4.0</span>
+            </div>
           </div>
-          <h2 data-en>AI &amp; Health Science in Radiography</h2>
-          <h2 data-bm>AI &amp; Sains Kesihatan dalam Radiografi</h2>
-          <p class="subtitle" data-en>The bleeding edge</p>
-          <p class="subtitle" data-bm>Di barisan hadapan</p>
-          <p class="abstract" data-en>
-            Eight modules in one arc &mdash; understand, apply, govern. From single-disease detectors to
-            foundation models, generative reporting, LLM co-pilots and autonomous agents, then the
-            evidence on where they help and where they harm, and what MMC, MDA and PDPA require. Written
-            for the person at the console, against the finding that half of radiographers have had no
-            formal AI training at all.
-          </p>
-          <p class="abstract" data-bm>
-            Lapan modul dalam satu lengkungan &mdash; memahami, mengaplikasi, mentadbir. Daripada pengesan
-            penyakit tunggal kepada model asas, pelaporan generatif, pembantu LLM dan ejen autonomi,
-            kemudian bukti tentang di mana ia membantu dan di mana ia memudaratkan, serta kehendak MMC,
-            MDA dan PDPA. Ditulis untuk mereka yang berada di konsol, berlatarkan penemuan bahawa separuh
-            daripada juru X-ray langsung tidak menerima latihan AI formal.
-          </p>
-          <dl class="meta">
-            <dt data-en>Date</dt><dt data-bm>Tarikh</dt>
-            <dd>27 September 2026</dd>
-            <dt data-en>Venue</dt><dt data-bm>Tempat</dt>
-            <dd data-en>Holiday Inn Hotel, Sepang</dd>
-            <dd data-bm>Hotel Holiday Inn, Sepang</dd>
-            <dt data-en>Organiser</dt><dt data-bm>Penganjur</dt>
-            <dd data-en>Malaysian Society of Radiographers (MSR)</dd>
-            <dd data-bm>Persatuan Juru X-ray Malaysia (MSR)</dd>
-            <dt data-en>Audience</dt><dt data-bm>Hadirin</dt>
-            <dd data-en>Practising radiographers</dd>
-            <dd data-bm>Juru X-ray yang bertugas</dd>
-          </dl>
-          <div class="facts">
-            <span class="fact">2 h</span>
-            <span class="fact">62 <span data-en>slides</span><span data-bm>slaid</span></span>
-            <span class="fact">EN</span>
-            <span class="fact">8 <span data-en>modules</span><span data-bm>modul</span></span>
-            <span class="fact" data-en>12+ live AI demos</span>
-            <span class="fact" data-bm>12+ demo AI langsung</span>
+          <!-- three real slides from this deck; decorative, so hidden from screen readers -->
+          <div class="holo" aria-hidden="true">
+            <span class="glow"></span>
+            <div class="screen">
+              <img src="/talks/previews/ai-radiography-1.webp" width="560" height="315" alt="" decoding="async" />
+              <img src="/talks/previews/ai-radiography-2.webp" width="560" height="315" alt="" loading="lazy" decoding="async" />
+              <img src="/talks/previews/ai-radiography-3.webp" width="560" height="315" alt="" loading="lazy" decoding="async" />
+              <span class="cap"><span data-en>from the deck</span><span data-bm>daripada dek</span></span>
+            </div>
+            <span class="beam"></span>
           </div>
-          <div class="cta">
-            <span class="btn" data-en>Open the deck</span>
-            <span class="btn" data-bm>Buka dek</span>
-            <span class="rights">&copy; 2026 Mohd Nor Akmal Khalid &middot; CC BY 4.0</span>
-          </div>
-        </a>
+          <details class="more">
+            <summary><span data-en>About this talk</span><span data-bm>Tentang ceramah ini</span></summary>
+            <p class="abstract" data-en>Eight modules in one arc &mdash; understand, apply, govern. From single-disease detectors to foundation models, generative reporting, LLM co-pilots and autonomous agents, then the evidence on where they help and where they harm, and what MMC, MDA and PDPA require. Written for the person at the console, against the finding that half of radiographers have had no formal AI training at all.</p>
+            <p class="abstract" data-bm>Lapan modul dalam satu lengkungan &mdash; memahami, mengaplikasi, mentadbir. Daripada pengesan penyakit tunggal kepada model asas, pelaporan generatif, pembantu LLM dan ejen autonomi, kemudian bukti tentang di mana ia membantu dan di mana ia memudaratkan, serta kehendak MMC, MDA dan PDPA. Ditulis untuk mereka yang berada di konsol, berlatarkan penemuan bahawa separuh daripada juru X-ray langsung tidak menerima latihan AI formal.</p>
+            <dl class="meta">
+              <dt data-en>Date</dt><dt data-bm>Tarikh</dt>
+              <dd>27 September 2026</dd>
+              <dt data-en>Venue</dt><dt data-bm>Tempat</dt>
+              <dd data-en>Holiday Inn Hotel, Sepang</dd>
+              <dd data-bm>Hotel Holiday Inn, Sepang</dd>
+              <dt data-en>Organiser</dt><dt data-bm>Penganjur</dt>
+              <dd data-en>Malaysian Society of Radiographers (MSR)</dd>
+              <dd data-bm>Persatuan Juru X-ray Malaysia (MSR)</dd>
+              <dt data-en>Audience</dt><dt data-bm>Hadirin</dt>
+              <dd data-en>Practising radiographers</dd>
+              <dd data-bm>Juru X-ray yang bertugas</dd>
+            </dl>
+          </details>
+        </div>
 
         <!-- ================= 25 September 2026 · MyHCI-UX AGM, UPM ================= -->
-        <a class="card" href="/talks/measuring-the-unmeasurable/" style="border-top: 3px solid #a3306e">
-          <span class="arrow" aria-hidden="true" style="color: #dda6c3">&#8594;</span>
-          <div class="kicker">
-            <span class="tag mono" style="background: #fae8f1; color: #7a1f4f" data-en>Invited talk &middot; annual general meeting</span>
-            <span class="tag mono" style="background: #fae8f1; color: #7a1f4f" data-bm>Ceramah jemputan &middot; mesyuarat agung tahunan</span>
-            <span class="tag mono" style="background: #f4f1ec; color: #6b6560">EN &middot; BM</span>
+        <div class="card" style="--ac: #a3306e; --d: -11.4s">
+          <span class="idx mono" aria-hidden="true">07</span>
+          <div class="body">
+            <div class="kicker">
+              <span class="tag mono" data-en>Invited talk &middot; annual general meeting</span>
+              <span class="tag mono" data-bm>Ceramah jemputan &middot; mesyuarat agung tahunan</span>
+              <span class="tag mono lang">EN &middot; BM</span>
+            </div>
+            <h2><a href="/talks/measuring-the-unmeasurable/"><span data-en>Measuring the Unmeasurable</span><span data-bm>Mengukur Yang Tidak Terukur</span></a></h2>
+            <p class="subtitle"><span data-en>What games teach us about engagement, from game refinement theory to human-centred AI</span><span data-bm>Apa yang diajar oleh permainan tentang penglibatan, daripada teori penghalusan permainan kepada AI berpusatkan manusia</span></p>
+            <p class="when"><span data-en>Universiti Putra Malaysia &middot; MyHCI-UX Annual General Meeting</span><span data-bm>Universiti Putra Malaysia &middot; Mesyuarat Agung Tahunan MyHCI-UX</span></p>
+            <div class="facts">
+              <span class="fact">45 min</span>
+              <span class="fact">50 <span data-en>slides</span><span data-bm>slaid</span></span>
+              <span class="fact">EN &middot; BM</span>
+              <span class="fact" data-en>Stepped animation &middot; light/dark</span>
+              <span class="fact" data-bm>Animasi berperingkat &middot; terang/gelap</span>
+            </div>
+            <div class="cta" aria-hidden="true">
+              <span class="btn" data-en>Open the deck</span><span class="btn" data-bm>Buka dek</span>
+              <span class="rights">&copy; 2026 Mohd Nor Akmal Khalid &middot; CC BY 4.0</span>
+            </div>
           </div>
-          <h2 data-en>Measuring the Unmeasurable</h2>
-          <h2 data-bm>Mengukur Yang Tidak Terukur</h2>
-          <p class="subtitle" data-en>What games teach us about engagement, from game refinement theory to human-centred AI</p>
-          <p class="subtitle" data-bm>Apa yang diajar oleh permainan tentang penglibatan, daripada teori penghalusan permainan kepada AI berpusatkan manusia</p>
-          <p class="abstract" data-en>
-            Completion, error rate and satisfaction do not measure whether anyone enjoyed it. This talk
-            argues for engagement as something countable from a log at runtime &mdash; tracing the idea from
-            chess and Go through game refinement theory to the point where a behavioural measure and a
-            questionnaire disagree, and what a human-centred AI should do when they do.
-          </p>
-          <p class="abstract" data-bm>
-            Penyiapan tugasan, kadar ralat dan kepuasan tidak mengukur sama ada seseorang menikmatinya.
-            Ceramah ini menghujahkan penglibatan sebagai sesuatu yang boleh dikira daripada log semasa
-            larian &mdash; menelusuri idea ini daripada catur dan Go kepada teori penghalusan permainan,
-            hingga ke titik apabila ukuran tingkah laku dan soal selidik bercanggah, dan apa yang patut
-            dilakukan oleh AI berpusatkan manusia ketika itu.
-          </p>
-          <dl class="meta">
-            <dt data-en>Date</dt><dt data-bm>Tarikh</dt>
-            <dd>25 September 2026</dd>
-            <dt data-en>Venue</dt><dt data-bm>Tempat</dt>
-            <dd data-en>Universiti Putra Malaysia</dd>
-            <dd data-bm>Universiti Putra Malaysia</dd>
-            <dt data-en>Organiser</dt><dt data-bm>Penganjur</dt>
-            <dd data-en>MyHCI-UX Annual General Meeting</dd>
-            <dd data-bm>Mesyuarat Agung Tahunan MyHCI-UX</dd>
-            <dt data-en>Audience</dt><dt data-bm>Hadirin</dt>
-            <dd data-en>HCI and UX researchers and practitioners</dd>
-            <dd data-bm>Penyelidik dan pengamal HCI dan UX</dd>
-          </dl>
-          <div class="facts">
-            <span class="fact">45 min</span>
-            <span class="fact">50 <span data-en>slides</span><span data-bm>slaid</span></span>
-            <span class="fact">EN &middot; BM</span>
-            <span class="fact" data-en>Stepped animation &middot; light/dark</span>
-            <span class="fact" data-bm>Animasi berperingkat &middot; terang/gelap</span>
+          <!-- three real slides from this deck; decorative, so hidden from screen readers -->
+          <div class="holo" aria-hidden="true">
+            <span class="glow"></span>
+            <div class="screen">
+              <img src="/talks/previews/measuring-the-unmeasurable-1.webp" width="560" height="315" alt="" decoding="async" />
+              <img src="/talks/previews/measuring-the-unmeasurable-2.webp" width="560" height="315" alt="" loading="lazy" decoding="async" />
+              <img src="/talks/previews/measuring-the-unmeasurable-3.webp" width="560" height="315" alt="" loading="lazy" decoding="async" />
+              <span class="cap"><span data-en>from the deck</span><span data-bm>daripada dek</span></span>
+            </div>
+            <span class="beam"></span>
           </div>
-          <div class="cta">
-            <span class="btn" data-en>Open the deck</span>
-            <span class="btn" data-bm>Buka dek</span>
-            <span class="rights">&copy; 2026 Mohd Nor Akmal Khalid &middot; CC BY 4.0</span>
-          </div>
-        </a>
+          <details class="more">
+            <summary><span data-en>About this talk</span><span data-bm>Tentang ceramah ini</span></summary>
+            <p class="abstract" data-en>Completion, error rate and satisfaction do not measure whether anyone enjoyed it. This talk argues for engagement as something countable from a log at runtime &mdash; tracing the idea from chess and Go through game refinement theory to the point where a behavioural measure and a questionnaire disagree, and what a human-centred AI should do when they do.</p>
+            <p class="abstract" data-bm>Penyiapan tugasan, kadar ralat dan kepuasan tidak mengukur sama ada seseorang menikmatinya. Ceramah ini menghujahkan penglibatan sebagai sesuatu yang boleh dikira daripada log semasa larian &mdash; menelusuri idea ini daripada catur dan Go kepada teori penghalusan permainan, hingga ke titik apabila ukuran tingkah laku dan soal selidik bercanggah, dan apa yang patut dilakukan oleh AI berpusatkan manusia ketika itu.</p>
+            <dl class="meta">
+              <dt data-en>Date</dt><dt data-bm>Tarikh</dt>
+              <dd>25 September 2026</dd>
+              <dt data-en>Venue</dt><dt data-bm>Tempat</dt>
+              <dd data-en>Universiti Putra Malaysia</dd>
+              <dd data-bm>Universiti Putra Malaysia</dd>
+              <dt data-en>Organiser</dt><dt data-bm>Penganjur</dt>
+              <dd data-en>MyHCI-UX Annual General Meeting</dd>
+              <dd data-bm>Mesyuarat Agung Tahunan MyHCI-UX</dd>
+              <dt data-en>Audience</dt><dt data-bm>Hadirin</dt>
+              <dd data-en>HCI and UX researchers and practitioners</dd>
+              <dd data-bm>Penyelidik dan pengamal HCI dan UX</dd>
+            </dl>
+          </details>
+        </div>
 
         <!-- ================= 18 August 2026 · FEP UKM ================= -->
-        <a class="card" href="/talks/ai-in-research/" style="border-top: 3px solid #5645d4">
-          <span class="arrow" aria-hidden="true" style="color: #b7addf">→</span>
-          <div class="kicker">
-            <span class="tag mono" style="background: #ece9fb; color: #382b8f" data-en>Invited talk · seminar series</span>
-            <span class="tag mono" style="background: #ece9fb; color: #382b8f" data-bm>Ceramah jemputan · siri seminar</span>
-            <span class="tag mono" style="background: #f4f1ec; color: #6b6560">EN</span>
+        <div class="card" style="--ac: #5645d4; --d: -0.3s">
+          <span class="idx mono" aria-hidden="true">08</span>
+          <div class="body">
+            <div class="kicker">
+              <span class="tag mono" data-en>Invited talk · seminar series</span>
+              <span class="tag mono" data-bm>Ceramah jemputan · siri seminar</span>
+              <span class="tag mono lang">EN</span>
+            </div>
+            <h2><a href="/talks/ai-in-research/"><span data-en>The Use of Artificial Intelligence in Research</span><span data-bm>Penggunaan Kecerdasan Buatan dalam Penyelidikan</span></a></h2>
+            <p class="subtitle"><span data-en>FEP Research Ethics Series No. 1/2026 · Slot 5</span><span data-bm>Siri Etika Penyelidikan FEP No. 1/2026 · Slot 5</span></p>
+            <p class="when"><span data-en>Seminar Room 19, Level 2, FEP UKM &middot; Faculty of Economics &amp; Management (FEP), UKM</span><span data-bm>Bilik Seminar 19, Aras 2, FEP UKM &middot; Fakulti Ekonomi &amp; Pengurusan (FEP), UKM</span></p>
+            <div class="facts">
+              <span class="fact">75 min</span>
+              <span class="fact">54 <span data-en>slides</span><span data-bm>slaid</span></span>
+              <span class="fact">EN</span>
+              <span class="fact" data-en>Animated · keyboard-driven</span>
+              <span class="fact" data-bm>Beranimasi · dipacu papan kekunci</span>
+            </div>
+            <div class="cta" aria-hidden="true">
+              <span class="btn" data-en>Open the deck</span><span class="btn" data-bm>Buka dek</span>
+              <span class="rights">© 2026 Mohd Nor Akmal Khalid · CC BY 4.0</span>
+            </div>
           </div>
-          <h2 data-en>The Use of Artificial Intelligence in Research</h2>
-          <h2 data-bm>Penggunaan Kecerdasan Buatan dalam Penyelidikan</h2>
-          <p class="subtitle" data-en>FEP Research Ethics Series No. 1/2026 · Slot 5</p>
-          <p class="subtitle" data-bm>Siri Etika Penyelidikan FEP No. 1/2026 · Slot 5</p>
-          <p class="abstract" data-en>
-            A research-integrity talk on where AI use quietly becomes misconduct. Opens with the
-            measured rise of fabricated citations in the published record, then works through
-            confidentiality, authorship, disclosure and verification — treating AI not as a fifth
-            ethics topic but as a stress test on the four that came before it.
-          </p>
-          <p class="abstract" data-bm>
-            Ceramah integriti penyelidikan tentang bila penggunaan AI secara senyap menjadi salah
-            laku. Bermula dengan peningkatan terukur rujukan rekaan dalam rekod penerbitan, kemudian
-            menelusuri kerahsiaan, kepengarangan, pendedahan dan pengesahan — memperlakukan AI bukan
-            sebagai topik etika kelima, tetapi sebagai ujian tekanan ke atas empat topik sebelumnya.
-          </p>
-          <dl class="meta">
-            <dt data-en>Date</dt><dt data-bm>Tarikh</dt>
-            <dd>18 August 2026 · 3.15 – 4.30 pm</dd>
-            <dt data-en>Venue</dt><dt data-bm>Tempat</dt>
-            <dd data-en>Seminar Room 19, Level 2, FEP UKM</dd>
-            <dd data-bm>Bilik Seminar 19, Aras 2, FEP UKM</dd>
-            <dt data-en>Organiser</dt><dt data-bm>Penganjur</dt>
-            <dd data-en>Faculty of Economics &amp; Management (FEP), UKM</dd>
-            <dd data-bm>Fakulti Ekonomi &amp; Pengurusan (FEP), UKM</dd>
-            <dt data-en>Audience</dt><dt data-bm>Hadirin</dt>
-            <dd data-en>Academic staff and postgraduate researchers</dd>
-            <dd data-bm>Staf akademik dan penyelidik pascasiswazah</dd>
-          </dl>
-          <div class="facts">
-            <span class="fact">75 min</span>
-            <span class="fact">54 <span data-en>slides</span><span data-bm>slaid</span></span>
-            <span class="fact">EN</span>
-            <span class="fact" data-en>Animated · keyboard-driven</span>
-            <span class="fact" data-bm>Beranimasi · dipacu papan kekunci</span>
+          <!-- three real slides from this deck; decorative, so hidden from screen readers -->
+          <div class="holo" aria-hidden="true">
+            <span class="glow"></span>
+            <div class="screen">
+              <img src="/talks/previews/ai-in-research-1.webp" width="560" height="315" alt="" decoding="async" />
+              <img src="/talks/previews/ai-in-research-2.webp" width="560" height="315" alt="" loading="lazy" decoding="async" />
+              <img src="/talks/previews/ai-in-research-3.webp" width="560" height="315" alt="" loading="lazy" decoding="async" />
+              <span class="cap"><span data-en>from the deck</span><span data-bm>daripada dek</span></span>
+            </div>
+            <span class="beam"></span>
           </div>
-          <div class="cta">
-            <span class="btn" data-en>Open the deck</span>
-            <span class="btn" data-bm>Buka dek</span>
-            <span class="rights">© 2026 Mohd Nor Akmal Khalid · CC BY 4.0</span>
-          </div>
-        </a>
+          <details class="more">
+            <summary><span data-en>About this talk</span><span data-bm>Tentang ceramah ini</span></summary>
+            <p class="abstract" data-en>A research-integrity talk on where AI use quietly becomes misconduct. Opens with the measured rise of fabricated citations in the published record, then works through confidentiality, authorship, disclosure and verification — treating AI not as a fifth ethics topic but as a stress test on the four that came before it.</p>
+            <p class="abstract" data-bm>Ceramah integriti penyelidikan tentang bila penggunaan AI secara senyap menjadi salah laku. Bermula dengan peningkatan terukur rujukan rekaan dalam rekod penerbitan, kemudian menelusuri kerahsiaan, kepengarangan, pendedahan dan pengesahan — memperlakukan AI bukan sebagai topik etika kelima, tetapi sebagai ujian tekanan ke atas empat topik sebelumnya.</p>
+            <dl class="meta">
+              <dt data-en>Date</dt><dt data-bm>Tarikh</dt>
+              <dd>18 August 2026 · 3.15 – 4.30 pm</dd>
+              <dt data-en>Venue</dt><dt data-bm>Tempat</dt>
+              <dd data-en>Seminar Room 19, Level 2, FEP UKM</dd>
+              <dd data-bm>Bilik Seminar 19, Aras 2, FEP UKM</dd>
+              <dt data-en>Organiser</dt><dt data-bm>Penganjur</dt>
+              <dd data-en>Faculty of Economics &amp; Management (FEP), UKM</dd>
+              <dd data-bm>Fakulti Ekonomi &amp; Pengurusan (FEP), UKM</dd>
+              <dt data-en>Audience</dt><dt data-bm>Hadirin</dt>
+              <dd data-en>Academic staff and postgraduate researchers</dd>
+              <dd data-bm>Staf akademik dan penyelidik pascasiswazah</dd>
+            </dl>
+          </details>
+        </div>
 
         <!-- ================= 7 August 2026 · Faculty of Pharmacy UKM ================= -->
-        <a class="card" href="/talks/ai-literature-review/" style="border-top: 3px solid #0f9d8f">
-          <span class="arrow" aria-hidden="true" style="color: #8fd4cc">→</span>
-          <div class="kicker">
-            <span class="tag mono" style="background: #e1f5f1; color: #0a5a52" data-en>Invited clinic · hands-on</span>
-            <span class="tag mono" style="background: #e1f5f1; color: #0a5a52" data-bm>Klinik jemputan · amali</span>
-            <span class="tag mono" style="background: #f4f1ec; color: #6b6560">EN · BM</span>
+        <div class="card" style="--ac: #0f9d8f; --d: -2.2s">
+          <span class="idx mono" aria-hidden="true">09</span>
+          <div class="body">
+            <div class="kicker">
+              <span class="tag mono" data-en>Invited clinic · hands-on</span>
+              <span class="tag mono" data-bm>Klinik jemputan · amali</span>
+              <span class="tag mono lang">EN · BM</span>
+            </div>
+            <h2><a href="/talks/ai-literature-review/"><span data-en>AI for Literature Review &amp; Bibliography Management</span><span data-bm>AI untuk Sorotan Literatur &amp; Pengurusan Bibliografi</span></a></h2>
+            <p class="subtitle"><span data-en>A one-hour clinic for clinical students and researchers</span><span data-bm>Klinik satu jam untuk pelajar dan penyelidik klinikal</span></p>
+            <p class="when"><span data-en>Online · Zoom &middot; Centre for Drug &amp; Herbal Development, Faculty of Pharmacy, UKM</span><span data-bm>Dalam talian · Zoom &middot; Pusat Pembangunan Ubat &amp; Herba, Fakulti Farmasi, UKM</span></p>
+            <div class="facts">
+              <span class="fact">60 min</span>
+              <span class="fact">24 <span data-en>slides</span><span data-bm>slaid</span></span>
+              <span class="fact">EN · BM</span>
+              <span class="fact" data-en>Live poll · editable matrix</span>
+              <span class="fact" data-bm>Undian langsung · matriks boleh sunting</span>
+            </div>
+            <div class="cta" aria-hidden="true">
+              <span class="btn" data-en>Open the deck</span><span class="btn" data-bm>Buka dek</span>
+              <span class="rights">© 2026 Mohd Nor Akmal Khalid · CC BY 4.0</span>
+            </div>
           </div>
-          <h2 data-en>AI for Literature Review &amp; Bibliography Management</h2>
-          <h2 data-bm>AI untuk Sorotan Literatur &amp; Pengurusan Bibliografi</h2>
-          <p class="subtitle" data-en>A one-hour clinic for clinical students and researchers</p>
-          <p class="subtitle" data-bm>Klinik satu jam untuk pelajar dan penyelidik klinikal</p>
-          <p class="abstract" data-en>
-            From a clinical question to a verified reference list in an hour. PICO and MeSH framing,
-            grounded AI search, synthesis rather than summary, a live literature matrix, and Zotero
-            as the anchor — held together by one rule: AI finds and drafts, you verify and own every
-            citation.
-          </p>
-          <p class="abstract" data-bm>
-            Daripada soalan klinikal kepada senarai rujukan yang disahkan dalam satu jam. Rangka
-            PICO dan MeSH, carian AI yang berasas, sintesis dan bukan ringkasan, matriks literatur
-            secara langsung, dan Zotero sebagai tunjang — disatukan oleh satu peraturan: AI mencari
-            dan mendraf, anda mengesahkan dan bertanggungjawab atas setiap rujukan.
-          </p>
-          <dl class="meta">
-            <dt data-en>Date</dt><dt data-bm>Tarikh</dt>
-            <dd>7 August 2026 · 3.30 – 4.30 pm</dd>
-            <dt data-en>Venue</dt><dt data-bm>Tempat</dt>
-            <dd data-en>Online · Zoom</dd>
-            <dd data-bm>Dalam talian · Zoom</dd>
-            <dt data-en>Organiser</dt><dt data-bm>Penganjur</dt>
-            <dd data-en>Centre for Drug &amp; Herbal Development, Faculty of Pharmacy, UKM</dd>
-            <dd data-bm>Pusat Pembangunan Ubat &amp; Herba, Fakulti Farmasi, UKM</dd>
-            <dt data-en>Audience</dt><dt data-bm>Hadirin</dt>
-            <dd data-en>Clinical students and researchers</dd>
-            <dd data-bm>Pelajar dan penyelidik klinikal</dd>
-          </dl>
-          <div class="facts">
-            <span class="fact">60 min</span>
-            <span class="fact">24 <span data-en>slides</span><span data-bm>slaid</span></span>
-            <span class="fact">EN · BM</span>
-            <span class="fact" data-en>Live poll · editable matrix</span>
-            <span class="fact" data-bm>Undian langsung · matriks boleh sunting</span>
+          <!-- three real slides from this deck; decorative, so hidden from screen readers -->
+          <div class="holo" aria-hidden="true">
+            <span class="glow"></span>
+            <div class="screen">
+              <img src="/talks/previews/ai-literature-review-1.webp" width="560" height="315" alt="" decoding="async" />
+              <img src="/talks/previews/ai-literature-review-2.webp" width="560" height="315" alt="" loading="lazy" decoding="async" />
+              <img src="/talks/previews/ai-literature-review-3.webp" width="560" height="315" alt="" loading="lazy" decoding="async" />
+              <span class="cap"><span data-en>from the deck</span><span data-bm>daripada dek</span></span>
+            </div>
+            <span class="beam"></span>
           </div>
-          <div class="cta">
-            <span class="btn" data-en>Open the deck</span>
-            <span class="btn" data-bm>Buka dek</span>
-            <span class="rights">© 2026 Mohd Nor Akmal Khalid · CC BY 4.0</span>
-          </div>
-        </a>
+          <details class="more">
+            <summary><span data-en>About this talk</span><span data-bm>Tentang ceramah ini</span></summary>
+            <p class="abstract" data-en>From a clinical question to a verified reference list in an hour. PICO and MeSH framing, grounded AI search, synthesis rather than summary, a live literature matrix, and Zotero as the anchor — held together by one rule: AI finds and drafts, you verify and own every citation.</p>
+            <p class="abstract" data-bm>Daripada soalan klinikal kepada senarai rujukan yang disahkan dalam satu jam. Rangka PICO dan MeSH, carian AI yang berasas, sintesis dan bukan ringkasan, matriks literatur secara langsung, dan Zotero sebagai tunjang — disatukan oleh satu peraturan: AI mencari dan mendraf, anda mengesahkan dan bertanggungjawab atas setiap rujukan.</p>
+            <dl class="meta">
+              <dt data-en>Date</dt><dt data-bm>Tarikh</dt>
+              <dd>7 August 2026 · 3.30 – 4.30 pm</dd>
+              <dt data-en>Venue</dt><dt data-bm>Tempat</dt>
+              <dd data-en>Online · Zoom</dd>
+              <dd data-bm>Dalam talian · Zoom</dd>
+              <dt data-en>Organiser</dt><dt data-bm>Penganjur</dt>
+              <dd data-en>Centre for Drug &amp; Herbal Development, Faculty of Pharmacy, UKM</dd>
+              <dd data-bm>Pusat Pembangunan Ubat &amp; Herba, Fakulti Farmasi, UKM</dd>
+              <dt data-en>Audience</dt><dt data-bm>Hadirin</dt>
+              <dd data-en>Clinical students and researchers</dd>
+              <dd data-bm>Pelajar dan penyelidik klinikal</dd>
+            </dl>
+          </details>
+        </div>
 
         <!-- ================= 29 July 2026 (morning) · FKAB ================= -->
-        <a class="card" href="/talks/intelligence-unpacked/" style="border-top: 3px solid #7c3aed">
-          <span class="arrow" aria-hidden="true" style="color: #c4aef5">→</span>
-          <div class="kicker">
-            <span class="tag mono" style="background: #f0e9fd; color: #4c2192" data-en>Facilitated session · guest lecture</span>
-            <span class="tag mono" style="background: #f0e9fd; color: #4c2192" data-bm>Sesi terpandu · kuliah jemputan</span>
-            <span class="tag mono" style="background: #f4f1ec; color: #6b6560">EN</span>
+        <div class="card" style="--ac: #7c3aed; --d: -4.1s">
+          <span class="idx mono" aria-hidden="true">10</span>
+          <div class="body">
+            <div class="kicker">
+              <span class="tag mono" data-en>Facilitated session · guest lecture</span>
+              <span class="tag mono" data-bm>Sesi terpandu · kuliah jemputan</span>
+              <span class="tag mono lang">EN</span>
+            </div>
+            <h2><a href="/talks/intelligence-unpacked/"><span data-en>Intelligence, Unpacked</span><span data-bm>Kecerdasan, Dirungkai</span></a></h2>
+            <p class="subtitle"><span data-en>Introduction to AI — and how it is reshaping education, business and daily life</span><span data-bm>Pengenalan kepada AI — dan bagaimana ia membentuk semula pendidikan, perniagaan dan kehidupan harian</span></p>
+            <p class="when"><span data-en>Seminar Room 5, Academic Building, FKAB, UKM &middot; UKM Global</span><span data-bm>Bilik Seminar 5, Bangunan Akademik, FKAB, UKM &middot; UKM Global</span></p>
+            <div class="facts">
+              <span class="fact">2 h</span>
+              <span class="fact">49 <span data-en>slides</span><span data-bm>slaid</span></span>
+              <span class="fact">EN</span>
+              <span class="fact">OBE · <span data-en>Connectivism</span><span data-bm>Konektivisme</span></span>
+              <span class="fact" data-en>Live demos · formative checks</span>
+              <span class="fact" data-bm>Demo langsung · semakan formatif</span>
+            </div>
+            <div class="cta" aria-hidden="true">
+              <span class="btn" data-en>Open the deck</span><span class="btn" data-bm>Buka dek</span>
+              <span class="rights">© 2026 Mohd Nor Akmal Khalid · CC BY 4.0</span>
+            </div>
           </div>
-          <h2 data-en>Intelligence, Unpacked</h2>
-          <h2 data-bm>Kecerdasan, Dirungkai</h2>
-          <p class="subtitle" data-en>Introduction to AI — and how it is reshaping education, business and daily life</p>
-          <p class="subtitle" data-bm>Pengenalan kepada AI — dan bagaimana ia membentuk semula pendidikan, perniagaan dan kehidupan harian</p>
-          <p class="abstract" data-en>
-            A two-hour working session, not a lecture: what AI, machine learning and large language
-            models actually are, how next-token prediction produces text, where models fail, and how
-            to build a responsible workflow with a human in the loop. Outcome-based and connectivist
-            by design, with formative checks and a graded capstone.
-          </p>
-          <p class="abstract" data-bm>
-            Sesi kerja dua jam, bukan kuliah: apa sebenarnya AI, pembelajaran mesin dan model bahasa
-            besar, bagaimana ramalan token seterusnya menghasilkan teks, di mana model gagal, dan
-            bagaimana membina aliran kerja bertanggungjawab dengan manusia dalam gelung. Berasaskan
-            hasil dan konektivis, dengan semakan formatif dan tugasan puncak berpemarkahan.
-          </p>
-          <dl class="meta">
-            <dt data-en>Date</dt><dt data-bm>Tarikh</dt>
-            <dd>29 July 2026 · 10.00 am – 12.00 pm</dd>
-            <dt data-en>Venue</dt><dt data-bm>Tempat</dt>
-            <dd data-en>Seminar Room 5, Academic Building, FKAB, UKM</dd>
-            <dd data-bm>Bilik Seminar 5, Bangunan Akademik, FKAB, UKM</dd>
-            <dt data-en>Organiser</dt><dt data-bm>Penganjur</dt>
-            <dd data-en>UKM Global</dd>
-            <dd data-bm>UKM Global</dd>
-            <dt data-en>Audience</dt><dt data-bm>Hadirin</dt>
-            <dd data-en>Undergraduate, MSc and PhD students · international cohort</dd>
-            <dd data-bm>Pelajar prasiswazah, MSc dan PhD · kohort antarabangsa</dd>
-          </dl>
-          <div class="facts">
-            <span class="fact">2 h</span>
-            <span class="fact">49 <span data-en>slides</span><span data-bm>slaid</span></span>
-            <span class="fact">EN</span>
-            <span class="fact">OBE · <span data-en>Connectivism</span><span data-bm>Konektivisme</span></span>
-            <span class="fact" data-en>Live demos · formative checks</span>
-            <span class="fact" data-bm>Demo langsung · semakan formatif</span>
+          <!-- three real slides from this deck; decorative, so hidden from screen readers -->
+          <div class="holo" aria-hidden="true">
+            <span class="glow"></span>
+            <div class="screen">
+              <img src="/talks/previews/intelligence-unpacked-1.webp" width="560" height="315" alt="" decoding="async" />
+              <img src="/talks/previews/intelligence-unpacked-2.webp" width="560" height="315" alt="" loading="lazy" decoding="async" />
+              <img src="/talks/previews/intelligence-unpacked-3.webp" width="560" height="315" alt="" loading="lazy" decoding="async" />
+              <span class="cap"><span data-en>from the deck</span><span data-bm>daripada dek</span></span>
+            </div>
+            <span class="beam"></span>
           </div>
-          <div class="cta">
-            <span class="btn" data-en>Open the deck</span>
-            <span class="btn" data-bm>Buka dek</span>
-            <span class="rights">© 2026 Mohd Nor Akmal Khalid · CC BY 4.0</span>
-          </div>
-        </a>
+          <details class="more">
+            <summary><span data-en>About this talk</span><span data-bm>Tentang ceramah ini</span></summary>
+            <p class="abstract" data-en>A two-hour working session, not a lecture: what AI, machine learning and large language models actually are, how next-token prediction produces text, where models fail, and how to build a responsible workflow with a human in the loop. Outcome-based and connectivist by design, with formative checks and a graded capstone.</p>
+            <p class="abstract" data-bm>Sesi kerja dua jam, bukan kuliah: apa sebenarnya AI, pembelajaran mesin dan model bahasa besar, bagaimana ramalan token seterusnya menghasilkan teks, di mana model gagal, dan bagaimana membina aliran kerja bertanggungjawab dengan manusia dalam gelung. Berasaskan hasil dan konektivis, dengan semakan formatif dan tugasan puncak berpemarkahan.</p>
+            <dl class="meta">
+              <dt data-en>Date</dt><dt data-bm>Tarikh</dt>
+              <dd>29 July 2026 · 10.00 am – 12.00 pm</dd>
+              <dt data-en>Venue</dt><dt data-bm>Tempat</dt>
+              <dd data-en>Seminar Room 5, Academic Building, FKAB, UKM</dd>
+              <dd data-bm>Bilik Seminar 5, Bangunan Akademik, FKAB, UKM</dd>
+              <dt data-en>Organiser</dt><dt data-bm>Penganjur</dt>
+              <dd data-en>UKM Global</dd>
+              <dd data-bm>UKM Global</dd>
+              <dt data-en>Audience</dt><dt data-bm>Hadirin</dt>
+              <dd data-en>Undergraduate, MSc and PhD students · international cohort</dd>
+              <dd data-bm>Pelajar prasiswazah, MSc dan PhD · kohort antarabangsa</dd>
+            </dl>
+          </details>
+        </div>
 
         <!-- ================= 29 July 2026 (afternoon) · Zoom ================= -->
-        <a class="card" href="/talks/gemini-productivity/" style="border-top: 3px solid #3b6fe0">
-          <span class="arrow" aria-hidden="true" style="color: #a8c1f2">→</span>
-          <div class="kicker">
-            <span class="tag mono" style="background: #e8effc; color: #17408f" data-en>Sharing session · Google AI Champion</span>
-            <span class="tag mono" style="background: #e8effc; color: #17408f" data-bm>Sesi perkongsian · Google AI Champion</span>
-            <span class="tag mono" style="background: #f4f1ec; color: #6b6560">BM · EN</span>
+        <div class="card" style="--ac: #3b6fe0; --d: -6.0s">
+          <span class="idx mono" aria-hidden="true">11</span>
+          <div class="body">
+            <div class="kicker">
+              <span class="tag mono" data-en>Sharing session · Google AI Champion</span>
+              <span class="tag mono" data-bm>Sesi perkongsian · Google AI Champion</span>
+              <span class="tag mono lang">BM · EN</span>
+            </div>
+            <h2><a href="/talks/gemini-productivity/"><span data-en>Ask, Assist, or Automate</span><span data-bm>Bertanya, Berbantu, atau Berautomasi</span></a></h2>
+            <p class="subtitle"><span data-en>Gemini as the driver of your digital productivity</span><span data-bm>Gemini sebagai pemacu produktiviti digital anda</span></p>
+            <p class="when"><span data-en>Online · Zoom &middot; University AI Initiative · Google AI Champion programme, UKM</span><span data-bm>Dalam talian · Zoom &middot; Inisiatif AI Universiti · program Google AI Champion, UKM</span></p>
+            <div class="facts">
+              <span class="fact">60 min</span>
+              <span class="fact">BM · EN</span>
+              <span class="fact" data-en>Bilingual toggle · light/dark</span>
+              <span class="fact" data-bm>Togol dwibahasa · terang/gelap</span>
+              <span class="fact">Gemini · Gems · Workspace Studio</span>
+            </div>
+            <div class="cta" aria-hidden="true">
+              <span class="btn" data-en>Open the deck</span><span class="btn" data-bm>Buka dek</span>
+              <span class="rights">© 2026 Mohd Nor Akmal Khalid · CC BY 4.0</span>
+            </div>
           </div>
-          <h2 data-en>Ask, Assist, or Automate</h2>
-          <h2 data-bm>Bertanya, Berbantu, atau Berautomasi</h2>
-          <p class="subtitle" data-en>Gemini as the driver of your digital productivity</p>
-          <p class="subtitle" data-bm>Gemini sebagai pemacu produktiviti digital anda</p>
-          <p class="abstract" data-en>
-            Three rungs of an AI productivity ladder — ask a one-off prompt, build a reusable Gem,
-            or automate the whole flow in Workspace Studio — and one guiding question for choosing
-            between them. Two real tasks, meeting minutes and student enquiries, are carried across
-            all three rungs.
-          </p>
-          <p class="abstract" data-bm>
-            Tiga anak tangga produktiviti AI — bertanya sekali, membina Gem yang boleh diguna semula,
-            atau mengautomasikan keseluruhan aliran dalam Workspace Studio — dan satu soalan panduan
-            untuk memilih antaranya. Dua tugas sebenar, minit mesyuarat dan pertanyaan pelajar,
-            dibawa merentas ketiga-tiga anak tangga.
-          </p>
-          <dl class="meta">
-            <dt data-en>Date</dt><dt data-bm>Tarikh</dt>
-            <dd>29 July 2026 · 3.00 – 4.00 pm</dd>
-            <dt data-en>Venue</dt><dt data-bm>Tempat</dt>
-            <dd data-en>Online · Zoom</dd>
-            <dd data-bm>Dalam talian · Zoom</dd>
-            <dt data-en>Organiser</dt><dt data-bm>Penganjur</dt>
-            <dd data-en>University AI Initiative · Google AI Champion programme, UKM</dd>
-            <dd data-bm>Inisiatif AI Universiti · program Google AI Champion, UKM</dd>
-            <dt data-en>Audience</dt><dt data-bm>Hadirin</dt>
-            <dd data-en>Staff, administrative officers, lecturers and students</dd>
-            <dd data-bm>Staf, pegawai tadbir, pensyarah dan pelajar</dd>
-          </dl>
-          <div class="facts">
-            <span class="fact">60 min</span>
-            <span class="fact">BM · EN</span>
-            <span class="fact" data-en>Bilingual toggle · light/dark</span>
-            <span class="fact" data-bm>Togol dwibahasa · terang/gelap</span>
-            <span class="fact">Gemini · Gems · Workspace Studio</span>
+          <!-- three real slides from this deck; decorative, so hidden from screen readers -->
+          <div class="holo" aria-hidden="true">
+            <span class="glow"></span>
+            <div class="screen">
+              <img src="/talks/previews/gemini-productivity-1.webp" width="560" height="315" alt="" decoding="async" />
+              <img src="/talks/previews/gemini-productivity-2.webp" width="560" height="315" alt="" loading="lazy" decoding="async" />
+              <img src="/talks/previews/gemini-productivity-3.webp" width="560" height="315" alt="" loading="lazy" decoding="async" />
+              <span class="cap"><span data-en>from the deck</span><span data-bm>daripada dek</span></span>
+            </div>
+            <span class="beam"></span>
           </div>
-          <div class="cta">
-            <span class="btn" data-en>Open the deck</span>
-            <span class="btn" data-bm>Buka dek</span>
-            <span class="rights">© 2026 Mohd Nor Akmal Khalid · CC BY 4.0</span>
-          </div>
-        </a>
+          <details class="more">
+            <summary><span data-en>About this talk</span><span data-bm>Tentang ceramah ini</span></summary>
+            <p class="abstract" data-en>Three rungs of an AI productivity ladder — ask a one-off prompt, build a reusable Gem, or automate the whole flow in Workspace Studio — and one guiding question for choosing between them. Two real tasks, meeting minutes and student enquiries, are carried across all three rungs.</p>
+            <p class="abstract" data-bm>Tiga anak tangga produktiviti AI — bertanya sekali, membina Gem yang boleh diguna semula, atau mengautomasikan keseluruhan aliran dalam Workspace Studio — dan satu soalan panduan untuk memilih antaranya. Dua tugas sebenar, minit mesyuarat dan pertanyaan pelajar, dibawa merentas ketiga-tiga anak tangga.</p>
+            <dl class="meta">
+              <dt data-en>Date</dt><dt data-bm>Tarikh</dt>
+              <dd>29 July 2026 · 3.00 – 4.00 pm</dd>
+              <dt data-en>Venue</dt><dt data-bm>Tempat</dt>
+              <dd data-en>Online · Zoom</dd>
+              <dd data-bm>Dalam talian · Zoom</dd>
+              <dt data-en>Organiser</dt><dt data-bm>Penganjur</dt>
+              <dd data-en>University AI Initiative · Google AI Champion programme, UKM</dd>
+              <dd data-bm>Inisiatif AI Universiti · program Google AI Champion, UKM</dd>
+              <dt data-en>Audience</dt><dt data-bm>Hadirin</dt>
+              <dd data-en>Staff, administrative officers, lecturers and students</dd>
+              <dd data-bm>Staf, pegawai tadbir, pensyarah dan pelajar</dd>
+            </dl>
+          </details>
+        </div>
 
         <!-- ================= 16 July 2026 · UKM SHAPE ================= -->
-        <a class="card" href="/talks/journey-of-one-alert/" style="border-top: 3px solid #f0a929">
-          <span class="arrow" aria-hidden="true" style="color: #f5cf8e">→</span>
-          <div class="kicker">
-            <span class="tag mono" style="background: #fdf1dc; color: #8a5a06" data-en>Outreach talk · interactive</span>
-            <span class="tag mono" style="background: #fdf1dc; color: #8a5a06" data-bm>Ceramah jangkauan · interaktif</span>
-            <span class="tag mono" style="background: #f4f1ec; color: #6b6560">EN</span>
+        <div class="card" style="--ac: #f0a929; --d: -7.9s">
+          <span class="idx mono" aria-hidden="true">12</span>
+          <div class="body">
+            <div class="kicker">
+              <span class="tag mono" data-en>Outreach talk · interactive</span>
+              <span class="tag mono" data-bm>Ceramah jangkauan · interaktif</span>
+              <span class="tag mono lang">EN</span>
+            </div>
+            <h2><a href="/talks/journey-of-one-alert/"><span data-en>The Journey of One Alert</span><span data-bm>Perjalanan Satu Amaran</span></a></h2>
+            <p class="subtitle"><span data-en>Computer science, basic programming and digital technology — traced through a single flood-warning SMS</span><span data-bm>Sains komputer, pengaturcaraan asas dan teknologi digital — ditelusuri melalui satu SMS amaran banjir</span></p>
+            <p class="when"><span data-en>Ballroom, UKM SHAPE &middot; UKM SHAPE</span><span data-bm>Dewan Utama, UKM SHAPE &middot; UKM SHAPE</span></p>
+            <div class="facts">
+              <span class="fact">2 h</span>
+              <span class="fact">EN</span>
+              <span class="fact" data-en>Live sliders · steppable code</span>
+              <span class="fact" data-bm>Peluncur langsung · kod boleh dilangkah</span>
+              <span class="fact" data-en>4 learning outcomes</span>
+              <span class="fact" data-bm>4 hasil pembelajaran</span>
+            </div>
+            <div class="cta" aria-hidden="true">
+              <span class="btn" data-en>Open the deck</span><span class="btn" data-bm>Buka dek</span>
+              <span class="rights">© 2026 Mohd Nor Akmal Khalid · CC BY 4.0</span>
+            </div>
           </div>
-          <h2 data-en>The Journey of One Alert</h2>
-          <h2 data-bm>Perjalanan Satu Amaran</h2>
-          <p class="subtitle" data-en>Computer science, basic programming and digital technology — traced through a single flood-warning SMS</p>
-          <p class="subtitle" data-bm>Sains komputer, pengaturcaraan asas dan teknologi digital — ditelusuri melalui satu SMS amaran banjir</p>
-          <p class="abstract" data-en>
-            One flood-warning message from the December 2021 Klang Valley floods, followed all the
-            way through the machine: the decision to sound the siren, the sensor that turns a river
-            into numbers, the program that runs the controller, and the network that delivers the
-            alert — along with the reason the same design can be forged.
-          </p>
-          <p class="abstract" data-bm>
-            Satu mesej amaran banjir daripada banjir Lembah Klang Disember 2021, ditelusuri sepenuhnya
-            melalui mesin: keputusan untuk membunyikan siren, penderia yang menukar sungai menjadi
-            nombor, atur cara yang menjalankan pengawal, dan rangkaian yang menyampaikan amaran —
-            berserta sebab reka bentuk yang sama boleh dipalsukan.
-          </p>
-          <dl class="meta">
-            <dt data-en>Date</dt><dt data-bm>Tarikh</dt>
-            <dd>16 July 2026 · 10.00 am – 12.00 pm</dd>
-            <dt data-en>Venue</dt><dt data-bm>Tempat</dt>
-            <dd data-en>Ballroom, UKM SHAPE</dd>
-            <dd data-bm>Dewan Utama, UKM SHAPE</dd>
-            <dt data-en>Organiser</dt><dt data-bm>Penganjur</dt>
-            <dd data-en>UKM SHAPE</dd>
-            <dd data-bm>UKM SHAPE</dd>
-            <dt data-en>Audience</dt><dt data-bm>Hadirin</dt>
-            <dd data-en>Pre-university and foundation students</dd>
-            <dd data-bm>Pelajar prauniversiti dan asasi</dd>
-          </dl>
-          <div class="facts">
-            <span class="fact">2 h</span>
-            <span class="fact">EN</span>
-            <span class="fact" data-en>Live sliders · steppable code</span>
-            <span class="fact" data-bm>Peluncur langsung · kod boleh dilangkah</span>
-            <span class="fact" data-en>4 learning outcomes</span>
-            <span class="fact" data-bm>4 hasil pembelajaran</span>
+          <!-- three real slides from this deck; decorative, so hidden from screen readers -->
+          <div class="holo" aria-hidden="true">
+            <span class="glow"></span>
+            <div class="screen">
+              <img src="/talks/previews/journey-of-one-alert-1.webp" width="560" height="315" alt="" decoding="async" />
+              <img src="/talks/previews/journey-of-one-alert-2.webp" width="560" height="315" alt="" loading="lazy" decoding="async" />
+              <img src="/talks/previews/journey-of-one-alert-3.webp" width="560" height="315" alt="" loading="lazy" decoding="async" />
+              <span class="cap"><span data-en>from the deck</span><span data-bm>daripada dek</span></span>
+            </div>
+            <span class="beam"></span>
           </div>
-          <div class="cta">
-            <span class="btn" data-en>Open the deck</span>
-            <span class="btn" data-bm>Buka dek</span>
-            <span class="rights">© 2026 Mohd Nor Akmal Khalid · CC BY 4.0</span>
-          </div>
-        </a>
+          <details class="more">
+            <summary><span data-en>About this talk</span><span data-bm>Tentang ceramah ini</span></summary>
+            <p class="abstract" data-en>One flood-warning message from the December 2021 Klang Valley floods, followed all the way through the machine: the decision to sound the siren, the sensor that turns a river into numbers, the program that runs the controller, and the network that delivers the alert — along with the reason the same design can be forged.</p>
+            <p class="abstract" data-bm>Satu mesej amaran banjir daripada banjir Lembah Klang Disember 2021, ditelusuri sepenuhnya melalui mesin: keputusan untuk membunyikan siren, penderia yang menukar sungai menjadi nombor, atur cara yang menjalankan pengawal, dan rangkaian yang menyampaikan amaran — berserta sebab reka bentuk yang sama boleh dipalsukan.</p>
+            <dl class="meta">
+              <dt data-en>Date</dt><dt data-bm>Tarikh</dt>
+              <dd>16 July 2026 · 10.00 am – 12.00 pm</dd>
+              <dt data-en>Venue</dt><dt data-bm>Tempat</dt>
+              <dd data-en>Ballroom, UKM SHAPE</dd>
+              <dd data-bm>Dewan Utama, UKM SHAPE</dd>
+              <dt data-en>Organiser</dt><dt data-bm>Penganjur</dt>
+              <dd data-en>UKM SHAPE</dd>
+              <dd data-bm>UKM SHAPE</dd>
+              <dt data-en>Audience</dt><dt data-bm>Hadirin</dt>
+              <dd data-en>Pre-university and foundation students</dd>
+              <dd data-bm>Pelajar prauniversiti dan asasi</dd>
+            </dl>
+          </details>
+        </div>
       </section>
 
-      <!-- ================= Companion books (KDP / Etsy) — keep in step with lib/books.ts ================= -->
       <section class="reads" aria-labelledby="reads-h">
         <h3 id="reads-h" data-en>Take it further: two companion books</h3>
         <h3 data-bm>Langkah seterusnya: dua buku pendamping</h3>
