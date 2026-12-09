@@ -159,13 +159,21 @@
       .reads h3, .licence h3 { font-size: 18px; font-weight: 600; margin: 0 0 6px; }
       .reads > p, .licence p { margin: 0 0 16px; font-size: 14px; line-height: 1.65; color: var(--body); max-width: 760px; }
       .licence p:last-child { margin-bottom: 0; }
-      .reads ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
-      .reads li { display: flex; gap: 14px; align-items: center; }
-      .reads img { width: 52px; aspect-ratio: 720 / 1060; object-fit: cover; border-radius: 3px; flex-shrink: 0; background: #1b1b24; box-shadow: 0 6px 16px -8px rgba(0,0,0,.7); }
-      .reads b { font-size: 14.5px; line-height: 1.3; }
+      /* Companion books: the same four as the workshop page, one box each (4 across, then 2, then 1).
+         .bt is the small label above a title; .bt.new and .bt.free are coloured to stand out. */
+      .reads ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+      .reads li { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel-2); transition: border-color .25s ease, box-shadow .25s ease, transform .25s ease; }
+      .reads li:hover { border-color: var(--acc); box-shadow: 0 0 22px -6px var(--acc); transform: translateY(-2px); }
+      .reads img { width: 76px; aspect-ratio: 720 / 1060; object-fit: cover; border-radius: 3px; flex-shrink: 0; background: #1b1b24; box-shadow: 0 8px 18px -8px rgba(0,0,0,.7); }
       .reads li > span { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; }
+      .reads .bt { font-family: 'JetBrains Mono', monospace; font-size: 9.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--acc); }
+      .reads .bt.free { color: #21b3a0; }
+      .reads .bt.new { color: #f2683f; }
+      .reads b { font-size: 14.5px; line-height: 1.3; }
       .reads li span.d { font-size: 12.5px; line-height: 1.45; margin: 2px 0 4px; color: var(--body); }
       .reads a.s { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; font-weight: 600; margin-right: 12px; }
+      @media (max-width: 1000px) { .reads ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+      @media (max-width: 560px) { .reads ul { grid-template-columns: 1fr; } }
       .licence code { font-family: 'JetBrains Mono', monospace; font-size: 12px; background: var(--panel-2); border: 1px solid var(--line); border-radius: 5px; padding: 1px 6px; color: var(--ink); }
       footer { padding: 34px 0 64px; color: var(--faint); font-size: 12.5px; line-height: 1.7; }
       footer a { color: var(--body); }
@@ -905,14 +913,25 @@
       </section>
 
       <section class="reads" aria-labelledby="reads-h">
-        <h3 id="reads-h" data-en>Take it further: two companion books</h3>
-        <h3 data-bm>Langkah seterusnya: dua buku pendamping</h3>
-        <p data-en>The sessions stay free. If you want the method on paper, I wrote these two from the same material.</p>
-        <p data-bm>Sesi-sesi ini kekal percuma. Jika anda mahukan kaedahnya dalam bentuk buku, saya menulis dua buku ini berdasarkan bahan yang sama.</p>
+        <h3 id="reads-h" data-en>Take it further: companion books</h3>
+        <h3 data-bm>Langkah seterusnya: buku pendamping</h3>
+        <p data-en>The sessions stay free. If you want the method in book form, these four grew from the same material: one free download and three paid titles, newest first.</p>
+        <p data-bm>Sesi-sesi ini kekal percuma. Jika anda mahukan kaedahnya dalam bentuk buku, empat buku ini lahir daripada bahan yang sama: satu muat turun percuma dan tiga judul berbayar, yang terbaharu dahulu.</p>
         <ul>
+          <li>
+            <img src="/masterclass/cover.jpg" alt="" loading="lazy" />
+            <span>
+              <span class="bt new" data-en>Ebook · PDF · New</span><span class="bt new" data-bm>E-buku · PDF · Baharu</span>
+              <b>Prompt Culinary Masterclass</b>
+              <span class="d" data-en>47 plain-language recipes for turning prompts into reusable assistants, tools and agent briefs.</span>
+              <span class="d" data-bm>47 resipi dalam bahasa mudah untuk menjadikan prom sebagai pembantu, alat dan taklimat ejen yang boleh diguna semula.</span>
+              <a class="s" href="/masterclass/"><span data-en>Get the ebook</span><span data-bm>Dapatkan e-buku</span> →</a>
+            </span>
+          </li>
           <li>
             <img src="https://m.media-amazon.com/images/I/719fFUKxH5L._SL600_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" />
             <span>
+              <span class="bt" data-en>Kindle · 38 pages</span><span class="bt" data-bm>Kindle · 38 halaman</span>
               <b>Delegate Tasks, Never Judgment</b>
               <span class="d" data-en>A short guide to using AI responsibly at every stage of research.</span>
               <span class="d" data-bm>Panduan ringkas menggunakan AI secara bertanggungjawab di setiap peringkat penyelidikan.</span>
@@ -922,11 +941,24 @@
           <li>
             <img src="https://m.media-amazon.com/images/I/51eoIrGllML._SL600_.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" />
             <span>
+              <span class="bt" data-en>Workbook · 108 pages</span><span class="bt" data-bm>Buku kerja · 108 halaman</span>
               <b>From Idea to Proposal</b>
-              <span class="d" data-en>A 108-page thesis and research proposal workbook for Master's and PhD students.</span>
-              <span class="d" data-bm>Buku kerja cadangan tesis dan penyelidikan setebal 108 halaman untuk pelajar Sarjana dan PhD.</span>
-              <a class="s" href="https://www.amazon.com/dp/B0HRFGWH55" target="_blank" rel="noopener noreferrer"><span data-en>Paperback</span><span data-bm>Kulit lembut</span> ↗</a>
-              <a class="s" href="https://www.etsy.com/listing/4627503337/thesis-and-research-proposal-workbook" target="_blank" rel="noopener noreferrer"><span data-en>Printable (Etsy)</span><span data-bm>Boleh cetak (Etsy)</span> ↗</a>
+              <span class="d" data-en>A thesis and research proposal workbook for Master's and PhD students.</span>
+              <span class="d" data-bm>Buku kerja cadangan tesis dan penyelidikan untuk pelajar Sarjana dan PhD.</span>
+              <span>
+                <a class="s" href="https://www.amazon.com/dp/B0HRFGWH55" target="_blank" rel="noopener noreferrer"><span data-en>Paperback</span><span data-bm>Kulit lembut</span> ↗</a>
+                <a class="s" href="https://www.etsy.com/listing/4627503337/thesis-and-research-proposal-workbook" target="_blank" rel="noopener noreferrer"><span data-en>Printable (Etsy)</span><span data-bm>Boleh cetak (Etsy)</span> ↗</a>
+              </span>
+            </span>
+          </li>
+          <li>
+            <img src="/cookbook/cover.jpg" alt="" loading="lazy" />
+            <span>
+              <span class="bt free" data-en>Free · PDF · 88 pages</span><span class="bt free" data-bm>Percuma · PDF · 88 halaman</span>
+              <b>Prompt Cookbook</b>
+              <span class="d" data-en>Prompt engineering for research and academic writing, with frameworks, templates and an ethics chapter.</span>
+              <span class="d" data-bm>Kejuruteraan prom untuk penyelidikan dan penulisan akademik, dengan kerangka, templat dan satu bab etika.</span>
+              <a class="s" href="/cookbook/"><span data-en>Download free</span><span data-bm>Muat turun percuma</span> →</a>
             </span>
           </li>
         </ul>
