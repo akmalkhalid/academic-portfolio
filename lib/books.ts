@@ -34,7 +34,7 @@ export const STORE_BOOKS: StoreBook[] = [
     tag: 'Book · Kindle',
     blurb:
       'The short version of my AI-in-research workshops: what to hand to AI at each of seven research stages, what never to, and how to check every reference.',
-    cover: 'https://m.media-amazon.com/images/I/719fFUKxH5L._SL600_.jpg',
+    cover: '/books/delegate-cover.jpg',
     links: [{ label: 'Get it on Kindle', href: AMAZON_DELEGATE }],
   },
   {
@@ -45,7 +45,7 @@ export const STORE_BOOKS: StoreBook[] = [
     tag: 'Workbook · Paperback + printable',
     blurb:
       'Five stages from research problem to a proposal you can defend: aligned questions and methods, an AI-assisted search log, citation checks and a 48-source literature matrix.',
-    cover: 'https://m.media-amazon.com/images/I/51eoIrGllML._SL600_.jpg',
+    cover: '/books/proposal-cover.jpg',
     links: [
       { label: 'Paperback on Amazon', href: AMAZON_PROPOSAL },
       { label: 'Printable on Etsy', href: ETSY_PROPOSAL },
