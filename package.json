@@ -6,7 +6,7 @@
     "dev": "next dev",
     "prebuild": "node scripts/fetch-citation-links.mjs && node scripts/build-engine.mjs",
     "build": "next build",
-    "postbuild": "node scripts/index-site.mjs",
+    "postbuild": "node scripts/index-site.mjs && node scripts/slim-html.mjs",
     "start": "next start",
     "lint": "next lint"
   },
@@ -25,6 +25,7 @@
     "@types/react-dom": "^18.3.0",
     "autoprefixer": "^10.4.19",
     "postcss": "^8.4.39",
+    "sharp": "^0.33.5",
     "tailwindcss": "^3.4.6",
     "typescript": "^5.5.3"
   }
