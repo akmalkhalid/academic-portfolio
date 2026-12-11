@@ -17,7 +17,7 @@ export default function ContactClient({
     function setupTextReveal(tries = 0) {
       const r = wrapRef.current
       if (!r) { if (tries < 300) requestAnimationFrame(() => setupTextReveal(tries + 1)); return }
-      let els = ([...r.querySelectorAll('section h1, section h2, section h3, section p')] as HTMLElement[]).filter((el) => !el.closest('header,footer,nav') && el.textContent!.trim().length)
+      let els = ([...r.querySelectorAll('section h1, section h2, section h3, section p')] as HTMLElement[]).filter((el) => !el.closest('header,footer,nav,[data-dark-band]') && el.textContent!.trim().length)
       if (!els.length || !els[0].offsetHeight) { if (tries < 300) requestAnimationFrame(() => setupTextReveal(tries + 1)); return }
       els = els.filter((el) => el.offsetHeight > 0)
       els.forEach((el, i) => { (el as any).__order = i; el.style.opacity = '0'; el.style.transform = 'translateY(16px)'; (el as any).__shown = false })
