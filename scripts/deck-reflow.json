@@ -1,0 +1,19 @@
+{
+  "_about": "Decks that turn into a scrolling page on phones (public/shared/deck-reflow.js). Paths are as served under out/. Optional per deck: \"slides\" (CSS selector for slides) and \"css\" (fixes applied only in scroll view). Add a deck here once; re-uploading its HTML keeps the behaviour.",
+  "decks": {
+    "talks/ai-clinical-research/index.html": {},
+    "talks/ai-in-research/index.html": {},
+    "talks/evolusi-ai/index.html": {},
+    "talks/gemini-skills-teaching/index.html": {
+      "css": ".tl{height:auto!important;display:block!important} .tl .axis,.tl .axisfill,.tl .pt{display:none!important} .tl .ev{height:auto!important;display:block!important;margin:0 0 16px!important;padding:2px 0 2px 14px!important;border-left:2px solid rgba(160,140,255,.6)!important;text-align:left!important}"
+    },
+    "talks/intelligence-unpacked/index.html": {},
+    "talks/scientific-communication-ai/index.html": {},
+    "courses/genai-society/index.html": {},
+    "workshops/ollama-hermes/index.html": {},
+    "workshops/pemurnian-artikel/index.html": {}
+  },
+  "_skipped": {
+    "workshops/slr-publication-ai/index.html": "Builds only the current slide at a time (no full slide set in the page), so it cannot be stacked; needs its own phone layout."
+  }
+}
