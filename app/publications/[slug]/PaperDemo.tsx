@@ -69,9 +69,9 @@ export default function PaperDemo({ demo, accent = '#4d8df0' }: { demo: string; 
   if (!entry) return null
   return (
     <section style={s('margin-top:40px')}>
-      <p style={s("font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#a39a8f;margin:0 0 12px")}>Interactive demo</p>
+      <p style={s("font-family:'JetBrains Mono',monospace;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:#a39a8f;margin:0 0 12px")}>Interactive demo</p>
       <div style={s('background:#0f0e14;border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:16px 16px 14px')}>
-        <div style={s("font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#8b8798;margin:0 0 10px")}>{entry.label}</div>
+        <div style={s("font-family:'JetBrains Mono',monospace;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:#8b8798;margin:0 0 10px")}>{entry.label}</div>
         {entry.render(accent)}
         <div style={s('margin-top:14px')}>
           <DemoDisclaimer tone="dark" />

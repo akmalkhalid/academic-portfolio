@@ -221,10 +221,10 @@ export default function ResearchShowreel() {
               {/* Panel header */}
               <div style={s('display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:12px')}>
                 <div>
-                  <p style={s(`font-family:${mono};font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:${sl.accent};margin:0 0 5px`)}>{sl.eyebrow}</p>
+                  <p style={s(`font-family:${mono};font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:${sl.accent};margin:0 0 5px`)}>{sl.eyebrow}</p>
                   <h3 style={s(`font-family:${stack};font-weight:600;font-size:20px;letter-spacing:-.01em;color:#ECEAF3;margin:0`)}>{sl.title}</h3>
                 </div>
-                <span style={s(`font-family:${mono};font-size:11px;color:#6f6a82;white-space:nowrap;padding-top:3px`)}>{(i % N) + 1} / {N}</span>
+                <span style={s(`font-family:${mono};font-size:11.5px;color:#868198;white-space:nowrap;padding-top:3px`)}>{(i % N) + 1} / {N}</span>
               </div>
 
               {/* Stage */}

@@ -73,7 +73,7 @@ export default function PostgraduateClient({ email }: { email: string }) {
 
       <section style={s('max-width:1120px;margin:0 auto;padding:48px 28px 26px')}>
         <aside style={s('background:#fff;border:1px solid #e7e3dd;border-radius:14px;padding:20px 22px;max-width:420px')}>
-          <h3 style={s("font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#a39a8f;margin:0 0 14px")}>At a glance</h3>
+          <h3 style={s("font-family:'JetBrains Mono',monospace;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:#a39a8f;margin:0 0 14px")}>At a glance</h3>
           {glanceFacts.map((f) => (
             <div key={f.k} style={s('display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid #f3efe9;font-size:13.5px')}>
               <span style={s('color:#8a8279')}>{f.k}</span>
@@ -177,7 +177,7 @@ export default function PostgraduateClient({ email }: { email: string }) {
         <div style={s('display:grid;grid-template-columns:repeat(3,1fr);gap:16px')}>
           {nextSteps.map((n) => (
             <div key={n.tag} style={s(`background:#fff;border:1px solid #e7e3dd;border-top:3px solid ${n.accent};border-radius:13px;padding:22px`)}>
-              <div style={s(`font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.06em;color:${n.accent};font-weight:600;margin-bottom:10px`)}>{n.tag}</div>
+              <div style={s(`font-family:'JetBrains Mono',monospace;font-size:11.5px;letter-spacing:.06em;color:${n.accent};font-weight:600;margin-bottom:10px`)}>{n.tag}</div>
               <h3 style={s('font-size:16px;font-weight:600;margin:0 0 8px;line-height:1.3')}>{n.label}</h3>
               <p style={s('font-size:13.5px;color:#57514b;line-height:1.6;margin:0')}>{n.desc}</p>
             </div>

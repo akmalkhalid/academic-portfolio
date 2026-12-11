@@ -31,7 +31,7 @@ type PillarStat = { papers: number; perYear: number[]; grants: number; amount: n
 type SelectedGroup = { title: string; accent: string; items: { quartile: string; marker: string; cite: string; slug: string }[] }
 
 const stack = "'Space Grotesk', system-ui, sans-serif"
-const eyebrow = (dark: boolean) => s(`font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:${dark ? '#6f6a82' : '#a39a8f'};margin:0 0 10px`)
+const eyebrow = (dark: boolean) => s(`font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:${dark ? '#868198' : '#a39a8f'};margin:0 0 10px`)
 const h2 = (dark: boolean) => s(`font-family:${stack};font-weight:600;font-size:clamp(28px,3.6vw,40px);line-height:1.08;letter-spacing:-.02em;margin:0;color:${dark ? '#ECEAF3' : '#1c1917'}`)
 
 const STAGES = [
@@ -239,7 +239,7 @@ export default function HomeClient({
               <span style={s(`display:block;font-family:${stack};font-weight:500;font-size:15px;color:${st.accent};margin:0 0 8px`)}>{st.q}</span>
               <span style={s('display:block;font-size:14px;line-height:1.6;color:#57514b;margin-bottom:10px')}>{st.line}</span>
               {/* what this stage is aimed at (the full story is on /about/#impact) */}
-              <span style={s(`display:table;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:600;padding:4px 9px;border-radius:6px;margin-bottom:16px;background:${st.accent}1f;color:${st.accent}`)}>→ {st.impact}</span>
+              <span style={s(`display:table;font-family:'JetBrains Mono',monospace;font-size:11.5px;font-weight:600;padding:4px 9px;border-radius:6px;margin-bottom:16px;background:${st.accent}1f;color:${st.accent}`)}>→ {st.impact}</span>
               {/* the record behind this stage: papers per year, then papers, funding and students */}
               <span className="home-spark" role="img" aria-label={`Publications per year, ${years[0]} to ${years[1]}`}>
                 {pillars[st.key].perYear.map((n, i) => (
@@ -261,13 +261,13 @@ export default function HomeClient({
         </p>
         <div className="home-horizon">
           <div style={s('background:#fff;border:1px solid #e7e3dd;border-radius:14px;padding:20px 22px')}>
-            <span style={s("font-family:'JetBrains Mono',monospace;font-size:10.5px;font-weight:600;letter-spacing:.08em;color:#27500a;background:#eaf3de;padding:3px 8px;border-radius:5px")}>NOW</span>
+            <span style={s("font-family:'JetBrains Mono',monospace;font-size:11.5px;font-weight:600;letter-spacing:.08em;color:#27500a;background:#eaf3de;padding:3px 8px;border-radius:5px")}>NOW</span>
             <div style={s(`font-family:${stack};font-weight:600;font-size:18px;margin:10px 0 6px`)}>Generative Optimization</div>
             <div style={s('font-size:13.5px;line-height:1.55;color:#57514b')}>Closing the loop for individual design problems, optimized against human engagement.</div>
           </div>
           <div className="gopt-arrow" aria-hidden="true">→</div>
           <div style={s('background:#16142e;border-radius:14px;padding:20px 22px')}>
-            <span style={s("font-family:'JetBrains Mono',monospace;font-size:10.5px;font-weight:600;letter-spacing:.08em;color:#c9c1ff;background:rgba(139,123,240,.18);padding:3px 8px;border-radius:5px")}>NEXT</span>
+            <span style={s("font-family:'JetBrains Mono',monospace;font-size:11.5px;font-weight:600;letter-spacing:.08em;color:#c9c1ff;background:rgba(139,123,240,.18);padding:3px 8px;border-radius:5px")}>NEXT</span>
             <div style={s(`font-family:${stack};font-weight:600;font-size:18px;margin:10px 0 6px;color:#fff`)}>Generative Optinformatics</div>
             <div style={s('font-size:13.5px;line-height:1.55;color:#bdb8d6')}>A loop that learns from its own search history and transfers it to new design problems.</div>
           </div>
@@ -285,7 +285,7 @@ export default function HomeClient({
               <div style={s(`font-family:'JetBrains Mono',monospace;font-size:11.5px;font-weight:600;letter-spacing:.06em;color:${group.accent};margin-bottom:6px`)}>{group.title.split(' · ')[0].toUpperCase()}</div>
               {group.items.slice(0, 2).map((it) => (
                 <a key={it.slug} href={`/publications/${it.slug}`} style={s('display:block;padding:12px 0;border-bottom:1px solid #ece8e1;text-decoration:none;font-size:13.5px;line-height:1.55;color:#44403c')}>
-                  {it.quartile && it.quartile !== 'NA' && (<span style={s(`font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;padding:1px 6px;border-radius:4px;background:${group.accent}22;color:#1c1917;margin-right:7px`)}>{it.quartile}</span>)}
+                  {it.quartile && it.quartile !== 'NA' && (<span style={s(`font-family:'JetBrains Mono',monospace;font-size:11.5px;font-weight:700;padding:1px 6px;border-radius:4px;background:${group.accent}22;color:#1c1917;margin-right:7px`)}>{it.quartile}</span>)}
                   {it.cite}
                 </a>
               ))}

@@ -8,7 +8,7 @@ import { splitTraining } from '../../lib/cv-template.js'
 
 const accentOf = (tags?: string[]) => PCOL[codesFromTags(tags)[0]]
 const degShort = (d: string) => (d.indexOf('MSc') >= 0 ? 'MSc' : 'PhD')
-const degStyle = (d: string) => { const teal = d.indexOf('MSc') >= 0; const bg = teal ? '#e1f5ee' : '#e6f1fb', fg = teal ? '#085041' : '#0c447c'; return `font-family:'JetBrains Mono',monospace;font-size:10.5px;font-weight:600;padding:3px 8px;border-radius:5px;background:${bg};color:${fg}` }
+const degStyle = (d: string) => { const teal = d.indexOf('MSc') >= 0; const bg = teal ? '#e1f5ee' : '#e6f1fb', fg = teal ? '#085041' : '#0c447c'; return `font-family:'JetBrains Mono',monospace;font-size:11.5px;font-weight:600;padding:3px 8px;border-radius:5px;background:${bg};color:${fg}` }
 
 export default function Page() {
   const courses = getCourses()

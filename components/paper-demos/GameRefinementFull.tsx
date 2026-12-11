@@ -95,7 +95,7 @@ export default function GameRefinementFull({ accent = '#f2683f' }: { accent?: st
 
   const slider = (label: string, valueText: string, props: React.InputHTMLAttributes<HTMLInputElement>) => (
     <div style={s('display:flex;flex-direction:column;gap:5px')}>
-      <label style={s("font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.04em;color:#9b96aa;display:flex;justify-content:space-between")}>
+      <label style={s("font-family:'JetBrains Mono',monospace;font-size:11.5px;letter-spacing:.04em;color:#9b96aa;display:flex;justify-content:space-between")}>
         <span>{label}</span>
         <b style={s('color:#e4e0ec;font-weight:700')}>{valueText}</b>
       </label>
@@ -105,13 +105,13 @@ export default function GameRefinementFull({ accent = '#f2683f' }: { accent?: st
 
   const stat = (label: string, value: string, color = '#e4e0ec') => (
     <div style={s('display:flex;flex-direction:column;gap:2px')}>
-      <span style={s("font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.06em;color:#6f6a82")}>{label}</span>
+      <span style={s("font-family:'JetBrains Mono',monospace;font-size:11.5px;letter-spacing:.06em;color:#868198")}>{label}</span>
       <span style={s(`font-family:'Space Grotesk',system-ui,sans-serif;font-size:22px;font-weight:600;line-height:1;color:${color}`)}>{value}</span>
     </div>
   )
   const meter = (label: string, v: number, color: string) => (
     <div style={s('display:flex;flex-direction:column;gap:4px;min-width:130px')}>
-      <span style={s("font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.06em;color:#6f6a82;display:flex;justify-content:space-between")}>
+      <span style={s("font-family:'JetBrains Mono',monospace;font-size:11.5px;letter-spacing:.06em;color:#868198;display:flex;justify-content:space-between")}>
         <span>{label}</span><b style={s(`color:${color};font-weight:700`)}>{v}</b>
       </span>
       <div style={s('height:6px;border-radius:3px;background:rgba(255,255,255,.08);overflow:hidden')}>
@@ -162,12 +162,12 @@ export default function GameRefinementFull({ accent = '#f2683f' }: { accent?: st
             {playing ? '❚❚ Pause' : '▶ Play'}
           </button>
         )}
-        <span style={s("font-family:'JetBrains Mono',monospace;font-size:11px;color:#6f6a82;margin-left:auto")}>
+        <span style={s("font-family:'JetBrains Mono',monospace;font-size:11.5px;color:#868198;margin-left:auto")}>
           Self-play · Monte Carlo over games
         </span>
       </div>
 
-      <p style={s("font-family:'JetBrains Mono',monospace;font-size:11px;color:#6f6a82;margin:12px 0 0;line-height:1.6")}>
+      <p style={s("font-family:'JetBrains Mono',monospace;font-size:11.5px;color:#868198;margin:12px 0 0;line-height:1.6")}>
         {reduced
           ? 'Animation reduced (settled frame shown).'
           : 'Top: the game-refinement value GR = √B ⁄ D on the engagement spectrum, with real games as landmarks and the comfortable zone (~0.07–0.08) shaded. Bottom: outcome certainty over the course of a game — flat-then-late means tense, straight-up means a runaway. Tune branching and pace to slide GR into the zone; balance shapes the tension, thrill, and addictiveness.'}

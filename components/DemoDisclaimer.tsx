@@ -28,7 +28,7 @@ export default function DemoDisclaimer({
   const message = variant === 'illustrative' ? ILLUSTRATIVE_DISCLAIMER : DEMO_DISCLAIMER
   return (
     <div style={s(`display:flex;gap:10px;align-items:flex-start;border-radius:10px;padding:11px 14px;${wrap}`)}>
-      <span style={s(`font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;letter-spacing:.06em;flex-shrink:0;margin-top:1px;${badge}`)}>
+      <span style={s(`font-family:'JetBrains Mono',monospace;font-size:11.5px;font-weight:700;letter-spacing:.06em;flex-shrink:0;margin-top:1px;${badge}`)}>
         DEMO
       </span>
       <p style={s(`font-size:12.5px;line-height:1.55;margin:0;${text}`)}>{message}</p>

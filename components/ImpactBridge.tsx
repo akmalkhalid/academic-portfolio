@@ -61,10 +61,10 @@ export default function ImpactBridge({ stats, compact = false }: { stats?: Pilla
             <div className="fx-panel" style={s(`background:#fff;border:1px solid #e7e3dd;border-left:3px solid ${r.col};border-radius:14px;padding:18px 20px;display:flex;gap:14px;align-items:flex-start`)}>
               <Glyph name={r.glyph} size={40} color={r.col} />
               <div style={s('min-width:0')}>
-                <div style={s(`${MONO}font-size:10.5px;font-weight:600;letter-spacing:.12em;color:${r.col}`)}>PILLAR · {r.verb.toUpperCase()}</div>
+                <div style={s(`${MONO}font-size:11.5px;font-weight:600;letter-spacing:.12em;color:${r.col}`)}>PILLAR · {r.verb.toUpperCase()}</div>
                 <div style={s(`${HEAD}font-weight:600;font-size:16.5px;line-height:1.25;color:#1c1917;margin:6px 0 6px`)}>{r.field}</div>
                 <p style={s('font-size:13.5px;line-height:1.55;color:#57514b;margin:0')}>{r.does}</p>
-                {stats ? <div style={s(`${MONO}font-size:10.5px;color:#a39a8f;margin-top:8px`)}>since {stats[r.key].since} · {stats[r.key].papers} papers</div> : null}
+                {stats ? <div style={s(`${MONO}font-size:11.5px;color:#a39a8f;margin-top:8px`)}>since {stats[r.key].since} · {stats[r.key].papers} papers</div> : null}
               </div>
             </div>
             {/* the connector: a dot flowing from pillar to impact */}
@@ -73,14 +73,14 @@ export default function ImpactBridge({ stats, compact = false }: { stats?: Pilla
             <div className="fx-panel" style={s(`background:#fff;border:1px solid #e7e3dd;border-radius:14px;padding:18px 20px;display:flex;gap:14px;align-items:flex-start`)}>
               <Glyph name={r.impactGlyph} size={40} color={r.col} />
               <div style={s('min-width:0')}>
-                <div style={s(`${MONO}font-size:10.5px;font-weight:600;letter-spacing:.12em;color:${r.col}`)}>EXPECTED IMPACT · {r.value.toUpperCase()}</div>
+                <div style={s(`${MONO}font-size:11.5px;font-weight:600;letter-spacing:.12em;color:${r.col}`)}>EXPECTED IMPACT · {r.value.toUpperCase()}</div>
                 <div style={s(`${HEAD}font-weight:600;font-size:16.5px;line-height:1.25;color:#1c1917;margin:6px 0 6px`)}>{r.impact}</div>
                 <p style={s('font-size:13.5px;line-height:1.55;color:#57514b;margin:0')}>{compact ? r.expected : r.promise}</p>
                 {compact ? null : (<>
                   <p style={s('font-size:13px;line-height:1.5;color:#3f3a34;margin:8px 0 0')}><strong style={s('font-weight:600')}>Aim:</strong> {r.expected}</p>
                   <div style={s('display:flex;flex-wrap:wrap;gap:5px;margin-top:10px;align-items:center')}>
-                    <span style={s(`${MONO}font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#a39a8f;margin-right:2px`)}>grounded in</span>
-                    {r.grounded.map((g) => (<span key={g} style={s(`${MONO}font-size:10.5px;padding:3px 8px;border-radius:5px;background:${r.col}1f;color:${r.col}`)}>{g}</span>))}
+                    <span style={s(`${MONO}font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:#a39a8f;margin-right:2px`)}>grounded in</span>
+                    {r.grounded.map((g) => (<span key={g} style={s(`${MONO}font-size:11.5px;padding:3px 8px;border-radius:5px;background:${r.col}1f;color:${r.col}`)}>{g}</span>))}
                   </div>
                 </>)}
               </div>

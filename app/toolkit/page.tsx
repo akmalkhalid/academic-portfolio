@@ -93,11 +93,11 @@ export default function ToolkitPage() {
                       <div className="tk-name">
                         <h3 style={s(`font-family:${stack}`)}>{t.name}</h3>
                         <div className="tk-badges">
-                          <span style={mono(`font-size:10.5px;font-weight:500;padding:3px 9px;border-radius:5px;${PRICE_STYLE[t.price]}`)}>
+                          <span style={mono(`font-size:11.5px;font-weight:500;padding:3px 9px;border-radius:5px;${PRICE_STYLE[t.price]}`)}>
                             {t.price}
                           </span>
                           {t.own && (
-                            <span style={mono('font-size:10.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#21409A')}>
+                            <span style={mono('font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#21409A')}>
                               Built by me
                             </span>
                           )}
@@ -108,13 +108,13 @@ export default function ToolkitPage() {
                         <p className="tk-why">{t.why}</p>
                         {t.alsoAt && (
                           <p className="tk-used">
-                            <span style={mono('font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:#a39a8f')}>Also </span>
+                            <span style={mono('font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:#a39a8f')}>Also </span>
                             <a href={t.alsoAt.href} target="_blank" rel="noopener noreferrer">{t.alsoAt.label} ↗</a>
                           </p>
                         )}
                         {t.usedIn && t.usedIn.length > 0 && (
                           <p className="tk-used">
-                            <span style={mono('font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:#a39a8f')}>Used in </span>
+                            <span style={mono('font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:#a39a8f')}>Used in </span>
                             {t.usedIn.map((k, j) => (
                               <span key={k}>
                                 {j > 0 && ' · '}

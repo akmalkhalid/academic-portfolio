@@ -99,7 +99,7 @@ export default function QuestGenerationFull({ accent = '#8b7bf0' }: { accent?: s
 
   const slider = (label: string, valueText: string, props: React.InputHTMLAttributes<HTMLInputElement>) => (
     <div style={s('display:flex;flex-direction:column;gap:5px')}>
-      <label style={s("font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.04em;color:#9b96aa;display:flex;justify-content:space-between")}>
+      <label style={s("font-family:'JetBrains Mono',monospace;font-size:11.5px;letter-spacing:.04em;color:#9b96aa;display:flex;justify-content:space-between")}>
         <span>{label}</span>
         <b style={s('color:#e4e0ec;font-weight:700')}>{valueText}</b>
       </label>
@@ -108,7 +108,7 @@ export default function QuestGenerationFull({ accent = '#8b7bf0' }: { accent?: s
   )
   const meter = (label: string, v: number) => (
     <div style={s('display:flex;flex-direction:column;gap:4px;min-width:120px;flex:1')}>
-      <span style={s("font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.04em;color:#6f6a82;display:flex;justify-content:space-between")}>
+      <span style={s("font-family:'JetBrains Mono',monospace;font-size:11.5px;letter-spacing:.04em;color:#868198;display:flex;justify-content:space-between")}>
         <span>{label}</span><b style={s('color:#cfcad9;font-weight:700')}>{v}</b>
       </span>
       <div style={s('height:6px;border-radius:3px;background:rgba(255,255,255,.08);overflow:hidden')}>
@@ -124,7 +124,7 @@ export default function QuestGenerationFull({ accent = '#8b7bf0' }: { accent?: s
       {/* beat-type legend */}
       <div style={s('display:flex;flex-wrap:wrap;gap:12px;margin-top:12px')}>
         {TYPES.map((t) => (
-          <span key={t.key} style={s("display:inline-flex;align-items:center;gap:6px;font-family:'JetBrains Mono',monospace;font-size:10.5px;color:#9b96aa")}>
+          <span key={t.key} style={s("display:inline-flex;align-items:center;gap:6px;font-family:'JetBrains Mono',monospace;font-size:11.5px;color:#9b96aa")}>
             <span style={s(`width:10px;height:10px;border-radius:3px;background:${t.col};display:inline-block`)} />{t.name}
           </span>
         ))}
@@ -134,11 +134,11 @@ export default function QuestGenerationFull({ accent = '#8b7bf0' }: { accent?: s
         <>
           <div style={s('display:flex;flex-wrap:wrap;gap:26px;align-items:flex-end;margin-top:16px')}>
             <div style={s('display:flex;flex-direction:column;gap:2px')}>
-              <span style={s("font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.06em;color:#6f6a82")}>QUEST QUALITY</span>
+              <span style={s("font-family:'JetBrains Mono',monospace;font-size:11.5px;letter-spacing:.06em;color:#868198")}>QUEST QUALITY</span>
               <span style={s(`font-family:'Space Grotesk',system-ui,sans-serif;font-size:24px;font-weight:600;line-height:1;color:${stats.quality >= 90 ? '#84b53a' : accent}`)}>{stats.quality}%</span>
             </div>
             <div style={s('display:flex;flex-direction:column;gap:2px')}>
-              <span style={s("font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.06em;color:#6f6a82")}>GENERATION</span>
+              <span style={s("font-family:'JetBrains Mono',monospace;font-size:11.5px;letter-spacing:.06em;color:#868198")}>GENERATION</span>
               <span style={s("font-family:'Space Grotesk',system-ui,sans-serif;font-size:24px;font-weight:600;line-height:1;color:#e4e0ec")}>{stats.gen}</span>
             </div>
             <div style={s('display:flex;flex-wrap:wrap;gap:16px;flex:1;min-width:280px')}>
@@ -181,12 +181,12 @@ export default function QuestGenerationFull({ accent = '#8b7bf0' }: { accent?: s
             <button type="button" onClick={newDraft} style={s(btn(false))}>New draft</button>
           </>
         )}
-        <span style={s("font-family:'JetBrains Mono',monospace;font-size:11px;color:#6f6a82;margin-left:auto")}>
+        <span style={s("font-family:'JetBrains Mono',monospace;font-size:11.5px;color:#868198;margin-left:auto")}>
           Genetic loop · generator + critic agents
         </span>
       </div>
 
-      <p style={s("font-family:'JetBrains Mono',monospace;font-size:11px;color:#6f6a82;margin:12px 0 0;line-height:1.6")}>
+      <p style={s("font-family:'JetBrains Mono',monospace;font-size:11.5px;color:#868198;margin:12px 0 0;line-height:1.6")}>
         {reduced
           ? 'Animation reduced (settled frame shown).'
           : 'Top: the best quest — numbered beats coloured by type (diamond = boss, square = reward), with optional side quests branching above. Bottom: the generated difficulty arc against the ideal (dashed). Each generation the critic scores the design objectives and the generator rewrites the weakest one, so the quest self-assembles from a random draft.'}

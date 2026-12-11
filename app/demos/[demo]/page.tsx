@@ -35,7 +35,7 @@ export default function PillarDemoPage({ params }: { params: { demo: string } })
       <article style={s('max-width:900px;margin:0 auto;padding:44px 28px 80px')}>
         <a href="/playground/" style={label('font-size:12.5px;font-weight:500;text-decoration:none;color:#8a8279;display:inline-block;margin-bottom:22px')}>← Back to the Playground</a>
 
-        <p style={label(`font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:${meta.accent};margin:0 0 10px`)}>{meta.eyebrow}</p>
+        <p style={label(`font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:${meta.accent};margin:0 0 10px`)}>{meta.eyebrow}</p>
         <h1 style={s(`font-family:${stack};font-weight:600;font-size:clamp(28px,4.4vw,44px);line-height:1.1;letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance`)}>{meta.title}</h1>
         <p style={s('font-size:17px;line-height:1.65;color:#3f3a34;margin:0 0 8px;max-width:680px')}>{meta.blurb}</p>
         <p style={label('font-size:12.5px;color:#8a8279;margin:0 0 24px')}>Research pillar · {meta.pillar}</p>
@@ -45,7 +45,7 @@ export default function PillarDemoPage({ params }: { params: { demo: string } })
         </div>
 
         <div style={s('background:#0f0e14;border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:18px')}>
-          <div style={label('font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#8b8798;margin:0 0 12px')}>{meta.eyebrow}</div>
+          <div style={label('font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:#8b8798;margin:0 0 12px')}>{meta.eyebrow}</div>
           <PillarDemo demoKey={meta.key} interactive />
         </div>
 
@@ -55,7 +55,7 @@ export default function PillarDemoPage({ params }: { params: { demo: string } })
         </section>
 
         <section style={s('margin-top:40px;padding-top:28px;border-top:1px solid #e7e3dd')}>
-          <p style={label('font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#a39a8f;margin:0 0 14px')}>More demos</p>
+          <p style={label('font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:#a39a8f;margin:0 0 14px')}>More demos</p>
           <div style={s('display:flex;flex-wrap:wrap;gap:10px')}>
             {PILLAR_ORDER.filter((k) => k !== meta.key).map((k) => {
               const m = PILLAR_DEMOS[k]

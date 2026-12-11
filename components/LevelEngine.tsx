@@ -211,7 +211,7 @@ export default function LevelEngine({ paused = false }: { paused?: boolean }) {
   const btn: React.CSSProperties = { fontFamily: mono, fontSize: 12, fontWeight: 500, cursor: 'pointer', padding: '7px 12px', borderRadius: 7, border: '1px solid rgba(255,255,255,.08)', background: 'rgba(255,255,255,.06)', color: '#ECEAF3' }
   const readout = (label: string, value: string, colour: string) => (
     <div key={label}>
-      <div style={{ fontFamily: mono, fontSize: 10.5, letterSpacing: '.1em', color: '#6f6a82' }}>{label}</div>
+      <div style={{ fontFamily: mono, fontSize: 11.5, letterSpacing: '.1em', color: '#868198' }}>{label}</div>
       <div style={{ fontFamily: "'Space Grotesk', system-ui, sans-serif", fontWeight: 600, fontSize: 24, color: colour, lineHeight: 1.2 }}>{value}</div>
     </div>
   )
@@ -232,7 +232,7 @@ export default function LevelEngine({ paused = false }: { paused?: boolean }) {
         <div style={{ minWidth: 0 }}>
           <canvas ref={archCanvas} width={792} height={594} className="lvl-arch"
             aria-label="Live archive of generated cave levels. Columns run from cramped to open, rows from short routes to long routes." />
-          <div style={{ display: 'flex', justifyContent: 'space-between', fontFamily: mono, fontSize: 10.5, letterSpacing: '.08em', color: '#6f6a82', marginTop: 8 }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', fontFamily: mono, fontSize: 11.5, letterSpacing: '.08em', color: '#868198', marginTop: 8 }}>
             <span>CRAMPED</span><span>COLUMN: HOW OPEN THE CAVE IS · ROW: HOW LONG THE ROUTE IS</span><span>OPEN</span>
           </div>
         </div>

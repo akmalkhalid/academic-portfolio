@@ -47,12 +47,12 @@ export default function ContactClient({
         <div style={s('display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:12px;align-items:start')}>
           {details.map((d) => (
             <a key={d.label} href={d.href} style={s(`display:block;text-decoration:none;color:#1c1917;background:#fff;border:1px solid #e7e3dd;border-left:3px solid ${d.accent};border-radius:13px;padding:18px`)}>
-              <div style={s("font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:#a39a8f;margin-bottom:7px")}>{d.label}</div>
+              <div style={s("font-family:'JetBrains Mono',monospace;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:#a39a8f;margin-bottom:7px")}>{d.label}</div>
               <div style={s('font-size:15px;font-weight:500;line-height:1.4')}>{d.value}</div>
             </a>
           ))}
           <div style={s('background:#fff;border:1px solid #e7e3dd;border-radius:13px;padding:18px')}>
-            <div style={s("font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:#a39a8f;margin-bottom:11px")}>Profiles</div>
+            <div style={s("font-family:'JetBrains Mono',monospace;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:#a39a8f;margin-bottom:11px")}>Profiles</div>
             <div style={s('display:flex;flex-wrap:wrap;gap:8px')}>
               {profiles.map((p) => (
                 <a key={p.label} href={p.href} target="_blank" rel="noopener noreferrer" style={s("font-family:'JetBrains Mono',monospace;font-size:12px;text-decoration:none;color:#16142e;background:#f4f2ee;border:1px solid #e7e3dd;padding:6px 12px;border-radius:7px")}>{p.label}</a>

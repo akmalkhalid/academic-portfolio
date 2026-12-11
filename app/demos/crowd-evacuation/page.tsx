@@ -28,7 +28,7 @@ export default function CrowdEvacuationDemoPage() {
       <article style={s('max-width:900px;margin:0 auto;padding:44px 28px 80px')}>
         <a href="/playground/" style={label('font-size:12.5px;font-weight:500;text-decoration:none;color:#8a8279;display:inline-block;margin-bottom:22px')}>← Back to the Playground</a>
 
-        <p style={label(`font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:${ACCENT};margin:0 0 10px`)}>Interactive simulation</p>
+        <p style={label(`font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:${ACCENT};margin:0 0 10px`)}>Interactive simulation</p>
         <h1 style={s(`font-family:${stack};font-weight:600;font-size:clamp(28px,4.4vw,44px);line-height:1.1;letter-spacing:-.02em;margin:0 0 16px;text-wrap:balance`)}>
           Crowd evacuation &amp; emergency route planning
         </h1>
@@ -48,7 +48,7 @@ export default function CrowdEvacuationDemoPage() {
         </div>
 
         <div style={s('background:#0f0e14;border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:18px')}>
-          <div style={label('font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#8b8798;margin:0 0 12px')}>
+          <div style={label('font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:#8b8798;margin:0 0 12px')}>
             Crowd evacuation · agent-based · navigation-field + congestion
           </div>
           <CrowdEvacuationFull accent={ACCENT} />
@@ -85,7 +85,7 @@ export default function CrowdEvacuationDemoPage() {
                   style={s('display:block;text-decoration:none;background:#fff;border:1px solid #e7e3dd;border-radius:12px;padding:16px 18px;color:#1c1917')}
                 >
                   <div style={s('display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:7px')}>
-                    <span style={label(`font-size:11px;font-weight:600;padding:3px 9px;border-radius:6px;background:${ACCENT}1a;color:${ACCENT}`)}>{p.category}</span>
+                    <span style={label(`font-size:11.5px;font-weight:600;padding:3px 9px;border-radius:6px;background:${ACCENT}1a;color:${ACCENT}`)}>{p.category}</span>
                     <span style={label('font-size:12px;color:#8a8279')}>{p.year}{p.venue ? ` · ${p.venue}` : ''}</span>
                   </div>
                   <div style={s(`font-family:${stack};font-weight:600;font-size:16.5px;line-height:1.3;color:#16142e`)}>

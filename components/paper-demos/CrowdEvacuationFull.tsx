@@ -113,7 +113,7 @@ export default function CrowdEvacuationFull({ accent = '#4d8df0' }: { accent?: s
     inputProps: React.InputHTMLAttributes<HTMLInputElement>,
   ) => (
     <div style={s('display:flex;flex-direction:column;gap:5px')}>
-      <label style={s("font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.04em;color:#9b96aa;display:flex;justify-content:space-between")}>
+      <label style={s("font-family:'JetBrains Mono',monospace;font-size:11.5px;letter-spacing:.04em;color:#9b96aa;display:flex;justify-content:space-between")}>
         <span>{label}</span>
         <b style={s('color:#e4e0ec;font-weight:700')}>{valueText}</b>
       </label>
@@ -169,7 +169,7 @@ export default function CrowdEvacuationFull({ accent = '#4d8df0' }: { accent?: s
         </span>
       </div>
 
-      <p style={s("font-family:'JetBrains Mono',monospace;font-size:11px;color:#6f6a82;margin:12px 0 0;line-height:1.6")}>
+      <p style={s("font-family:'JetBrains Mono',monospace;font-size:11.5px;color:#868198;margin:12px 0 0;line-height:1.6")}>
         {reduced
           ? 'Animation reduced (static frame shown).'
           : 'Green = exits · blue → red = shoppers coloured by local congestion (red = jammed) · orange rings = crowd start hotspots. Panic updates live; crowd size and exits rebuild the run. Click the floor to add or clear a wall block and watch the crowd re-route.'}

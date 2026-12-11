@@ -414,7 +414,7 @@ const CSS = `
 .cve{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:22px;align-items:start;font-family:'Inter',-apple-system,'Segoe UI',Arial,sans-serif}
 @media(max-width:940px){.cve{grid-template-columns:1fr}}
 .cve-ctrl{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:16px;color:var(--body)}
-.cve-label{font-family:'JetBrains Mono',monospace;font-size:10.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+.cve-label{font-family:'JetBrains Mono',monospace;font-size:11.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
 .cve-ctrl button{font-family:inherit;cursor:pointer}
 .cve-presets{display:flex;flex-direction:column;gap:5px}
 .cve-presets button{text-align:left;padding:9px 12px;border-radius:9px;border:1px solid var(--line);background:transparent;font-weight:600;font-size:13.5px;line-height:1.3;color:var(--ink)}
@@ -461,7 +461,7 @@ const CSS = `
 .cve-stats{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
 .cve-stats div{flex:1;min-width:92px;border-radius:8px;padding:8px 10px;background:var(--acc);color:#fff}
 .cve-stats b{display:block;font-size:17px;font-weight:800;line-height:1.1}
-.cve-stats span{display:block;font-size:10px;letter-spacing:.04em;text-transform:uppercase;opacity:.85;margin-top:2px}
+.cve-stats span{display:block;font-size:11.5px;letter-spacing:.04em;text-transform:uppercase;opacity:.85;margin-top:2px}
 .cve-lead{margin:14px 0 0;padding-bottom:14px;border-bottom:3px solid var(--gold)}
 .cve-sheet h3{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);margin:20px 0 7px;padding-bottom:4px;border-bottom:1px solid #e5e7eb;break-after:avoid}
 .cve-sheet h3 i{font-style:normal}
@@ -469,7 +469,7 @@ const CSS = `
 .cve-sheet li{display:grid;grid-template-columns:92px 1fr;gap:10px;break-inside:avoid}
 .cve-sheet li>span:first-child{font-size:11.5px;font-weight:700;color:var(--acc);padding-top:2px}
 @media(max-width:560px){.cve-sheet li{grid-template-columns:1fr;gap:0}}
-.cve-foot{margin:22px 0 0;font-size:11px;color:#9ca3af}
+.cve-foot{margin:22px 0 0;font-size:11.5px;color:#6d7687}
 
 /* Modern: colour header band, short sections in a tinted side column */
 .t-modern{padding:0;overflow:hidden}
@@ -496,12 +496,12 @@ const CSS = `
 .t-compact .cve-sub{color:#374151;margin-top:2px}
 .t-compact .cve-stats{gap:0 18px;margin-top:8px}
 .t-compact .cve-stats div{background:none;color:#111827;padding:0;min-width:0;flex:0 1 auto;display:flex;gap:5px;align-items:baseline}
-.t-compact .cve-stats b{font-size:12.5px;display:inline}.t-compact .cve-stats span{display:inline;font-size:11px;text-transform:none;letter-spacing:0;opacity:1;color:#374151}
+.t-compact .cve-stats b{font-size:12.5px;display:inline}.t-compact .cve-stats span{display:inline;font-size:11.5px;text-transform:none;letter-spacing:0;opacity:1;color:#374151}
 .t-compact .cve-lead{border-bottom:1px solid #111827;margin-top:8px;padding-bottom:8px}
-.t-compact h3{font-size:11.5px;margin:13px 0 4px;border-bottom:1px solid #9ca3af;padding-bottom:2px}
+.t-compact h3{font-size:11.5px;margin:13px 0 4px;border-bottom:1px solid #6d7687;padding-bottom:2px}
 .t-compact ul{gap:2px}
 .t-compact li{grid-template-columns:80px 1fr;gap:8px}
-.t-compact li>span:first-child{font-weight:600;font-size:11px}
+.t-compact li>span:first-child{font-weight:600;font-size:11.5px}
 
 /* Tech: monospace labels, numbered sections, an accent rule down the left */
 .t-tech{border-left:6px solid var(--acc);border-radius:4px 10px 10px 4px}
@@ -513,7 +513,7 @@ const CSS = `
 .t-tech h3{font-family:'JetBrains Mono',monospace;font-weight:600;font-size:11.5px;color:#0f172a;border-bottom:none;display:flex;align-items:center;gap:8px}
 .t-tech h3 i{color:var(--acc)}
 .t-tech h3::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(--acc),transparent)}
-.t-tech li>span:first-child{font-family:'JetBrains Mono',monospace;font-weight:500;font-size:10.5px}
+.t-tech li>span:first-child{font-family:'JetBrains Mono',monospace;font-weight:500;font-size:11.5px}
 
 @media print{
   header:not(.cve-head),footer,.dark-band,.cve-ctrl,.cve-intro,#akmal-assistant,.pt-root{display:none!important}

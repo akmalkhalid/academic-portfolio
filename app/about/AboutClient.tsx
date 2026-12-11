@@ -125,7 +125,7 @@ export default function AboutClient({ name, jobTitle, profiles, stats }: { name:
         </div>
         <aside style={s('display:flex;flex-direction:column;gap:14px')}>
           <div style={s('background:#fff;border:1px solid #e7e3dd;border-radius:14px;padding:20px')}>
-            <h3 style={s("font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#a39a8f;margin:0 0 14px")}>At a glance</h3>
+            <h3 style={s("font-family:'JetBrains Mono',monospace;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:#a39a8f;margin:0 0 14px")}>At a glance</h3>
             {facts.map((f) => (
               <div key={f.k} style={s('display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid #f3efe9;font-size:13.5px')}>
                 <span style={s('color:#8a8279')}>{f.k}</span>
@@ -134,7 +134,7 @@ export default function AboutClient({ name, jobTitle, profiles, stats }: { name:
             ))}
           </div>
           <div style={s('background:#fff;border:1px solid #e7e3dd;border-radius:14px;padding:20px')}>
-            <h3 style={s("font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#a39a8f;margin:0 0 12px")}>Profiles</h3>
+            <h3 style={s("font-family:'JetBrains Mono',monospace;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:#a39a8f;margin:0 0 12px")}>Profiles</h3>
             <div style={s('display:flex;flex-direction:column;gap:9px')}>
               {profiles.map((p) => (
                 <a key={p.label} href={p.href} target="_blank" rel="noopener noreferrer" style={s('font-size:14px;color:#16142e;text-decoration:none;display:flex;justify-content:space-between')}><span>{p.label}</span><span style={s('color:#a39a8f')}>→</span></a>

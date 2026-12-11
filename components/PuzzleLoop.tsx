@@ -14,7 +14,7 @@ import {
   type Scored, type StepEvent,
 } from '@/lib/puzzle-loop'
 
-const C = { gen: '#8b7bf0', eva: '#f2683f', sea: '#21b3a0', text: '#ECEAF3', mute: '#9b96aa', dim: '#6f6a82', line: 'rgba(255,255,255,.08)' }
+const C = { gen: '#8b7bf0', eva: '#f2683f', sea: '#21b3a0', text: '#ECEAF3', mute: '#9b96aa', dim: '#868198', line: 'rgba(255,255,255,.08)' }
 const mono = "'JetBrains Mono', monospace"
 const OP_LABEL: Record<StepEvent['op'], string> = {
   seed: 'seeded a random puzzle', remove: 'removed givens', add: 'added a given', move: 'moved a given', mirror: 'mirrored a given',
@@ -101,7 +101,7 @@ export default function PuzzleLoop({ compact = false, paused = false }: { compac
 
   const stagePill = (i: number, label: string, col: string) => (
     <span key={label} style={{
-      fontFamily: mono, fontSize: 11, fontWeight: 600, letterSpacing: '.08em', padding: '5px 10px', borderRadius: 6,
+      fontFamily: mono, fontSize: 11.5, fontWeight: 600, letterSpacing: '.08em', padding: '5px 10px', borderRadius: 6,
       color: phase === i ? '#0f0e14' : col, background: phase === i ? col : 'transparent',
       border: `1px solid ${phase === i ? col : col + '55'}`, transition: 'all .2s',
     }}>{label}</span>
@@ -126,7 +126,7 @@ export default function PuzzleLoop({ compact = false, paused = false }: { compac
       <div className="ploop-grid">
         {/* LEFT — the candidate and its evaluation */}
         <div style={{ minWidth: 0 }}>
-          <div style={{ fontFamily: mono, fontSize: 11, color: C.dim, letterSpacing: '.08em', marginBottom: 8 }}>
+          <div style={{ fontFamily: mono, fontSize: 11.5, color: C.dim, letterSpacing: '.08em', marginBottom: 8 }}>
             {inspect != null ? 'ELITE IN THIS NICHE' : 'CANDIDATE'} {shown ? `· ${shown.nGivens} givens` : ''}
           </div>
           <div role="img" aria-label={shown ? `Sudoku puzzle with ${shown.nGivens} givens` : 'Empty puzzle'}
@@ -154,14 +154,14 @@ export default function PuzzleLoop({ compact = false, paused = false }: { compac
           </div>
 
           {/* GR gauge */}
-          <div style={{ fontFamily: mono, fontSize: 11, color: C.dim, letterSpacing: '.08em', marginBottom: 8 }}>GAME REFINEMENT · GR = √G / T</div>
+          <div style={{ fontFamily: mono, fontSize: 11.5, color: C.dim, letterSpacing: '.08em', marginBottom: 8 }}>GAME REFINEMENT · GR = √G / T</div>
           <div style={{ position: 'relative', height: 14, borderRadius: 7, background: 'linear-gradient(90deg, rgba(139,123,240,.5), rgba(255,255,255,.08) 40%, rgba(33,179,160,.5))' }}>
             <div title="comfortable zone" style={{ position: 'absolute', top: -3, bottom: -3, left: `${gx(GR_LO)}%`, width: `${gx(GR_HI) - gx(GR_LO)}%`, background: C.eva, borderRadius: 4, opacity: 0.9 }} />
             {shown && (
               <div style={{ position: 'absolute', top: -6, left: `calc(${gx(shown.gr)}% - 2px)`, width: 4, height: 26, borderRadius: 2, background: '#fff', boxShadow: '0 0 0 3px rgba(255,255,255,.18)', transition: phase === 1 || inspect != null ? 'left .35s cubic-bezier(.22,.61,.36,1)' : 'none' }} />
             )}
           </div>
-          <div style={{ display: 'flex', justifyContent: 'space-between', fontFamily: mono, fontSize: 10, color: C.dim, marginTop: 7 }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', fontFamily: mono, fontSize: 11.5, color: C.dim, marginTop: 7 }}>
             <span>too hard</span><span style={{ color: C.eva }}>comfortable 0.07–0.08</span><span>too easy</span>
           </div>
           <div style={{ fontFamily: mono, fontSize: 12, color: C.text, marginTop: 12, minHeight: 34, lineHeight: 1.5 }}>
@@ -174,12 +174,12 @@ export default function PuzzleLoop({ compact = false, paused = false }: { compac
 
         {/* RIGHT — the MAP-Elites archive */}
         <div style={{ minWidth: 0 }}>
-          <div style={{ fontFamily: mono, fontSize: 11, color: C.dim, letterSpacing: '.08em', marginBottom: 8, display: 'flex', justifyContent: 'space-between', gap: 8, flexWrap: 'wrap' }}>
+          <div style={{ fontFamily: mono, fontSize: 11.5, color: C.dim, letterSpacing: '.08em', marginBottom: 8, display: 'flex', justifyContent: 'space-between', gap: 8, flexWrap: 'wrap' }}>
             <span>MAP-ELITES ARCHIVE · click a niche</span>
             <span style={{ color: C.sea, minHeight: 14 }}>{phase === 2 && ev && inspect == null ? ev.outcome : ''}</span>
           </div>
           <div style={{ display: 'flex', gap: 8 }}>
-            <div style={{ writingMode: 'vertical-rl', transform: 'rotate(180deg)', fontFamily: mono, fontSize: 10, color: C.dim, textAlign: 'center' }}>symmetry →</div>
+            <div style={{ writingMode: 'vertical-rl', transform: 'rotate(180deg)', fontFamily: mono, fontSize: 11.5, color: C.dim, textAlign: 'center' }}>symmetry →</div>
             <div style={{ flex: 1, minWidth: 0 }}>
               <div style={{ display: 'grid', gridTemplateColumns: `repeat(${X_BINS}, 1fr)`, gap: 4 }}>
                 {Array.from({ length: X_BINS * Y_BINS }, (_, n) => {
@@ -200,13 +200,13 @@ export default function PuzzleLoop({ compact = false, paused = false }: { compac
                   )
                 })}
               </div>
-              <div style={{ display: 'flex', justifyContent: 'space-between', fontFamily: mono, fontSize: 10, color: C.dim, marginTop: 7 }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', fontFamily: mono, fontSize: 11.5, color: C.dim, marginTop: 7 }}>
                 <span>{GIVEN_MIN} givens</span><span>← fewer clues · more clues →</span><span>{GIVEN_MIN + X_BINS * GIVEN_BIN - 1}</span>
               </div>
             </div>
           </div>
 
-          <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap', fontFamily: mono, fontSize: 10.5, color: C.mute, marginTop: 14 }}>
+          <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap', fontFamily: mono, fontSize: 11.5, color: C.mute, marginTop: 14 }}>
             <span><i style={{ display: 'inline-block', width: 9, height: 9, borderRadius: 2, background: C.eva, marginRight: 6 }} />comfortable</span>
             <span><i style={{ display: 'inline-block', width: 9, height: 9, borderRadius: 2, background: C.sea, marginRight: 6 }} />too easy</span>
             <span><i style={{ display: 'inline-block', width: 9, height: 9, borderRadius: 2, background: C.gen, marginRight: 6 }} />too hard</span>
@@ -220,7 +220,7 @@ export default function PuzzleLoop({ compact = false, paused = false }: { compac
             ].map((st) => (
               <div key={st.k}>
                 <div style={{ fontFamily: "'Space Grotesk', system-ui, sans-serif", fontWeight: 600, fontSize: 24, lineHeight: 1 }}>{st.v}</div>
-                <div style={{ fontFamily: mono, fontSize: 10, color: C.dim, marginTop: 6, letterSpacing: '.04em' }}>{st.k}</div>
+                <div style={{ fontFamily: mono, fontSize: 11.5, color: C.dim, marginTop: 6, letterSpacing: '.04em' }}>{st.k}</div>
               </div>
             ))}
           </div>

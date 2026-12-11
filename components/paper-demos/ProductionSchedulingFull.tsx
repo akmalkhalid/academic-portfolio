@@ -106,7 +106,7 @@ export default function ProductionSchedulingFull({ accent = '#21b3a0' }: { accen
 
   const slider = (label: string, valueText: string, props: React.InputHTMLAttributes<HTMLInputElement>) => (
     <div style={s('display:flex;flex-direction:column;gap:5px')}>
-      <label style={s("font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.04em;color:#9b96aa;display:flex;justify-content:space-between")}>
+      <label style={s("font-family:'JetBrains Mono',monospace;font-size:11.5px;letter-spacing:.04em;color:#9b96aa;display:flex;justify-content:space-between")}>
         <span>{label}</span>
         <b style={s('color:#e4e0ec;font-weight:700')}>{valueText}</b>
       </label>
@@ -116,7 +116,7 @@ export default function ProductionSchedulingFull({ accent = '#21b3a0' }: { accen
 
   const stat = (label: string, value: string, hot = false) => (
     <div style={s('display:flex;flex-direction:column;gap:2px')}>
-      <span style={s("font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.06em;color:#6f6a82")}>{label}</span>
+      <span style={s("font-family:'JetBrains Mono',monospace;font-size:11.5px;letter-spacing:.06em;color:#868198")}>{label}</span>
       <span style={s(`font-family:'Space Grotesk',system-ui,sans-serif;font-size:22px;font-weight:600;line-height:1;color:${hot ? accent : '#e4e0ec'}`)}>{value}</span>
     </div>
   )
@@ -167,12 +167,12 @@ export default function ProductionSchedulingFull({ accent = '#21b3a0' }: { accen
             </button>
           </>
         )}
-        <span style={s("font-family:'JetBrains Mono',monospace;font-size:11px;color:#6f6a82;margin-left:auto")}>
+        <span style={s("font-family:'JetBrains Mono',monospace;font-size:11.5px;color:#868198;margin-left:auto")}>
           Immune optimizer · clonal selection
         </span>
       </div>
 
-      <p style={s("font-family:'JetBrains Mono',monospace;font-size:11px;color:#6f6a82;margin:12px 0 0;line-height:1.6")}>
+      <p style={s("font-family:'JetBrains Mono',monospace;font-size:11.5px;color:#868198;margin:12px 0 0;line-height:1.6")}>
         {reduced
           ? 'Animation reduced (settled frame shown).'
           : 'Each row is a machine, time runs left to right. Coloured bars are operations (labelled by job); hatched grey blocks are machine maintenance the schedule must work around. The dashed line is the makespan — watch the optimizer pull it left as it reorders operations.'}

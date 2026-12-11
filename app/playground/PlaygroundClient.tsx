@@ -167,10 +167,10 @@ export default function PlaygroundClient({ counts }: { counts: Record<string, nu
               style={s(`border-top:3px solid ${t.accent};text-decoration:none;color:#1c1917`)}
             >
               <div style={s('display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:13px')}>
-                <span style={mono(`font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:${t.accent}`)}>
+                <span style={mono(`font-size:11.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:${t.accent}`)}>
                   {t.kicker}
                 </span>
-                <span style={mono('font-size:10.5px;color:#10b07f;background:#e6f6ef;padding:3px 9px;border-radius:5px')}>{t.status}</span>
+                <span style={mono('font-size:11.5px;color:#0a7a58;background:#e6f6ef;padding:3px 9px;border-radius:5px')}>{t.status}</span>
               </div>
               <h3
                 style={s(
@@ -182,7 +182,7 @@ export default function PlaygroundClient({ counts }: { counts: Record<string, nu
               <p style={s('font-size:13.5px;line-height:1.58;color:#57514b;margin:0 0 16px')}>{t.blurb}</p>
               <div style={s('display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px')}>
                 {t.chips.map((c) => (
-                  <span key={c} style={mono('font-size:10.5px;font-weight:500;color:#57514b;background:#f3f0ea;border:1px solid #e7e3dd;padding:3px 8px;border-radius:5px')}>
+                  <span key={c} style={mono('font-size:11.5px;font-weight:500;color:#57514b;background:#f3f0ea;border:1px solid #e7e3dd;padding:3px 8px;border-radius:5px')}>
                     {c}
                   </span>
                 ))}
@@ -194,7 +194,7 @@ export default function PlaygroundClient({ counts }: { counts: Record<string, nu
             className="pillar-card"
             style={s('background:transparent;border:1.5px dashed #ddd6cc;justify-content:center')}
           >
-            <p style={mono('font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#b4ab9f;margin:0 0 10px')}>More on the way</p>
+            <p style={mono('font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:#b4ab9f;margin:0 0 10px')}>More on the way</p>
             <p style={s('font-size:13.5px;line-height:1.58;color:#8a8279;margin:0')}>
               New utilities land here as research throws up problems worth solving once and sharing. Have a request?{' '}
               <a href="/contact" style={s('color:#16142e;font-weight:500;text-decoration:none;border-bottom:1px solid #d9d3ca')}>
@@ -232,8 +232,8 @@ export default function PlaygroundClient({ counts }: { counts: Record<string, nu
                   {d.render(d.accent, TILE_H)}
                 </DemoTile>
                 <div style={s('display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:14px 0 8px')}>
-                  {papers > 0 && <span style={mono('font-size:10.5px;color:#8a8279')}>{papers} linked papers</span>}
-                  <span style={mono('font-size:10.5px;color:#a39a8f')}>{d.years}</span>
+                  {papers > 0 && <span style={mono('font-size:11.5px;color:#8a8279')}>{papers} linked papers</span>}
+                  <span style={mono('font-size:11.5px;color:#a39a8f')}>{d.years}</span>
                 </div>
                 <h3
                   style={s(
@@ -245,7 +245,7 @@ export default function PlaygroundClient({ counts }: { counts: Record<string, nu
                 <p style={s('font-size:13.5px;line-height:1.58;color:#57514b;margin:0 0 14px')}>{d.blurb}</p>
                 <div style={s('display:flex;flex-wrap:wrap;gap:6px;margin-top:auto')}>
                   {d.chips.map((c) => (
-                    <span key={c} style={mono('font-size:10.5px;color:#6b6560;background:#f4f1ec;border:1px solid #e7e3dd;padding:3px 8px;border-radius:5px')}>
+                    <span key={c} style={mono('font-size:11.5px;color:#6b6560;background:#f4f1ec;border:1px solid #e7e3dd;padding:3px 8px;border-radius:5px')}>
                       {c}
                     </span>
                   ))}
@@ -278,7 +278,7 @@ export default function PlaygroundClient({ counts }: { counts: Record<string, nu
             return (
               <div key={k} className="pillar-card" style={s(`border-top:3px solid ${m.accent}`)}>
                 <DemoThumb demoKey={k} accent={m.accent} height={TILE_H} bg={PILLAR_BG[k]} />
-                <p style={mono(`font-size:10.5px;color:${m.accent};margin:14px 0 8px`)}>{m.pillar}</p>
+                <p style={mono(`font-size:11.5px;color:${m.accent};margin:14px 0 8px`)}>{m.pillar}</p>
                 <h3
                   style={s(
                     `font-family:${stack};font-weight:600;font-size:18px;line-height:1.2;letter-spacing:-.01em;margin:0 0 9px;text-wrap:pretty`,
@@ -289,7 +289,7 @@ export default function PlaygroundClient({ counts }: { counts: Record<string, nu
                 <p style={s('font-size:13.5px;line-height:1.58;color:#57514b;margin:0 0 14px')}>{m.caption}</p>
                 <div style={s('display:flex;flex-wrap:wrap;gap:6px;margin-top:auto')}>
                   {m.chips.map((c) => (
-                    <span key={c} style={mono('font-size:10.5px;color:#6b6560;background:#f4f1ec;border:1px solid #e7e3dd;padding:3px 8px;border-radius:5px')}>
+                    <span key={c} style={mono('font-size:11.5px;color:#6b6560;background:#f4f1ec;border:1px solid #e7e3dd;padding:3px 8px;border-radius:5px')}>
                       {c}
                     </span>
                   ))}

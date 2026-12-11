@@ -54,12 +54,12 @@ export default function PublicationPage({ params }: { params: { slug: string } }
         <a href="/research/#papers" style={s("font-family:'JetBrains Mono',monospace;font-size:12.5px;font-weight:500;text-decoration:none;color:#8a8279;display:inline-block;margin-bottom:26px")}>← All publications</a>
 
         <div style={s('display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:16px')}>
-          <span style={s(`font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:600;padding:4px 10px;border-radius:6px;background:${accent}1a;color:${accent}`)}>{p.category}</span>
+          <span style={s(`font-family:'JetBrains Mono',monospace;font-size:11.5px;font-weight:600;padding:4px 10px;border-radius:6px;background:${accent}1a;color:${accent}`)}>{p.category}</span>
           {p.jcr && p.jcr !== 'NA' && (
-            <span style={s(`font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:600;padding:4px 10px;border-radius:6px;background:${(QCOL[p.jcr] || '#6f6a82')}1a;color:${QCOL[p.jcr] || '#6f6a82'}`)} title={`Journal Citation Reports quartile, ${p.year} edition`}>JCR {p.jcr}</span>
+            <span style={s(`font-family:'JetBrains Mono',monospace;font-size:11.5px;font-weight:600;padding:4px 10px;border-radius:6px;background:${(QCOL[p.jcr] || '#868198')}1a;color:${QCOL[p.jcr] || '#868198'}`)} title={`Journal Citation Reports quartile, ${p.year} edition`}>JCR {p.jcr}</span>
           )}
           {codes.map((c) => (
-            <span key={c} style={s(`font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:500;padding:4px 10px;border-radius:6px;background:${PCOL[c]}14;color:${PCOL[c]}`)}>{PNAME[c]}</span>
+            <span key={c} style={s(`font-family:'JetBrains Mono',monospace;font-size:11.5px;font-weight:500;padding:4px 10px;border-radius:6px;background:${PCOL[c]}14;color:${PCOL[c]}`)}>{PNAME[c]}</span>
           ))}
         </div>
 
@@ -79,7 +79,7 @@ export default function PublicationPage({ params }: { params: { slug: string } }
 
         {abstract && (
           <section style={s('margin-top:38px')}>
-            <p style={s("font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#a39a8f;margin:0 0 12px")}>Abstract</p>
+            <p style={s("font-family:'JetBrains Mono',monospace;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:#a39a8f;margin:0 0 12px")}>Abstract</p>
             {abstract.split(/\n{2,}/).map((para, i) => (
               <p key={i} style={s('font-size:16px;line-height:1.7;color:#3f3a34;margin:0 0 14px')}>{para}</p>
             ))}

@@ -47,14 +47,14 @@ export default function DemoTile({
       >
         <span
           style={s(
-            `font-family:${mono};font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:${accent};white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1`,
+            `font-family:${mono};font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:${accent};white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1`,
           )}
         >
           {short}
         </span>
         <span
           className="demo-tile-cta"
-          style={s(`font-family:${mono};font-size:10px;font-weight:600;color:#8e8a9c;margin-left:auto;white-space:nowrap`)}
+          style={s(`font-family:${mono};font-size:11.5px;font-weight:600;color:#8e8a9c;margin-left:auto;white-space:nowrap`)}
         >
           Open →
         </span>

@@ -218,7 +218,7 @@ export default function ResearchClient({
   const sel = selected != null ? papers[selected] : null
   const copyCite = () => { if (sel) navigator.clipboard?.writeText(sel.citation).then(() => setCopied(true)) }
   const chip = (on: boolean, col = '#ECEAF3') => `${MONO}font-size:11.5px;padding:5px 11px;border-radius:999px;cursor:pointer;border:1px solid ${on ? col : 'rgba(255,255,255,.14)'};background:${on ? col + '24' : 'transparent'};color:${on ? col : '#9b96aa'}`
-  const label = `${MONO}font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#6f6a82`
+  const label = `${MONO}font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:#868198`
 
   return (
     <div>
@@ -257,7 +257,7 @@ export default function ResearchClient({
                 <button type="button" onClick={play} aria-label={playing ? 'Pause' : 'Play the years from the start'} className="tm-play">{playing ? '❚❚' : '▶'}</button>
                 <input type="range" min={Y0} max={PY1} step={1} value={upTo} aria-label="Show papers up to this year"
                   onChange={(e) => { setPlaying(false); setUpTo(+e.target.value) }} />
-                <span style={s(`${MONO}font-size:11px;color:#cfcad9;white-space:nowrap`)}>up to <b style={s('color:#ECEAF3')}>{upTo}</b> · {papers.filter((p) => p.y <= upTo).length} papers</span>
+                <span style={s(`${MONO}font-size:11.5px;color:#cfcad9;white-space:nowrap`)}>up to <b style={s('color:#ECEAF3')}>{upTo}</b> · {papers.filter((p) => p.y <= upTo).length} papers</span>
               </div>
             </div>
 
@@ -267,7 +267,7 @@ export default function ResearchClient({
                   <button key={x.label} type="button" onClick={() => openTab(x.tab)} className="rs-num">
                     <span style={s(`${HEAD}font-weight:600;font-size:clamp(24px,2.6vw,32px);letter-spacing:-.02em;color:#ECEAF3;line-height:1`)}>{x.n}</span>
                     <span style={s('font-size:13px;color:#cfcad9;margin-top:6px')}>{x.label}</span>
-                    <span style={s(`${MONO}font-size:10.5px;color:#6f6a82;margin-top:3px`)}>{x.hint}</span>
+                    <span style={s(`${MONO}font-size:11.5px;color:#868198;margin-top:3px`)}>{x.hint}</span>
                   </button>
                 ))}
               </div>
@@ -282,7 +282,7 @@ export default function ResearchClient({
                         <span style={s(`${HEAD}font-weight:600;font-size:14.5px;color:#ECEAF3`)}>{PIL[k].verb}</span>
                         <span style={s('font-size:12.5px;color:#9b96aa;margin-left:8px')}>{PIL[k].q}</span>
                       </span>
-                      <span style={s(`${MONO}font-size:11px;color:#9b96aa;flex-shrink:0`)}>{n} papers</span>
+                      <span style={s(`${MONO}font-size:11.5px;color:#9b96aa;flex-shrink:0`)}>{n} papers</span>
                     </button>
                   )
                 })}
@@ -294,7 +294,7 @@ export default function ResearchClient({
               </div>
             </div>
           </div>
-          <p style={s(`${MONO}font-size:10.5px;color:#6f6a82;margin:10px 0 0;line-height:1.6`)}>
+          <p style={s(`${MONO}font-size:11.5px;color:#868198;margin:10px 0 0;line-height:1.6`)}>
             {view === 'atlas'
               ? <>● one paper, coloured by stage · gold ring JCR Q1, grey ring Q2 · oldest paper in the middle of each topic · dashed line: topics that share vocabulary</>
               : <>one row per topic, one column per year · click a year to focus it · line: first to last paper{linkCounts.cite ? <> · pick a topic or a paper to draw its citations ({linkCounts.cite} between these papers{citeUpdated ? `, OpenAlex ${citeUpdated}` : ''})</> : null}</>}
@@ -305,8 +305,8 @@ export default function ResearchClient({
             <div className="tm-card" style={s(tsel ? `border-color:${PIL[topicPl[topic!]].col}66` : '')}>
               {tsel ? (<>
                 <div style={s('display:flex;gap:8px;align-items:center;flex-wrap:wrap')}>
-                  <span style={s(`${MONO}font-size:10.5px;font-weight:600;padding:3px 9px;border-radius:6px;background:${PIL[topicPl[topic!]].col}33;color:${PIL[topicPl[topic!]].col}`)}>{PIL[topicPl[topic!]].verb}</span>
-                  <span style={s(`${MONO}font-size:11px;color:#9b96aa`)}>{tsel.n} papers · {tsel.first === tsel.last ? tsel.first : `${tsel.first} to ${tsel.last}`}</span>
+                  <span style={s(`${MONO}font-size:11.5px;font-weight:600;padding:3px 9px;border-radius:6px;background:${PIL[topicPl[topic!]].col}33;color:${PIL[topicPl[topic!]].col}`)}>{PIL[topicPl[topic!]].verb}</span>
+                  <span style={s(`${MONO}font-size:11.5px;color:#9b96aa`)}>{tsel.n} papers · {tsel.first === tsel.last ? tsel.first : `${tsel.first} to ${tsel.last}`}</span>
                   <button type="button" onClick={() => setTopic(null)} aria-label="Show all topics" style={s('margin-left:auto;width:26px;height:26px;border:none;border-radius:8px;background:rgba(255,255,255,.08);color:#cfcad9;cursor:pointer;font-size:14px')}>✕</button>
                 </div>
                 <h3 style={s(`${HEAD}font-weight:600;font-size:18px;line-height:1.3;color:#ECEAF3;margin:10px 0 6px`)}>{tsel.name}</h3>
@@ -318,7 +318,7 @@ export default function ResearchClient({
                     return <i key={k} title={`${Y0 + k}: ${c}`} style={s(`height:${c ? 4 + (c / sparkMax) * 26 : 2}px;background:${c ? PIL[topicPl[topic!]].col : 'rgba(255,255,255,.12)'};opacity:${Y0 + k <= upTo ? 1 : 0.25}`)} />
                   })}
                 </div>
-                <div style={s(`display:flex;justify-content:space-between;${MONO}font-size:10px;color:#6f6a82;margin-top:4px`)}><span>{Y0}</span><span>{PY1}</span></div>
+                <div style={s(`display:flex;justify-content:space-between;${MONO}font-size:11.5px;color:#868198;margin-top:4px`)}><span>{Y0}</span><span>{PY1}</span></div>
                 <button type="button" onClick={() => { openTab('papers'); panelRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }) }}
                   style={s(`${MONO}font-size:12px;font-weight:600;cursor:pointer;color:#0f0e14;background:#ECEAF3;border:none;padding:9px 14px;border-radius:8px;margin-top:12px`)}>See its {shownP.length} papers ↓</button>
               </>) : (<>
@@ -344,7 +344,7 @@ export default function ResearchClient({
                     style={s(`font-size:${(11.5 + 5.5 * (w / topTerms[0][1])).toFixed(1)}px;opacity:${(0.6 + 0.4 * (w / topTerms[0][1])).toFixed(2)}`)}>{terms[k]}<sup>{w}</sup></button>
                 )) : <span style={s('font-size:13px;color:#9b96aa')}>No papers in this selection yet.</span>}
               </div>
-              {newTerms.length ? <p style={s(`${MONO}font-size:11px;color:#9b96aa;margin:12px 0 0;line-height:1.7`)}><span style={s('color:#21b3a0')}>First used in {upTo}:</span> {newTerms.map((k) => terms[k]).join(' · ')}</p> : null}
+              {newTerms.length ? <p style={s(`${MONO}font-size:11.5px;color:#9b96aa;margin:12px 0 0;line-height:1.7`)}><span style={s('color:#21b3a0')}>First used in {upTo}:</span> {newTerms.map((k) => terms[k]).join(' · ')}</p> : null}
             </div>
           </div>
 
@@ -365,7 +365,7 @@ export default function ResearchClient({
                 <button key={t} id={t} type="button" role="tab" aria-selected={tab === t} onClick={() => openTab(t)}
                   style={s(`${HEAD}font-weight:600;font-size:14.5px;padding:8px 15px;border-radius:9px;border:none;cursor:pointer;scroll-margin-top:90px;background:${tab === t ? '#ECEAF3' : 'rgba(255,255,255,.05)'};color:${tab === t ? '#0f0e14' : '#cfcad9'}`)}>{text}</button>
               ))}
-              <span style={s(`${MONO}font-size:11px;color:#6f6a82;margin-left:auto`)}>
+              <span style={s(`${MONO}font-size:11.5px;color:#868198;margin-left:auto`)}>
                 {[pillar ? PIL[pillar].verb + ' stage' : 'All stages', tsel ? tsel.short : '', year ?? `${Y0}–${Y1}`, query ? `“${query}”` : ''].filter(Boolean).join(' · ')}
               </span>
             </div>
@@ -381,9 +381,9 @@ export default function ResearchClient({
               {sel ? (
                 <div style={s(`border:1px solid ${PIL[sel.pl].col}66;background:${PIL[sel.pl].col}14;border-radius:14px;padding:18px 20px;margin-bottom:14px`)}>
                   <div style={s('display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px')}>
-                    <span style={s(`${MONO}font-size:11px;font-weight:600;padding:3px 9px;border-radius:6px;background:${PIL[sel.pl].col}33;color:${PIL[sel.pl].col}`)}>{PIL[sel.pl].verb}</span>
-                    {sel.pills.map((c) => (<span key={c} style={s(`${MONO}font-size:11px;color:#9b96aa`)}>{PNAME[c]}</span>))}
-                    {sel.q !== 'NA' ? <span style={s(`${MONO}font-size:11px;font-weight:600;padding:3px 9px;border-radius:6px;background:${QCOL[sel.q]}26;color:${QCOL[sel.q]}`)}>JCR {sel.q}</span> : null}
+                    <span style={s(`${MONO}font-size:11.5px;font-weight:600;padding:3px 9px;border-radius:6px;background:${PIL[sel.pl].col}33;color:${PIL[sel.pl].col}`)}>{PIL[sel.pl].verb}</span>
+                    {sel.pills.map((c) => (<span key={c} style={s(`${MONO}font-size:11.5px;color:#9b96aa`)}>{PNAME[c]}</span>))}
+                    {sel.q !== 'NA' ? <span style={s(`${MONO}font-size:11.5px;font-weight:600;padding:3px 9px;border-radius:6px;background:${QCOL[sel.q]}26;color:${QCOL[sel.q]}`)}>JCR {sel.q}</span> : null}
                     <button type="button" onClick={() => pick(null)} aria-label="Close" style={s('margin-left:auto;width:28px;height:28px;border:none;border-radius:8px;background:rgba(255,255,255,.08);color:#cfcad9;font-size:17px;cursor:pointer')}>×</button>
                   </div>
                   <h3 style={s(`${HEAD}font-weight:600;font-size:19px;line-height:1.3;color:#ECEAF3;margin:0 0 8px;text-wrap:pretty`)}>{sel.t}</h3>
@@ -391,7 +391,7 @@ export default function ResearchClient({
                   <div style={s('display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:0 0 14px')}>
                     <span style={s(label)}>Topic</span>
                     <button type="button" className="tm-chip" onClick={() => setTopic(sel.tp)}>{topics[sel.tp].name}</button>
-                    {sel.alt >= 0 ? <><span style={s(`${MONO}font-size:11px;color:#6f6a82`)}>also close to</span><button type="button" className="tm-chip" onClick={() => setTopic(sel.alt)}>{topics[sel.alt].short}</button></> : null}
+                    {sel.alt >= 0 ? <><span style={s(`${MONO}font-size:11.5px;color:#868198`)}>also close to</span><button type="button" className="tm-chip" onClick={() => setTopic(sel.alt)}>{topics[sel.alt].short}</button></> : null}
                     <span style={s(label + ';margin-left:10px')}>Key terms</span>
                     <span style={s(`${MONO}font-size:11.5px;color:#c9c4d6`)}>{sel.kw.slice(0, 6).map(([k]) => terms[k]).join(' · ')}</span>
                   </div>
@@ -405,13 +405,13 @@ export default function ResearchClient({
               <div data-pubscroll="1" className="rs-list">
                 {shownP.length ? shownP.map(({ p, i }) => (
                   <div key={i} onClick={() => pick(i)} className="rs-row" style={s(i === selected ? 'background:rgba(255,255,255,.06)' : '')}>
-                    <span style={s(`${MONO}font-size:11px;font-weight:600;flex-shrink:0;width:30px;text-align:center;padding:3px 0;border-radius:5px;align-self:center;background:${p.q === 'NA' ? 'rgba(255,255,255,.06)' : QCOL[p.q] + '26'};color:${p.q === 'NA' ? '#7d7890' : QCOL[p.q]}`)}>{p.q === 'NA' ? '·' : p.q}</span>
+                    <span style={s(`${MONO}font-size:11.5px;font-weight:600;flex-shrink:0;width:30px;text-align:center;padding:3px 0;border-radius:5px;align-self:center;background:${p.q === 'NA' ? 'rgba(255,255,255,.06)' : QCOL[p.q] + '26'};color:${p.q === 'NA' ? '#8a85a0' : QCOL[p.q]}`)}>{p.q === 'NA' ? '·' : p.q}</span>
                     <div style={s('flex:1;min-width:0')}>
                       <a href={`/publications/${p.slug}/`} onClick={(e) => e.stopPropagation()} style={s('font-size:14.5px;color:#e4e0ec;line-height:1.4;text-decoration:none')}>{p.t}</a>
-                      <div style={s(`${MONO}font-size:11.5px;color:#7d7890;margin-top:4px`)}><i>{p.v}</i> · {topics[p.tp].short}</div>
+                      <div style={s(`${MONO}font-size:11.5px;color:#8a85a0;margin-top:4px`)}><i>{p.v}</i> · {topics[p.tp].short}</div>
                     </div>
                     <span title={PIL[p.pl].verb} style={s(`width:9px;height:9px;border-radius:50%;flex-shrink:0;align-self:center;background:${PIL[p.pl].col}`)} />
-                    <span style={s(`${MONO}font-size:12px;color:#6f6a82;flex-shrink:0;width:38px;text-align:right`)}>{p.y}</span>
+                    <span style={s(`${MONO}font-size:12px;color:#868198;flex-shrink:0;width:38px;text-align:right`)}>{p.y}</span>
                   </div>
                 )) : <p style={s('padding:26px 20px;margin:0;color:#9b96aa;font-size:14px')}>No papers match this selection. <button type="button" onClick={clearAll} style={s('background:none;border:none;color:#ECEAF3;text-decoration:underline;cursor:pointer;font-size:14px;padding:0')}>Clear it</button></p>}
               </div>
@@ -424,11 +424,11 @@ export default function ResearchClient({
                   <span style={s(`width:4px;align-self:stretch;border-radius:2px;flex-shrink:0;background:${PIL[g.pl].col}`)} />
                   <div style={s('flex:1;min-width:0')}>
                     <div style={s('font-size:14.5px;color:#e4e0ec;line-height:1.4')}>{g.t}</div>
-                    <div style={s(`${MONO}font-size:11.5px;color:#7d7890;margin-top:4px`)}>{g.agency}{g.code ? ' · ' + g.code : ''}</div>
+                    <div style={s(`${MONO}font-size:11.5px;color:#8a85a0;margin-top:4px`)}>{g.agency}{g.code ? ' · ' + g.code : ''}</div>
                   </div>
                   <div style={s('flex-shrink:0;text-align:right')}>
                     <div style={s(`${HEAD}font-weight:600;font-size:15px;color:#ECEAF3`)}>RM {g.amt.toLocaleString()}</div>
-                    <div style={s(`${MONO}font-size:11px;color:#7d7890;margin-top:4px`)}>{g.pi ? 'PI' : 'Co-I'} · {g.s0.slice(0, 4)}–{g.s1.slice(0, 4)} · <span style={s(`color:${g.status === 'Active' ? '#21b3a0' : '#7d7890'}`)}>{g.status}</span></div>
+                    <div style={s(`${MONO}font-size:11.5px;color:#8a85a0;margin-top:4px`)}>{g.pi ? 'PI' : 'Co-I'} · {g.s0.slice(0, 4)}–{g.s1.slice(0, 4)} · <span style={s(`color:${g.status === 'Active' ? '#21b3a0' : '#8a85a0'}`)}>{g.status}</span></div>
                   </div>
                 </div>
               )) : <p style={s('padding:26px 20px;margin:0;color:#9b96aa;font-size:14px')}>No grants were running in this selection.</p>}
@@ -440,7 +440,7 @@ export default function ResearchClient({
               <div className="rs-three">
                 {ORDER.filter((k) => !pillar || k === pillar).map((k) => (
                   <div key={k} style={s(`border:1px solid rgba(255,255,255,.1);border-top:3px solid ${PIL[k].col};border-radius:12px;padding:16px 18px;background:rgba(255,255,255,.03)`)}>
-                    <div style={s(`${MONO}font-size:10.5px;color:${PIL[k].col};margin-bottom:8px`)}>{PIL[k].slot.level} · {PIL[k].slot.funding}</div>
+                    <div style={s(`${MONO}font-size:11.5px;color:${PIL[k].col};margin-bottom:8px`)}>{PIL[k].slot.level} · {PIL[k].slot.funding}</div>
                     <h3 style={s(`${HEAD}font-weight:600;font-size:15.5px;line-height:1.3;color:#ECEAF3;margin:0 0 8px`)}>{PIL[k].slot.title}</h3>
                     <p style={s('font-size:13px;line-height:1.55;color:#9b96aa;margin:0')}>{PIL[k].slot.desc}</p>
                   </div>
@@ -453,10 +453,10 @@ export default function ResearchClient({
                   <div key={i} className="rs-row" style={s('cursor:default')}>
                     <span style={s(`width:9px;height:9px;flex-shrink:0;align-self:center;background:#ECEAF3;border:2px solid ${PIL[st.pl].col};box-sizing:border-box`)} />
                     <div style={s('flex:1;min-width:0')}>
-                      <div style={s('font-size:14.5px;color:#e4e0ec;line-height:1.4')}>{st.name} <span style={s(`${MONO}font-size:11px;color:#7d7890;margin-left:6px`)}>{st.degree}</span></div>
-                      <div style={s('font-size:12.5px;color:#7d7890;margin-top:4px;line-height:1.45')}>{st.thesis}</div>
+                      <div style={s('font-size:14.5px;color:#e4e0ec;line-height:1.4')}>{st.name} <span style={s(`${MONO}font-size:11.5px;color:#8a85a0;margin-left:6px`)}>{st.degree}</span></div>
+                      <div style={s('font-size:12.5px;color:#8a85a0;margin-top:4px;line-height:1.45')}>{st.thesis}</div>
                     </div>
-                    <div style={s(`flex-shrink:0;text-align:right;${MONO}font-size:11px;color:#7d7890`)}>{st.role}<br />{st.y0}–{st.y1 ?? 'now'} · <span style={s(`color:${st.status === 'Graduated' ? '#21b3a0' : '#9b96aa'}`)}>{st.status}</span></div>
+                    <div style={s(`flex-shrink:0;text-align:right;${MONO}font-size:11.5px;color:#8a85a0`)}>{st.role}<br />{st.y0}–{st.y1 ?? 'now'} · <span style={s(`color:${st.status === 'Graduated' ? '#21b3a0' : '#9b96aa'}`)}>{st.status}</span></div>
                   </div>
                 )) : <p style={s('padding:26px 20px;margin:0;color:#9b96aa;font-size:14px')}>No students in this selection.</p>}
               </div>
@@ -471,11 +471,11 @@ export default function ResearchClient({
               <div className="rs-three">
                 {ORDER.map((k, n) => (
                   <div key={k} style={s(`border:1px solid rgba(255,255,255,.1);border-top:3px solid ${PIL[k].col};border-radius:12px;padding:18px;background:rgba(255,255,255,.03)`)}>
-                    <div style={s(`${MONO}font-size:10.5px;letter-spacing:.1em;color:${PIL[k].col}`)}>0{n + 1} · {PIL[k].verb.toUpperCase()}</div>
+                    <div style={s(`${MONO}font-size:11.5px;letter-spacing:.1em;color:${PIL[k].col}`)}>0{n + 1} · {PIL[k].verb.toUpperCase()}</div>
                     <h3 style={s(`${HEAD}font-weight:600;font-size:17px;color:#ECEAF3;margin:8px 0 2px`)}>{PIL[k].q}</h3>
-                    <div style={s('font-size:12.5px;color:#7d7890;margin-bottom:10px')}>{PIL[k].name}</div>
+                    <div style={s('font-size:12.5px;color:#8a85a0;margin-bottom:10px')}>{PIL[k].name}</div>
                     <p style={s('font-size:13.5px;line-height:1.6;color:#b3aec2;margin:0 0 12px')}>{PIL[k].body}</p>
-                    <div style={s('display:flex;flex-wrap:wrap;gap:5px;margin-bottom:12px')}>{PIL[k].methods.map((m) => (<span key={m} style={s(`${MONO}font-size:10.5px;padding:3px 8px;border-radius:5px;background:${PIL[k].col}1f;color:${PIL[k].col}`)}>{m}</span>))}</div>
+                    <div style={s('display:flex;flex-wrap:wrap;gap:5px;margin-bottom:12px')}>{PIL[k].methods.map((m) => (<span key={m} style={s(`${MONO}font-size:11.5px;padding:3px 8px;border-radius:5px;background:${PIL[k].col}1f;color:${PIL[k].col}`)}>{m}</span>))}</div>
                     <a href={PIL[k].demo.href} style={s(`${MONO}font-size:12px;color:#ECEAF3;text-decoration:none;border-bottom:1px solid ${PIL[k].col}`)}>▶ {PIL[k].demo.label}</a>
                   </div>
                 ))}
@@ -501,12 +501,12 @@ export default function ResearchClient({
               <h3 style={s(`${HEAD}font-weight:600;font-size:17px;color:#ECEAF3;margin:28px 0 10px`)}>From optimizing designs to learning how to optimize</h3>
               <div className="rs-two">
                 <div style={s('border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:18px;background:rgba(255,255,255,.03)')}>
-                  <span style={s(`${MONO}font-size:10.5px;font-weight:600;letter-spacing:.08em;color:#84b53a`)}>NOW</span>
+                  <span style={s(`${MONO}font-size:11.5px;font-weight:600;letter-spacing:.08em;color:#84b53a`)}>NOW</span>
                   <h4 style={s(`${HEAD}font-weight:600;font-size:17px;color:#ECEAF3;margin:8px 0`)}>Generative Optimization</h4>
                   <p style={s('font-size:13.5px;line-height:1.6;color:#b3aec2;margin:0')}>Close the generate → evaluate → search loop for individual design problems: puzzles, levels, quests, learning activities and interactive systems, each optimized against human engagement.</p>
                 </div>
                 <div style={s('border:1px solid rgba(139,123,240,.45);border-radius:12px;padding:18px;background:rgba(139,123,240,.1)')}>
-                  <span style={s(`${MONO}font-size:10.5px;font-weight:600;letter-spacing:.08em;color:#c9c1ff`)}>NEXT</span>
+                  <span style={s(`${MONO}font-size:11.5px;font-weight:600;letter-spacing:.08em;color:#c9c1ff`)}>NEXT</span>
                   <h4 style={s(`${HEAD}font-weight:600;font-size:17px;color:#fff;margin:8px 0`)}>Generative Optinformatics</h4>
                   <p style={s('font-size:13.5px;line-height:1.6;color:#cfcad9;margin:0 0 8px')}>Make the loop learn from itself. Every run leaves knowledge behind: archives of elites, search trajectories, evaluator feedback. Generative models can mine that experience and reuse it, to seed new searches, propose better operators and transfer what worked from one design problem to the next.</p>
                   <p style={s('font-size:12.5px;line-height:1.55;color:#9b96aa;margin:0')}>Builds on <em>optinformatics</em>, the established idea of bringing informatics and learning into the optimization process (Lim et al. 2016; Feng, Hou &amp; Zhu 2021), extended here with generative models.</p>
@@ -530,7 +530,7 @@ export default function ResearchClient({
                 <div key={y} style={s('margin-top:16px')}>
                   <h3 style={s(`${MONO}font-size:12px;font-weight:600;color:#9b96aa;margin:0 0 6px`)}>{y}</h3>
                   <ul style={s('margin:0;padding-left:18px;display:flex;flex-direction:column;gap:7px')}>
-                    {list.map((p) => (<li key={p.slug} style={s('font-size:13.5px;line-height:1.55;color:#b3aec2')}><a href={`/publications/${p.slug}/`} style={s('color:#b3aec2;text-decoration:none')}>{p.citation}</a>{p.q !== 'NA' ? <span style={s(`${MONO}font-size:10.5px;color:${QCOL[p.q]};margin-left:6px`)}>JCR {p.q}</span> : null}</li>))}
+                    {list.map((p) => (<li key={p.slug} style={s('font-size:13.5px;line-height:1.55;color:#b3aec2')}><a href={`/publications/${p.slug}/`} style={s('color:#b3aec2;text-decoration:none')}>{p.citation}</a>{p.q !== 'NA' ? <span style={s(`${MONO}font-size:11.5px;color:${QCOL[p.q]};margin-left:6px`)}>JCR {p.q}</span> : null}</li>))}
                   </ul>
                 </div>
               ) : null

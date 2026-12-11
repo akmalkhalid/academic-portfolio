@@ -8,7 +8,7 @@ export default function MasterclassBadge() {
   const phase = useMasterclassPhase()
   if (phase === 'out') return null
   return (
-    <span style={s("font-family:'JetBrains Mono',monospace;font-size:9.5px;font-weight:600;letter-spacing:.06em;color:#7a5c14;background:rgba(201,162,74,.18);padding:2px 5px;border-radius:4px;vertical-align:1px")}>
+    <span style={s("font-family:'JetBrains Mono',monospace;font-size:11.5px;font-weight:600;letter-spacing:.06em;color:#7a5c14;background:rgba(201,162,74,.18);padding:2px 5px;border-radius:4px;vertical-align:1px")}>
       {phase === 'soon' ? '14 DEC' : 'NEW'}
     </span>
   )
