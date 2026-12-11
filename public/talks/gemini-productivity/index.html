@@ -12,11 +12,11 @@
   --ink:#1F2430; --ink-soft:#5A6172; --paper:#FFFFFF; --card:#FFFFFF; --mist:#F4F6F9; --line:#E3E7EE;
   --stage:#E7EAF1;
   --navy:#16213E; --navy-ink:#FFFFFF;
-  --blue:#3B6FE0; --blue-soft:#EAF0FC;
-  --green:#2E9E5B; --green-soft:#E9F6EE;
-  --amber:#C77A00; --amber-soft:#FDF3E1;
-  --red:#D24545; --red-soft:#FBECEC;
-  --purple:#7A5AF0; --purple-soft:#EEE9FD;
+  --blue:#2D65DE; --blue-soft:#EAF0FC;
+  --green:#247D48; --green-soft:#E9F6EE;
+  --amber:#9E6100; --amber-soft:#FDF3E1;
+  --red:#CB3131; --red-soft:#FBECEC;
+  --purple:#6C49EE; --purple-soft:#EEE9FD;
   --mono:'IBM Plex Mono',monospace;
 }
 body.theme-dark{
@@ -49,7 +49,7 @@ body.lang-en .dark .en{color:inherit}
 .lang-toggle button.active{background:var(--navy);color:var(--navy-ink)}
 .progress{position:fixed;bottom:0;left:0;height:4px;background:linear-gradient(90deg,var(--blue),var(--green),var(--amber));z-index:99;transition:width .3s ease}
 .counter{position:fixed;bottom:14px;right:16px;z-index:99;font-family:var(--mono);font-size:.75rem;color:var(--ink-soft)}
-.navhint{position:fixed;bottom:14px;left:16px;z-index:99;font-family:var(--mono);font-size:.72rem;color:var(--ink-soft)}
+.navhint{position:fixed;bottom:14px;left:16px;z-index:99;font-family:var(--mono);font-size:.76rem;color:var(--ink-soft)}
 .navbtn{position:fixed;top:50%;transform:translateY(-50%);z-index:98;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:1.1rem;color:var(--ink);display:flex;align-items:center;justify-content:center}
 .navbtn:hover{filter:brightness(1.05)}
 #prevBtn{left:14px}#nextBtn{right:14px}
@@ -71,7 +71,7 @@ body.lang-en .dark .en{color:inherit}
 .divider .segnum{font-family:var(--mono);font-size:1rem;letter-spacing:.2em;margin-bottom:18px}
 .divider h1{max-width:16ch}
 .divider .segdesc{margin-top:22px;font-size:clamp(1.05rem,2vw,1.4rem);max-width:52ch}
-.div-b{background:#3B6FE0} .div-g{background:#2E9E5B} .div-a{background:#C77A00}
+.div-b{background:#2D65DE} .div-g{background:#247D48} .div-a{background:#9E6100}
 .divider,.divider p,.divider .segnum{color:#fff}
 .divider .en{color:rgba(255,255,255,.75)}
 body.lang-en .divider .en{color:#fff}
@@ -113,7 +113,7 @@ tr:nth-child(even) td{background:var(--mist)}
 .xtask .xh .who{font-family:'IBM Plex Sans',sans-serif;font-weight:400;font-size:.8rem;color:var(--ink-soft)}
 .xrungs{display:grid;grid-template-columns:1fr 26px 1fr 26px 1fr;align-items:stretch;gap:0}
 .xrung{border-radius:11px;padding:17px 16px;border:2px solid}
-.xrung .tag{font-family:var(--mono);font-size:.66rem;letter-spacing:.06em;text-transform:uppercase;display:block;margin-bottom:4px}
+.xrung .tag{font-family:var(--mono);font-size:.76rem;letter-spacing:.06em;text-transform:uppercase;display:block;margin-bottom:4px}
 .xrung h4{font-size:clamp(.82rem,1.3vw,.98rem);margin-bottom:4px}
 .xrung p{font-size:clamp(.74rem,1.15vw,.9rem);line-height:1.4}
 .xrung.r1{background:var(--blue-soft);border-color:var(--blue)} .xrung.r1 .tag,.xrung.r1 h4{color:var(--blue)}
@@ -143,7 +143,7 @@ body.lang-en .dfact .en{color:#fff}
 /* prompt cards, copy buttons, output reveals */
 .promptcard{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:6px}
 .pc-head{display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--mist);border-bottom:1px solid var(--line)}
-.pc-tool{font-family:var(--mono);font-size:.72rem;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-soft);font-weight:600}
+.pc-tool{font-family:var(--mono);font-size:.76rem;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-soft);font-weight:600}
 .copy-btn{margin-left:auto;border:1.5px solid var(--blue);background:var(--card);color:var(--blue);font-family:var(--mono);font-size:.72rem;padding:6px 13px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:background .15s,color .15s,border-color .15s}
 .copy-btn:hover{background:var(--blue);color:#fff}
 .copy-btn .cdone{display:none}
@@ -202,7 +202,12 @@ body.lang-en .dfact .en{color:#fff}
 @media (max-height:520px){ .slide{padding:52px 64px 60px} }
 @media (hover:none) and (pointer:coarse){ .navhint{display:none} }
 </style>
-<style>@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}</style>
+<style>@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+/* Readability pass (Impeccable P4, Dec 2026): contrast to WCAG AA and a 12px floor for small text. */
+.foot-tag{font-size:12px} .lang-toggle button,.lang button{font-size:12px} .ms{font-size:max(12px,1em)}
+.divider .foot-tag{color:#fff}
+.divider .dfact{background:rgba(0,0,0,.2)!important;border-color:rgba(255,255,255,.28)}
+</style>
 </head>
 <body class="lang-ms">
 
@@ -243,12 +248,12 @@ body.lang-en .dfact .en{color:#fff}
   <h2><span class="ms">Tangga Produktiviti AI</span><span class="en">The AI Productivity Ladder</span></h2>
   <svg class="mocksvg" viewBox="0 0 900 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tangga tiga anak / Three-rung ladder">
     <defs><marker id="arrL" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M1,1 L11,6 L1,11 Z" fill="#8894AB"/></marker></defs>
-    <rect x="30" y="200" width="260" height="100" rx="12" fill="#EAF0FC" stroke="#3B6FE0" stroke-width="2"/>
-    <text x="160" y="238" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-size="24" font-weight="800" fill="#3B6FE0">1 · BERTANYA</text>
+    <rect x="30" y="200" width="260" height="100" rx="12" fill="#EAF0FC" stroke="#2D65DE" stroke-width="2"/>
+    <text x="160" y="238" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-size="24" font-weight="800" fill="#2D65DE">1 · BERTANYA</text>
     <text x="160" y="262" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="14" fill="#1F2430">Gemini &amp; panel sisi Workspace</text>
     <text x="160" y="282" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="12" font-style="italic" fill="#5A6172">Ask — one-off prompts</text>
-    <rect x="320" y="130" width="260" height="100" rx="12" fill="#E9F6EE" stroke="#2E9E5B" stroke-width="2"/>
-    <text x="450" y="168" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-size="24" font-weight="800" fill="#2E9E5B">2 · BERBANTU</text>
+    <rect x="320" y="130" width="260" height="100" rx="12" fill="#E9F6EE" stroke="#247D48" stroke-width="2"/>
+    <text x="450" y="168" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-size="24" font-weight="800" fill="#247D48">2 · BERBANTU</text>
     <text x="450" y="192" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="14" fill="#1F2430">Gems — pembantu AI tersuai</text>
     <text x="450" y="212" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="12" font-style="italic" fill="#5A6172">Assist — reusable custom experts</text>
     <rect x="610" y="60" width="260" height="100" rx="12" fill="#FDF3E1" stroke="#DE8A00" stroke-width="2"/>
@@ -508,7 +513,7 @@ Summarise this thread in 5 bullets. List every decision made, then action items 
 
   <rect x="24" y="130" width="672" height="98" rx="14" fill="#EDF7F0"/>
   <text x="42" y="154" font-family="IBM Plex Mono,monospace" font-size="11" letter-spacing="1" fill="#1E7A46">LAPISAN 2 · LANGKAH AI / ASK A GEM ✦</text>
-  <rect x="190" y="162" width="340" height="52" rx="10" fill="#FFFFFF" stroke="#2E9E5B" stroke-width="2"/>
+  <rect x="190" y="162" width="340" height="52" rx="10" fill="#FFFFFF" stroke="#247D48" stroke-width="2"/>
   <text x="360" y="186" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="13" font-weight="700" fill="#1F2430">✦ Ask a Gem — Penasihat FAQ Pelajar</text>
   <text x="360" y="204" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="12" fill="#5A6172">ringkas + kelaskan: Segera / Biasa</text>
 
@@ -522,12 +527,12 @@ Summarise this thread in 5 bullets. List every decision made, then action items 
   <line x1="196" y1="292" x2="196" y2="322" stroke="#8894AB" stroke-width="2.5" marker-end="url(#arrV)"/>
   <line x1="524" y1="292" x2="524" y2="322" stroke="#C8102E" stroke-width="2.5" stroke-dasharray="7 4" marker-end="url(#arrR)"/>
 
-  <rect x="56" y="324" width="280" height="98" rx="10" fill="#FFFFFF" stroke="#3B6FE0" stroke-width="2"/>
+  <rect x="56" y="324" width="280" height="98" rx="10" fill="#FFFFFF" stroke="#2D65DE" stroke-width="2"/>
   <text x="196" y="356" text-anchor="middle" font-size="22">✉️</text>
   <text x="196" y="384" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="13" font-weight="700" fill="#1F2430">E-mel pegawai unit akademik</text>
   <text x="196" y="404" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="12" fill="#5A6172">ringkasan + kelas keutamaan</text>
 
-  <rect x="384" y="324" width="280" height="98" rx="10" fill="#FFFFFF" stroke="#D24545" stroke-width="2" stroke-dasharray="7 4"/>
+  <rect x="384" y="324" width="280" height="98" rx="10" fill="#FFFFFF" stroke="#CB3131" stroke-width="2" stroke-dasharray="7 4"/>
   <text x="524" y="356" text-anchor="middle" font-size="22">💬</text>
   <text x="524" y="384" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="13" font-weight="700" fill="#1F2430">Mesej ke ruang Chat</text>
   <text x="524" y="404" text-anchor="middle" font-family="IBM Plex Sans,sans-serif" font-size="12" fill="#5A6172">“Triaj Akademik”</text>

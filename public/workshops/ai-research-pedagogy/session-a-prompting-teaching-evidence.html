@@ -9,20 +9,20 @@
 <style>
 
 :root{
-  --navy:#13294B; --navy2:#1F4A6B; --teal:#1C7293; --mint:#0F9D8F;
-  --gold:#E9B44C; --red:#D3454B; --plum:#6B4E71;
+  --navy:#13294B; --navy2:#1F4A6B; --teal:#1C7293; --mint:#0C7A70;
+  --gold:#E9B44C; --gold-ink:#8C6310; --red:#C82F36; --plum:#6B4E71;
   --serif:'Cambria',Georgia,'Times New Roman',serif;
   --sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
   --mono:'SF Mono',ui-monospace,'Cascadia Mono',Menlo,Consolas,monospace;
 }
 :root[data-theme="light"]{
-  --paper:#ffffff; --ink:#17232F; --mute:#5F7385; --card:#F3F8FB; --light:#E8F0F5;
+  --paper:#ffffff; --ink:#17232F; --mute:#5B6E7F; --card:#F3F8FB; --light:#E8F0F5;
   --line:#D5E0E8; --stagebg:#0c1a2e; --head:#13294B; --acc:#1C7293;
   --featbg:#13294B; --featcard:#1F4A6B; --feattx:#EAF3FA; --featmute:#A9C2D6;
   --codebg:#12263C; --codetx:#DCE9F5; --shadow:0 24px 60px rgba(0,0,0,.5);
   --okbg:#E6F5EE; --okln:#0F9D8F; --oktx:#0a6b4f;
   --nobg:#FBE9E7; --noln:#C0392B; --notx:#8E2A22;
-  --wnbg:#FFF3D6; --wntx:#8A6D1A;
+  --wnbg:#FFF3D6; --wntx:#806316;
 }
 :root[data-theme="dark"]{
   --paper:#111E2C; --ink:#E4EDF5; --mute:#93A9BC; --card:#182B3E;
@@ -66,7 +66,7 @@ p{line-height:1.52;font-size:15.5px}
 .rule{width:70px;height:3px;background:var(--mint);border:0;margin:13px 0}
 .spacer{flex:1}
 .small{font-size:12.5px;color:var(--mute);line-height:1.5}
-.tiny{font-size:11px;color:var(--mute);line-height:1.45}
+.tiny{font-size:12px;color:var(--mute);line-height:1.45}
 b,strong{color:inherit}
 a{color:var(--acc)}
 
@@ -81,7 +81,7 @@ a{color:var(--acc)}
 .card.red{border-left:4px solid var(--red)}
 
 .chip{display:inline-flex;align-items:center;gap:7px;background:var(--gold);color:#13294B;
-  font-weight:700;border-radius:20px;padding:5px 14px;font-size:11px;letter-spacing:1.1px;
+  font-weight:700;border-radius:20px;padding:5px 14px;font-size:12px;letter-spacing:1.1px;
   text-transform:uppercase}
 .chip.mint{background:var(--mint);color:#fff}
 .chip.teal{background:var(--acc);color:#fff}
@@ -123,13 +123,13 @@ button{font-family:var(--sans);cursor:pointer;border:0}
 .codewrap pre{font-family:var(--mono);font-size:12.4px;line-height:1.62;color:var(--codetx);
   white-space:pre-wrap;word-break:break-word}
 .codewrap .copy{position:absolute;top:8px;right:9px;background:rgba(255,255,255,.09);
-  color:#CFE0EC;border-radius:6px;padding:3px 10px;font-size:11px;font-weight:600}
+  color:#CFE0EC;border-radius:6px;padding:3px 10px;font-size:12px;font-weight:600}
 .codewrap .copy:hover{background:rgba(255,255,255,.2)}
 .codewrap .copy.done{background:var(--mint);color:#fff}
 .outbox{margin-top:9px;border:1.5px dashed var(--line);border-radius:9px;padding:0 14px;
   max-height:0;overflow:hidden;transition:max-height .5s ease,padding .3s}
 .outbox.on{max-height:3000px;padding:12px 14px}
-.outbox .ohead{font-size:10.5px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;
+.outbox .ohead{font-size:12px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;
   color:var(--mint);margin-bottom:7px}
 .outbox .obody{font-size:13.2px;line-height:1.62}
 .outbox .obody ul{margin:5px 0 5px 17px}.outbox .obody li{margin:2px 0}
@@ -138,7 +138,7 @@ button{font-family:var(--sans);cursor:pointer;border:0}
   border-radius:7px;cursor:pointer;border:1.5px solid transparent}
 .lrow:hover{background:var(--card)}
 .lrow.on{background:var(--card);border-color:var(--gold)}
-.lrow .ln{font-size:10.5px;font-weight:700;letter-spacing:.7px;text-transform:uppercase;
+.lrow .ln{font-size:12px;font-weight:700;letter-spacing:.7px;text-transform:uppercase;
   color:#fff;background:var(--acc);border-radius:5px;padding:3px 7px;text-align:center}
 .lrow .lx{font-size:12.8px;line-height:1.5;color:var(--ink)}
 .lrow .lx em{font-style:normal;color:var(--mute)}
@@ -149,7 +149,7 @@ button{font-family:var(--sans);cursor:pointer;border:0}
 .q{border:1.5px solid var(--line);border-radius:10px;padding:11px 13px;background:var(--paper)}
 .q .qh{font-weight:700;font-size:13.8px;color:var(--head);font-family:var(--serif);margin-bottom:7px;line-height:1.35}
 .q .qh .qn{display:inline-block;background:var(--head);color:var(--paper);border-radius:5px;
-  padding:1px 7px;font-size:11px;margin-right:6px}
+  padding:1px 7px;font-size:12px;margin-right:6px}
 :root[data-theme="dark"] .q .qh .qn{background:var(--acc);color:#06131F}
 .q .opts{display:grid;gap:5px}
 .o{background:var(--card);border:1.5px solid var(--line);border-radius:8px;padding:7px 11px;
@@ -157,10 +157,10 @@ button{font-family:var(--sans);cursor:pointer;border:0}
 .o:hover{border-color:var(--acc)}
 .o.ok{background:var(--okbg);border-color:var(--okln);color:var(--oktx);font-weight:600}
 .o.no{background:var(--nobg);border-color:var(--noln);color:var(--notx)}
-.o .fb{display:none;margin-top:5px;font-size:11.6px;font-style:italic;opacity:.92}
+.o .fb{display:none;margin-top:5px;font-size:12px;font-style:italic;opacity:.92}
 .o.ok .fb,.o.no .fb{display:block}
 .q.done .o{cursor:default}
-.qwhy{margin-top:7px;font-size:11.3px;color:var(--mute);border-top:1px dashed var(--line);padding-top:6px}
+.qwhy{margin-top:7px;font-size:12px;color:var(--mute);border-top:1px dashed var(--line);padding-top:6px}
 .qwhy b{color:var(--acc)}
 
 /* ---- sorter ---- */
@@ -169,23 +169,23 @@ button{font-family:var(--sans);cursor:pointer;border:0}
   border:1.5px solid var(--line);border-radius:9px;padding:9px 13px}
 .srrow.done{border-color:var(--acc)}
 .srrow .rl{flex:1 1 320px;min-width:0;font-size:13.2px;line-height:1.45}
-.srrow .rl .clo{display:inline-block;font-size:9.5px;font-weight:700;letter-spacing:.7px;
+.srrow .rl .clo{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.7px;
   color:#fff;background:var(--acc);border-radius:4px;padding:1px 6px;margin-right:7px;vertical-align:1px}
 .srrow .rb{flex:0 0 auto;border:1.5px solid var(--line);background:var(--paper);border-radius:7px;
-  padding:5px 11px;font-size:11.4px;color:var(--mute);font-weight:700;cursor:pointer;white-space:nowrap}
+  padding:5px 11px;font-size:12px;color:var(--mute);font-weight:700;cursor:pointer;white-space:nowrap}
 .srrow .rb:hover{border-color:var(--acc)}
 .srrow .rb.on{background:var(--acc);color:#fff;border-color:var(--acc)}
 .calib{margin-top:6px}
 .chead,.crow{display:grid;grid-template-columns:62px 1fr 46px 1fr 46px 112px;gap:10px;align-items:center}
 .chead .sp2{grid-column:span 2}
-.chead{font-size:9.5px;font-weight:700;letter-spacing:1.1px;text-transform:uppercase;
+.chead{font-size:12px;font-weight:700;letter-spacing:1.1px;text-transform:uppercase;
   color:var(--mute);padding-bottom:6px;border-bottom:1.5px solid var(--line)}
 .crow{padding:9px 0;border-bottom:1px solid var(--line);font-size:12.4px}
 .crow .cn{font-weight:700;font-family:var(--serif);color:var(--head)}
 .cbar{height:10px;border-radius:5px;background:var(--line);position:relative;overflow:hidden}
 .cbar span{position:absolute;left:0;top:0;bottom:0;border-radius:5px;transition:width .6s ease}
-.cpct{font-size:11px;font-weight:700;font-family:var(--serif);color:var(--head);text-align:right}
-.cverdict{display:inline-block;border-radius:12px;padding:2px 9px;font-size:9.5px;font-weight:700;
+.cpct{font-size:12px;font-weight:700;font-family:var(--serif);color:var(--head);text-align:right}
+.cverdict{display:inline-block;border-radius:12px;padding:2px 9px;font-size:12px;font-weight:700;
   letter-spacing:.6px;text-transform:uppercase;color:#fff;white-space:nowrap}
 .sitem{display:flex;flex-wrap:wrap;align-items:center;gap:9px 11px;background:var(--card);
   border:1.5px solid var(--line);border-radius:9px;padding:9px 13px;font-size:13.4px;margin-top:7px}
@@ -211,7 +211,7 @@ button{font-family:var(--sans);cursor:pointer;border:0}
 .flip .face.back{transform:rotateY(180deg);background:#7A2E2E}
 .flip .face h3{color:var(--gold);font-size:17px}
 .flip .face p{font-size:12.8px;margin-top:5px;color:#E4EEF5;line-height:1.48}
-.flip .badge{position:absolute;top:10px;right:12px;font-size:10px;color:#9FB8CA;letter-spacing:1px}
+.flip .badge{position:absolute;top:10px;right:12px;font-size:12px;color:#9FB8CA;letter-spacing:1px}
 
 /* ---- stages / explorer ---- */
 .stages{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:13px}
@@ -228,9 +228,9 @@ button{font-family:var(--sans);cursor:pointer;border:0}
 .flow{display:flex;align-items:stretch;gap:0;margin-top:16px;flex-wrap:wrap}
 .flow .step{flex:1;min-width:96px;background:var(--card);border:1px solid var(--line);border-radius:9px;
   padding:11px 7px;text-align:center;font-family:var(--serif);font-weight:700;color:var(--head);font-size:13px;line-height:1.2}
-.flow .step small{display:block;font-weight:400;font-size:10.5px;color:var(--mute);margin-top:3px;font-family:var(--sans)}
+.flow .step small{display:block;font-weight:400;font-size:12px;color:var(--mute);margin-top:3px;font-family:var(--sans)}
 .flow .step.end{background:var(--mint);color:#fff;border-color:var(--mint)}
-.flow .step.end small{color:#DFF3F0}
+.flow .step.end small{color:#E8F7F4}
 .flow .arr{display:flex;align-items:center;color:var(--gold);font-size:19px;font-weight:700;padding:0 4px}
 
 /* ---- tables ---- */
@@ -241,7 +241,7 @@ table.tb td{padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:
 table.tb tr:nth-child(even) td{background:var(--card)}
 table.tb .tm{color:var(--acc);font-weight:700;font-family:var(--serif);white-space:nowrap}
 table.tb .ob{color:var(--mute);font-style:italic}
-table.tb.sm{font-size:11.8px}
+table.tb.sm{font-size:12px}
 table.tb.sm td{padding:5px 8px}
 table.mx input{width:100%;border:0;background:transparent;font-size:12.5px;padding:5px 3px;
   font-family:var(--sans);color:var(--ink)}
@@ -254,7 +254,7 @@ table.mx input:focus{outline:2px solid var(--acc);border-radius:4px}
 .tcard:hover{border-color:var(--acc)}
 .tcard.on{border-color:var(--gold);box-shadow:0 5px 16px rgba(0,0,0,.13)}
 .tcard .nm{font-weight:700;font-family:var(--serif);font-size:12.6px;color:var(--head);line-height:1.15}
-.tcard .gr{font-size:9.5px;margin-top:3px;font-weight:700;letter-spacing:.4px}
+.tcard .gr{font-size:12px;margin-top:3px;font-weight:700;letter-spacing:.4px}
 .gr.yes{color:var(--mint)}.gr.no{color:var(--red)}
 .tdetail{margin-top:12px;background:var(--light);border-radius:10px;padding:14px 17px;min-height:88px;font-size:13.3px;line-height:1.55}
 .tdetail .tn{font-family:var(--serif);font-weight:700;font-size:17px;color:var(--head)}
@@ -284,7 +284,7 @@ table.mx input:focus{outline:2px solid var(--acc);border-radius:4px}
 .poll .bar span{display:block;height:100%;width:0;background:var(--acc);transition:width .55s}
 .poll .lbl{min-width:245px;font-size:13.6px}
 .poll .cnt{width:30px;text-align:right;color:var(--mute);font-size:13px}
-.ref{font-size:11.4px;color:var(--mute);line-height:1.55;margin:4px 0;padding-left:15px;text-indent:-15px}
+.ref{font-size:12px;color:var(--mute);line-height:1.55;margin:4px 0;padding-left:15px;text-indent:-15px}
 .ref a{color:var(--acc);text-decoration:none;word-break:break-all}
 .ref a:hover{text-decoration:underline}
 .fact{background:var(--wnbg);color:var(--wntx);border-radius:10px;padding:11px 14px;font-size:13px;
@@ -296,7 +296,7 @@ table.mx input:focus{outline:2px solid var(--acc);border-radius:4px}
   line-height:1.5;margin-top:11px;border-left:4px solid var(--okln)}
 .newtech{background:var(--card);border:1.5px dashed var(--acc);border-radius:10px;padding:11px 14px;
   font-size:12.8px;line-height:1.52;margin-top:11px}
-.newtech .nh{font-size:10.5px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;
+.newtech .nh{font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;
   color:var(--acc);margin-bottom:5px}
 .titlelogos{display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin-bottom:10px}
 .blogo{height:62px;width:auto;display:block;background:#fff;border-radius:7px;padding:5px}
@@ -309,14 +309,14 @@ table.mx input:focus{outline:2px solid var(--acc);border-radius:4px}
 .dial svg{width:100%;max-width:230px}
 .dial .dv{position:absolute;text-align:center}
 .dial .dn{font-family:var(--serif);font-size:44px;font-weight:700;color:var(--head);line-height:1}
-.dial .dl{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--mute);margin-top:3px}
+.dial .dl{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--mute);margin-top:3px}
 .band{display:inline-block;border-radius:20px;padding:5px 16px;font-weight:700;font-size:12px;
   letter-spacing:1.3px;text-transform:uppercase;margin-top:9px}
 .ledger{border:1px solid var(--line);border-radius:10px;overflow:hidden}
 .lrowx{display:grid;grid-template-columns:1fr 62px 52px;gap:8px;padding:7px 11px;font-size:12.2px;
   border-bottom:1px solid var(--line);align-items:center}
 .lrowx:last-child{border-bottom:0}
-.lrowx .lk{font-size:9.5px;font-weight:700;letter-spacing:.7px;text-transform:uppercase;
+.lrowx .lk{font-size:12px;font-weight:700;letter-spacing:.7px;text-transform:uppercase;
   border-radius:4px;padding:2px 6px;text-align:center;color:#fff}
 .lrowx .lp{text-align:right;font-weight:700;font-family:var(--serif);color:var(--head)}
 .lrowx.zero{opacity:.45}
@@ -337,7 +337,7 @@ table.mx input:focus{outline:2px solid var(--acc);border-radius:4px}
 #scoreChip:hover{background:rgba(233,180,76,.3)}
 #topleft{position:fixed;top:12px;left:14px;z-index:58;display:flex;gap:7px}
 .tgl{display:flex;background:rgba(8,18,32,.78);border:1px solid #2C4A66;border-radius:19px;overflow:hidden}
-.tgl button{background:transparent;color:#CFE0EC;font-size:11.5px;font-weight:700;padding:6px 13px;
+.tgl button{background:transparent;color:#CFE0EC;font-size:12px;font-weight:700;padding:6px 13px;
   font-family:var(--serif);letter-spacing:.4px}
 .tgl button.on{background:var(--gold);color:#13294B}
 #ov,#help,#drawer{position:fixed;inset:0;z-index:80;display:none}
@@ -345,7 +345,7 @@ table.mx input:focus{outline:2px solid var(--acc);border-radius:4px}
 #ov.show{display:block}
 #ov h2{color:#fff;margin-bottom:16px;text-align:center}
 .ovgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(146px,1fr));gap:9px;max-width:1180px;margin:0 auto}
-.ovc{background:#16324F;color:#CFE0EC;border-radius:8px;padding:10px;cursor:pointer;font-size:11.5px;
+.ovc{background:#16324F;color:#CFE0EC;border-radius:8px;padding:10px;cursor:pointer;font-size:12px;
   min-height:56px;border:2px solid transparent;line-height:1.3}
 .ovc:hover{border-color:var(--gold)}
 .ovc b{color:var(--gold);display:block;margin-bottom:3px}
@@ -372,7 +372,7 @@ table.mx input:focus{outline:2px solid var(--acc);border-radius:4px}
 #timerbox .tp{background:#1F3A57;color:#fff;border-radius:8px;padding:6px 12px;font-size:12.5px}
 #timerbox .tp.gold{background:var(--gold);color:#13294B;font-weight:700}
 #scrollhint{position:fixed;right:24px;bottom:58px;z-index:56;background:var(--gold);color:#13294B;
-  font-size:11.5px;font-weight:700;letter-spacing:.5px;border-radius:16px;padding:5px 13px;
+  font-size:12px;font-weight:700;letter-spacing:.5px;border-radius:16px;padding:5px 13px;
   display:none;box-shadow:0 6px 18px rgba(0,0,0,.28);pointer-events:none}
 #scrollhint.show{display:block;animation:hintb 1.7s ease-in-out infinite}
 @keyframes hintb{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
@@ -394,42 +394,48 @@ table.mx input:focus{outline:2px solid var(--acc);border-radius:4px}
     page-break-after:always;box-shadow:none;width:100%;height:auto;min-height:90vh;margin:0 0 16px}
   #bar,#prog,#ov,#help,#topleft,#drawer,#timerbox,#scrollhint,.copy{display:none!important}
   .outbox{max-height:none!important;padding:12px 14px!important}
-  .pnote{display:block!important;margin-top:12px;padding:11px;border-top:1px dashed #999;font-size:11px;color:#333}
+  .pnote{display:block!important;margin-top:12px;padding:11px;border-top:1px dashed #999;font-size:12px;color:#333}
 }
 .pnote{display:none}
 
 
 table.amap td{vertical-align:top}
 table.amap .num{text-align:center;font-weight:700;font-family:var(--serif);color:var(--head);white-space:nowrap}
-table.amap .whycol{font-size:11.6px;color:var(--mute);line-height:1.45}
-table.amap .lk{display:inline-block;font-size:9px;font-weight:700;letter-spacing:.6px;
+table.amap .whycol{font-size:12px;color:var(--mute);line-height:1.45}
+table.amap .lk{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.6px;
   text-transform:uppercase;border-radius:4px;padding:2px 6px;color:#fff;white-space:nowrap}
 #assessMap{margin-top:4px}
 #assessMap h3{font-size:13px;letter-spacing:1.4px;text-transform:uppercase;color:var(--acc)}
 .hidecard{border:1.5px dashed var(--line);border-radius:12px;padding:26px 28px;text-align:center;
   background:var(--card);max-width:560px;margin:14px auto 0}
-.hidecard .hn{font-size:11px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;
+.hidecard .hn{font-size:12px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;
   color:var(--acc);margin-bottom:9px}
 .lrowx .lp .tick{font-weight:700;color:var(--mint)}
 .lrowx .lp .tick.z{color:var(--mute);opacity:.6}
 .rpt{margin-top:14px;border-top:1px solid var(--line);padding-top:13px}
-.rpt .rh{font-size:10.5px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;
+.rpt .rh{font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;
   color:var(--mute);margin-bottom:8px}
 .rrow{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
 .rrow input{flex:1 1 210px;border:1px solid var(--line);border-radius:8px;padding:8px 11px;
   font-size:13px;font-family:var(--sans);background:var(--paper);color:var(--ink)}
 .rmsg{margin-top:4px;color:var(--mute)}
-.rcode{display:none;width:100%;margin-top:9px;font-family:var(--mono);font-size:10.5px;
+.rcode{display:none;width:100%;margin-top:9px;font-family:var(--mono);font-size:12px;
   border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--code);
   color:var(--ink);resize:vertical;word-break:break-all}
 .impbox{border:1.5px dashed var(--acc);border-radius:11px;padding:14px 16px;margin-top:12px;background:var(--card)}
-.impbox .rh{font-size:10.5px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--acc);margin-bottom:5px}
+.impbox .rh{font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--acc);margin-bottom:5px}
 #homeBtn{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;
   border-radius:7px;text-decoration:none;color:#9FB6C9;font-size:15px;line-height:1;flex:0 0 auto}
 #homeBtn:hover{background:rgba(255,255,255,.12);color:#fff}
-.impbox textarea{width:100%;margin:8px 0;font-family:var(--mono);font-size:10.5px;min-height:58px;
+.impbox textarea{width:100%;margin:8px 0;font-family:var(--mono);font-size:12px;min-height:58px;
   border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--code);color:var(--ink)}
 
+
+/* Readability pass (Impeccable P4, Dec 2026): contrast to WCAG AA and a 12px floor for small text. */
+.slide.feature .card h3,.slide.feature h3{color:#5CC0E4}
+
+.lk.k-quiz,.lk.k-lab,.lk.k-judge,.lk.k-deliver{color:#fff}
+.chip.mint{font-size:12px}
 </style>
 </head>
 <body>
@@ -685,7 +691,7 @@ and what kind of source would settle it. Do not name sources.</pre></div><div st
 <section class="slide" data-notes="Let them answer before discussing. The feedback text does the teaching; do not read it aloud."><div class="brandbar"></div><div class="eyebrow" data-en="Checkpoint A1 &amp;middot; immediate feedback" data-ms="Semakan A1 &amp;middot; maklum balas serta-merta">Checkpoint A1 &middot; immediate feedback</div><h1 data-en="Four questions. Answer before you read on." data-ms="Empat soalan. Jawab sebelum anda teruskan membaca.">Four questions. Answer before you read on.</h1><p class="sub" data-en="Every option explains itself the moment you click. Wrong answers are worth more than right ones here." data-ms="Setiap pilihan menjelaskan dirinya sebaik anda klik. Jawapan salah lebih bernilai daripada yang betul di sini.">Every option explains itself the moment you click. Wrong answers are worth more than right ones here.</p><div data-qz="a_q1" class="qz two"><div class="q reveal"><div class="qh"><span class="qn">Q1</span><span data-en="A model gives you a reference with a correctly formatted DOI. What has it actually done?" data-ms="Model memberi anda rujukan dengan DOI berformat betul. Apa sebenarnya yang telah dilakukannya?">A model gives you a reference with a correctly formatted DOI. What has it actually done?</span></div><div class="opts"><div class="o" data-ok="0"><span data-en="Looked the reference up in a bibliographic database" data-ms="Mencari rujukan itu dalam pangkalan data bibliografi">Looked the reference up in a bibliographic database</span><div class="fb" data-en="Only if the tool retrieves. A pure language model has no database to look anything up in." data-ms="Hanya jika alat itu mendapatkan. Model bahasa tulen tiada pangkalan data untuk mencari apa-apa.">Only if the tool retrieves. A pure language model has no database to look anything up in.</div></div><div class="o" data-ok="1"><span data-en="Generated the most probable DOI-shaped sequence of characters" data-ms="Menjana urutan aksara berbentuk DOI yang paling berkemungkinan">Generated the most probable DOI-shaped sequence of characters</span><div class="fb" data-en="Correct. The DOI is produced by the same next-token process as the prose around it. Format is not evidence." data-ms="Betul. DOI dihasilkan oleh proses token-seterusnya yang sama seperti prosa di sekelilingnya. Format bukan bukti.">Correct. The DOI is produced by the same next-token process as the prose around it. Format is not evidence.</div></div><div class="o" data-ok="0"><span data-en="Copied it verbatim from its training data" data-ms="Menyalinnya kata demi kata daripada data latihannya">Copied it verbatim from its training data</span><div class="fb" data-en="Sometimes, by coincidence &amp;mdash; but it cannot tell you which case you are in, which makes it useless as a guarantee." data-ms="Kadangkala, secara kebetulan &amp;mdash; tetapi ia tidak boleh memberitahu anda kes mana yang berlaku, jadi ia tidak berguna sebagai jaminan.">Sometimes, by coincidence &mdash; but it cannot tell you which case you are in, which makes it useless as a guarantee.</div></div></div><div class="qwhy" data-en="&lt;b&gt;Assessed because&lt;/b&gt; this single misconception causes nearly every citation incident. CLO1." data-ms="&lt;b&gt;Dinilai kerana&lt;/b&gt; salah faham tunggal ini menyebabkan hampir setiap insiden sitasi. HPK1."><b>Assessed because</b> this single misconception causes nearly every citation incident. CLO1.</div></div><div class="q reveal"><div class="qh"><span class="qn">Q2</span><span data-en="Which of these makes an AI answer &lt;i&gt;grounded&lt;/i&gt;?" data-ms="Yang mana menjadikan jawapan AI &lt;i&gt;bersandar&lt;/i&gt;?">Which of these makes an AI answer <i>grounded</i>?</span></div><div class="opts"><div class="o" data-ok="0"><span data-en="It cites sources" data-ms="Ia memetik sumber">It cites sources</span><div class="fb" data-en="No &amp;mdash; an ungrounded model cites sources too. That is exactly the trap." data-ms="Tidak &amp;mdash; model tidak bersandar juga memetik sumber. Itulah perangkapnya.">No &mdash; an ungrounded model cites sources too. That is exactly the trap.</div></div><div class="o" data-ok="1"><span data-en="It retrieved real documents before writing, and wrote only from them" data-ms="Ia mendapatkan dokumen sebenar sebelum menulis, dan menulis hanya daripadanya">It retrieved real documents before writing, and wrote only from them</span><div class="fb" data-en="Correct. Grounding is about the order of operations: retrieval precedes generation." data-ms="Betul. Pensandaran ialah tentang susunan operasi: pengambilan mendahului penjanaan.">Correct. Grounding is about the order of operations: retrieval precedes generation.</div></div><div class="o" data-ok="0"><span data-en="It sounds cautious and hedged" data-ms="Ia berbunyi berhati-hati dan berpagar">It sounds cautious and hedged</span><div class="fb" data-en="Register is decoration. Confident wrongness and hedged wrongness are equally wrong." data-ms="Laras ialah hiasan. Salah dengan yakin dan salah berpagar sama-sama salah.">Register is decoration. Confident wrongness and hedged wrongness are equally wrong.</div></div></div><div class="qwhy" data-en="&lt;b&gt;Assessed because&lt;/b&gt; tool selection for the rest of the day depends on it. CLO1, CLO3." data-ms="&lt;b&gt;Dinilai kerana&lt;/b&gt; pemilihan alat sepanjang hari bergantung padanya. HPK1, HPK3."><b>Assessed because</b> tool selection for the rest of the day depends on it. CLO1, CLO3.</div></div><div class="q reveal"><div class="qh"><span class="qn">Q3</span><span data-en="You ask &amp;ldquo;why does intervention X improve outcome Y?&amp;rdquo; and get a fluent explanation. What is the main risk?" data-ms="Anda tanya &amp;ldquo;mengapa intervensi X memperbaiki hasil Y?&amp;rdquo; dan mendapat penjelasan lancar. Apakah risiko utama?">You ask &ldquo;why does intervention X improve outcome Y?&rdquo; and get a fluent explanation. What is the main risk?</span></div><div class="opts"><div class="o" data-ok="0"><span data-en="The explanation may be too technical" data-ms="Penjelasan mungkin terlalu teknikal">The explanation may be too technical</span><div class="fb" data-en="A formatting issue, easily fixed, and not what will get you into trouble." data-ms="Isu format, mudah dibaiki, dan bukan yang akan menyusahkan anda.">A formatting issue, easily fixed, and not what will get you into trouble.</div></div><div class="o" data-ok="1"><span data-en="Your question presupposed the effect, and the model complied" data-ms="Soalan anda mengandaikan kesan itu, dan model mematuhinya">Your question presupposed the effect, and the model complied</span><div class="fb" data-en="Correct &amp;mdash; sycophancy. The neutral form is &amp;ldquo;what is the evidence for and against X improving Y?&amp;rdquo;" data-ms="Betul &amp;mdash; sifat mengampu. Bentuk neutralnya ialah &amp;ldquo;apakah bukti menyokong dan menentang X memperbaiki Y?&amp;rdquo;">Correct &mdash; sycophancy. The neutral form is &ldquo;what is the evidence for and against X improving Y?&rdquo;</div></div><div class="o" data-ok="0"><span data-en="The model has no opinion on causation" data-ms="Model tiada pendapat tentang penyebaban">The model has no opinion on causation</span><div class="fb" data-en="It will readily produce causal language whether or not the evidence supports it. That is the problem, not the safeguard." data-ms="Ia akan menghasilkan bahasa kausal sama ada bukti menyokong atau tidak. Itulah masalahnya, bukan perlindungannya.">It will readily produce causal language whether or not the evidence supports it. That is the problem, not the safeguard.</div></div></div><div class="qwhy" data-en="&lt;b&gt;Assessed because&lt;/b&gt; question framing is the earliest and cheapest point of control. CLO1, CLO2." data-ms="&lt;b&gt;Dinilai kerana&lt;/b&gt; rangka soalan ialah titik kawalan paling awal dan paling murah. HPK1, HPK2."><b>Assessed because</b> question framing is the earliest and cheapest point of control. CLO1, CLO2.</div></div><div class="q reveal"><div class="qh"><span class="qn">Q4</span><span data-en="Which block improves an academic prompt most, per word spent?" data-ms="Blok mana paling meningkatkan prompt akademik, bagi setiap perkataan?">Which block improves an academic prompt most, per word spent?</span></div><div class="opts"><div class="o" data-ok="0"><span data-en="A polite opening" data-ms="Pembukaan sopan">A polite opening</span><div class="fb" data-en="Costs tokens, changes nothing measurable. Politeness is for people." data-ms="Memakan token, tidak mengubah apa-apa yang boleh diukur. Kesopanan untuk manusia.">Costs tokens, changes nothing measurable. Politeness is for people.</div></div><div class="o" data-ok="1"><span data-en="Role plus constraint" data-ms="Peranan campur kekangan">Role plus constraint</span><div class="fb" data-en="Correct. Role sets register and depth; constraint blocks the failure mode. Together they are perhaps twenty words." data-ms="Betul. Peranan menetapkan laras dan kedalaman; kekangan menyekat mod kegagalan. Bersama-sama mungkin dua puluh perkataan.">Correct. Role sets register and depth; constraint blocks the failure mode. Together they are perhaps twenty words.</div></div><div class="o" data-ok="0"><span data-en="A longer, more detailed description of what you want" data-ms="Huraian lebih panjang dan terperinci tentang apa yang anda mahu">A longer, more detailed description of what you want</span><div class="fb" data-en="Defensible &amp;mdash; detail does help. But one exemplar sentence usually beats a paragraph describing that sentence." data-ms="Boleh dipertahankan &amp;mdash; perincian memang membantu. Tetapi satu ayat contoh biasanya mengatasi satu perenggan yang memerihalkannya.">Defensible &mdash; detail does help. But one exemplar sentence usually beats a paragraph describing that sentence.</div></div></div><div class="qwhy" data-en="&lt;b&gt;Assessed because&lt;/b&gt; CLO2 is about construction efficiency, not prompt length. Note option 3 is defensible &amp;mdash; feedback says so." data-ms="&lt;b&gt;Dinilai kerana&lt;/b&gt; HPK2 tentang kecekapan binaan, bukan panjang prompt. Perhatikan pilihan 3 boleh dipertahankan &amp;mdash; maklum balas menyatakannya."><b>Assessed because</b> CLO2 is about construction efficiency, not prompt length. Note option 3 is defensible &mdash; feedback says so.</div></div></div></section>
 <section class="slide feature" data-sess="A" data-notes="Name the shift explicitly: method first, now applied to teaching material."><div class="spacer"></div><div class="eyebrow" data-en="Session A &amp;middot; block 2 of 3" data-ms="Sesi A &amp;middot; blok 2 daripada 3">Session A &middot; block 2 of 3</div><h1 data-en="Modul 1 &amp;mdash; AI for teaching &amp;amp; content development" data-ms="Modul 1 &amp;mdash; AI untuk PdP &amp;amp; pembangunan kandungan" style="font-size:46px">Modul 1 &mdash; AI for teaching &amp; content development</h1><hr class="rule"><p class="sub" data-en="The prompting block gave you a method. This block points it at your own syllabus and produces material you can use next semester." data-ms="Blok prompting memberi anda kaedah. Blok ini menghalakannya kepada silibus anda sendiri dan menghasilkan bahan yang boleh anda guna semester depan.">The prompting block gave you a method. This block points it at your own syllabus and produces material you can use next semester.</p><div class="grid g3" style="margin-top:20px"><div class="card teal reveal"><h3 data-en="What we cover" data-ms="Apa yang kita liputi">What we cover</h3><p data-en="Constructive alignment, the Bloom verb ladder and which levels a capable model now completes perfectly, then assessment redesign." data-ms="Penjajaran konstruktif, tangga kata kerja Bloom dan aras mana yang kini diselesaikan model berkeupayaan dengan sempurna, kemudian reka bentuk semula pentaksiran.">Constructive alignment, the Bloom verb ladder and which levels a capable model now completes perfectly, then assessment redesign.</p></div><div class="card mint reveal"><h3 data-en="You will build" data-ms="Anda akan bina">You will build</h3><p data-en="An aligned lesson plan, a four-level analytic rubric, a formative quiz set that diagnoses, and a ready-to-export slide outline." data-ms="Pelan pengajaran terjajar, rubrik analitik empat aras, set kuiz formatif yang mendiagnosis, dan rangka slaid sedia dieksport.">An aligned lesson plan, a four-level analytic rubric, a formative quiz set that diagnoses, and a ready-to-export slide outline.</p></div><div class="card gold reveal"><h3 data-en="If you do not teach" data-ms="Jika anda tidak mengajar">If you do not teach</h3><p data-en="Stay anyway. The rubric lab is the clearest demonstration in the workshop of how a constraint list changes an output, and supervisors use the same technique on thesis feedback." data-ms="Kekal juga. Makmal rubrik ialah demonstrasi paling jelas dalam bengkel ini tentang cara senarai kekangan mengubah output, dan penyelia menggunakan teknik sama untuk maklum balas tesis.">Stay anyway. The rubric lab is the clearest demonstration in the workshop of how a constraint list changes an output, and supervisors use the same technique on thesis feedback.</p></div></div><div class="spacer"></div><div class="chip" data-en="CLO4 &amp;middot; CLO5" data-ms="HPK4 &amp;middot; HPK5">CLO4 &middot; CLO5</div></section>
 <section class="slide" data-notes="Run the thirty-second diagnostic live on one volunteer’s course outline if anyone offers."><div class="brandbar"></div><div class="eyebrow" data-en="Modul 1 &amp;middot; alignment" data-ms="Modul 1 &amp;middot; penjajaran">Modul 1 &middot; alignment</div><h1 data-en="Three things that must point the same way" data-ms="Tiga perkara yang mesti menghala arah sama">Three things that must point the same way</h1><p class="sub" data-en="Biggs called it constructive alignment. Most course outlines fail it in exactly one place, and it is almost always the same place." data-ms="Biggs menamakannya penjajaran konstruktif. Kebanyakan rangka kursus gagal padanya di satu tempat tepat, dan hampir selalu di tempat yang sama.">Biggs called it constructive alignment. Most course outlines fail it in exactly one place, and it is almost always the same place.</p><div class="flow"><div class="step reveal"><span data-en="Outcome" data-ms="Hasil">Outcome</span><small data-en="What they can DO after" data-ms="Apa yang mereka BOLEH BUAT selepas">What they can DO after</small></div><div class="arr">&rarr;</div><div class="step reveal"><span data-en="Activity" data-ms="Aktiviti">Activity</span><small data-en="Practising that exact thing" data-ms="Melatih perkara itu tepat">Practising that exact thing</small></div><div class="arr">&rarr;</div><div class="step end reveal"><span data-en="Assessment" data-ms="Pentaksiran">Assessment</span><small data-en="Evidence of that thing" data-ms="Bukti perkara itu">Evidence of that thing</small></div></div><div class="grid g3" style="margin-top:14px"><div class="card red reveal"><h3 data-en="The usual break" data-ms="Keretakan biasa">The usual break</h3><p data-en="Outcome says &lt;i&gt;evaluate&lt;/i&gt;. Activity is a lecture. Assessment is a multiple-choice test of recall. Two of the three point at remembering; the outcome points at evaluating; and students correctly optimise for the assessment." data-ms="Hasil menyatakan &lt;i&gt;menilai&lt;/i&gt;. Aktiviti ialah kuliah. Pentaksiran ialah ujian aneka pilihan tentang ingatan. Dua daripada tiga menghala ke arah mengingat; hasil menghala ke arah menilai; dan pelajar dengan tepat mengoptimumkan untuk pentaksiran.">Outcome says <i>evaluate</i>. Activity is a lecture. Assessment is a multiple-choice test of recall. Two of the three point at remembering; the outcome points at evaluating; and students correctly optimise for the assessment.</p></div><div class="card gold reveal"><h3 data-en="The diagnostic" data-ms="Diagnostiknya">The diagnostic</h3><p data-en="Read your outcome verb, then look at your assessment. If a student could score full marks without ever performing that verb, the outcome is decoration. This test takes thirty seconds and fails most course outlines." data-ms="Baca kata kerja hasil anda, kemudian lihat pentaksiran anda. Jika pelajar boleh mendapat markah penuh tanpa pernah melakukan kata kerja itu, hasil itu hiasan semata. Ujian ini mengambil tiga puluh saat dan menggagalkan kebanyakan rangka kursus.">Read your outcome verb, then look at your assessment. If a student could score full marks without ever performing that verb, the outcome is decoration. This test takes thirty seconds and fails most course outlines.</p></div><div class="card mint reveal"><h3 data-en="This deck, audited" data-ms="Dek ini, diaudit">This deck, audited</h3><p data-en="CLO3 says &lt;i&gt;design a search and verify citations&lt;/i&gt;. The activity was Lab A3.2, where you built a search string. The assessment was the verification drill, where you judged six real citations. Same verb, three times." data-ms="HPK3 menyatakan &lt;i&gt;reka bentuk carian dan sahkan sitasi&lt;/i&gt;. Aktivitinya Makmal A3.2, di mana anda membina rentetan carian. Pentaksirannya latih tubi pengesahan, di mana anda menilai enam sitasi sebenar. Kata kerja sama, tiga kali.">CLO3 says <i>design a search and verify citations</i>. The activity was Lab A3.2, where you built a search string. The assessment was the verification drill, where you judged six real citations. Same verb, three times.</p></div></div><ul class="check" data-chk="b_align"><li><span class="box"></span><span class="lab3" data-en="I can name the verb in each of my course outcomes" data-ms="Saya boleh menamakan kata kerja dalam setiap hasil kursus saya">I can name the verb in each of my course outcomes</span></li><li><span class="box"></span><span class="lab3" data-en="For each outcome, my students practise that verb at least once before being assessed on it" data-ms="Bagi setiap hasil, pelajar saya melatih kata kerja itu sekurang-kurangnya sekali sebelum ditaksir">For each outcome, my students practise that verb at least once before being assessed on it</span></li><li><span class="box"></span><span class="lab3" data-en="No student could pass my assessment without performing the outcome verb" data-ms="Tiada pelajar boleh lulus pentaksiran saya tanpa melakukan kata kerja hasil">No student could pass my assessment without performing the outcome verb</span></li></ul><div class="ref">Biggs J. (1996). Enhancing teaching through constructive alignment. <i>Higher Education</i>, 32, 347&ndash;364. <a href="https://doi.org/10.1007/BF00138871" target="_blank" rel="noopener">https://doi.org/10.1007/BF00138871</a></div><div class="ref">Krathwohl D.R. (2002). A revision of Bloom&rsquo;s taxonomy: an overview. <i>Theory Into Practice</i>, 41(4), 212&ndash;218. <a href="https://doi.org/10.1207/s15430421tip4104_2" target="_blank" rel="noopener">https://doi.org/10.1207/s15430421tip4104_2</a></div></section>
-<section class="slide" data-notes="Ask them to find the verb in one of their own outcomes. Most cannot, and that is the point."><div class="brandbar"></div><div class="eyebrow" data-en="Modul 1 " data-ms="Modul 1 ">Modul 1 </div><h1 data-en="The verb is the outcome" data-ms="Kata kerja itulah hasilnya">The verb is the outcome</h1><p class="sub" data-en="KBAT/HOTS is not a topic you add. It is a verb you choose, and then an assessment that forces the learner to perform it." data-ms="KBAT bukan topik yang anda tambah. Ia kata kerja yang anda pilih, dan kemudian pentaksiran yang memaksa pelajar melakukannya.">KBAT/HOTS is not a topic you add. It is a verb you choose, and then an assessment that forces the learner to perform it.</p><table class="tb"><tr><th data-en="Bloom level" data-ms="Aras Bloom">Bloom level</th><th data-en="Verbs that belong here" data-ms="Kata kerja yang tergolong di sini">Verbs that belong here</th><th data-en="What the assessment must let them do" data-ms="Apa yang mesti dibenarkan pentaksiran">What the assessment must let them do</th><th data-en="Robust to AI?" data-ms="Teguh terhadap AI?">Robust to AI?</th></tr><tr><td data-en="Remember" data-ms="Mengingat">Remember</td><td data-en="define, list, name, recall" data-ms="takrif, senarai, nama, ingat">define, list, name, recall</td><td data-en="Reproduce" data-ms="Menghasilkan semula">Reproduce</td><td data-en="&lt;b style=&quot;color:var(--red)&quot;&gt;No&lt;/b&gt;" data-ms="&lt;b style=&quot;color:var(--red)&quot;&gt;Tidak&lt;/b&gt;"><b style="color:var(--red)">No</b></td></tr><tr><td data-en="Understand" data-ms="Memahami">Understand</td><td data-en="explain, classify, summarise" data-ms="jelas, kelas, ringkas">explain, classify, summarise</td><td data-en="Restate in their own terms" data-ms="Menyatakan semula dengan istilah sendiri">Restate in their own terms</td><td data-en="&lt;b style=&quot;color:var(--red)&quot;&gt;No&lt;/b&gt;" data-ms="&lt;b style=&quot;color:var(--red)&quot;&gt;Tidak&lt;/b&gt;"><b style="color:var(--red)">No</b></td></tr><tr><td data-en="Apply" data-ms="Mengaplikasi">Apply</td><td data-en="calculate, administer, implement" data-ms="kira, laksana, terap">calculate, administer, implement</td><td data-en="Work a case they have not seen" data-ms="Mengerjakan kes yang belum dilihat">Work a case they have not seen</td><td data-en="&lt;b style=&quot;color:var(--gold)&quot;&gt;Partly&lt;/b&gt;" data-ms="&lt;b style=&quot;color:var(--gold)&quot;&gt;Sebahagian&lt;/b&gt;"><b style="color:var(--gold)">Partly</b></td></tr><tr><td data-en="Analyse" data-ms="Menganalisis">Analyse</td><td data-en="differentiate, attribute, deconstruct" data-ms="beza, kaitkan, rungkai">differentiate, attribute, deconstruct</td><td data-en="Take apart something real and messy" data-ms="Merungkai sesuatu yang nyata dan berselerak">Take apart something real and messy</td><td data-en="&lt;b style=&quot;color:var(--mint)&quot;&gt;Yes&lt;/b&gt;" data-ms="&lt;b style=&quot;color:var(--mint)&quot;&gt;Ya&lt;/b&gt;"><b style="color:var(--mint)">Yes</b></td></tr><tr><td data-en="Evaluate" data-ms="Menilai">Evaluate</td><td data-en="critique, justify, defend, judge" data-ms="kritik, wajarkan, pertahan, nilai">critique, justify, defend, judge</td><td data-en="Choose between defensible options and say why" data-ms="Memilih antara pilihan boleh dipertahankan dan menyatakan sebabnya">Choose between defensible options and say why</td><td data-en="&lt;b style=&quot;color:var(--mint)&quot;&gt;Yes&lt;/b&gt;" data-ms="&lt;b style=&quot;color:var(--mint)&quot;&gt;Ya&lt;/b&gt;"><b style="color:var(--mint)">Yes</b></td></tr><tr><td data-en="Create" data-ms="Mencipta">Create</td><td data-en="design, formulate, construct" data-ms="reka, rumus, bina">design, formulate, construct</td><td data-en="Produce something and defend the choices in it" data-ms="Menghasilkan sesuatu dan mempertahankan pilihan di dalamnya">Produce something and defend the choices in it</td><td data-en="&lt;b style=&quot;color:var(--mint)&quot;&gt;Yes&lt;/b&gt;" data-ms="&lt;b style=&quot;color:var(--mint)&quot;&gt;Ya&lt;/b&gt;"><b style="color:var(--mint)">Yes</b></td></tr></table><ul class="check" data-chk="a_hots"><li><span class="box"></span><span class="lab3" data-en="I can name the verb in every outcome on my course outline" data-ms="Saya boleh menamakan kata kerja dalam setiap hasil pada rangka kursus saya">I can name the verb in every outcome on my course outline</span></li><li><span class="box"></span><span class="lab3" data-en="At least half of my outcomes sit at Analyse or above" data-ms="Sekurang-kurangnya separuh hasil saya berada pada aras Menganalisis atau ke atas">At least half of my outcomes sit at Analyse or above</span></li><li><span class="box"></span><span class="lab3" data-en="For my highest outcome, the assessment actually requires that verb to be performed" data-ms="Bagi hasil tertinggi saya, pentaksiran benar-benar menuntut kata kerja itu dilakukan">For my highest outcome, the assessment actually requires that verb to be performed</span></li></ul><div class="stake reveal"><b data-en="Why the last column matters this year" data-ms="Mengapa lajur terakhir penting tahun ini">Why the last column matters this year</b> <span data-en="The two rows marked &lt;i&gt;No&lt;/i&gt; are the ones a capable model completes perfectly in seconds. That does not make them worthless &amp;mdash; recall is a prerequisite for everything above it &amp;mdash; but it does mean they can no longer carry your summative assessment. Moving one outcome from &lt;i&gt;Understand&lt;/i&gt; to &lt;i&gt;Evaluate&lt;/i&gt; does more for integrity than any detection tool." data-ms="Dua baris bertanda &lt;i&gt;Tidak&lt;/i&gt; ialah yang diselesaikan model berkeupayaan dengan sempurna dalam beberapa saat. Itu tidak menjadikannya tidak bernilai &amp;mdash; ingatan ialah prasyarat kepada segala di atasnya &amp;mdash; tetapi ia bermakna ia tidak lagi boleh memikul pentaksiran sumatif anda. Menaikkan satu hasil daripada &lt;i&gt;Memahami&lt;/i&gt; kepada &lt;i&gt;Menilai&lt;/i&gt; lebih berkesan bagi integriti daripada sebarang alat pengesanan.">The two rows marked <i>No</i> are the ones a capable model completes perfectly in seconds. That does not make them worthless &mdash; recall is a prerequisite for everything above it &mdash; but it does mean they can no longer carry your summative assessment. Moving one outcome from <i>Understand</i> to <i>Evaluate</i> does more for integrity than any detection tool.</span></div><div class="ref">Krathwohl D.R. (2002). A revision of Bloom&rsquo;s taxonomy: an overview. <i>Theory Into Practice</i>, 41(4), 212&ndash;218. <a href="https://doi.org/10.1207/s15430421tip4104_2" target="_blank" rel="noopener">https://doi.org/10.1207/s15430421tip4104_2</a></div></section>
+<section class="slide" data-notes="Ask them to find the verb in one of their own outcomes. Most cannot, and that is the point."><div class="brandbar"></div><div class="eyebrow" data-en="Modul 1 " data-ms="Modul 1 ">Modul 1 </div><h1 data-en="The verb is the outcome" data-ms="Kata kerja itulah hasilnya">The verb is the outcome</h1><p class="sub" data-en="KBAT/HOTS is not a topic you add. It is a verb you choose, and then an assessment that forces the learner to perform it." data-ms="KBAT bukan topik yang anda tambah. Ia kata kerja yang anda pilih, dan kemudian pentaksiran yang memaksa pelajar melakukannya.">KBAT/HOTS is not a topic you add. It is a verb you choose, and then an assessment that forces the learner to perform it.</p><table class="tb"><tr><th data-en="Bloom level" data-ms="Aras Bloom">Bloom level</th><th data-en="Verbs that belong here" data-ms="Kata kerja yang tergolong di sini">Verbs that belong here</th><th data-en="What the assessment must let them do" data-ms="Apa yang mesti dibenarkan pentaksiran">What the assessment must let them do</th><th data-en="Robust to AI?" data-ms="Teguh terhadap AI?">Robust to AI?</th></tr><tr><td data-en="Remember" data-ms="Mengingat">Remember</td><td data-en="define, list, name, recall" data-ms="takrif, senarai, nama, ingat">define, list, name, recall</td><td data-en="Reproduce" data-ms="Menghasilkan semula">Reproduce</td><td data-en="&lt;b style=&quot;color:var(--red)&quot;&gt;No&lt;/b&gt;" data-ms="&lt;b style=&quot;color:var(--red)&quot;&gt;Tidak&lt;/b&gt;"><b style="color:var(--red)">No</b></td></tr><tr><td data-en="Understand" data-ms="Memahami">Understand</td><td data-en="explain, classify, summarise" data-ms="jelas, kelas, ringkas">explain, classify, summarise</td><td data-en="Restate in their own terms" data-ms="Menyatakan semula dengan istilah sendiri">Restate in their own terms</td><td data-en="&lt;b style=&quot;color:var(--red)&quot;&gt;No&lt;/b&gt;" data-ms="&lt;b style=&quot;color:var(--red)&quot;&gt;Tidak&lt;/b&gt;"><b style="color:var(--red)">No</b></td></tr><tr><td data-en="Apply" data-ms="Mengaplikasi">Apply</td><td data-en="calculate, administer, implement" data-ms="kira, laksana, terap">calculate, administer, implement</td><td data-en="Work a case they have not seen" data-ms="Mengerjakan kes yang belum dilihat">Work a case they have not seen</td><td data-en="&lt;b style=&quot;color:var(--gold-ink)&quot;&gt;Partly&lt;/b&gt;" data-ms="&lt;b style=&quot;color:var(--gold-ink)&quot;&gt;Sebahagian&lt;/b&gt;"><b style="color:var(--gold-ink)">Partly</b></td></tr><tr><td data-en="Analyse" data-ms="Menganalisis">Analyse</td><td data-en="differentiate, attribute, deconstruct" data-ms="beza, kaitkan, rungkai">differentiate, attribute, deconstruct</td><td data-en="Take apart something real and messy" data-ms="Merungkai sesuatu yang nyata dan berselerak">Take apart something real and messy</td><td data-en="&lt;b style=&quot;color:var(--mint)&quot;&gt;Yes&lt;/b&gt;" data-ms="&lt;b style=&quot;color:var(--mint)&quot;&gt;Ya&lt;/b&gt;"><b style="color:var(--mint)">Yes</b></td></tr><tr><td data-en="Evaluate" data-ms="Menilai">Evaluate</td><td data-en="critique, justify, defend, judge" data-ms="kritik, wajarkan, pertahan, nilai">critique, justify, defend, judge</td><td data-en="Choose between defensible options and say why" data-ms="Memilih antara pilihan boleh dipertahankan dan menyatakan sebabnya">Choose between defensible options and say why</td><td data-en="&lt;b style=&quot;color:var(--mint)&quot;&gt;Yes&lt;/b&gt;" data-ms="&lt;b style=&quot;color:var(--mint)&quot;&gt;Ya&lt;/b&gt;"><b style="color:var(--mint)">Yes</b></td></tr><tr><td data-en="Create" data-ms="Mencipta">Create</td><td data-en="design, formulate, construct" data-ms="reka, rumus, bina">design, formulate, construct</td><td data-en="Produce something and defend the choices in it" data-ms="Menghasilkan sesuatu dan mempertahankan pilihan di dalamnya">Produce something and defend the choices in it</td><td data-en="&lt;b style=&quot;color:var(--mint)&quot;&gt;Yes&lt;/b&gt;" data-ms="&lt;b style=&quot;color:var(--mint)&quot;&gt;Ya&lt;/b&gt;"><b style="color:var(--mint)">Yes</b></td></tr></table><ul class="check" data-chk="a_hots"><li><span class="box"></span><span class="lab3" data-en="I can name the verb in every outcome on my course outline" data-ms="Saya boleh menamakan kata kerja dalam setiap hasil pada rangka kursus saya">I can name the verb in every outcome on my course outline</span></li><li><span class="box"></span><span class="lab3" data-en="At least half of my outcomes sit at Analyse or above" data-ms="Sekurang-kurangnya separuh hasil saya berada pada aras Menganalisis atau ke atas">At least half of my outcomes sit at Analyse or above</span></li><li><span class="box"></span><span class="lab3" data-en="For my highest outcome, the assessment actually requires that verb to be performed" data-ms="Bagi hasil tertinggi saya, pentaksiran benar-benar menuntut kata kerja itu dilakukan">For my highest outcome, the assessment actually requires that verb to be performed</span></li></ul><div class="stake reveal"><b data-en="Why the last column matters this year" data-ms="Mengapa lajur terakhir penting tahun ini">Why the last column matters this year</b> <span data-en="The two rows marked &lt;i&gt;No&lt;/i&gt; are the ones a capable model completes perfectly in seconds. That does not make them worthless &amp;mdash; recall is a prerequisite for everything above it &amp;mdash; but it does mean they can no longer carry your summative assessment. Moving one outcome from &lt;i&gt;Understand&lt;/i&gt; to &lt;i&gt;Evaluate&lt;/i&gt; does more for integrity than any detection tool." data-ms="Dua baris bertanda &lt;i&gt;Tidak&lt;/i&gt; ialah yang diselesaikan model berkeupayaan dengan sempurna dalam beberapa saat. Itu tidak menjadikannya tidak bernilai &amp;mdash; ingatan ialah prasyarat kepada segala di atasnya &amp;mdash; tetapi ia bermakna ia tidak lagi boleh memikul pentaksiran sumatif anda. Menaikkan satu hasil daripada &lt;i&gt;Memahami&lt;/i&gt; kepada &lt;i&gt;Menilai&lt;/i&gt; lebih berkesan bagi integriti daripada sebarang alat pengesanan.">The two rows marked <i>No</i> are the ones a capable model completes perfectly in seconds. That does not make them worthless &mdash; recall is a prerequisite for everything above it &mdash; but it does mean they can no longer carry your summative assessment. Moving one outcome from <i>Understand</i> to <i>Evaluate</i> does more for integrity than any detection tool.</span></div><div class="ref">Krathwohl D.R. (2002). A revision of Bloom&rsquo;s taxonomy: an overview. <i>Theory Into Practice</i>, 41(4), 212&ndash;218. <a href="https://doi.org/10.1207/s15430421tip4104_2" target="_blank" rel="noopener">https://doi.org/10.1207/s15430421tip4104_2</a></div></section>
 <section class="slide" data-notes="Fifteen minutes. Both parts. Warn them at the halfway mark to move to Part 2."><div class="brandbar"></div><div class="eyebrow" data-en="Modul 1 &amp;middot; lesson &amp;amp; rubric lab" data-ms="Modul 1 &amp;middot; makmal pengajaran &amp;amp; rubrik">Modul 1 &middot; lesson &amp; rubric lab</div><h1 data-en="Build one aligned session, then its rubric" data-ms="Bina satu sesi terjajar, kemudian rubriknya">Build one aligned session, then its rubric</h1><p class="sub" data-en="Use a topic you actually teach. The second tab depends on the first." data-ms="Guna topik yang benar-benar anda ajar. Tab kedua bergantung pada yang pertama.">Use a topic you actually teach. The second tab depends on the first.</p><div class="lab reveal" data-eng="b_lab3"><div class="labhead"><span class="lt" data-en="Lab B3.1 &amp;middot; alignment &amp;amp; rubric" data-ms="Makmal B3.1 &amp;middot; penjajaran &amp;amp; rubrik">Lab B3.1 &middot; alignment &amp; rubric</span><span class="chip mint" data-en="Do this now" data-ms="Buat sekarang">Do this now</span></div><div class="labbody"><div class="swx" data-sw="1"><div class="swrow"><button class="swbtn on" data-en="Part 1 &amp;middot; aligned plan" data-ms="Bahagian 1 &amp;middot; pelan terjajar">Part 1 &middot; aligned plan</button><button class="swbtn" data-en="Part 2 &amp;middot; rubric" data-ms="Bahagian 2 &amp;middot; rubrik">Part 2 &middot; rubric</button></div><div class="swpane on"><div class="codewrap"><button class="copy">Copy</button><pre data-en="ROLE: Curriculum designer trained in constructive alignment (Biggs).
 
 TASK: Build a 90-minute session plan for the topic below.
