@@ -6,7 +6,7 @@
     "dev": "next dev",
     "prebuild": "node scripts/fetch-citation-links.mjs && node scripts/build-engine.mjs",
     "build": "next build",
-    "postbuild": "node scripts/index-site.mjs && node scripts/inject-deck-reflow.mjs && node scripts/slim-html.mjs",
+    "postbuild": "node scripts/index-site.mjs && node scripts/inject-deck-reflow.mjs && node scripts/inject-hub-link.mjs && node scripts/slim-html.mjs",
     "start": "next start",
     "lint": "next lint"
   },

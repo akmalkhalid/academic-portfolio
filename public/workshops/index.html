@@ -53,6 +53,19 @@
         background: linear-gradient(90deg, transparent, var(--cy), var(--vi), transparent); opacity: .55;
       }
       .bar-in { max-width: 1080px; margin: 0 auto; padding: 13px 28px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+      /* Sibling switch between the two unlisted hubs (Impeccable P6). Same structure on /talks/ and /workshops/; each hub keeps its own accent. */
+      .hubs { display: flex; gap: 2px; padding: 3px; border: 1px solid var(--line); border-radius: 9px; margin-right: auto; background: rgba(255,255,255,.03); }
+      .hubs a { font-size: 13px; font-weight: 600; text-decoration: none; padding: 5px 12px; border-radius: 6px; color: var(--muted, var(--ink2, #9aa3b8)); transition: color .2s, background .2s; }
+      .hubs a:hover { color: var(--ink); }
+      .hubs a:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+      .hubs a[aria-current='page'] { background: linear-gradient(135deg, var(--cy), var(--vi)); color: #050816; }
+      @media (max-width: 560px) {
+        .bar-in { flex-wrap: wrap; row-gap: 10px; }
+        .brand { margin-right: auto; }
+        .hubs { order: 3; width: 100%; margin-right: 0; }
+        .hubs a { flex: 1; text-align: center; }
+      }
+
       .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font-weight: 600; font-size: 14px; }
       .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--cy); box-shadow: 0 0 0 3px rgba(56,225,255,.15), 0 0 14px var(--cy); }
       .langs { display: flex; gap: 4px; padding: 3px; border: 1px solid var(--line); border-radius: 9px; background: rgba(255,255,255,.03); }
@@ -333,6 +346,7 @@
     <header class="bar">
       <div class="bar-in">
         <a class="brand" href="/"><span class="dot"></span> Dr. Akmal</a>
+        <nav class="hubs" aria-label="Collections"><a href="/talks/"><span data-en>Talks</span><span data-bm>Ceramah</span></a><a href="/workshops/" aria-current="page"><span data-en>Workshops</span><span data-bm>Bengkel</span></a></nav>
         <div class="langs" role="group" aria-label="Language">
           <button type="button" id="btn-en" aria-pressed="true">EN</button>
           <button type="button" id="btn-bm" aria-pressed="false">BM</button>
@@ -866,13 +880,15 @@
       <footer>
         <p data-en>
           Mohd Nor Akmal Khalid · FTSM, UKM · <a href="/">akmal.app</a><br />
-          Materials are free to use and adapt for teaching. Questions or a request?
+          Looking for the talks and seminar decks instead? <a href="/talks/">Talks</a>.
+      Materials are free to use and adapt for teaching. Questions or a request?
           <a href="/contact">Get in touch</a>.<br />
           Every AI tool used in these workshops, in one place: <a href="/toolkit/">the toolkit</a>.
         </p>
         <p data-bm>
           Mohd Nor Akmal Khalid · FTSM, UKM · <a href="/">akmal.app</a><br />
-          Bahan ini percuma untuk digunakan dan disesuaikan bagi tujuan pengajaran. Ada pertanyaan atau
+          Mencari dek ceramah dan seminar pula? <a href="/talks/">Ceramah</a>.
+      Bahan ini percuma untuk digunakan dan disesuaikan bagi tujuan pengajaran. Ada pertanyaan atau
           permintaan? <a href="/contact">Hubungi saya</a>.<br />
           Semua alat AI yang digunakan dalam bengkel ini, di satu tempat: <a href="/toolkit/">senarai alat</a>.
         </p>

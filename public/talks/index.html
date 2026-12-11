@@ -64,7 +64,21 @@
       header.bar { position: sticky; top: 0; z-index: 20; background: var(--nav-bg); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
       header.bar::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: linear-gradient(90deg, transparent, #8b7bf0, #f2683f, #21b3a0, transparent); opacity: .6; }
       .bar-in { max-width: 1040px; margin: 0 auto; padding: 12px 28px; display: flex; align-items: center; gap: 12px; }
-      .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font-weight: 600; font-size: 14px; margin-right: auto; }
+      /* Sibling switch between the two unlisted hubs (Impeccable P6). Same structure on /talks/ and /workshops/; each hub keeps its own accent. */
+      .hubs { display: flex; gap: 2px; padding: 3px; border: 1px solid var(--line); border-radius: 9px; margin-right: auto; }
+      .hubs a { font-size: 13px; font-weight: 600; text-decoration: none; padding: 5px 12px; border-radius: 6px; color: var(--muted, var(--ink2, #9aa3b8)); transition: color .2s, background .2s; }
+      .hubs a:hover { color: var(--ink); }
+      .hubs a:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+      @media (max-width: 560px) {
+        .bar-in { flex-wrap: wrap; row-gap: 10px; }
+        .brand { margin-right: auto; }
+        .hubs { order: 3; width: 100%; margin-right: 0; }
+        .hubs a { flex: 1; text-align: center; }
+      }
+      .hubs { background: var(--panel); }
+      .hubs a[aria-current='page'] { background: var(--ink); color: var(--bg); }
+
+      .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font-weight: 600; font-size: 14px; }
       .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--acc); box-shadow: 0 0 0 3px rgba(139,123,240,.18), 0 0 14px var(--acc); }
       .theme-btn { width: 32px; height: 32px; border-radius: 8px; border: 1px solid var(--line); background: transparent; color: var(--ink); cursor: pointer; font-size: 15px; line-height: 1; }
       .langs { display: flex; gap: 3px; padding: 3px; border: 1px solid var(--line); border-radius: 9px; background: var(--panel); }
@@ -208,6 +222,7 @@
     <header class="bar">
       <div class="bar-in">
         <a class="brand" href="/"><span class="dot"></span> Dr. Akmal</a>
+        <nav class="hubs" aria-label="Collections"><a href="/talks/" aria-current="page"><span data-en>Talks</span><span data-bm>Ceramah</span></a><a href="/workshops/"><span data-en>Workshops</span><span data-bm>Bengkel</span></a></nav>
         <button type="button" class="theme-btn" aria-label="Switch between dark and light theme" onclick="var d=document.documentElement,n=d.dataset.theme==='light'?'dark':'light';d.dataset.theme=n;try{localStorage.setItem('akmal-theme',n)}catch(e){}">◐</button>
         <div class="langs" role="group" aria-label="Language">
           <button type="button" id="btn-en" aria-pressed="true">EN</button>

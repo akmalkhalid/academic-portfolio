@@ -150,7 +150,7 @@
     stage.setAttribute('data-dr-stage', '');
     for (var p = stage.parentElement; p && p !== document.body && p !== document.documentElement; p = p.parentElement) p.setAttribute('data-dr-wrap', '');
     slides.forEach(function (s) { s.setAttribute('data-dr-slide', ''); });
-    var keep = function (el) { return el === stage || el.contains(stage) || stage.contains(el) || el.id === 'dr-toggle' || /^(SCRIPT|STYLE|LINK|META|NOSCRIPT|TEMPLATE)$/.test(el.tagName); };
+    var keep = function (el) { return el === stage || el.contains(stage) || stage.contains(el) || el.id === 'dr-toggle' || el.id === 'hub-link' || el.closest('#hub-link') || /^(SCRIPT|STYLE|LINK|META|NOSCRIPT|TEMPLATE)$/.test(el.tagName); };
     Array.prototype.forEach.call(document.body.querySelectorAll('*'), function (el) {
       if (keep(el)) return;
       var cs = getComputedStyle(el);

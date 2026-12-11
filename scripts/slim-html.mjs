@@ -30,6 +30,10 @@
 
 import fs from 'node:fs'
 import path from 'node:path'
+
+// Position of the last </body> (any case). Searches the original text: lowercasing a copy can
+// change its length (some Unicode characters) and shift every index after them.
+function lastBodyClose(html) { let at = -1; for (const m of html.matchAll(/<\/body\s*>/gi)) at = m.index; return at }
 import crypto from 'node:crypto'
 import sharp from 'sharp'
 
@@ -145,7 +149,7 @@ async function slimFile(file) {
     const warm = `<script data-slim-warm>addEventListener('load',function(){var c=navigator.connection;if(c&&c.saveData)return;` +
       `var go=function(){document.querySelectorAll('img[loading="lazy"]').forEach(function(i){if(i.src.indexOf('${IMG_URL}')>-1)i.loading='eager'})};` +
       `('requestIdleCallback' in window)?requestIdleCallback(go,{timeout:4000}):setTimeout(go,2000)})</script>`
-    const at = html.toLowerCase().lastIndexOf('</body>')
+    const at = lastBodyClose(html)
     html = at > -1 ? html.slice(0, at) + warm + html.slice(at) : html + warm
   }
   if (!DRY) fs.writeFileSync(file, html)
