@@ -122,8 +122,7 @@ details.box h4{margin:1rem 0 .3rem}
 .note{font-size:.88rem;color:var(--mute)}
 @media (max-width:600px){.daybody{padding-left:16px}:root{--fs:16px}}
 </style>
-<script src="nb.js"></script>
-<style>@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}</style>
+<script src="nb.js"></script><script src="st.js"></script>
 </head>
 <body>
 <header><div class="wrap">
@@ -189,13 +188,13 @@ function modesSeries(n, title){
   return `<details class="box"><summary>${title}</summary>
   ${modeCards(d.cards)}
   <h4>${T("Kekuatan, kelemahan dan risiko","Strengths, weaknesses and risks")}</h4>${swTable(d.sw)}
-  <h4>${T("Mod yang disyorkan bagi setiap blok amali","Recommended mode for each hands-on block")}</h4>
+  <h4>${T("Mod yang disyorkan bagi setiap giliran","Recommended mode for each turn")}</h4>
   <div class="tscroll"><table class="mt"><thead><tr><th>${T("Masa","Time")}</th><th>${T("Blok","Block")}</th><th>${T("Mod","Mode")}</th><th>${T("Anda mesti mengaudit","You must audit")}</th></tr></thead>
   <tbody>${d.pick.map(r=>`<tr><td><b>${r[0]}</b></td><td>${esc(L2(r[1]))}</td><td>${r[2].split("").map(mchip).join("")}</td><td>${esc(L2(r[3]))}</td></tr>`).join("")}</tbody></table></div>
   <p class="note"><b>${esc(L2(d.tail))}</b> ${TOOLNOTE()}</p></details>` + (typeof nbHTML==="function" ? nbHTML(n) : "");
 }
 function kitsHTML(n){
-  return `<details class="box"><summary>${T("Templat output amali","Hands-on output templates")}</summary>
+  return `<details class="box"><summary>${T("Templat output giliran anda","Your-turn output templates")}</summary>
   <p class="note">${T("Salin ke dokumen anda dan ganti setiap [kurungan]. Templat dalam bahasa Inggeris, bahasa manuskrip.","Copy into your document and replace every [bracket]. Templates are in English, the manuscript language.")}</p>
   ${D.kits[n].map((k,i)=>`<h4>${k.time} · ${esc(L2(k.title))}</h4><div class="tpl"><button class="copy" data-kit="${n}_${i}">${T("Salin","Copy")}</button>${hl(k.tpl)}</div>
   <ul class="verify">${k.checks.map((c,j)=>`<li>${cb(`k${n}_${i}_${j}`, L2(c))}</li>`).join("")}</ul>`).join("")}</details>`;
@@ -231,16 +230,15 @@ function viewStart(){
 
 function viewSeries(){
   return `<h2>${T("Empat hari bengkel","The four workshop days")}</h2>
-  <p class="lead">${T("Pagi: sesi berpandu dengan demonstrasi ikut serta. Petang: sesi amali pada SLR anda sendiri. Setiap hari berakhir dengan gerbang keluar.","Morning: a guided session with demo-along. Afternoon: hands-on work on your own SLR. Each day ends with an exit gate.")}</p>` +
+  <p class="lead">${T("Setiap hari ada empat stesen. Di setiap stesen: contoh, demo prom, kemudian giliran anda pada SLR sendiri, terus selepas demo. Setiap prom menunjukkan alat yang dibuka, sumber yang dimasukkan dan di mana output disimpan. Hari berakhir dengan rumusan dan gerbang keluar.","Each day has four stations. At every station: an example, the prompt demo, then your turn on your own SLR, straight after the demo. Every prompt shows which tool to open, what to add as sources and where the output goes. The day ends with a recap and the exit gate.")}</p>` +
   D.series.map(s=>{
     const row = r=>`<tr><td>${r[0]}</td><td>${esc(LANG==="bm"?r[1]:r[2])}</td></tr>`;
     const gate = K(s,"gate").map((g,i)=>`<li>${cb(`g${s.n}_${i}`, g)}</li>`).join("");
     return `<div class="series-day"><div class="sh" style="background:${s.color}"><small>${T("Siri","Series")} ${s.n} · ${esc(K(s,"date"))} · 9.00 – 4.30</small><h3>${esc(K(s,"title"))}</h3></div>
     <div class="sb"><p style="margin-top:0">${esc(K(s,"focus"))}</p>
     <p class="note"><b>${T("Bawa","Bring")}:</b> ${esc(K(s,"entry"))}</p>
-    <div class="cols"><div><div class="label">${T("Sesi berpandu · pagi","Guided session · morning")}</div><table>${s.morning.map(row).join("")}</table></div>
-    <div><div class="label">${T("Sesi amali · petang","Hands-on session · afternoon")}</div><table>${s.afternoon.map(row).join("")}</table></div></div>
-    ${modesSeries(s.n, T("Mod AI dan alat untuk sesi amali","AI modes and tools for the hands-on session"))}
+    ${stHTML(s.n)}
+    ${modesSeries(s.n, T("Mod AI dan alat untuk giliran anda","AI modes and tools for your turns"))}
     ${kitsHTML(s.n)}
     <div class="gate" style="margin-top:14px;--acc:${s.color}"><div class="label">${T("Gerbang keluar","Exit gate")} · ${s.pct}%</div><ul>${gate}</ul></div>
     <p class="note" style="margin-bottom:0"><b>${T("Alat","Tools")}:</b> ${esc(K(s,"tools"))}</p></div></div>`;
@@ -276,6 +274,8 @@ function viewWeek(n){
     <div class="progress"><i style="width:${100*doneCount/w.days.length}%"></i></div></div>
   <div class="videobox" id="vb${n}"><video controls preload="metadata" playsinline src="${D.videos[n]}" onerror="document.getElementById('vb${n}').style.display='none'"></video></div>
   <p class="note">${T("Video ulang kaji sekitar satu minit (bahasa Inggeris, bersari kata).","About one-minute recap video (English, captioned).")}</p>
+  ${typeof recapHTML==="function" ? recapHTML(n, T(`Daripada Siri ${n}: apa yang anda bina, dan di mana`,`From Series ${n}: what you built, and where it goes`)) : ""}
+  ${n===3 && typeof nbFlowHTML==="function" ? `<details class="box"><summary>${T("Aliran buku nota utama dan buku nota tema","The main and theme notebook flow")}</summary>${nbFlowHTML()}</details>` : ""}
   <h3>${n<4 ? T("Tugasan harian","Daily tasks") : T("Lima langkah","Five steps")}</h3>
   <p class="note">${T("Klik tugasan untuk membuka langkah, prom dan senarai semak. Klik petak untuk menanda selesai.","Click a task to open its steps, prompt and checklist. Click the box to mark it done.")}</p>
   ${days}
@@ -306,6 +306,7 @@ function viewRefs(){
 }
 
 function render(){
+  if(typeof stPatch==="function") stPatch();
   const v = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : "start";
   document.documentElement.lang = LANG==="bm"?"ms":"en";
   document.querySelectorAll("[data-t]").forEach(el=>el.textContent = UI[el.dataset.t][LANG]);
@@ -322,6 +323,7 @@ document.addEventListener("click", e=>{
     let txt;
     if(cp.dataset.kit){ const [n,i]=cp.dataset.kit.split("_").map(Number); txt=D.kits[n][i].tpl; }
     else if(cp.dataset.copy){ const [n,i]=cp.dataset.copy.split("_").map(Number); txt=D.weeks[n-1].days[i].prompt; }
+    else if(cp.dataset.st){ txt = ST.p[cp.dataset.st].tpl; }
     else if(cp.dataset.nb){ txt = NB.p[cp.dataset.nb].tpl; }
     else { txt = D.posters.find(p=>p.key===cp.dataset.poster).prompt; }
     const done=()=>{ cp.textContent=T("Disalin","Copied"); cp.classList.add("ok"); setTimeout(()=>{cp.textContent=T("Salin","Copy");cp.classList.remove("ok")},1600); };
