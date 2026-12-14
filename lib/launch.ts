@@ -35,3 +35,27 @@ export function useMasterclassPhase(): LaunchPhase {
   }, [])
   return phase
 }
+
+// Built to Think ebook (out 28 Dec 2026). Same rules as the masterclass; its book page carries the
+// same moment in public/built-to-think/index.html (<meta name="launch">).
+export const BUILT_TO_THINK_LAUNCH = '2026-12-28T00:00:00+08:00'
+
+export function launchPhase(launchIso: string, now = Date.now()): LaunchPhase {
+  const at = Date.parse(launchIso)
+  if (now < at) return 'soon'
+  return now < at + NEW_FOR_DAYS * 864e5 ? 'new' : 'out'
+}
+
+export function useLaunchPhase(launchIso: string): LaunchPhase {
+  const [phase, setPhase] = useState<LaunchPhase>(() => launchPhase(launchIso))
+  useEffect(() => {
+    const p = launchPhase(launchIso)
+    setPhase(p)
+    if (p !== 'soon') return
+    const ms = Date.parse(launchIso) - Date.now()
+    if (ms > 2 ** 31 - 1) return
+    const t = setTimeout(() => setPhase(launchPhase(launchIso)), ms + 500)
+    return () => clearTimeout(t)
+  }, [launchIso])
+  return phase
+}
