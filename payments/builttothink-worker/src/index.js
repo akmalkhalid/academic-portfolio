@@ -14,7 +14,8 @@
 // Secrets (set with `wrangler secret put`, never in this file or in git):
 //   STRIPE_SECRET_KEY      restricted key (rk_...) — Checkout Sessions: Write, Prices: Read
 //   STRIPE_WEBHOOK_SECRET  whsec_... for the /webhook endpoint
-//   RESEND_API_KEY         optional; if set, buyers also get the download link by email
+//   BREVO_API_KEY          optional; if set, buyers also get the download link by email (Brevo)
+//   RESEND_API_KEY         optional alternative to Brevo
 // Plain settings live in wrangler.toml [vars]: PRICE_ID, SITE_ORIGIN, BOOK_PATH, MAX_DOWNLOADS, ...
 
 // No npm dependencies: it talks to Stripe's REST API with fetch, so the whole file
@@ -185,7 +186,7 @@ export async function fulfill(env, session) {
   };
   await env.ORDERS.put(key, JSON.stringify(order));
 
-  if (env.RESEND_API_KEY && order.email) {
+  if ((env.BREVO_API_KEY || env.RESEND_API_KEY) && order.email) {
     try {
       await sendDownloadEmail(env, order);
       order.emailed = true;
@@ -200,19 +201,35 @@ export async function fulfill(env, session) {
 async function sendDownloadEmail(env, order) {
   const link = `${env.SITE_ORIGIN}${env.BOOK_PATH}/thanks/?session_id=${encodeURIComponent(order.session)}`;
   const first = order.name ? order.name.split(' ')[0] : 'there';
+  const subject = 'Your copy of Built to Think';
+  const text =
+    `Hi ${first},\n\nThank you for buying Built to Think.\n\n` +
+    `Download the PDF and EPUB here (keep this email; the link works up to ${env.MAX_DOWNLOADS} times):\n${link}\n\n` +
+    `If anything goes wrong, reply to this email.\n\nMohd Nor Akmal Khalid\nakmal.app`;
+
+  if (env.BREVO_API_KEY) {
+    // Brevo transactional email. EMAIL_FROM's address must be a verified sender (or on an authenticated domain) in Brevo.
+    const m = /^\s*(.*?)\s*<([^>]+)>\s*$/.exec(env.EMAIL_FROM) || [null, '', env.EMAIL_FROM];
+    const res = await fetch('https://api.brevo.com/v3/smtp/email', {
+      method: 'POST',
+      headers: { 'api-key': env.BREVO_API_KEY, 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({
+        sender: { name: m[1] || 'Akmal', email: m[2] },
+        to: [{ email: order.email, ...(order.name ? { name: order.name } : {}) }],
+        replyTo: { email: env.EMAIL_REPLY_TO },
+        subject,
+        textContent: text,
+        tags: ['built-to-think'],
+      }),
+    });
+    if (!res.ok) throw new Error(`Brevo ${res.status} ${(await res.text()).slice(0, 200)}`);
+    return;
+  }
+
   const res = await fetch('https://api.resend.com/emails', {
     method: 'POST',
     headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      from: env.EMAIL_FROM,
-      to: [order.email],
-      reply_to: env.EMAIL_REPLY_TO,
-      subject: 'Your copy of Built to Think',
-      text:
-        `Hi ${first},\n\nThank you for buying Built to Think.\n\n` +
-        `Download the PDF and EPUB here (keep this email; the link works up to ${env.MAX_DOWNLOADS} times):\n${link}\n\n` +
-        `If anything goes wrong, reply to this email.\n\nMohd Nor Akmal Khalid\nakmal.app`,
-    }),
+    body: JSON.stringify({ from: env.EMAIL_FROM, to: [order.email], reply_to: env.EMAIL_REPLY_TO, subject, text }),
   });
   if (!res.ok) throw new Error(`Resend ${res.status}`);
 }

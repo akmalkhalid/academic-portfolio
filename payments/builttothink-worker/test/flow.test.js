@@ -167,3 +167,27 @@ test('a session for a different product never unlocks the ebook', async () => {
   assert.equal(env.ORDERS.m.size, 0);
   assert.equal((await call('GET', `/download?session_id=${SID}`)).status, 409);
 });
+
+test('with BREVO_API_KEY, a paid order emails the download link through Brevo', async () => {
+  const sent = [];
+  const prev = globalThis.fetch;
+  globalThis.fetch = async (input, init = {}) => {
+    const url = typeof input === 'string' ? input : input.url;
+    if (url === 'https://api.brevo.com/v3/smtp/email') { sent.push({ headers: init.headers, body: JSON.parse(init.body) }); return new Response('{"messageId":"x"}', { status: 201 }); }
+    return prev(input, init);
+  };
+  try {
+    env.BREVO_API_KEY = 'xkeysib-fake';
+    env.EMAIL_FROM = 'Akmal <books@akmal.app>';
+    sessionState.payment_status = 'paid';
+    assert.equal((await signedEvent('checkout.session.completed', sessionState)).status, 200);
+    assert.equal(sent.length, 1);
+    assert.equal(sent[0].headers['api-key'], 'xkeysib-fake');
+    assert.deepEqual(sent[0].body.sender, { name: 'Akmal', email: 'books@akmal.app' });
+    assert.deepEqual(sent[0].body.to, [{ email: 'reader@example.com', name: 'Siti Aminah' }]);
+    assert.equal(sent[0].body.replyTo.email, 'akmal@ukm.edu.my');
+    assert.match(sent[0].body.textContent, /https:\/\/akmal\.app\/built-to-think\/thanks\/\?session_id=/);
+    const o = await (await call('GET', `/order?session_id=${SID}`)).json();
+    assert.equal(o.emailed, true);
+  } finally { globalThis.fetch = prev; }
+});

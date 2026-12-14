@@ -3,7 +3,9 @@
 # Secrets are NOT in this file. Set them in Cloudflare (Worker > Settings > Variables and secrets):
 #   STRIPE_SECRET_KEY      restricted key, Checkout Sessions: Write + Prices: Read
 #   STRIPE_WEBHOOK_SECRET  whsec_... from the Stripe webhook "builttothink-pay worker"
-#   RESEND_API_KEY         optional, emails buyers their download link
+#   BREVO_API_KEY          optional, emails buyers their download link (Brevo transactional)
+#   RESEND_API_KEY         optional alternative to Brevo
+# EMAIL_FROM defaults to "Akmal <books@akmal.app>"; set [vars] EMAIL_FROM to a Brevo-verified sender if different.
 name = "builttothink-pay"
 main = "src/index.js"
 compatibility_date = "2026-12-14"
