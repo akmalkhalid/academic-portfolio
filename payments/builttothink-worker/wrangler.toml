@@ -1,0 +1,22 @@
+# Cloudflare Worker for Built to Think payments (copy of masterclass-pay, adapted).
+# Will live at https://builttothink-pay.akmal104041.workers.dev
+# Secrets are NOT in this file. Set them in Cloudflare (Worker > Settings > Variables and secrets):
+#   STRIPE_SECRET_KEY      restricted key, Checkout Sessions: Write + Prices: Read
+#   STRIPE_WEBHOOK_SECRET  whsec_... from the Stripe webhook "builttothink-pay worker"
+#   RESEND_API_KEY         optional, emails buyers their download link
+name = "builttothink-pay"
+main = "src/index.js"
+compatibility_date = "2026-12-14"
+
+# Plain settings have defaults in src/index.js (DEFAULTS), e.g. PRICE_ID. Override here if needed:
+# [vars]
+# PRICE_ID = "price_..."   # switch to the RM49 price on 1 Feb 2027
+
+# Orders, and the book files as binary parts (file:pdf:parts, file:pdf:0, ...; same for epub).
+# Create the namespace first:  npx wrangler kv namespace create builttothink-orders
+[[kv_namespaces]]
+binding = "ORDERS"
+id = "209529aadbd747c588214dd6b08462d0"
+
+[observability]
+enabled = true

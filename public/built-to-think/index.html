@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Built to Think · ebook</title>
+<meta name="description" content="Built to Think: twelve human questions for teaching and learning with generative AI. 326 pages, 12 chapters, 12 frameworks. By Mohd Nor Akmal Khalid. eISBN 978-629-94258-2-3.">
+<link rel="canonical" href="https://akmal.app/built-to-think/">
+<meta property="og:type" content="book">
+<meta property="og:site_name" content="akmal.app">
+<meta property="og:title" content="Built to Think · The educator as architect in the age of generative AI">
+<meta property="og:description" content="Twelve human questions for teaching and learning with generative AI. 326-page ebook, PDF and EPUB. By Mohd Nor Akmal Khalid.">
+<meta property="og:url" content="https://akmal.app/built-to-think/">
+<meta property="og:image" content="https://akmal.app/built-to-think/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Payments: the builttothink-pay Cloudflare Worker (payments/builttothink-worker) holds the Stripe key.
+     Before the launch moment below, the buy box shows a "remind me" form; from it, the Buy button posts to the Worker.
+     Add ?launch=now to the address to preview the live buy box early (for your own test purchase). -->
+<meta name="pay-api" content="https://builttothink-pay.akmal104041.workers.dev">
+<meta name="launch" content="2026-12-28T00:00:00+08:00">
+<link rel="stylesheet" href="fonts.css">
+<style>
+/* VOICE: warm, confident, a teacher talking to teachers; magazine energy, no hype.
+   IDEA: the book is a building; the page is its architect's brochure: site plan, floors, rooms, a door to buy.
+   PICTURE: the cover with its cracked house, and a stacked four-floor building of the twelve chapters on blueprint blue.
+   COLOUR and TYPE: the book's paper, ink, terracotta, blueprint blue, sun yellow and teal; Fraunces display, Source Serif 4 text, Inter UI, Plex Mono captions, Caveat for handwritten notes.
+   LAYOUT: full-width colour bands like magazine spreads; content to 1180px; stacks to one column under 760px. */
+:root{color-scheme:light dark;
+ --paper:light-dark(#FFF8EE,#15152A);--paper2:light-dark(#F7EBD7,#1E1E36);--ink:light-dark(#1B1B2F,#F6EEDF);--soft:light-dark(#4a4a60,#c9c2b4);
+ --navy:#1B1B2F;--terra:#E4572E;--blue:#1F4FD8;--sun:#FFC914;--teal:#17BEBB;--line:light-dark(#1b1b2f22,#ffffff22);--terra-ink:light-dark(#B23E1A,#F08A63);--buy:#C8431D}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 'Source Serif 4',Georgia,serif;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:800;line-height:1.05;margin:0;text-wrap:balance;letter-spacing:-.01em}
+h2{font-size:clamp(32px,4.6vw,52px)}
+h3{font-size:22px;line-height:1.2}
+p{margin:0 0 1em}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding:clamp(48px,7vw,104px) max(5vw,18px)}
+.cap{font:500 12.5px/1.4 'IBM Plex Mono',monospace;letter-spacing:.06em;text-transform:uppercase}
+.hand{font-family:Caveat,cursive;font-weight:600}
+.ui{font-family:Inter,system-ui,sans-serif}
+.lede{font-size:19px;color:var(--soft);max-width:62ch}
+.btn{display:inline-flex;align-items:center;gap:.5em;min-height:48px;padding:12px 22px;border-radius:999px;font:700 16px/1 Inter,system-ui,sans-serif;text-decoration:none;border:2px solid var(--ink);cursor:pointer;background:none;color:var(--ink)}
+.btn.buy{background:var(--buy);border-color:var(--buy);color:#fff;box-shadow:0 6px 14px -6px #8a2a0e99}
+.btn.buy:hover{transform:translateY(-1px)}
+.btn:focus-visible,summary:focus-visible,.carnav button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav{padding:0 max(5vw,18px)}
+nav .wrap{display:flex;align-items:center;gap:22px;padding:10px 0;flex-wrap:wrap}
+nav .back{font:500 14px Inter,sans-serif;text-decoration:none;opacity:.7;padding:12px 0}nav .back:hover{opacity:1}
+.logo{font:800 21px/1 Fraunces,serif;text-decoration:none;margin-right:auto}
+nav .links{display:flex;gap:20px;font:500 15px Inter,sans-serif}
+nav .links a{text-decoration:none;opacity:.8}nav .links a:hover{opacity:1}
+nav .btn{min-height:40px;padding:9px 16px;font-size:14.5px}
+/* hero */
+.hero{background:light-dark(#FBEFD9,#1B1B2F);padding-bottom:0;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,72px);align-items:end}
+.badge{display:inline-block;background:var(--navy);color:var(--sun);padding:7px 12px;border-radius:4px;margin-bottom:22px}
+:root[data-theme=dark] .badge{background:var(--sun);color:var(--navy)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .badge{background:var(--sun);color:var(--navy)}:root:not([data-theme=light]) .plan{border-color:var(--sun);box-shadow:0 18px 40px -18px #000c}:root:not([data-theme=light]) .plan.alt{box-shadow:none;border-color:#ffffff55}}
+.hero h1{font-size:clamp(64px,10vw,128px);line-height:.92;letter-spacing:-.03em}
+.hero .sub{font:italic 600 clamp(21px,2.4vw,28px)/1.25 Fraunces,serif;margin:14px 0 22px;max-width:24ch}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;margin:26px 0 22px}
+.facts{display:flex;flex-wrap:wrap;gap:8px 22px;padding:18px 0 clamp(40px,6vw,80px);color:var(--soft)}
+.facts b{color:var(--ink);font-weight:600}
+.bookshot{position:relative;align-self:end;padding-top:20px}
+.bookshot img{width:min(100%,440px);margin:0 auto;border-radius:3px 8px 8px 3px;box-shadow:-6px 0 0 #00000018 inset,24px 30px 50px #1b1b2f40;transform:rotate(2deg);position:relative;z-index:1}
+.bookshot .note{position:absolute;left:-10px;top:42%;z-index:2;font-size:27px;color:var(--terra);transform:rotate(-7deg);line-height:1}
+.ground{height:26px;background:var(--navy);margin-top:-14px;position:relative}
+/* idea / building */
+.idea{background:var(--blue);color:#fff;background-image:linear-gradient(#ffffff14 1px,transparent 1px),linear-gradient(90deg,#ffffff14 1px,transparent 1px);background-size:28px 28px}
+.idea .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,64px);align-items:center}
+.idea .lede{color:#dfe6ff}
+.bld{display:flex;flex-direction:column;gap:0;filter:drop-shadow(10px 14px 0 #0f2a7a)}
+.roof{height:46px;background:var(--teal);clip-path:polygon(6% 100%,50% 0,94% 100%)}
+.floor{display:grid;grid-template-columns:120px repeat(3,minmax(0,1fr));border:3px solid var(--navy);border-top:0;background:var(--navy);gap:3px}
+.floor:first-of-type{border-top:3px solid var(--navy)}
+.lv{color:var(--navy);padding:12px 10px;font:600 11.5px/1.3 'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.04em;display:flex;flex-direction:column;justify-content:center}
+.lv b{font:800 26px/1 Fraunces,serif;display:block;margin-bottom:4px;letter-spacing:0}
+.room{background:#FFF8EE;color:var(--navy);padding:12px 12px 14px;text-decoration:none;transition:transform .15s}
+a.room:hover{transform:translateY(-3px)}
+.room.sample{background:var(--sun);box-shadow:inset 0 0 0 3px var(--terra)}
+.room .n{font:600 12px 'IBM Plex Mono',monospace}
+.room b{display:block;font:700 17px/1.15 Fraunces,serif;margin:3px 0}
+.room i{font-size:14px;line-height:1.3;color:#4a4a60;display:block}
+.base{height:16px;background:var(--navy);margin:0 -14px}
+/* story */
+.story .wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(28px,5vw,64px);align-items:start}
+.story figure{margin:0;position:sticky;top:90px}
+.story figure img{border-radius:6px}
+.story figcaption{margin-top:10px;color:var(--soft)}
+.excerpt{background:var(--paper2);border-left:6px solid var(--terra);padding:22px 26px;margin:22px 0;font-size:17.5px}
+.excerpt .cap{color:var(--terra-ink);display:block;margin-bottom:10px}
+.cast{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:26px}
+.cast div{border-top:3px solid var(--c);padding-top:10px}
+.cast b{font-family:Fraunces,serif;font-size:18px;display:block}
+.cast span{font-size:15px;color:var(--soft)}
+/* inside */
+.inside{background:var(--navy);color:#F6EEDF}
+.inside .lede{color:#cfc8ba}
+.anat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:2px;margin:40px 0 0;background:#ffffff22;border:2px solid #ffffff22}
+.anat div{background:var(--navy);padding:18px}
+.anat b{font:700 18px Fraunces,serif;color:var(--sun);display:block;margin-bottom:4px}
+.anat span{font-size:15px;color:#cfc8ba}
+.car{position:relative}
+.track{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 18px;scrollbar-width:thin}
+.track figure{flex:0 0 min(78vw,330px);scroll-snap-align:start;margin:0}
+.pg{all:unset;display:block;cursor:zoom-in;width:100%}.pg:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.track img{border-radius:3px;box-shadow:0 10px 30px #0006;aspect-ratio:4/5;object-fit:cover;width:100%}
+.lock{position:relative}.lock img{filter:blur(7px) saturate(.6);opacity:.55}
+.lock div{position:absolute;inset:0 0 34px;display:flex;flex-direction:column;justify-content:center;gap:10px;padding:24px;text-align:center;align-items:center}
+.lock b{font:700 21px/1.2 Fraunces,serif;color:#fff}.lock span{color:#e8e1d3}
+.track figcaption{margin-top:10px;color:#cfc8ba}
+.carnav{display:flex;gap:10px;justify-content:flex-end}
+.carnav button{width:48px;height:48px;border-radius:50%;border:2px solid #F6EEDF;background:none;color:#F6EEDF;font-size:20px;cursor:pointer}
+.anat .kinds{display:grid;gap:5px;margin-top:10px}.anat .k{font:500 14px/1.3 Inter,sans-serif;color:#e8e1d3}.anat .k em{margin-right:8px}
+.anat div:last-child{grid-column:span 1}
+.kinds em{font:600 13px 'IBM Plex Mono',monospace;font-style:normal;background:var(--sun);color:var(--navy);border-radius:4px;padding:3px 7px}
+/* sentences */
+.sent{background:var(--sun);color:var(--navy)}
+.sent ol{list-style:none;padding:0;margin:30px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:0 40px;counter-reset:s}
+.sent li{padding:14px 0 14px 46px;border-top:2px solid #1b1b2f33;position:relative;font:600 19px/1.35 Fraunces,serif}
+.sent .more{font-size:28px;margin:18px 0 0}
+.sent li::before{content:attr(data-n);position:absolute;left:0;top:17px;font:600 13px 'IBM Plex Mono',monospace}
+/* buy */
+.buyband{background:light-dark(#FBEFD9,#1E1E36)}
+.plans{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:24px;margin-top:36px;align-items:start}
+.plan{background:var(--paper);border:3px solid var(--navy);border-radius:10px;padding:clamp(22px,3vw,36px);box-shadow:0 22px 44px -20px #1b1b2f66}
+:root[data-theme=dark] .plan{border-color:var(--sun);box-shadow:0 18px 40px -18px #000c}:root[data-theme=dark] .plan.alt{box-shadow:none;border-color:#ffffff55}
+.plan.alt{box-shadow:none;border-style:dashed}
+.price{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:10px 0 4px}
+.price b{font:800 clamp(48px,6vw,68px)/1 Fraunces,serif;white-space:nowrap}
+.price s{font:600 24px Fraunces,serif;color:var(--soft);white-space:nowrap}
+.tag{background:var(--buy);color:#fff;padding:4px 10px;border-radius:4px}
+.plan ul{padding:0;margin:20px 0 26px;list-style:none}
+.plan li{padding:8px 0 8px 30px;position:relative;border-top:1px solid var(--line)}
+.plan li::before{content:'';position:absolute;left:4px;top:15px;width:12px;height:12px;background:var(--teal);clip-path:polygon(50% 0,100% 100%,0 100%)}
+.small{font-size:14.5px;color:var(--soft)}
+#notify{display:grid;grid-template-columns:1fr 1fr;gap:10px}#notify label{display:flex;flex-direction:column;gap:6px;font:500 14px Inter,sans-serif}#notify input{font:16px Inter,sans-serif;min-height:46px;padding:10px 12px;border-radius:8px;border:2px solid var(--line);background:var(--paper);color:var(--ink)}#notify input:focus-visible{outline:3px solid var(--blue);outline-offset:1px}#notify .btn{grid-column:1/-1;width:100%;justify-content:center}.trap{position:absolute;left:-9999px}[hidden]{display:none!important}
+@media(max-width:560px){#notify{grid-template-columns:minmax(0,1fr)}}
+#buy-note:empty{display:none}#buy-note{margin-top:14px;padding:12px 14px;border-radius:6px;background:var(--sun);color:var(--navy);font:500 15px/1.45 Inter,sans-serif}
+dialog#lb{border:0;padding:0;background:transparent;max-width:min(94vw,720px);max-height:96vh}dialog#lb::backdrop{background:#1b1b2fe6}
+#lb img{max-height:calc(96vh - 64px);width:auto;max-width:100%;margin:0 auto;border-radius:3px}
+.lbbar{display:flex;gap:10px;justify-content:center;align-items:center;margin-top:10px;color:#fff;font:500 15px Inter,sans-serif}
+.lbbar button{min-width:48px;height:44px;border-radius:999px;border:2px solid #fff;background:none;color:#fff;font:600 15px Inter,sans-serif;padding:0 14px;cursor:pointer}
+/* faq */
+.faq{max-width:820px}
+details{border-top:2px solid var(--line);padding:4px 0}
+details:last-child{border-bottom:2px solid var(--line)}
+summary{cursor:pointer;list-style:none;padding:16px 40px 16px 0;font:700 19px/1.3 Fraunces,serif;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:'+';position:absolute;right:6px;top:12px;font:400 28px Inter,sans-serif;color:var(--terra)}
+details[open] summary::after{content:'–'}
+details p{color:var(--soft);margin:0 0 18px}
+/* author */
+.author{background:var(--sun);color:var(--navy)}
+.author .wrap{display:grid;grid-template-columns:240px minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.por{width:240px;aspect-ratio:1;border-radius:50%;border:5px solid var(--navy);padding:9px;background:#FFF8EE}
+.por img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+.author h2{color:var(--navy)}
+.author .role{color:var(--navy);margin-top:4px}
+.author .quote{font:italic 700 clamp(28px,3.4vw,40px)/1.1 Fraunces,serif;margin:22px 0 16px}
+.author .cap.k{color:var(--navy)}
+.five{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px;margin-top:22px}
+.five div{background:#FFF8EE;color:var(--navy);padding:14px 16px;border-radius:6px;font:600 16.5px/1.3 Fraunces,serif}
+.five div span{display:block;font:500 12px 'IBM Plex Mono',monospace;color:#B23E1A;margin-bottom:6px;text-transform:uppercase}
+footer{background:var(--navy);color:#cfc8ba;padding:36px max(5vw,18px);font:14.5px/1.6 Inter,sans-serif}
+footer .wrap{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap}
+.sec-h{display:flex;flex-direction:column;gap:14px;max-width:760px}
+.sec-h .cap{color:var(--terra-ink)}
+.idea .sec-h .cap{color:#fff}.inside .sec-h .cap{color:var(--sun)}
+.sent .sec-h .cap{color:var(--navy)}
+@media(max-width:860px){
+ .hero .wrap,.idea .wrap,.story .wrap,.plans,.author .wrap{grid-template-columns:minmax(0,1fr)}
+ .bookshot img{width:min(78%,360px)}
+ .story figure{position:static}
+ .floor{grid-template-columns:76px repeat(3,minmax(0,1fr))}
+ .lv{font-size:13px;padding:8px 6px}.lv b{font-size:20px}
+ .por{width:170px}
+}
+@media(max-width:560px){
+ .floor{grid-template-columns:104px minmax(0,1fr)}.floor .lv{grid-row:span 3;font-size:13px;letter-spacing:0;text-transform:none}
+ .room i{display:block!important;font-size:14px}
+ nav .links{display:none}
+ .room{padding:10px 12px}.room b{font-size:16px}
+ .cast{grid-template-columns:minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.room,.btn{transition:none}}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+ <a class="back" href="https://akmal.app/">← akmal.app</a>
+ <a class="logo" href="#top">Built to Think</a>
+ <div class="links"><a href="#idea">The idea</a><a href="#story">The stories</a><a href="#inside">Read a sample</a><a href="#faq">FAQ</a></div>
+ <a class="btn buy" href="#get" >Get the ebook</a>
+</div></nav>
+
+<header class="band hero" id="top">
+ <div class="wrap">
+  <div>
+   <span class="badge cap">New ebook · Out 28 December 2026</span>
+   <h1>Built to Think</h1>
+   <p class="sub">The educator as architect in the age of generative AI</p>
+   <p class="lede">When a machine can produce almost anything a student hands in, what is a teacher for? This book answers with twelve human questions, not twelve tools. Follow school teachers and university lecturers from Kuantan to Kuching, Penang to Pune, as they rethink what learning is for, where thinking happens, how to see it and how to last.</p>
+   <div class="ctas">
+    <a class="btn buy" href="#get">Get the ebook · RM&nbsp;39</a>
+    <a class="btn" href="#inside">Read a sample</a>
+   </div>
+   <div class="facts ui"><span><b>326</b> pages</span><span><b>12</b> chapters</span><span><b>12</b> ready-to-use frameworks</span><span><b>100+</b> paintings</span><span>PDF and EPUB</span><span>eISBN 978-629-94258-2-3</span></div>
+  </div>
+  <div class="bookshot">
+   <span class="note hand">every chapter<br>ends on Monday</span>
+   <img src="img/cover.jpg" width="768" height="960" alt="Cover of Built to Think: a yellow two-storey school house with a crack running down its middle, students of many backgrounds reading at its four windows.">
+  </div>
+ </div>
+</header>
+<div class="ground"></div>
+
+<section class="band idea" id="idea">
+ <div class="wrap">
+  <div class="sec-h">
+   <span class="cap">The idea</span>
+   <h2>Four levels. Twelve rooms. One teacher holding the plan.</h2>
+   <p class="lede">AI can draw the building. Only you know who it is for. The book is built like a building, and you can walk in on any floor. Start at the site with what actually changed, lay foundations for where thinking happens, raise a frame that makes thinking visible and trusted, then make it a place people can live in.</p>
+   <p class="lede">Each room is a question teachers already ask each other in the staffroom. None of them is about a particular app, so the answers will outlast this year's tools.</p>
+  </div>
+  <div class="bld" id="building" role="img" aria-label="The book drawn as a building: four levels, three chapters each, with Chapter 1 open as a free sample"></div>
+ </div>
+</section>
+
+<section class="band story" id="story">
+ <div class="wrap">
+  <figure>
+   <img src="img/c01.jpg" width="720" height="774" alt="A teacher in a teal tudung marks a tall stack of essays late at night, a mug of tea beside her and a crack running up the wall.">
+   <figcaption class="cap">Chapter 1 · Bayan Lepas, 12.07 a.m.</figcaption>
+  </figure>
+  <div>
+   <div class="sec-h"><span class="cap">The stories</span>
+   <h2>Meet Cikgu Farah. Thirty-eight essays, one voice.</h2></div>
+   <div class="excerpt">
+    <span class="cap">From chapter 1 · The Crack in the Wall</span>
+    <p>It was a little after midnight in Bayan Lepas, and Cikgu Farah was on her second mug of teh o when she noticed that she was enjoying herself. This was unusual.</p>
+    <p>The essays were good. Then they were all good, in the same order, with the same calm confidence. The phrase ‘a complex interplay of factors’ appeared in eleven of them. Not one student had misspelt ‘Versailles’.</p>
+    <p style="margin:0">The essays were handwritten. A whole class had copied a machine's sentences onto foolscap, line by line. <em>They worked hard, she thought. They just did not work on history.</em></p>
+   </div>
+   <p>Every chapter opens with a scene from a real-feeling classroom or lecture hall, where the chapter's question first shows up. Then two good teachers disagree, Akmal says where he lands, and you leave with something to try on Monday.</p>
+   <div class="cast">
+    <div style="--c:var(--terra)"><b>Dr Suresh Pillai</b><span>212 first-years in Lecture Hall 3, Kuala Lumpur, and a question from row J: why write what a machine can write?</span></div>
+    <div style="--c:var(--blue)"><b>Cikgu Zaleha Yusof</b><span>A pantun, a Form Four class by the river mouth in Kuala Terengganu, and the question of when AI should enter the room.</span></div>
+    <div style="--c:var(--sun)"><b>Dr Amirul Hakim</b><span>A hundred and eighty black squares on an online statistics class in Kota Kinabalu. Does anyone here belong?</span></div>
+    <div style="--c:var(--teal)"><b>Cikgu Rohani Ismail</b><span>Thirty-four years of teaching in Kota Bharu, and the last question of her last school year: what am I still for?</span></div>
+   </div>
+   <p class="small" style="margin-top:20px">All people in the book are composites, built from many real classrooms.</p>
+  </div>
+ </div>
+</section>
+
+<section class="band inside" id="inside">
+ <div class="wrap">
+  <div class="sec-h"><span class="cap">Read a sample</span>
+  <h2>Read a sample: Chapter 1, The Crack in the Wall.</h2>
+  <p class="lede">Every chapter is built the same way, so you always know where you are: a story to feel the problem, an idea to name it, a drawing to plan with and three small moves for this week. Here are a few pages from the first one.</p></div>
+  <div class="car">
+   <div class="track" id="track" tabindex="0" aria-label="Sample pages"></div>
+   <div class="carnav"><button type="button" id="prev" aria-label="Previous pages">←</button><button type="button" id="next" aria-label="Next pages">→</button></div>
+  </div>
+  <p class="small" style="color:#cfc8ba;margin:4px 0 0">Tap a page to read it full size.</p>
+  <div class="anat" id="anat"></div>
+ </div>
+</section>
+
+
+<section class="band sent" id="sentences">
+ <div class="wrap">
+  <div class="sec-h"><span class="cap">Sentences to keep</span>
+  <h2>Twelve sentences to keep. Here are three.</h2></div>
+  <ol id="sent"></ol>
+  <p class="more hand">…and nine more, one for every chapter, inside the book.</p>
+ </div>
+</section>
+
+<section class="band buyband" id="get">
+ <div class="wrap">
+  <div class="sec-h"><span class="cap">Get your copy</span>
+  <h2>Build your next term on it.</h2></div>
+  <div class="plans">
+   <div class="plan">
+    <span class="cap">Built to Think · ebook</span>
+    <div class="price"><b>RM&nbsp;39</b><s>RM&nbsp;49</s><span class="tag cap">Launch price until 31 Jan 2027</span></div>
+    <p class="small">RM&nbsp;39 until 31 January 2027, then RM&nbsp;49 · One-time payment · PDF and EPUB</p>
+    <ul>
+     <li>The full book: 326 pages, 12 chapters in four levels</li>
+     <li>12 framework spreads mapping stages to eight kinds of AI tool</li>
+     <li>12 architect's-note drawings and planning tables</li>
+     <li>“Try it on Monday” moves in school and university versions</li>
+     <li>Classroom activities you may copy for your own students</li>
+     <li>Registered with Perpustakaan Negara Malaysia, eISBN&nbsp;978-629-94258-2-3</li>
+     <li>Download link and receipt by email after payment</li>
+    </ul>
+    <form id="buy-form" method="post" action="#" hidden>
+     <button class="btn buy" type="submit" id="buy" style="width:100%;justify-content:center">Buy the ebook · RM&nbsp;39</button>
+    </form>
+    <form id="notify" novalidate data-key="23f2a62f-3654-4a8e-83a5-8e2634920f17">
+     <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" hidden>
+     <div class="trap" aria-hidden="true"><label for="f-web">Website</label><input type="text" id="f-web" name="website" tabindex="-1" autocomplete="off"></div>
+     <label for="f-name">Name<input type="text" id="f-name" name="name" autocomplete="name" required maxlength="100"></label>
+     <label for="f-email">Email<input type="email" id="f-email" name="email" autocomplete="email" required maxlength="200"></label>
+     <button class="btn buy" type="submit" id="f-send">Email me on launch day</button>
+     <p class="small" style="grid-column:1/-1;margin:0" id="f-fine">Checkout opens on publication day, 28 December 2026. One email that day, nothing else.</p>
+    </form>
+    <p id="buy-note" role="status" aria-live="polite"></p>
+    <p class="small" style="margin-top:14px">Secure checkout by Stripe: cards, Apple Pay, Google Pay and GrabPay. Card details never touch this site.</p>
+   </div>
+   <div class="plan alt">
+    <span class="cap">For schools, faculties and training centres</span>
+    <div class="price"><b style="font-size:40px">From RM&nbsp;300</b></div>
+    <p class="small">Institutional licence</p>
+    <p style="margin-top:14px">Share the book with a whole department or a professional development cohort, with an invoice your bursary or finance office can process.</p>
+    <a class="btn" id="licence" href="mailto:akmal@ukm.edu.my?subject=Built%20to%20Think%20institutional%20licence&amp;body=Institution%3A%0AHow%20many%20readers%3A%0AInvoice%20or%20purchase%20order%20details%3A">Ask about a licence</a>
+    <p class="small" style="margin-top:12px">Email akmal@ukm.edu.my</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="faq">
+ <div class="wrap faq">
+  <div class="sec-h" style="margin-bottom:26px"><span class="cap">Questions</span><h2>Before you buy</h2></div>
+  <details><summary>How do I receive the book?</summary><p>After payment Stripe sends you straight to a download page with both the PDF (designed like a magazine, best on a tablet or laptop) and the EPUB (for e-readers and phones). Bookmark that page: its link lets you download again later on another device (up to 10 downloads). Stripe also emails you a receipt; if you lose the link, email akmal@ukm.edu.my with your receipt number and I will send it again.</p></details>
+  <details><summary>Is this a book about AI tools?</summary><p>No. The tools will have changed by the time you finish reading. It is about the decisions a teacher makes when a machine can produce almost anything a student hands in. Tools appear only as eight general kinds, so the frameworks still work when the products change.</p></details>
+  <details><summary>I teach in a school, not a university. Is it for me?</summary><p>Yes. Every chapter speaks to school teachers and university lecturers in equal share, and the “Try it on Monday” moves come in both versions.</p></details>
+  <details><summary>Do I need to be good with technology?</summary><p>No. The book is written in plain language for teachers, lecturers and anyone curious about learning with AI. No programming is needed.</p></details>
+  <details><summary>Which payment methods can I use?</summary><p>Visa, Mastercard and other cards, Apple Pay, Google Pay and GrabPay. FPX online banking is not available yet. Prices are in Malaysian ringgit; overseas cards are converted by your bank.</p></details>
+  <details><summary>I need an invoice for my school, university or company.</summary><p>Stripe emails a receipt automatically. If your finance office needs a formal invoice or purchase-order process, email akmal@ukm.edu.my.</p></details>
+  <details><summary>Can I share the PDF?</summary><p>The classroom activities are yours to copy for your own students. Please do not resell or redistribute the book; point colleagues to this page, or ask about an institutional licence for a whole team.</p></details>
+  <details><summary>Can I get a refund?</summary><p>Because the book is an instant digital download, sales are normally final. If the file will not open, you were charged twice, or you bought by mistake and have not downloaded it, email akmal@ukm.edu.my within 14 days and I will refund you in full.</p></details>
+  <details><summary>Something went wrong with my order.</summary><p>Email akmal@ukm.edu.my with your receipt and I will sort it out.</p></details>
+ </div>
+</section>
+
+<section class="band author" id="author">
+ <div class="wrap">
+  <div class="por"><img src="img/akmal.jpg" width="600" height="600" alt="Painted portrait of Mohd Nor Akmal Khalid, smiling, in a dark suit and navy tie, in front of a terracotta circle."></div>
+  <div>
+   <span class="cap k">The architect</span>
+   <h2 style="margin-top:12px">Mohd Nor Akmal Khalid</h2>
+   <div class="cap role">Senior Lecturer · Universiti Kebangsaan Malaysia</div>
+   <p class="quote">‘Own the idea. Orchestrate the work.’</p>
+   <p style="max-width:66ch">Senior Lecturer at the Center for Artificial Intelligence Technology, Faculty of Information Science and Technology, Universiti Kebangsaan Malaysia, and a Google AI Champion at UKM. He teaches AI and agentic AI, writes the weekly Kopi &amp; Prompt newsletter, and is the author of the Prompt Cookbook and the Prompt Culinary Masterclass.</p>
+   <p style="max-width:66ch">The pages marked <span class="hand" style="font-size:23px">From Akmal's desk</span> carry his own views. Five of them run through the whole book:</p>
+   <div class="five" id="five"></div>
+   <div class="ctas" style="margin-top:30px"><a class="btn buy" href="#get">Start with Chapter 1 on Monday · RM&nbsp;39</a></div>
+  </div>
+ </div>
+</section>
+
+<footer><div class="wrap">
+ <span>© 2026 Mohd Nor Akmal Khalid · FTSM, UKM · eISBN 978-629-94258-2-3</span>
+ <span><a href="https://akmal.app/">akmal.app</a> · <a href="https://akmal.app/masterclass/">Prompt Culinary Masterclass</a> · Kopi &amp; Prompt · akmal@ukm.edu.my</span>
+</div></footer>
+<dialog id="lb" aria-label="Sample page"><img id="lbimg" src="img/p008.jpg" alt="Sample page"><div class="lbbar"><button type="button" id="lbprev" aria-label="Previous page">←</button><span id="lbn"></span><button type="button" id="lbnext" aria-label="Next page">→</button><button type="button" id="lbclose" aria-label="Close">Close</button></div></dialog>
+
+<script>
+{
+const C={1:'var(--terra)',2:'var(--blue)',3:'var(--sun)',4:'var(--teal)'};
+const LV=['The Site','The Foundations','The Frame','The Life Inside'];
+const LVC=['#E4572E','#8FB0FF','#FFC914','#17BEBB'];
+const CH=[
+ [1,'The Crack in the Wall','What actually cracked?','Bayan Lepas'],
+ [2,'The Brief','What is this for?','Kuala Lumpur'],
+ [3,'Doors','Who is walking through the door?','Kuching'],
+ [4,'Load','Where does learning actually happen?','Klang'],
+ [5,'Sequence','When should the machine enter the room?','Kuala Terengganu'],
+ [6,'The Inspector','Who decides what is good?','Penang'],
+ [7,'Windows','How will I know they learned?','Kuching'],
+ [8,'The Open Plan','Can we trust each other?','Ipoh'],
+ [9,'The Hearth','Does anyone here belong?','Kota Kinabalu'],
+ [10,'Small Fixtures','What do I do on Monday?','Kuantan'],
+ [11,'Load Limits','How do I last?','Kuching'],
+ [12,'The Architect','What am I still for?','Kota Bharu']];
+const pad=n=>String(n).padStart(2,'0');
+const lvOf=n=>Math.ceil(n/3);
+let b='<div class="roof"></div>';
+for(let l=4;l>=1;l--){
+ b+=`<div class="floor"><div class="lv" style="background:${LVC[l-1]}"><b>${l}</b>${LV[l-1]}</div>`+
+ CH.filter(c=>lvOf(c[0])===l).map(c=>(c[0]===1?`<a class="room sample" href="#inside"><span class="n">${pad(c[0])} · free sample</span><b>${c[1]}</b><i>${c[2]}</i></a>`:`<div class="room"><span class="n">${pad(c[0])}</span><b>${c[1]}</b><i>${c[2]}</i></div>`)).join('')+'</div>';
+}
+document.getElementById('building').innerHTML=b+'<div class="base"></div>';
+const K=[['CH','Chat assistant'],['SR','Search and source'],['WR','Writing and feedback'],['TU','Tutor and practice'],['BU','Builder'],['MD','Media maker'],['AN','Analytics and sorting'],['VO','Voice and language']];
+const AN=[['The scene','A story from a classroom or lecture hall, where the question first appears.'],['The idea','What the scene teaches, with a second setting so school and university both see themselves.'],['Two good teachers disagree','Two thoughtful positions, and where Akmal lands.'],['From Akmal’s desk','His own view, in his own words.'],['The framework','That view formalised: stages, the AI tools that fit each one, and what stays human.'],['The architect’s note','An exploded building drawing and a table to plan with.'],['Try it on Monday','Three small moves for this week, in school and university versions.']];
+document.getElementById('anat').innerHTML=AN.map(a=>`<div><b>${a[0]}</b><span>${a[1]}</span></div>`).join('')+`<div><b>The tool key</b><span>Every framework maps its stages to the same eight kinds of AI tool:</span><span class="kinds">${K.map(k=>`<span class="k"><em>${k[0]}</em>${k[1]}</span>`).join('')}</span></div>`;
+const PG=[['p008','Chapter opener, with the question'],['p010','The scene: thirty-eight essays'],['p022','Two good teachers disagree'],['p024','From Akmal’s desk'],['p025','The framework: the choosing loop']];
+document.getElementById('track').innerHTML=PG.map((p,i)=>`<figure><button type="button" class="pg" data-i="${i}" aria-label="Read page ${+p[0].slice(1)} full size"><img loading="lazy" src="img/${p[0]}.jpg" width="768" height="960" alt="Sample page: ${p[1]}"></button><figcaption class="cap">p. ${+p[0].slice(1)} · ${p[1]}</figcaption></figure>`).join('')+`<figure class="lock"><img loading="lazy" src="img/p027.jpg" width="768" height="960" alt=""><div><b>The architect’s note, Try it on Monday and the rest of the chapter</b><span>are in the book, with eleven more chapters.</span><a class="btn buy" href="#get">Get the ebook · RM&nbsp;39</a></div><figcaption class="cap">Keep reading</figcaption></figure>`;
+const S=['The finished product no longer proves the thinking.','If a machine can make it, the point is the person.','Clarity is fairness.','Cut the dead load. Never carry the live load for them.','Think first. Ask second. Compare third. Decide last.','Making is cheap. Choosing is the craft.','Do not grade the wall. Look through the window.','You cannot watch your way to honesty.','People think harder where they are known.','Three small things, every day, beat twenty-three big things once.','Give the machine the weight. Keep the voice.','AI can draw the building. Only you know who it is for.'];
+document.getElementById('sent').innerHTML=[0,5,11].map(i=>`<li data-n="${String(i+1).padStart(2,'0')}">${S[i]}</li>`).join('');
+const F=[['Meta-learning','Learning to learn is the skill that lasts.'],['Toolkits','Hard to learn? Turn it into a toolkit with AI.'],['Systems','Build a system of systems, not one system.'],['Assessment','Assess the process, not the output.'],['Ownership','Own the idea, orchestrate the work.']];
+document.getElementById('five').innerHTML=F.map(f=>`<div><span>${f[0]}</span>${f[1]}</div>`).join('');
+const tr=document.getElementById('track');
+const step=d=>{const f=tr.querySelector('figure');tr.scrollBy({left:d*(f?f.offsetWidth+18:300),behavior:'smooth'})};
+document.getElementById('prev').addEventListener('click',()=>step(-1));
+document.getElementById('next').addEventListener('click',()=>step(1));
+tr.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}});
+const lb=document.getElementById('lb'),lbimg=document.getElementById('lbimg');let cur=0;
+const show=i=>{cur=(i+PG.length)%PG.length;lbimg.src=`img/${PG[cur][0]}.jpg`;lbimg.alt=`Sample page ${+PG[cur][0].slice(1)}: ${PG[cur][1]}`;document.getElementById('lbn').textContent=`${cur+1} / ${PG.length}`};
+tr.addEventListener('click',e=>{const b=e.target.closest('.pg');if(!b)return;show(+b.dataset.i);try{lb.showModal()}catch(_){lb.setAttribute('open','')}});
+document.getElementById('lbprev').addEventListener('click',()=>show(cur-1));document.getElementById('lbnext').addEventListener('click',()=>show(cur+1));
+document.getElementById('lbclose').addEventListener('click',()=>lb.close());
+lb.addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1)});
+lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
+/* Buy box. Before launch: a reminder form (Web3Forms, same as the masterclass page). From launch: the form posts to the Worker, which redirects to Stripe Checkout. */
+const $=id=>document.getElementById(id);
+const api=(document.querySelector('meta[name="pay-api"]')||{}).content||'';
+const launchAt=Date.parse((document.querySelector('meta[name="launch"]')||{}).content||'')||0;
+const early=/[?&]launch=now\b/.test(location.search);
+const live=/^https:\/\//.test(api)&&(early||Date.now()>=launchAt);
+const note=$('buy-note');
+const ctas=[...document.querySelectorAll('a.btn.buy[href="#get"]')];
+if(live){
+ $('notify').hidden=true;const f=$('buy-form');f.hidden=false;f.action=api.replace(/\/$/,'')+'/checkout';
+ f.addEventListener('submit',()=>{$('buy').disabled=true;$('buy').textContent='Opening secure checkout…';addEventListener('pageshow',()=>{$('buy').disabled=false;$('buy').textContent='Buy the ebook · RM 39'},{once:true})});
+}else{
+ ctas.forEach(a=>{if(!a.closest('.lock'))a.textContent='Remind me on launch day'});
+}
+const nf=$('notify'),send=$('f-send');
+nf.addEventListener('submit',e=>{e.preventDefault();
+ const name=nf.elements.name.value.trim(),email=nf.elements.email.value.trim();
+ if(nf.elements.website.value||nf.elements.botcheck.checked)return;
+ if(!name){note.textContent='Please enter your name.';nf.elements.name.focus();return}
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){note.textContent='Please enter a valid email address.';nf.elements.email.focus();return}
+ send.disabled=true;send.textContent='Sending…';
+ fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+  body:JSON.stringify({access_key:nf.dataset.key,subject:'Built to Think: '+name+' wants a launch-day email',from_name:'Built to Think page',name,email,botcheck:false})})
+ .then(r=>r.json()).then(j=>{if(!j.success)throw 0;nf.reset();send.textContent='Done';note.textContent='Thank you. You will hear from me once, on 28 December.'})
+ .catch(()=>{send.disabled=false;send.textContent='Email me on launch day';note.textContent='That did not go through. Please try again, or email akmal@ukm.edu.my.'});
+});
+}
+</script>
+</body>
+</html>
