@@ -759,6 +759,10 @@ main { background-image: linear-gradient(var(--grid) 1px, transparent 1px), line
 .bt-master { --bt-accent: #c9a24a; --bt-bg: radial-gradient(120% 90% at 50% 110%, #6b5420 0%, #1b2346 48%, #0c1230 100%); }
 .bt-auto   { --bt-accent: #8b7bf0; --bt-bg: radial-gradient(120% 90% at 30% 110%, #5b3fb8 0%, #1d1838 50%, #100e1f 100%); }
 .bt-master .bt-page-back { background: linear-gradient(180deg, #f3ead2, #e2d4ad); }
+/* Built to Think: the book's terracotta and blueprint blue */
+.bt-btt { --bt-accent: #E4572E; --bt-bg: radial-gradient(120% 90% at 50% 110%, #9a3a1c 0%, #1F2F6B 48%, #101634 100%); }
+.bt-btt .bt-page-back { background: linear-gradient(180deg, #FFF8EE, #F7EBD7); }
+.bt-btt .bt-tag { color: var(--tag-coral-fg, #b2471f); }
 /* Store books (KDP / Etsy) — lib/books.ts. The stage is its own link; the body can hold two store buttons. */
 .bt-delegate { --bt-accent: #e0703f; --bt-bg: radial-gradient(120% 90% at 50% 110%, #7a3a1f 0%, #2a1a2e 48%, #120d1c 100%); }
 .bt-proposal { --bt-accent: #4d8df0; --bt-bg: radial-gradient(120% 90% at 50% 110%, #24508f 0%, #142445 46%, #0b1328 100%); }

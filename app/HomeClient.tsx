@@ -2,7 +2,8 @@
 
 // Home — deliberately sparse. Six beats, in order:
 //   hero (the question + the record)
-//   → books and tools (newest first: Prompt Culinary Masterclass ebook, released 6 Dec 2026, see lib/launch.ts;
+//   → books and tools (newest first: Built to Think ebook, out 28 Dec 2026, and Prompt Culinary Masterclass
+//     ebook, released 6 Dec 2026, see lib/launch.ts;
 //     then research books on Amazon/Etsy, free Prompt Cookbook, and AutoWriterAI coming soon)
 //   → the signature demo (the loop, running on two problems: Sudoku puzzles and game levels)
 //   → the three research pillars (one per stage of the loop, each with its record) + horizon
@@ -18,7 +19,7 @@ import { PCOL } from '@/lib/view'
 import LatentField from '@/components/LatentField'
 import DemoDeck from '@/components/DemoDeck'
 import { STORE_BOOKS } from '@/lib/books'
-import { useMasterclassPhase } from '@/lib/launch'
+import { useMasterclassPhase, useLaunchPhase, BUILT_TO_THINK_LAUNCH } from '@/lib/launch'
 
 type Stats = {
   pubs: number; citations: number; hIndex: number | null; i10Index: number | null
@@ -48,6 +49,8 @@ export default function HomeClient({
 }) {
   // Masterclass tile: "New" for 30 days after release (6 Dec 2026), then a plain tag
   const master = useMasterclassPhase()
+  // Built to Think tile: "Out 28 Dec" before launch, "New" for 30 days, then a plain tag
+  const btt = useLaunchPhase(BUILT_TO_THINK_LAUNCH)
 
   // Ringgit, short form: 1508350 → "RM 1.51M". Derived upstream, never typed.
   const fmtMYR = (n: number) =>
@@ -132,13 +135,28 @@ export default function HomeClient({
         <p style={eyebrow(false)}>/ books and tools</p>
         <h2 style={h2(false)}>Things I have built that you can use.</h2>
         <p style={s('font-size:15.5px;line-height:1.65;color:#57514b;max-width:680px;margin:14px 0 28px')}>
-          My newest book, out now; two research books from my workshops; a free book to start with today; and a writing app on the way.
+          Two new ebooks for educators and builders; two research books from my workshops; a free book to start with today; and a writing app on the way.
         </p>
-        {/* Two rows. In each row the tile under the pointer (or holding keyboard focus) widens and its
+        {/* Three rows. In each row the tile under the pointer (or holding keyboard focus) widens and its
             neighbours narrow to make room; with nothing hovered, the first tile of the top row (the newest
             book) is the wide one. Pure CSS: .bt-row / .bt-tile flex-grow in app/globals.css. */}
         <div className="bt-grid">
           <div className="bt-row bt-row-lead">
+            <a href="/built-to-think/" className="bt-tile bt-btt">
+              <div className="bt-stage">
+                <span className="bt-chip">326 pages · PDF + EPUB</span>
+                <span className="bt-ribbon"><span>Recommended</span></span>
+                <div className="bt-page bt-page-back" aria-hidden="true" />
+                <div className="bt-page bt-page-mid" aria-hidden="true" />
+                <img className="bt-cover" src="/built-to-think/img/cover.jpg" alt="Built to Think cover" loading="lazy" />
+              </div>
+              <div className="bt-body">
+                <span className="bt-tag">{btt === 'soon' ? 'Ebook · Out 28 Dec' : btt === 'new' ? 'Ebook · New' : 'Ebook · PDF + EPUB'}</span>
+                <h3>Built to Think</h3>
+                <p>The educator as architect in the age of generative AI: twelve human questions for teaching and learning with AI, told through classroom stories.</p>
+                <span className="bt-cta">{btt === 'soon' ? 'Read a free chapter →' : 'Get the ebook →'}</span>
+              </div>
+            </a>
             <a href="/masterclass/" className="bt-tile bt-master">
               <div className="bt-stage">
                 <span className="bt-chip">47 recipes · PDF</span>
@@ -155,6 +173,8 @@ export default function HomeClient({
                 <span className="bt-cta">Get the ebook →</span>
               </div>
             </a>
+          </div>
+          <div className="bt-row">
             {/* Store books (KDP / Etsy): data in lib/books.ts. A div, not a link, because a book can have two stores. */}
             {STORE_BOOKS.map((b) => (
               <div key={b.slug} className={`bt-tile bt-store bt-${b.slug}`}>
