@@ -123,7 +123,7 @@ ip:
 #    kind      workshop | course | talk | keynote | webinar
 #    days      training days (used for the "training days" tile; talks = 0.5 or less)
 #    sector    academia | government | health | industry | international | schools | community
-#  Sources: 2026 — Google Drive › [AKTIVITI] › [2026] › [COMPLETED];
+#  Sources: 2026 — Google Drive › [AKTIVITI] › [2026] (incl. [COMPLETED]);
 #  2024–2025 — the [2024 ARCHIVED] / [2025 ARCHIVED] activity archives
 #  (invitation letters, tentatif, slides). Only sessions Akmal delivered as
 #  speaker/trainer are listed; meetings, retreats and events he attended are not.
@@ -207,15 +207,21 @@ training:
     - { date: "2026-10-15", when: "15 Oct 2026", kind: "talk",     sector: "academia", days: 0.25, title: "The Evolution of AI: From Expert Systems to Agentic AI (Evolusi AI: Dari Sistem Pakar ke Agentic AI)", client: "Minggu Digital UKM 2026, Digital Technology Centre (DigitalUKM)", audience: "Public servants, academics, students & technical staff" }
     - { date: "2026-10-19", when: "19 Oct 2026", kind: "workshop", sector: "academia", days: 0.5, title: "CAIT Strategic Grant Preparatory Workshop — Winning the Sumitomo Foundation Research Grant (AI-assisted grant kit)", client: "Center for AI Technology (CAIT), FTSM, UKM", audience: "FTSM lecturers" }
     - { date: "2026-10-20", when: "20 Oct 2026", kind: "workshop", sector: "academia", days: 0.5, title: "AI for Literature Review Writing", client: "FSSK Research Secretariat & UKM Library", audience: "Researchers & postgraduates" }
+    - { date: "2026-10-20", when: "20 Oct 2026", kind: "workshop", sector: "academia", days: 1,   title: "Custom AI: Running Local LLM Agents with Ollama & Hermes", client: "Digital Technology Centre (DigitalUKM)", audience: "UKM IT officers" }
     - { date: "2026-10-21", when: "21 Oct 2026", kind: "talk",     sector: "health",   days: 0.1, title: "Scientific Communication Using AI (NNND6673 Research Communication Skill)", client: "Master of Clinical Nutrition, Faculty of Health Sciences, UKM", audience: "Clinical-nutrition postgraduates" }
     - { date: "2026-10-22", when: "22 Oct 2026", kind: "talk",     sector: "health",   days: 0.1, title: "Application of AI in Clinical Research: Dos and Don'ts", client: "Dept. of Obstetrics & Gynaecology, Faculty of Medicine / HCTM", audience: "Clinicians & researchers" }
     - { date: "2026-10-31", when: "31 Oct 2026", kind: "workshop", sector: "academia", days: 0.25, title: "AI-Powered Prototyping: Supercharge Your MVP (FTSM Technopreneurship Bootcamp 2026, Tasik Chini)", client: "Faculty of Information Science & Technology, UKM", audience: "Student innovators & startup teams" }
     # --- confirmed upcoming (printed under "Scheduled" until their date passes) ---
     - { date: "2026-11-03", when: "3–5 Nov 2026", kind: "workshop", sector: "international", days: 0.5, title: "Workshop Speaker — MCAIT 2026", client: "Taibah University, Madinah (with UKM)", audience: "Conference delegates" }
-    - { date: "2026-11-10", when: "10–12 Nov 2026", kind: "course", sector: "government", days: 2.5, title: "LLM Engineering: From Setup to Production Systems (Series 1)", client: "Malaysian Armed Forces", audience: "Technical officers" }
+    - { date: "2026-11-11", when: "11 Nov 2026", kind: "webinar",  sector: "academia", days: 0.1, title: "AI Sovereignty: Malaysia and Best Practices (Internal Webinar on Cyber Sovereignty)", client: "Center for Cyber Security, FTSM, UKM (supporting the National Cyber Security Strategy 2025–2030)", audience: "Academics & policy stakeholders" }
+    - { date: "2026-11-13", when: "13 Nov 2026", kind: "workshop", sector: "academia", days: 1,   title: "Impactful Journal Writing Workshop, Phase 1 (Kit Penulisan Berimpak)", client: "Center for AI Technology (CAIT), FTSM, UKM", audience: "CAIT researchers" }
     - { date: "2026-11-16", when: "16–18 Nov 2026", kind: "workshop", sector: "government", days: 3, title: "AI Research Workshop: Applying AI in Social-Science Research", client: "Management Division, Federal Territory of Kuala Lumpur & Putrajaya Health Department", audience: "Government officers" }
     - { date: "2026-11-19", when: "19–20 Nov 2026", kind: "workshop", sector: "academia", days: 2, title: "Boosting Your Research with AI: Tools, Techniques & Best Practices", client: "UKM Library (PTSL)", audience: "Academics, researchers & postgraduates" }
-    - { date: "2026-11-25", when: "25 Nov 2026", kind: "workshop", sector: "health",   days: 1,   title: "AI-Guided Office Productivity Transformation, Series 2", client: "Hospital Canselor Tuanku Muhriz (HCTM) UKM", audience: "Hospital staff" }
+    - { date: "2026-11-24", when: "24 Nov 2026", kind: "workshop", sector: "health",   days: 1,   title: "AI-Guided Office Productivity Transformation, Series 2", client: "Hospital Canselor Tuanku Muhriz (HCTM) UKM", audience: "Hospital staff" }
+    - { date: "2026-12-01", when: "1, 7, 14 & 22 Dec 2026", kind: "workshop", sector: "academia", days: 4, title: "AI-Driven Systematic Literature Review Publication Workshop for Faculty Administrators (Series 1–4)", client: "Research & Innovation Secretariat, Faculty of Social Sciences & Humanities (FSSK), UKM", audience: "Faculty administrators & postgraduates" }
+    - { date: "2026-12-08", when: "8–9 Dec 2026", kind: "workshop", sector: "academia", days: 2,   title: "Impactful Journal Article Mentoring Workshop with AI", client: "STEM Enculturation Research Centre, Faculty of Education, UKM", audience: "Researchers, lecturers & research assistants" }
+    - { date: "2026-12-10", when: "10 Dec 2026", kind: "webinar",  sector: "academia", days: 0.1, title: "AI Champion Webinar 9 — Harnessing Gemini Skills for Impactful Teaching Presentation", client: "UKM AI Champion Webinar Series (Centre for Teaching & Curriculum Development)", audience: "UKM lecturers" }
+    - { date: "2026-12-17", when: "17 Dec 2026", kind: "workshop", sector: "academia", days: 0.5, title: "AI in Research and Publication (3 sessions: research, writing & publishing, ethics & integrity)", client: "Centre for Shariah Studies, Faculty of Islamic Studies, UKM", audience: "Academics & postgraduates" }
 
   # Short "what I teach" cards for the trainer-first profile.
   expertise:
@@ -229,18 +235,21 @@ training:
       title: "Agentic AI & LLM Engineering"
       text: "Building agents and RAG pipelines with LangChain / LangGraph, local LLM deployment, and AI for law enforcement & public-sector operations"
 
-  # Courses / certifications Akmal COMPLETED (2024 onward). Sources: Google Drive
+  # Courses / certifications Akmal COMPLETED (2023 onward). Sources: Google Drive
   # › [PENSIJILAN] › 2025 / 2026 / CLAUDE CERTIFICATION, and the 2024/2025 archives.
   development:
+    - { year: "2026", title: "LLM Fine-Tuning (Unsloth, QLoRA) & Slurm HPC Training — WaRiSAN project team", provider: "WaRiSAN Malay LLM project, Branang", note: "13–16 Nov 2026 · 4 days" }
     - { year: "2026", title: "Public Service Reform Agenda (Agenda Reformasi Perkhidmatan Awam, ARPA)", provider: "INTAN — National Institute of Public Administration", note: "26 Oct 2026 · 2 h" }
     - { year: "2026", title: "I'm AI Ready assessment — Level 6 “AI Visionary” archetype (score 96/100)", provider: "imaiready.asia (NAIO-aligned, Ministry of Digital Malaysia)", note: "Oct 2026" }
     - { year: "2026", title: "Generative AI for Academic and Scientific Writing Mastery", provider: "Udemy (instructor: Mike X Cohen)", note: "28 Jul 2026 · 3.5 h" }
     - { year: "2026", title: "Claude 101 · Claude Code 101 · Claude Platform 101 · Introduction to Claude Work", provider: "Anthropic Academy", note: "Jul 2026 · 4 verified certificates" }
+    - { year: "2026", title: "Agent Development Kit (ADK) skill badges", provider: "Google Cloud Skills Boost", note: "Apr 2026 · 2 badges" }
     - { year: "2026", title: "From Model to MCU: Pruning, Projection & Quantization for Edge AI", provider: "TechSource Systems (MathWorks)", note: "9 Jun 2026" }
     - { year: "2026", title: "Smarter Teaching Starts Here: Gemini Pro for Lecturers", provider: "Online webinar", note: "25 May 2026" }
     - { year: "2026", title: "Promotion Clinic to Associate Professor (webinar)", provider: "UKM Academic Staff Association (PKAUKM)", note: "13 May 2026" }
     - { year: "2026", title: "Course-Note Development for UKM Trainers (Agentic AI)", provider: "BAKAT-UKM & DigitalUKM", note: "9 Apr 2026" }
     - { year: "2026", title: "Thesis to Book", provider: "IIESM, Universiti Teknologi MARA", note: "26–27 Feb 2026" }
+    - { year: "2025", title: "AI and Digital Transformation in Government", provider: "Oxford Saïd Business School (Oxford Saïd Online)", note: "Nov 2025 · 6 modules + capstone portfolio" }
     - { year: "2025", title: "Empowering Leadership Conference 2.0 — Artificial Intelligence: The New Era of Leadership", provider: "Universiti Malaysia Sabah / AKEPT", note: "24–25 Sep 2025" }
     - { year: "2025", title: "Scopus AI, ChatGPT & AI Agents for Rapid Research Paper Creation", provider: "Educrafters", note: "10 Sep 2025" }
     - { year: "2025", title: "Build Your Generative AI Productivity Skills (learning path)", provider: "Microsoft & LinkedIn Learning", note: "5 Sep 2025 · 4 h 51 min" }
@@ -251,12 +260,26 @@ training:
     - { year: "2025", title: "Professional Certificate in Higher Education Teaching (SPPPT), Cohort 13", provider: "Human Resources Division, UKM", note: "17–28 Feb 2025" }
     - { year: "2025", title: "Mind Transformation Programme (Program Transformasi Minda)", provider: "Human Resources Division, UKM", note: "20–24 Jan 2025 · assessed" }
     - { year: "2024", title: "Leader Shadowing Programme (Program Pembayangan Pemimpin)", provider: "UKM", note: "Oct–Dec 2024" }
+    - { year: "2024", title: "Game Changer Series: Designing, Developing, Implementing, Evaluating & Scaling Gamified Learning Experiences via Generative AI", provider: "Game Changer workshop series", note: "From 5–6 Oct 2024 · 5 certificates" }
     - { year: "2024", title: "Train-the-Trainer: Advanced LLM Course", provider: "Taiwan AI Academy (AIA), Taipei", note: "26 Sep – 3 Oct 2024 · certified" }
+    - { year: "2024", title: "Introduction to Generative AI · Introduction to Large Language Models · Introduction to Responsible AI", provider: "Google Cloud Skills Boost", note: "Aug 2024 · 3 skill badges" }
+    - { year: "2024", title: "MongoDB 101 · Introduction to Modern Databases with MongoDB · Querying in Non-Relational Databases", provider: "MongoDB University", note: "Jul–Sep 2024 · 3 certificates" }
+    - { year: "2023", title: "DidikARealiti: Augmented-Reality Mobile Apps for Educators (workshop)", provider: "UKM", note: "2023" }
 
   appointments:
     - "AI Champion, Ministry of Higher Education Malaysia (appointed Apr 2026) — runs the UKM AI Champion webinar series"
     - "Module lecturer, UKM–PDRM Professional Certificate in AI- & Cybersecurity-Driven Policing (2026)"
     - "Academic mentor, FTSM Technopreneurship Bootcamp 2026 (“From Innovation to Startup”)"
+    - "Mentor, DEEPTECH@UKM: UKM Techspire Accelerator Programme, UKM-CESMED (2026)"
+    - "Head, Review Committee for the Master of Artificial Intelligence programme, FTSM (Jan–Oct 2026); programme committee member (2023–)"
+    - "Member, UKM Generative AI Usage Guidelines Committee, Centre for Teaching & Curriculum Development (2025–2026)"
+    - "Steering committee, DigitalUKM Custom AI-UKM initiative (2025–)"
+    - "Course developer, UKM AI courses — Prompt Essentials & Design; Transparency & Trustworthiness in Explainable AI (2025–2027)"
+    - "Written-module author, ODTC6124 Fundamentals of Artificial Intelligence, UKM Open & Distance Learning (2024–2029)"
+    - "Course-material developer & Training-of-Trainers lead, TTTK1153 Computer Organization & Architecture, UKM–Qatar programme (2025)"
+    - "APEL(C) Assessor, TTTK1153 Computer Organization & Architecture, FTSM (2024–2026)"
+    - "Chairman, FTSM Staff Welfare Club (KIT); member, FTSM Awards Selection Committee 2024/25"
+    - "Advisor, Interactive Multimedia Club (iMEC), FTSM (2023)"
     - "Consultancy & training via UKM Pakarunding Sdn. Bhd."
 
 # ----------------------------------------------------------------------------
@@ -453,22 +476,26 @@ skills:
 membership:
   - "Professional Technologist, MBOT (2023–)"
   - "IEEE Member & Computational Intelligence Society (2019–)"
-  - "AAAI Member · MyAIS (AIS Malaysia Chapter)"
-  - "Research Coordinator, CAIT · JPPI Committee, FTSM"
+  - "AAAI Member · MyAIS, Malaysian Chapter of the Association for Information Systems (2024–)"
+  - "INSTICC Member (2025–) · myHCI-UX, KL ACM SIGCHI Chapter (2026–)"
+  - "Data Mining & Computational Intelligence (DMCI) University Research Group, UKM — specialisation: Generative Optimization"
+  - "Research Coordinator, CAIT (2023–) · Research & Innovation Planning Committee (JPPI), FTSM (2023–2028)"
 
 service:
   - "Guest Editor — Entertainment Computing (Elsevier), Information (MDPI), PeerJ Computer Science"
-  - "Program Committee — IFIP-ICEC, AGENTICS/IJCCI 2025, AWIST"
+  - "Program Committee — IFIP-ICEC, AGENTICS/IJCCI 2025, AWIST; Technical Committee, MCAIT 2026 (Taibah University); TPC, ICAIAC 2027 (Chengdu)"
+  - "External Editor — Journal of Industrial Technology, SIRIM Berhad (2024–)"
   - "General Chair — ASEAN Workshop on Information Science & Technology; AI & Entertainment Science Workshop, JAIST"
   - "Session Chair (Genetic Algorithms) — ECTA 2026, 18th Int. Conf. on Evolutionary Computation Theory & Applications (IJCCI 2026), Angers, France"
-  - "Organising Committee & Reviewer — ICEEI 2025"
-  - "Reviewer — IEEE Transactions on Affective Computing (2025); IEEE ICCSCE 2026"
+  - "Organising Committee — Head of Networking & Collaboration and Reviewer, ICEEI 2025; Networking, Collaboration & Conference Generation Committee, MCAIT 2026"
+  - "Reviewer — IEEE Transactions on Affective Computing (2025); IEEE ICCSCE 2025 & 2026; ICAITech 2026; KMICe 2024"
   - "Referee — Elsevier, IEEE and other reputable journals"
-  - "Academic Collaboration Advisor — JAIST (2024–2026)"
+  - "Academic Collaboration Advisor — JAIST (2024–2028)"
+  - "External Academic Advisory Panel & MBOT (TTAC) External Assessor — Bachelor of AI Technology (Hons), Universiti Selangor (UNISEL) (2025–)"
   - "External Academic Panel (Panel Pemeriksa Luar Akademik) — Diploma in Game Design (CM102), Kolej Poly-Tech MARA (KPTM) Ipoh (2025)"
-  - "Judge — UKM Technopreneur Competition, Business Model Canvas pitches (2024)"
+  - "Judge / Evaluator — UKM Technopreneur Competition (2024); SPS poster & oral presentations, RICH–SOFTAM Innovation Symposium 2026; iMEC digital-animation and graphics camps, FTSM (2023)"
   - "Media — Panelist, RTM Selamat Pagi Malaysia, “Budget 2027: AI for the Rakyat” (Oct 2026); guest, Tuisyen Rakyat Studio podcast, Nuvia Alliance (Oct 2026); guest, Wadah ICT podcast, “Generative AI in Everyday Life” (Jul 2025)"
-  - "Invited Speaker & Trainer — 80+ talks and workshops on AI, entertainment science, gamification & scientific publishing"
+  - "Invited Speaker & Trainer — 85+ talks and workshops on AI, entertainment science, gamification & scientific publishing"
 
 references:
   - { name: "Prof. Dr. Shahrul Azman Mohd Noah", role: "Professor & Dean, Faculty of Information Science & Technology", affil: "Universiti Kebangsaan Malaysia, 43600 Bangi, Selangor, Malaysia.", email: "shahrul@ukm.edu.my" }
