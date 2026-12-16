@@ -212,7 +212,6 @@ training:
     - { date: "2026-10-22", when: "22 Oct 2026", kind: "talk",     sector: "health",   days: 0.1, title: "Application of AI in Clinical Research: Dos and Don'ts", client: "Dept. of Obstetrics & Gynaecology, Faculty of Medicine / HCTM", audience: "Clinicians & researchers" }
     - { date: "2026-10-31", when: "31 Oct 2026", kind: "workshop", sector: "academia", days: 0.25, title: "AI-Powered Prototyping: Supercharge Your MVP (FTSM Technopreneurship Bootcamp 2026, Tasik Chini)", client: "Faculty of Information Science & Technology, UKM", audience: "Student innovators & startup teams" }
     # --- confirmed upcoming (printed under "Scheduled" until their date passes) ---
-    - { date: "2026-11-03", when: "3–5 Nov 2026", kind: "workshop", sector: "international", days: 0.5, title: "Workshop Speaker — MCAIT 2026", client: "Taibah University, Madinah (with UKM)", audience: "Conference delegates" }
     - { date: "2026-11-11", when: "11 Nov 2026", kind: "webinar",  sector: "academia", days: 0.1, title: "AI Sovereignty: Malaysia and Best Practices (Internal Webinar on Cyber Sovereignty)", client: "Center for Cyber Security, FTSM, UKM (supporting the National Cyber Security Strategy 2025–2030)", audience: "Academics & policy stakeholders" }
     - { date: "2026-11-13", when: "13 Nov 2026", kind: "workshop", sector: "academia", days: 1,   title: "Impactful Journal Writing Workshop, Phase 1 (Kit Penulisan Berimpak)", client: "Center for AI Technology (CAIT), FTSM, UKM", audience: "CAIT researchers" }
     - { date: "2026-11-16", when: "16–18 Nov 2026", kind: "workshop", sector: "government", days: 3, title: "AI Research Workshop: Applying AI in Social-Science Research", client: "Management Division, Federal Territory of Kuala Lumpur & Putrajaya Health Department", audience: "Government officers" }
@@ -249,7 +248,6 @@ training:
     - { year: "2026", title: "Promotion Clinic to Associate Professor (webinar)", provider: "UKM Academic Staff Association (PKAUKM)", note: "13 May 2026" }
     - { year: "2026", title: "Course-Note Development for UKM Trainers (Agentic AI)", provider: "BAKAT-UKM & DigitalUKM", note: "9 Apr 2026" }
     - { year: "2026", title: "Thesis to Book", provider: "IIESM, Universiti Teknologi MARA", note: "26–27 Feb 2026" }
-    - { year: "2025", title: "AI and Digital Transformation in Government", provider: "Oxford Saïd Business School (Oxford Saïd Online)", note: "Nov 2025 · 6 modules + capstone portfolio" }
     - { year: "2025", title: "Empowering Leadership Conference 2.0 — Artificial Intelligence: The New Era of Leadership", provider: "Universiti Malaysia Sabah / AKEPT", note: "24–25 Sep 2025" }
     - { year: "2025", title: "Scopus AI, ChatGPT & AI Agents for Rapid Research Paper Creation", provider: "Educrafters", note: "10 Sep 2025" }
     - { year: "2025", title: "Build Your Generative AI Productivity Skills (learning path)", provider: "Microsoft & LinkedIn Learning", note: "5 Sep 2025 · 4 h 51 min" }
@@ -383,6 +381,7 @@ journals:
   - { q: "", cite: "M. N. A. Khalid, U. K. Yusof, and A. T. Khader (2013). Solving flexible manufacturing system distributed scheduling problem subject to maintenance: An artificial immune system approach. ICIC Express Letters, vol. 7, no. 3." }
 
 conferences:
+  - "A. Abdullah and M. N. A. Khalid (2026). Spatial-temporal hybrid architectures for resilient deepfake detection. 6th Int. Multi-Conference on Artificial Intelligence Technology (MCAIT 2026), Taibah University, Madinah (online presentation)."
   - "M. N. A. Khalid (2025). Exploring efficiency and solution diversity for type-E assembly line balancing problem. 2025 IEEE 15th ICCSCE, pp. 12–17."
   - "M. N. A. Khalid (2025). Simulating AI-human collaborative strategies in Sudoku puzzle generation. Int. Conf. on Entertainment Computing, Springer, pp. 468–477."
   - "N. I. Ab Kader, U. K. Yusof, M. N. A. Khalid, and N. R. Nik Husain (2023). A review of long short-term memory approach for time series analysis and forecasting. 2nd Int. Conf. on Emerging Technologies and Intelligent Systems (ICETIS 2022), Lecture Notes in Networks and Systems, vol. 573, Springer, pp. 12-21."
