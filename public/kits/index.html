@@ -37,7 +37,6 @@
           linear-gradient(90deg, rgba(143, 190, 240, .09) 1px, transparent 1px) 0 0 / 96px 96px,
           linear-gradient(rgba(143, 190, 240, .045) 1px, transparent 1px) 0 0 / 16px 16px,
           linear-gradient(90deg, rgba(143, 190, 240, .045) 1px, transparent 1px) 0 0 / 16px 16px,
-          radial-gradient(1100px 600px at 80% -10%, #1b4670, transparent 70%),
           var(--board);
       }
       a { color: inherit; }
@@ -93,7 +92,7 @@
         box-shadow: 0 6px 18px rgba(0, 0, 0, .25);
         transition: transform .7s cubic-bezier(.2, .8, .2, 1);
       }
-      .sheet h3 { text-align: right; margin: 0 0 18px; font: 600 15px/1.2 'Barlow Condensed', sans-serif; letter-spacing: .05em; color: color-mix(in srgb, var(--c) 35%, var(--ink)); }
+      .sheet .sheet-h { text-align: right; margin: 0 0 18px; font: 600 15px/1.2 'Barlow Condensed', sans-serif; letter-spacing: .05em; color: color-mix(in srgb, var(--c) 35%, var(--ink)); }
       .sheet ol { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: 22px; }
       .sheet li { display: flex; gap: 9px; align-items: center; break-inside: avoid; height: 28px; font-size: 13.5px; line-height: 1.2; color: var(--ink); }
       .box { flex: none; width: 15px; height: 15px; border: 1.5px solid #4a6280; border-radius: 2px; position: relative; }
@@ -116,7 +115,6 @@
         position: absolute; right: 24px; top: 30px; transform: rotate(-7deg);
         padding: 6px 12px; border: 2.5px solid var(--stamp); border-radius: 4px; color: var(--stamp);
         font: 700 15px/1.1 'Barlow Condensed', sans-serif; letter-spacing: .06em; text-align: center;
-        opacity: .9;
       }
       .kind { margin: 6px 0 6px; font-size: 14px; font-weight: 600; color: #1a1209; max-width: calc(100% - 170px); }
       .front h2 { margin: 0 0 10px; font: 700 clamp(30px, 3.4vw, 40px)/.98 'Barlow Condensed', sans-serif; letter-spacing: -.005em; color: #120d06; max-width: min(15ch, calc(100% - 150px)); }
@@ -189,7 +187,7 @@
           <span class="tab">GGPM &amp; DIP 2.0</span>
           <span class="back" aria-hidden="true"></span>
           <div class="sheet" aria-hidden="true">
-            <h3><span data-en>Form sections, in SMPU order</span><span data-bm>Bahagian borang, ikut susunan SMPU</span></h3>
+            <p class="sheet-h"><span data-en>Form sections, in SMPU order</span><span data-bm>Bahagian borang, ikut susunan SMPU</span></p>
             <ol>
               <li style="--k:0"><span class="box"><svg viewBox="0 0 18 18"><path d="M3 10l4 4 8-10"/></svg></span><span data-en>Eligibility check</span><span data-bm>Semakan kelayakan</span></li>
               <li style="--k:1"><span class="box"><svg viewBox="0 0 18 18"><path d="M3 10l4 4 8-10"/></svg></span><span data-en>A. Applicant</span><span data-bm>A. Pemohon</span></li>
@@ -229,7 +227,7 @@
           <span class="tab">Sumitomo FY2026</span>
           <span class="back" aria-hidden="true"></span>
           <div class="sheet" aria-hidden="true">
-            <h3><span data-en>The official 8-page form</span><span data-bm>Borang rasmi 8 halaman</span></h3>
+            <p class="sheet-h"><span data-en>The official 8-page form</span><span data-bm>Borang rasmi 8 halaman</span></p>
             <ol>
               <li style="--k:0"><span class="box"><svg viewBox="0 0 18 18"><path d="M3 10l4 4 8-10"/></svg></span><span data-en>Applicant &amp; project</span><span data-bm>Pemohon &amp; projek</span></li>
               <li style="--k:1"><span class="box"><svg viewBox="0 0 18 18"><path d="M3 10l4 4 8-10"/></svg></span><span data-en>Research summary</span><span data-bm>Ringkasan penyelidikan</span></li>
