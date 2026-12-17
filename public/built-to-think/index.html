@@ -19,6 +19,8 @@
      Add ?launch=now to the address to preview the live buy box early (for your own test purchase). -->
 <meta name="pay-api" content="https://builttothink-pay.akmal104041.workers.dev">
 <meta name="launch" content="2026-12-28T00:00:00+08:00">
+<!-- Kindle edition on Amazon (KDP). Paste the amazon.com/dp/ASIN link here once Amazon approves it; the "Prefer Kindle?" line appears from launch day. Empty = hidden. -->
+<meta name="kdp" content="https://www.amazon.com/dp/B0HTS3ZX44">
 <link rel="stylesheet" href="fonts.css">
 <style>
 /* VOICE: warm, confident, a teacher talking to teachers; magazine energy, no hype.
@@ -317,6 +319,7 @@ footer .wrap{display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap}
      <p class="small" style="grid-column:1/-1;margin:0" id="f-fine">Checkout opens on publication day, 28 December 2026. One email that day, nothing else.</p>
     </form>
     <p id="buy-note" role="status" aria-live="polite"></p>
+    <p class="small" id="kindle" hidden style="margin-top:10px">Prefer Kindle? <a id="kindle-link" href="#" rel="noopener">Get it on Amazon Kindle</a> (USD&nbsp;8.99).</p>
     <p class="small" style="margin-top:14px">Secure checkout by Stripe: cards, Apple Pay, Google Pay and GrabPay. Card details never touch this site.</p>
    </div>
    <div class="plan alt">
@@ -422,6 +425,8 @@ const launchAt=Date.parse((document.querySelector('meta[name="launch"]')||{}).co
 const early=/[?&]launch=now\b/.test(location.search);
 const live=/^https:\/\//.test(api)&&(early||Date.now()>=launchAt);
 const note=$('buy-note');
+const kdp=(document.querySelector('meta[name="kdp"]')||{}).content||'';
+if(/^https:\/\/(www\.)?amazon\./.test(kdp)&&(early||Date.now()>=launchAt)){$('kindle-link').href=kdp;$('kindle').hidden=false}
 const ctas=[...document.querySelectorAll('a.btn.buy[href="#get"]')];
 if(live){
  $('notify').hidden=true;const f=$('buy-form');f.hidden=false;f.action=api.replace(/\/$/,'')+'/checkout';
