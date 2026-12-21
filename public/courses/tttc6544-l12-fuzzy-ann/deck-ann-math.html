@@ -1,11 +1,1187 @@
 <!DOCTYPE html>
 <html lang="ms" data-lang="bm" data-theme="light">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<head><meta charset="utf-8"><!-- Links: leave both empty when all seven files sit in one folder. Otherwise give the folder URL ending in "/":
+     tttc-hub   = where index.html and the deck-*.html files are (e.g. https://example.com/tttc6544/)
+     tttc-games = where kopi-kabur.html and gred-mangga.html are (e.g. https://example.com/games/) -->
+<meta name="tttc-hub" content="/courses/tttc6544-l12-fuzzy-ann/">
+<meta name="tttc-games" content="/games/">
+<script>
+/* single-file build: game assets are embedded below; links to the hub use <meta name="tttc-hub"> */
+(function(){var A=window.__ASSETS={};
+var mh=document.querySelector('meta[name="tttc-hub"]'),HUB=mh?mh.content.trim():"";
+var mg=document.querySelector('meta[name="tttc-games"]'),GAM=mg?mg.content.trim():"";
+var reA=/(?:game|media)\/[\w\-\/]+\.(?:webp|mp3|woff2|png|mp4)/g,reH=/(href=["'])((?:index|deck-[\w-]+)\.html)/g,reG=/(href=["'])((?:kopi-kabur|gred-mangga)\.html)/g;
+function fix(s){if(typeof s!=="string")return s;s=s.replace(reA,function(m){return A[m]||m});if(HUB)s=s.replace(reH,function(m,a,b){return a+HUB+b});if(GAM)s=s.replace(reG,function(m,a,b){return a+GAM+b});return s}
+function fixUrl(v){if(typeof v!=="string")return v;if(A[v])return A[v];if(HUB&&/^(index|deck-[\w-]+)\.html/.test(v))return HUB+v;if(GAM&&/^(kopi-kabur|gred-mangga)\.html/.test(v))return GAM+v;return v}
+var sa=Element.prototype.setAttribute;Element.prototype.setAttribute=function(n,v){if(n==="href"||n==="src"||n==="xlink:href")v=fixUrl(v);return sa.call(this,n,v)};
+var d=Object.getOwnPropertyDescriptor(Element.prototype,"innerHTML");Object.defineProperty(Element.prototype,"innerHTML",{get:d.get,set:function(v){d.set.call(this,fix(v))},configurable:true});
+var ia=Element.prototype.insertAdjacentHTML;Element.prototype.insertAdjacentHTML=function(p,h){return ia.call(this,p,fix(h))};
+var di=Object.getOwnPropertyDescriptor(HTMLImageElement.prototype,"src");Object.defineProperty(HTMLImageElement.prototype,"src",{get:di.get,set:function(v){di.set.call(this,fixUrl(v))},configurable:true});
+var AU=window.Audio;window.Audio=function(s){return new AU(fixUrl(s))};window.Audio.prototype=AU.prototype;
+document.addEventListener("DOMContentLoaded",function(){document.querySelectorAll("a[href]").forEach(function(a){var h=a.getAttribute("href"),v=fixUrl(h);if(v!==h)a.setAttribute("href",v)});document.querySelectorAll("video[src],img[src]").forEach(function(e){var h=e.getAttribute("src"),v=fixUrl(h);if(v!==h)e.setAttribute("src",v)})});
+})();
+</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Modul B-M · Matematik Rangkaian Neural | TTTC6544</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<style>
+/* TTTC6544 · Shared deck styles — bilingual (EN/BM), light/dark */
+:root{
+  --bg:#f6f6fb; --bg2:#ffffff; --ink:#151827; --ink2:#4a4f66; --line:#e2e3ee; --chip:#eef0f8;
+  --a1:#d6336c; --a2:#f08c00; --acc:#0c8599; --ok:#2b8a3e; --bad:#c92a2a; --warn:#e67700;
+  --shadow:0 10px 30px rgba(20,24,50,.08); --r:18px;
+  --fh:"Space Grotesk","DM Sans",system-ui,sans-serif; --fb:"Inter","DM Sans",system-ui,sans-serif; --fm:"JetBrains Mono",ui-monospace,"DejaVu Sans Mono",monospace;
+}
+body.ann{ --a1:#4c6ef5; --a2:#12b886; --acc:#f59f00; }
+body.hub{ --a1:#7048e8; --a2:#0c8599; --acc:#f08c00; }
+html[data-theme=dark]{ --bg:#0e1120; --bg2:#171b2e; --ink:#eceef8; --ink2:#a9aec8; --line:#2a2f4a; --chip:#222843; --shadow:0 10px 30px rgba(0,0,0,.35); --ok:#51cf66; --bad:#ff6b6b; --warn:#ffa94d;}
+html[data-theme=dark] body.fuzzy{ --a1:#f06595; --a2:#ffa94d; --acc:#3bc9db; }
+html[data-theme=dark] body.ann{ --a1:#748ffc; --a2:#38d9a9; --acc:#ffd43b; }
+html[data-theme=dark] body.hub{ --a1:#9775fa; --a2:#3bc9db; --acc:#ffa94d; }
+*{box-sizing:border-box} html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 var(--fb);-webkit-font-smoothing:antialiased;transition:background .3s,color .3s}
+a{color:var(--a1)} a:hover{text-decoration-thickness:2px}
+html[data-lang=en] .bm, html[data-lang=bm] .en{display:none!important}
+h1,h2,h3,h4{font-family:var(--fh);line-height:1.15;margin:.2em 0 .45em}
+code,kbd,pre{font-family:var(--fm)}
+kbd{background:var(--chip);border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:0 .4em;font-size:.85em}
+.grad{background:linear-gradient(90deg,var(--a1),var(--a2));-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* top bar */
+.top{position:fixed;inset:0 0 auto 0;height:56px;display:flex;align-items:center;gap:10px;padding:0 14px;background:color-mix(in srgb,var(--bg2) 86%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);z-index:50}
+.brand{font-family:var(--fh);font-weight:700;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.brand .dot{width:12px;height:12px;border-radius:50%;background:linear-gradient(135deg,var(--a1),var(--a2))}
+.sec{color:var(--ink2);font-size:.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
+.btn{border:1px solid var(--line);background:var(--bg2);color:var(--ink);border-radius:999px;padding:6px 12px;font:600 .85rem var(--fb);cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:transform .15s,border-color .2s}
+.btn:hover{border-color:var(--a1);transform:translateY(-1px)} .btn:focus-visible{outline:3px solid var(--a2);outline-offset:2px}
+.btn.pri{background:linear-gradient(90deg,var(--a1),var(--a2));color:#fff;border:0}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.seg button{border:0;background:transparent;color:var(--ink2);padding:6px 10px;font:700 .8rem var(--fb);cursor:pointer}
+.seg button.on{background:var(--a1);color:#fff}
+.progress{position:fixed;top:56px;left:0;height:3px;background:linear-gradient(90deg,var(--a1),var(--a2));z-index:51;transition:width .35s}
+
+/* slides */
+.deck{position:fixed;inset:56px 0 58px 0;overflow:hidden}
+.slide{position:absolute;inset:0;overflow-y:auto;padding:26px clamp(16px,4vw,64px) 30px;display:none}
+.slide.on{display:block}
+.slide>.inner{max-width:1240px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;justify-content:center}
+.slide h2{font-size:clamp(1.6rem,3.2vw,2.6rem)} .slide h3{font-size:1.2rem}
+.kicker{font:700 .78rem var(--fb);letter-spacing:.12em;text-transform:uppercase;color:var(--a1);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.lead{font-size:clamp(1.05rem,1.6vw,1.3rem);color:var(--ink2);max-width:62ch}
+.big{font-size:clamp(2.2rem,6vw,4.6rem);font-family:var(--fh);font-weight:700;line-height:1.02;margin:.1em 0}
+.cols{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.cols.c2{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.cols.c3{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.cols.c4{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;box-shadow:var(--shadow);position:relative}
+.card h3,.card h4{margin-top:0}
+.card .ic{font-size:1.6rem;line-height:1;margin-bottom:6px}
+.card.tint{background:linear-gradient(160deg,color-mix(in srgb,var(--a1) 10%,var(--bg2)),var(--bg2))}
+.pill{display:inline-block;font:700 .72rem var(--fb);padding:2px 9px;border-radius:999px;background:var(--chip);color:var(--ink2);margin:2px 4px 2px 0}
+.pill.l1{background:#d3f9d8;color:#2b8a3e}.pill.l2{background:#fff3bf;color:#a65f00}.pill.l3{background:#ffe3e3;color:#c92a2a}
+html[data-theme=dark] .pill.l1{background:#1f3a26;color:#8ce99a}html[data-theme=dark] .pill.l2{background:#3d3317;color:#ffe066}html[data-theme=dark] .pill.l3{background:#3f1f22;color:#ffa8a8}
+.pill.new{background:linear-gradient(90deg,var(--a1),var(--a2));color:#fff}
+.muted{color:var(--ink2)} .small{font-size:.86rem} .center{text-align:center}
+ul.tight{margin:.3em 0;padding-left:1.2em} ul.tight li{margin:.2em 0}
+.call{border-radius:14px;padding:12px 14px 12px 46px;position:relative;margin:10px 0;border:1px solid var(--line);background:var(--bg2)}
+.call::before{position:absolute;left:12px;top:10px;font-size:1.25rem}
+.call.fact::before{content:"💡"} .call.new::before{content:"🆕"} .call.eth::before{content:"🛡️"} .call.val::before{content:"🌱"} .call.tip::before{content:"🧭"} .call.warn::before{content:"⚠️"} .call.dt::before{content:"🎨"}
+.call.new{border-color:color-mix(in srgb,var(--a1) 45%,var(--line))}
+.call.eth{border-color:color-mix(in srgb,var(--ok) 45%,var(--line))}
+.call b:first-child{display:block;font-family:var(--fh)}
+table.t{border-collapse:collapse;width:100%;font-size:.92rem;background:var(--bg2);border-radius:12px;overflow:hidden}
+table.t th,table.t td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+table.t th{background:var(--chip);font-family:var(--fh)}
+.dtbar{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.dtbar>span{padding:4px 10px;border-radius:999px;border:1px dashed var(--line);font:600 .75rem var(--fb);color:var(--ink2)}
+.dtbar>span.on{border-style:solid;background:var(--a1);color:#fff;border-color:var(--a1)}
+
+/* reveal animation */
+.slide.on .rv{animation:rv .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0) * 110ms + 80ms)}
+@keyframes rv{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:none}}
+.float{animation:float 6s ease-in-out infinite} @keyframes float{50%{transform:translateY(-8px)}}
+.dash{stroke-dasharray:6 6;animation:dash 1.4s linear infinite} @keyframes dash{to{stroke-dashoffset:-24}}
+.drawon{stroke-dasharray:1000;stroke-dashoffset:1000} .slide.on .drawon{animation:draw 2.2s ease forwards .3s} @keyframes draw{to{stroke-dashoffset:0}}
+.pulse{animation:pulse 2s ease-in-out infinite} @keyframes pulse{50%{opacity:.45}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.drawon{stroke-dashoffset:0}}
+
+/* bottom nav */
+.bot{position:fixed;inset:auto 0 0 0;height:58px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 14px;border-top:1px solid var(--line);background:color-mix(in srgb,var(--bg2) 90%,transparent);backdrop-filter:blur(10px);z-index:50}
+.count{font:600 .9rem var(--fm);color:var(--ink2)}
+
+/* drawers */
+.drawer{position:fixed;top:56px;bottom:58px;width:min(420px,92vw);background:var(--bg2);border:1px solid var(--line);box-shadow:var(--shadow);z-index:60;overflow-y:auto;padding:18px;transition:transform .3s}
+.drawer.left{left:0;transform:translateX(-105%)} .drawer.right{right:0;transform:translateX(105%)}
+.drawer.open{transform:none}
+.toc a{display:flex;gap:8px;padding:6px 8px;border-radius:10px;text-decoration:none;color:var(--ink);font-size:.9rem}
+.toc a:hover,.toc a.cur{background:var(--chip)} .toc a .n{font:600 .8rem var(--fm);color:var(--ink2);min-width:2.2em}
+.toc .grp{font:700 .72rem var(--fb);letter-spacing:.1em;text-transform:uppercase;color:var(--a1);margin:12px 0 4px}
+.toc .done::after{content:"✓";margin-left:auto;color:var(--ok)}
+
+/* code component */
+.code{background:#0f1324;color:#e6e8f2;border-radius:16px;overflow:hidden;border:1px solid #262c48;box-shadow:var(--shadow)}
+.code .tabs{display:flex;flex-wrap:wrap;gap:4px;padding:8px;background:#161b33;border-bottom:1px solid #262c48}
+.code .tabs button{border:0;background:transparent;color:#a9aec8;padding:6px 10px;border-radius:10px;font:600 .8rem var(--fb);cursor:pointer}
+.code .tabs button.on{background:#262c48;color:#fff}
+.code .bar{display:flex;gap:6px;align-items:center;padding:6px 10px;background:#121730;font-size:.78rem;color:#a9aec8;flex-wrap:wrap}
+.code .bar .sp{flex:1}
+.code .bar button{border:1px solid #2f365a;background:#1b2140;color:#e6e8f2;border-radius:8px;padding:3px 9px;font:600 .75rem var(--fb);cursor:pointer}
+.code .bar button:hover{border-color:#748ffc}
+.code .body{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+@media (max-width:860px){.code .body{grid-template-columns:1fr}}
+.code ol{margin:0;padding:10px 0;counter-reset:ln;max-height:360px;overflow:auto;font:13px/1.6 var(--fm)}
+.code li{list-style:none;padding:0 12px 0 0;white-space:pre;cursor:pointer;display:flex}
+.code li::before{counter-increment:ln;content:counter(ln);width:3em;text-align:right;padding-right:12px;color:#5c6388;flex:none}
+.code li:hover{background:#1a2040} .code li.sel{background:#28305a}
+.code li .cm{color:#7c84ad} .code li .kw{color:#ff8cc6} .code li .st{color:#a5e075} .code li .nu{color:#ffcb6b}
+.code .ex{border-left:1px solid #262c48;padding:12px 14px;font-size:.88rem;background:#121730;max-height:360px;overflow:auto}
+.code .ex .h{font:700 .72rem var(--fb);letter-spacing:.1em;text-transform:uppercase;color:#91a7ff;margin-bottom:6px}
+.code .out{border-top:1px solid #262c48;background:#0b0e1c;padding:10px 14px;font:12.5px/1.55 var(--fm);white-space:pre-wrap;color:#b2f2bb;display:none}
+.code .out.show{display:block}
+.code .inline-ex{display:none;color:#91a7ff;font-family:var(--fb);font-size:.8rem;white-space:normal;padding:0 12px 4px 3.7em}
+.code.allex .inline-ex{display:block}
+.code .desc{padding:8px 14px;font-size:.85rem;background:#141a36;color:#c8cce0;border-bottom:1px solid #262c48}
+
+/* quiz */
+.quiz .q{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:10px 0}
+.quiz .q h4{margin:0 0 8px;font-size:1rem}
+.quiz .opt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:8px 12px;margin:6px 0;cursor:pointer;font:inherit;transition:border-color .2s,transform .15s}
+.quiz .opt:hover{border-color:var(--a1);transform:translateX(3px)}
+.quiz .opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--bg))}
+.quiz .opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--bg))}
+.quiz .fb{display:none;margin-top:8px;padding:8px 12px;border-radius:10px;font-size:.92rem}
+.quiz .fb.show{display:block} .quiz .fb.ok{background:color-mix(in srgb,var(--ok) 14%,transparent)} .quiz .fb.no{background:color-mix(in srgb,var(--bad) 12%,transparent)}
+.quiz .score{font:700 1rem var(--fh)}
+.qgrid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr))}
+
+/* sims */
+.sim{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:14px;box-shadow:var(--shadow)}
+.sim svg,.sim canvas{width:100%;height:auto;display:block}
+.ctrl{display:grid;grid-template-columns:auto 1fr auto;gap:6px 10px;align-items:center;font-size:.88rem;margin:8px 0}
+.ctrl input[type=range]{width:100%;accent-color:var(--a1)}
+.ctrl output{font:600 .85rem var(--fm);min-width:4.5em;text-align:right}
+.readout{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.readout .r{background:var(--chip);border-radius:10px;padding:6px 10px;font:600 .85rem var(--fm)}
+.readout .r b{font-family:var(--fb);font-weight:600;color:var(--ink2);margin-right:4px}
+svg text{font-family:var(--fb);fill:var(--ink2)}
+.axis{stroke:var(--ink2);stroke-width:1;opacity:.6} .gridl{stroke:var(--line);stroke-width:1}
+select{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:4px 8px;font:inherit}
+
+/* timeline */
+.tl{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(150px,1fr);gap:12px;overflow-x:auto;padding:8px 2px 14px}
+.tl .ev{border-top:4px solid var(--a1);background:var(--bg2);border-radius:0 0 14px 14px;padding:10px 12px;box-shadow:var(--shadow);font-size:.88rem}
+.tl .ev:nth-child(even){border-top-color:var(--a2)} .tl .ev .y{font:700 1.15rem var(--fh)}
+.tl .ev.now{border-top-color:var(--acc)}
+
+/* refs */
+.refs li{margin:.35em 0;font-size:.9rem} .refs a{word-break:break-all}
+video{width:100%;border-radius:16px;background:#000;box-shadow:var(--shadow)}
+.notebtn.has::after{content:"";width:7px;height:7px;border-radius:50%;background:var(--a2);display:inline-block}
+.toast{position:fixed;bottom:72px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:999px;font:600 .85rem var(--fb);opacity:0;transition:opacity .25s;z-index:80;pointer-events:none}
+.toast.show{opacity:1}
+.hidden-sm{} @media (max-width:640px){.hidden-sm{display:none!important}.top{gap:6px}.btn{padding:5px 9px}}
+
+.code .exbody,.code .exbody p{color:#d5d8ea}.code .exbody.muted{color:#a9aec8}
+@media (max-width:640px){table.t{display:block;overflow-x:auto}.slide{padding:16px 12px 24px}.big{font-size:2.1rem}}
+
+.steps{display:grid;gap:6px}.stp{display:none;gap:10px;align-items:flex-start;background:var(--bg2);border:1px solid var(--line);border-left:4px solid var(--a1);border-radius:12px;padding:8px 12px;font-size:.93rem}
+.stp.on{display:flex;animation:rv .4s ease both}.stp .sn{flex:none;width:1.7em;height:1.7em;border-radius:50%;background:var(--a1);color:#fff;display:grid;place-items:center;font:700 .8rem var(--fb)}
+.stp code,.mono{font-family:var(--fm);font-size:.9em}.eq{font-family:var(--fm);background:var(--chip);border-radius:10px;padding:8px 12px;margin:6px 0;overflow-x:auto;white-space:nowrap}
+.mtx{border-collapse:collapse;font:600 .9rem var(--fm)}.mtx td{border:1px solid var(--line);padding:6px 10px;text-align:center;min-width:3em;cursor:pointer;transition:background .2s}
+.mtx td.hl{background:color-mix(in srgb,var(--a2) 35%,transparent)}.mtx td.hl2{background:color-mix(in srgb,var(--a1) 30%,transparent)}.mtx th{padding:4px 8px;font:600 .8rem var(--fb);color:var(--ink2)}
+.cell-in{width:4.2em;padding:4px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 .9rem var(--fm);text-align:center}
+.stp>div{min-width:0;flex:1}.stp .eq{max-width:100%}
+.mtx td.hl{box-shadow:inset 0 0 0 3px var(--a2)}
+
+a.btn{text-decoration:none}
+
+/* challenge kit */
+.chcard{background:linear-gradient(160deg,color-mix(in srgb,var(--a2) 12%,var(--bg2)),var(--bg2));border:2px solid color-mix(in srgb,var(--a2) 55%,var(--line));border-radius:18px;padding:14px 16px;margin:6px 0 14px;box-shadow:var(--shadow)}
+.chhead{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.chverb{font:700 .72rem var(--fb);letter-spacing:.08em;text-transform:uppercase;background:var(--a2);color:#fff;padding:3px 9px;border-radius:999px}
+.chtitle{font-family:var(--fh);font-size:1.05rem}.chstat{margin-left:auto;font:600 .85rem var(--fb);color:var(--ink2)}
+.chtask{margin:8px 0;font-size:.97rem}.chbody{margin:6px 0}.chbar{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.chfb{margin-top:8px;padding:0;border-radius:10px;font-size:.93rem}.chfb.ok,.chfb.no{padding:8px 12px}.chfb.ok{background:color-mix(in srgb,var(--ok) 15%,transparent)}.chfb.no{background:color-mix(in srgb,var(--bad) 13%,transparent)}
+.chhint{font-size:.9rem;margin-top:6px;color:var(--ink2)}.chhint div{margin:3px 0}.chsol{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
+.chkey{margin-top:8px;padding:6px 10px;border-radius:10px;background:color-mix(in srgb,var(--acc) 25%,transparent);font:600 .88rem var(--fm)}
+.ni{padding:5px 8px;border-radius:9px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:600 .95rem var(--fm);text-align:center}.ni:focus{outline:2px solid var(--a2);border-color:var(--a2)}
+.gate{position:relative}.gate .gatemsg{display:none}.gate.locked>*:not(.gatemsg){filter:blur(5px) grayscale(.6);opacity:.35;pointer-events:none;user-select:none}
+.gate.locked .gatemsg{display:block;position:sticky;top:8px;z-index:3;margin:0 auto 8px;max-width:560px;text-align:center;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:.88rem;box-shadow:var(--shadow)}
+.chip{display:inline-block;padding:6px 12px;border-radius:10px;border:2px solid var(--a1);background:var(--bg2);color:var(--ink);cursor:grab;user-select:none;touch-action:none;font:600 .88rem var(--fb);margin:3px}
+.chip.picked{outline:3px solid var(--a2);outline-offset:2px}.ghost{position:fixed;pointer-events:none;z-index:999;transform:translate(-50%,-50%) rotate(-3deg);opacity:.9;box-shadow:var(--shadow)}
+.slot{display:inline-flex;align-items:center;justify-content:center;min-width:5.5em;min-height:2.4em;border:2px dashed var(--line);border-radius:10px;padding:3px;margin:3px;vertical-align:middle;background:var(--bg)}
+.slot.over,.slot:hover{border-color:var(--a2)}.pool{padding:6px;border-radius:12px;background:var(--chip);margin:6px 0;min-height:2.8em}
+.dragsvg{touch-action:none;cursor:grab}.lk{display:inline-block;min-width:1.6em;text-align:center;border-radius:50%;background:var(--a1);color:#fff;font:700 .75rem var(--fb);margin-left:6px;padding:1px 4px}
+.summary-box{margin-top:8px}
+[hidden]{display:none!important}
+.chbody svg.dragsvg{display:block;width:100%;max-width:640px;margin:0 auto;max-height:46vh}
+.chbody .cols svg{max-height:none}
+.chcard{max-width:100%;overflow-x:auto;box-sizing:border-box}
+.chbody .mtx{display:inline-table}
+@media (max-width:600px){.chbody .slot{min-width:4em}.chcard{padding:10px}.chip{padding:5px 8px;font-size:.82rem}}
+.stp,.steps{max-width:100%;overflow-x:auto}.eq{max-width:100%;overflow-x:auto}
+@media (max-width:600px){.mtx{font-size:.8rem}.mtx td,.mtx th{padding:3px 4px}.cell-in{width:3.2em}}
+/* direct manipulation */
+.gwrap{position:relative}.gwrap>svg{display:block}
+svg.tappable{cursor:crosshair}
+.grip{position:absolute;z-index:4;transform:translate(-50%,-50%);width:34px;height:34px;padding:0;border:0;background:transparent;cursor:grab;touch-action:none;display:grid;place-items:center}
+.grip .gdot{width:22px;height:22px;border-radius:50%;background:#fff;border:4px solid var(--gc);box-shadow:0 2px 8px rgb(0 0 0/.25);transition:transform .15s}
+.grip:hover .gdot,.grip.drag .gdot,.grip:focus-visible .gdot{transform:scale(1.2)}
+.grip:focus-visible{outline:none}.grip:focus-visible .gdot{box-shadow:0 0 0 4px color-mix(in srgb,var(--gc) 40%,transparent)}
+.grip.drag{cursor:grabbing}
+.grip .gtag{position:absolute;bottom:100%;left:50%;transform:translate(-50%,-4px);white-space:nowrap;background:color-mix(in srgb,var(--gc) 16%,var(--bg2));color:var(--ink);border:1.5px solid var(--gc);font:700 .76rem var(--fb);padding:1px 8px;border-radius:999px;pointer-events:none;box-shadow:0 1px 4px rgb(0 0 0/.12)}
+.grip.tagdown .gtag{bottom:auto;top:100%;transform:translate(-50%,4px)}
+.grip.notag .gtag{display:none}
+.slide:not(.touched) .grip:not(.nopulse) .gdot{animation:gpulse 1.6s ease-in-out infinite}
+@keyframes gpulse{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--gc) 55%,transparent)}50%{box-shadow:0 0 0 12px transparent}}
+.demoing .grip .gdot::after{content:"✋";position:absolute;transform:translate(10px,12px);font-size:20px}
+.ctrl.gripped{display:none}
+.mission{border:2px solid color-mix(in srgb,var(--a2) 55%,var(--line));background:color-mix(in srgb,var(--a2) 8%,var(--bg2));border-radius:16px;padding:12px 14px}
+.mission.won{border-color:color-mix(in srgb,var(--ok) 60%,var(--line))}
+.mhead{display:flex;align-items:center;gap:10px}.mtag{font:800 .76rem var(--fb);letter-spacing:.06em;text-transform:uppercase;color:var(--ink2)}
+.mdots{display:flex;gap:5px;margin-left:auto}.mdots i{width:9px;height:9px;border-radius:50%;background:var(--line)}.mdots i.d{background:var(--ok)}.mdots i.c{outline:2px solid var(--a2);outline-offset:1px}
+.mdo{font-size:1.02rem;margin:6px 0;font-weight:600}.mthen{font-size:.94rem;margin:6px 0;padding:8px 10px;border-radius:10px;background:color-mix(in srgb,var(--ok) 13%,transparent)}
+.mbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px}
+.btn.outline{background:transparent;border:1.5px dashed var(--a2)}
+details.more{margin-top:8px}details.more>summary{cursor:pointer;font:600 .85rem var(--fb);color:var(--ink2)}
+.plain{font-size:1.05rem;font-weight:600;margin:6px 0}.plain b{color:inherit;font-weight:800;background:color-mix(in srgb,var(--a2) 20%,transparent);padding:0 .22em;border-radius:4px}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:.82rem;margin-top:4px}.legend i{display:inline-block;width:14px;height:4px;border-radius:2px;vertical-align:middle;margin-right:4px}
+@media (prefers-reduced-motion:reduce){.slide .grip .gdot{animation:none!important}}
+.slide .seg{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}.slide .seg .btn{padding:5px 11px;font-size:.84rem}
+.ctrl.keep{display:flex}
+
+@media (pointer:coarse){.grip{width:44px;height:44px}.grip .gdot{width:26px;height:26px}}
+.sw{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:middle}
+.plain b[style]{color:var(--ink)!important}
+/* guided path */
+.cmap{display:flex;gap:4px;flex-wrap:wrap;align-items:center;margin:0 0 10px;padding:6px 8px;border-radius:12px;background:var(--chip)}
+.cml{font:800 .68rem var(--fb);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);margin-right:4px}
+.cmc{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);background:var(--bg2);color:var(--ink2);border-radius:999px;padding:2px 9px 2px 3px;font:600 .74rem var(--fb);cursor:pointer;min-height:26px}
+.cmc .cmi{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:var(--line);color:var(--ink);font-size:.7rem;font-weight:800}
+.cmc.done .cmi{background:var(--ok);color:#fff}.cmc.cur{border-color:var(--a1);color:var(--ink);background:color-mix(in srgb,var(--a1) 14%,var(--bg2))}.cmc.cur .cmi{background:var(--a1);color:#fff}
+@media (max-width:900px){.cmc:not(.cur) .cmt{display:none}.cmc:not(.cur){padding:2px}}
+.bigidea{font:700 clamp(1.3rem,2.4vw,1.85rem)/1.3 var(--fh);margin:4px 0 14px}
+.like,.jobline,.canline{font-size:1rem;margin:8px 0;padding:10px 12px;border-radius:12px;background:var(--chip)}
+.jobline{background:color-mix(in srgb,var(--a2) 12%,var(--bg2))}
+.ipic,.wsvg{width:100%;display:block}
+.wsetup{font-size:.98rem;padding:10px 12px;border-radius:12px;background:var(--chip);margin-bottom:8px}
+.wsteps{margin:0;padding-left:1.4em;display:grid;gap:8px}.wsteps li{font-size:1rem;line-height:1.45}.wsteps li.past{opacity:.55}.wsteps li.cur{font-weight:600}
+.wsteps li.cur::marker{color:var(--a1);font-weight:800}.wsteps .eq{font-weight:600;margin:4px 0 0;white-space:normal}
+.askrow{margin-top:6px;padding:10px;border-radius:12px;border:2px dashed var(--a2);background:color-mix(in srgb,var(--a2) 8%,var(--bg2))}
+.wok{color:var(--ok);font-weight:700;margin-top:4px}
+.wbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.qopts{display:grid;gap:8px}.qopt{text-align:left;padding:12px 14px;font-size:1rem;white-space:normal;justify-content:flex-start}.qopt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,var(--bg2))}.qopt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--bg2))}
+.qfb{margin-top:10px}.qfb .btn{margin-top:8px}
+.toolmap{list-style:none;margin:0;padding:0;display:grid;gap:6px}.toolmap li{display:grid;grid-template-columns:2em 1fr;column-gap:8px;align-items:center;padding:6px 8px;border-radius:10px;background:var(--bg2);border:1px solid var(--line)}
+.toolmap .tmn{grid-row:span 2;width:1.8em;height:1.8em;border-radius:50%;display:grid;place-items:center;background:var(--a1);color:#fff;font-weight:800}
+
+.wbar{position:sticky;bottom:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);padding:8px 0;backdrop-filter:blur(4px)}
+
+</style>
 </head>
 <body class="ann">
-<script src="engine.js"></script>
-<script src="ann-math.js"></script>
+<script>
+/* TTTC6544 deck engine — bilingual slides, notes, TOC, code labs, quizzes, plotting helpers.
+   Pure vanilla JS. Every interactive piece works offline; storage is optional (try/catch). */
+(function(){
+"use strict";
+const store={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const L=(en,bm)=>`<span class="en">${en}</span><span class="bm">${bm==null?en:bm}</span>`;
+const OL=(en,bm)=>"⟦"+en+"¦"+(bm==null?en:bm)+"⟧";
+const LL=o=>o==null?"":(typeof o==="string"?o:L(o.en,o.bm));
+const REG={code:{},quiz:{}}; let uid=0;
+function toast(msg){let t=document.querySelector(".toast");if(!t){t=document.createElement("div");t.className="toast";document.body.appendChild(t)}t.innerHTML=msg;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),1600)}
+async function copyText(txt){try{await navigator.clipboard.writeText(txt);return true}catch(e){try{const ta=document.createElement("textarea");ta.value=txt;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();const ok=document.execCommand("copy");ta.remove();return ok}catch(e2){return false}}}
+
+/* ---------- tiny syntax highlighter ---------- */
+const KW={python:/\b(import|from|as|def|return|for|in|if|elif|else|while|print|lambda|and|or|not|True|False|None|with|class|range|len)\b/g,
+  excel:/\b(IF|MAX|MIN|AND|OR|SUMPRODUCT|SUM|LET|EXP|ROUND|LAMBDA|MAP|SEQUENCE)\b/g, prompt:/^$/g,text:/^$/g};
+function hl(line,lang){
+  if(lang==="prompt"||lang==="text") return esc(line).replace(/(\[[^\]]+\])/g,'<span class="nu">$1</span>').replace(/^(#.*)$/,'<span class="cm">$1</span>');
+  let out="",i=0,cm=lang==="python"?"#":(lang==="excel"?"'":null);
+  const seg=(s)=>esc(s).replace(KW[lang]||/^$/g,'<span class="kw">$1</span>').replace(/\b(\d+\.?\d*)\b/g,'<span class="nu">$1</span>');
+  let buf="";
+  while(i<line.length){const c=line[i];
+    if(c==='"'||(c==="'"&&lang==="python")){out+=seg(buf);buf="";let j=i+1;while(j<line.length&&line[j]!==c)j++;out+='<span class="st">'+esc(line.slice(i,j+1))+'</span>';i=j+1;continue}
+    if(cm&&c===cm&&lang==="python"){out+=seg(buf);buf="";out+='<span class="cm">'+esc(line.slice(i))+'</span>';i=line.length;continue}
+    buf+=c;i++}
+  return out+seg(buf);
+}
+
+/* ---------- code lab component ---------- */
+function code(spec){const id="cd"+(uid++);REG.code[id]=spec;return `<div class="code" id="${id}"></div>`}
+const LV={l1:{en:"L1 · No-code",bm:"T1 · Tanpa kod"},l2:{en:"L2 · Low-code",bm:"T2 · Kod rendah"},l3:{en:"L3 · Code",bm:"T3 · Berkod"}};
+function hydrateCode(el,spec){
+  let cur=0; const v=()=>spec.variants[cur];
+  function render(){
+    const V=v();
+    el.innerHTML=`<div class="tabs">${spec.variants.map((x,i)=>`<button class="${i===cur?"on":""}" data-i="${i}">${LL(x.label)}</button>`).join("")}</div>
+    ${V.desc?`<div class="desc">${LL(V.desc)}</div>`:""}
+    <div class="bar"><span class="pill ${V.level}">${LL(LV[V.level])}</span><span>${esc(V.tool||V.lang)}</span><span class="sp"></span>
+      <button data-a="copy">📋 ${L("Copy","Salin")}</button><button data-a="out">▶ ${L("Expected output","Output dijangka")}</button><button data-a="ex">📖 ${L("Explain all lines","Terangkan semua baris")}</button></div>
+    <div class="body"><ol>${V.lines.map((ln,i)=>`<li data-i="${i}"><span>${hl(ln[0],V.lang)||" "}</span></li><div class="inline-ex">↳ ${L(ln[1]||"",ln[2]||ln[1]||"")}</div>`).join("")}</ol>
+      <div class="ex"><div class="h">${L("Line-by-line explanation","Penerangan baris demi baris")}</div><div class="exbody muted">${L("Click any line to see what it does and why.","Klik mana-mana baris untuk melihat fungsinya dan sebabnya.")}</div></div></div>
+    <div class="out"><b>${L("Expected output","Output dijangka")}:</b>\n${esc(V.out||"")}</div>`;
+    el.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{cur=+b.dataset.i;render()});
+    el.querySelectorAll("li").forEach(li=>li.onclick=()=>{el.querySelectorAll("li.sel").forEach(x=>x.classList.remove("sel"));li.classList.add("sel");const ln=V.lines[+li.dataset.i];
+      el.querySelector(".exbody").innerHTML=`<div class="small" style="opacity:.7">${L("Line","Baris")} ${+li.dataset.i+1}</div><code style="color:#ffcb6b;white-space:pre-wrap">${esc(ln[0]||"(blank)")}</code><p>${L(ln[1]||"—",ln[2]||ln[1]||"—")}</p>`});
+    el.querySelector('[data-a=copy]').onclick=async()=>{const ok=await copyText(V.lines.map(l=>l[0]).join("\n"));toast(ok?L("Copied ✓","Disalin ✓"):L("Select the text and press Ctrl+C","Pilih teks dan tekan Ctrl+C"))};
+    el.querySelector('[data-a=out]').onclick=()=>el.querySelector(".out").classList.toggle("show");
+    el.querySelector('[data-a=ex]').onclick=()=>el.classList.toggle("allex");
+  }
+  render();
+}
+
+/* ---------- quiz component ---------- */
+function quiz(spec){const id=spec.id||("qz"+(uid++));REG.quiz[id]=spec;return `<div class="quiz" id="${id}"></div>`}
+function hydrateQuiz(el,spec){
+  const key="tttc6544:quiz:"+el.id; let st=store.get(key,{});
+  const perm=(qi,n)=>{let h=2166136261;for(const ch of el.id+":"+qi){h^=ch.charCodeAt(0);h=Math.imul(h,16777619)}const a=[...Array(n).keys()];for(let i=n-1;i>0;i--){h=Math.imul(h^(h>>>13),1597334677)>>>0;const j=h%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+  function render(){
+    const answered=Object.keys(st).length, right=Object.values(st).filter(x=>x.ok).length;
+    el.innerHTML=`<div class="qgrid">${spec.items.map((it,qi)=>`<div class="q" data-q="${qi}"><h4>${qi+1}. ${LL(it.q)}</h4>
+      ${perm(qi,it.o.length).map((oi,pos)=>`<button class="opt" data-o="${oi}">${String.fromCharCode(65+pos)}. ${LL(it.o[oi])}</button>`).join("")}
+      <div class="fb"></div></div>`).join("")}</div>
+      <div style="display:flex;gap:10px;align-items:center;margin-top:8px;flex-wrap:wrap"><span class="score">${L("Score","Skor")}: ${right}/${spec.items.length}</span><span class="muted small">${L("First attempt counts. Feedback is immediate.","Cubaan pertama dikira. Maklum balas serta-merta.")}</span><button class="btn" data-reset>↺ ${L("Reset","Set semula")}</button></div>`;
+    el.querySelectorAll(".q").forEach(qe=>{const qi=+qe.dataset.q,it=spec.items[qi];
+      const pm=perm(qi,it.o.length),letter=String.fromCharCode(65+pm.indexOf(it.a));
+      const show=(oi)=>{const ok=oi===it.a;qe.querySelectorAll(".opt").forEach(b=>{const bo=+b.dataset.o;b.disabled=true;if(bo===it.a)b.classList.add("right");else if(bo===oi)b.classList.add("wrong")});
+        const fb=qe.querySelector(".fb");fb.className="fb show "+(ok?"ok":"no");
+        fb.innerHTML=(ok?"✅ "+L("Correct!","Betul!"):"❌ "+L("Not quite — the answer is ","Belum tepat — jawapannya ")+letter+".")+" "+LL(it.why);};
+      if(st[qi]) show(st[qi].o);
+      qe.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{const oi=+b.dataset.o;if(st[qi])return;st[qi]={o:oi,ok:oi===it.a};store.set(key,st);show(oi);
+        const sc=el.querySelector(".score");const r=Object.values(st).filter(x=>x.ok).length;sc.innerHTML=L("Score","Skor")+": "+r+"/"+spec.items.length;
+        if(Object.keys(st).length===spec.items.length){toast(r===spec.items.length?L("🎉 Perfect score!","🎉 Skor penuh!"):L("Done! Review the explanations.","Selesai! Semak penerangan."));markDone()}});
+    });
+    el.querySelector("[data-reset]").onclick=()=>{st={};store.set(key,st);render()};
+  }
+  render();
+}
+
+
+/* ---------- step-by-step solver & practice generator ---------- */
+function mountSteps(box,steps){if(box._k==null)box._k=1;box._k=Math.min(Math.max(1,box._k),steps.length);
+  const draw=()=>{box.innerHTML=`<div class="steps">${steps.map((s,i)=>`<div class="stp ${i<box._k?"on":""}"><span class="sn">${i+1}</span><div>${s}</div></div>`).join("")}</div>
+  <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px"><button class="btn" data-s="-1">◀ ${L("Back","Undur")}</button><button class="btn pri" data-s="1">${L("Next step","Langkah seterusnya")} ▶</button><button class="btn" data-s="all">⏭ ${L("Show all","Papar semua")}</button><button class="btn" data-s="0">↺</button><span class="small muted" style="align-self:center">${box._k}/${steps.length}</span></div>`;
+  box.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{const v=b.dataset.s;box._k=v==="all"?steps.length:v==="0"?1:box._k+(+v);mountSteps(box,steps)})};draw()}
+function practice(box,gen){let cur=gen();const draw=()=>{box.innerHTML=`<div class="card"><div class="kicker">🎲 ${L("Practice generator","Penjana latihan")} · <span class="pill ${cur.lv||"l2"}">${cur.lv==="l1"?L("easy","mudah"):cur.lv==="l3"?L("hard","sukar"):L("medium","sederhana")}</span></div><div style="margin:8px 0">${cur.q}</div>
+  <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"><input type="number" step="any" class="pin" style="width:9em;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 1rem var(--fm)" placeholder="?">
+  <button class="btn pri" data-p="chk">✔ ${L("Check","Semak")}</button><button class="btn" data-p="sol">💡 ${L("Solution","Penyelesaian")}</button><button class="btn" data-p="new">🎲 ${L("New problem","Soalan baharu")}</button></div><div class="pfb small" style="margin-top:8px"></div><div class="psol" style="display:none;margin-top:8px"></div></div>`;
+  const fb=box.querySelector(".pfb"),sol=box.querySelector(".psol");
+  box.querySelector('[data-p=chk]').onclick=()=>{const v=parseFloat(box.querySelector(".pin").value);if(isNaN(v)){fb.innerHTML=L("Type a number first.","Taip nombor dahulu.");return}
+   const ok=Math.abs(v-cur.ans)<=(cur.tol??0.01);fb.innerHTML=ok?`✅ ${L("Correct!","Betul!")} (${cur.ans.toFixed(cur.dp??2)})`:`❌ ${L("Not yet — try again or open the solution.","Belum tepat — cuba lagi atau buka penyelesaian.")}`;fb.style.color=ok?"var(--ok)":"var(--bad)"};
+  box.querySelector('[data-p=sol]').onclick=()=>{sol.style.display="block";sol.innerHTML=cur.sol};box.querySelector('[data-p=new]').onclick=()=>{cur=gen();draw()}};draw()}
+
+/* ---------- direct manipulation kit: grips, missions, show-me ---------- */
+function svgScale(svg){const r=svg.getBoundingClientRect(),vb=svg.viewBox.baseVal;if(!vb||!vb.width||!r.width)return null;const s=Math.min(r.width/vb.width,r.height/vb.height);return {r,s,ox:(r.width-vb.width*s)/2,oy:(r.height-vb.height*s)/2}}
+function sliderOf(el,id){return el.querySelector("#"+id)}
+function setSlider(el,id,v){const s=sliderOf(el,id);if(!s)return;const mn=+s.min,mx=+s.max,st=+s.step||1;v=Math.max(mn,Math.min(mx,Math.round((v-mn)/st)*st+mn));v=+v.toFixed(6);if(+s.value===v)return;s.value=v;s.dispatchEvent(new Event("input",{bubbles:true}))}
+const GRIPS=new WeakMap();const GRIP_OWNERS=new Set();
+function ungrip(el,pred=()=>true){/* remove every grip drawn inside el, whichever element it was registered under:
+  a chart's host changes once grip() wraps its svg in .gwrap, so keying by el alone left old grips behind */
+  GRIP_OWNERS.forEach(k=>{if(!k.isConnected&&k!==el){GRIP_OWNERS.delete(k);return}const l=GRIPS.get(k)||[];GRIPS.set(k,l.filter(g=>{if((k===el||el.contains(g.b))&&pred(g)){g.b.remove();return false}return true}))})}
+function placeGrips(el){(GRIPS.get(el)||[]).forEach(g=>g.place())}
+function grip(el,spec){const svg=typeof spec.svg==="string"?el.querySelector(spec.svg):spec.svg;if(!svg)return;
+  let wrap=svg.parentElement;if(!wrap.classList.contains("gwrap")){wrap=document.createElement("div");wrap.className="gwrap";svg.parentNode.insertBefore(wrap,svg);wrap.appendChild(svg)}
+  const ids=spec.sliders||(spec.slider?[spec.slider]:[]);ids.forEach(id=>{const s=sliderOf(el,id);if(s&&!spec.keepSlider){const c=s.closest(".ctrl");if(c)c.classList.add("gripped")}});
+  const get=spec.get||(()=>ids.map(id=>+sliderOf(el,id).value));const set=spec.set||(v=>{v.forEach((x,i)=>setSlider(el,ids[i],x))});
+  const pos=spec.pos||(v=>({x:v[0],y:spec.y??0})),inv=spec.inv||((x,y)=>spec.axis==="y"?[y]:[x]);
+  const b=document.createElement("button");b.type="button";b.className="grip"+(spec.cls?" "+spec.cls:"");b.setAttribute("role","slider");b.style.setProperty("--gc",spec.color||"var(--a2)");
+  b.innerHTML=`<span class="gdot"></span><span class="gtag"></span>`;wrap.appendChild(b);
+  const lab=()=>typeof spec.label==="function"?spec.label(get()):LL(spec.label||{en:"",bm:""});
+  const g={b,svg,spec,place(){const P=svg.__P,k=svgScale(svg);if(!P||!k){b.hidden=true;return}b.hidden=false;const p=pos(get());const wr=wrap.getBoundingClientRect(),f=(wr.width/(wrap.offsetWidth||wr.width))||1;
+      b.style.left=((k.r.left-wr.left+k.ox+P.X(p.x)*k.s)/f)+"px";b.style.top=((k.r.top-wr.top+k.oy+P.Y(p.y)*k.s)/f)+"px";b.querySelector(".gtag").innerHTML=lab();
+      const v=get();b.setAttribute("aria-valuenow",v[0]);b.setAttribute("aria-valuetext",b.querySelector(".gtag").textContent);b.setAttribute("aria-label",b.querySelector(".gtag").textContent)},
+    moveTo(cx,cy){const P=svg.__P,k=svgScale(svg);if(!P||!k)return;const x=P.iX((cx-k.r.left-k.ox)/k.s),y=P.iY((cy-k.r.top-k.oy)/k.s);set(inv(x,y,get()));placeGrips(el)}};
+  const list=GRIPS.get(el)||[];list.push(g);GRIPS.set(el,list);GRIP_OWNERS.add(el);
+  const start=(e,gg)=>{e.preventDefault();el.classList.add("touched");gg.b.classList.add("drag");const mv=ev=>gg.moveTo(ev.clientX,ev.clientY);const up=()=>{gg.b.classList.remove("drag");removeEventListener("pointermove",mv);removeEventListener("pointerup",up);removeEventListener("pointercancel",up)};
+    addEventListener("pointermove",mv);addEventListener("pointerup",up);addEventListener("pointercancel",up);if(e.type==="pointerdown"&&e.currentTarget===svg)gg.moveTo(e.clientX,e.clientY)};
+  b.addEventListener("pointerdown",e=>start(e,g));b.style.touchAction="none";
+  if(!svg.__gripTap&&spec.tap!==false){svg.__gripTap=1;svg.style.touchAction=(ids.length>1||(spec.get&&spec.get().length>1))?"none":"pan-y";svg.classList.add("tappable");svg.addEventListener("pointerdown",e=>{const own=(GRIPS.get(el)||[]).filter(x=>x.svg===svg&&x.spec.tap!==false);if(!own.length)return;
+    let best=own[0],bd=1e9;own.forEach(x=>{const r=x.b.getBoundingClientRect(),d=Math.hypot(r.left+r.width/2-e.clientX,r.top+r.height/2-e.clientY);if(d<bd){bd=d;best=x}});start(e,best)})}
+  b.addEventListener("keydown",e=>{const v=get(),stp=spec.keyStep||(ids[0]?(+sliderOf(el,ids[0]).step||1):1),m=e.shiftKey?10:1;let d=null;
+    if(e.key==="ArrowRight"||e.key==="ArrowUp")d=[stp*m,ids.length>1?(e.key==="ArrowUp"?stp*m:0):0];if(e.key==="ArrowLeft"||e.key==="ArrowDown")d=[-stp*m,0];
+    if(ids.length>1){if(e.key==="ArrowUp")d=[0,stp*m];if(e.key==="ArrowDown")d=[0,-stp*m];if(e.key==="ArrowRight")d=[stp*m,0];if(e.key==="ArrowLeft")d=[-stp*m,0]}
+    if(!d)return;if(spec.keyIndex!=null){const s=d[0]||d[1];d=v.map((_,i)=>i===spec.keyIndex?s:0)}e.preventDefault();e.stopPropagation();el.classList.add("touched");set(v.map((x,i)=>x+(d[i]||0)));placeGrips(el)});
+  if(!el.__gripObs){el.__gripObs=1;el.addEventListener("input",()=>requestAnimationFrame(()=>placeGrips(el)));addEventListener("resize",()=>placeGrips(el))}
+  requestAnimationFrame(()=>g.place());return g}
+/* animate sliders to targets (Show me) — eased, then control returns to the learner */
+function animateTo(el,targets,ms=1300){if(matchMedia("(prefers-reduced-motion: reduce)").matches)ms=1;return new Promise(res=>{const ids=Object.keys(targets),from=ids.map(id=>+sliderOf(el,id).value),t0=performance.now();el.classList.add("demoing");
+  const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;const step=now=>{const t=Math.min(1,(now-t0)/ms);ids.forEach((id,i)=>{const s=sliderOf(el,id);const v=from[i]+(targets[id]-from[i])*ease(t);s.value=v;s.dispatchEvent(new Event("input",{bubbles:true}))});
+   if(t<1)requestAnimationFrame(step);else{ids.forEach(id=>setSlider(el,id,targets[id]));el.classList.remove("demoing");res()}};requestAnimationFrame(step)})}
+function mission(el,box,steps,opt={}){box=typeof box==="string"?el.querySelector(box):box;if(!box)return;let k=0,done=new Set();
+  const render=()=>{const s=steps[k],fin=done.has(k);box.setAttribute("aria-live","polite");box.innerHTML=`<div class="mission${fin?" won":""}"><div class="mhead"><span class="mtag">🎯 ${L("Mission","Misi")} ${k+1}/${steps.length}</span><span class="mdots">${steps.map((_,i)=>`<i class="${done.has(i)?"d":""}${i===k?" c":""}"></i>`).join("")}</span></div>
+   <div class="mdo">${LL(s.do)}</div>${fin?`<div class="mthen">✅ ${LL(s.then)}</div>`:""}
+   <div class="mbar">${!fin&&s.demo?`<button class="btn outline" data-m="demo">▶ ${L("Show me","Tunjukkan")}</button>`:""}${fin&&k<steps.length-1?`<button class="btn pri" data-m="next">${L("Next mission","Misi seterusnya")} →</button>`:""}${fin&&k===steps.length-1?`<span class="small"><b>🎉 ${L("All missions done.","Semua misi selesai.")}</b></span> <button class="btn outline" data-m="again">↺ ${L("Start again","Mula semula")}</button>`:""}${!fin&&s.hint?`<span class="small muted">💡 ${LL(s.hint)}</span>`:""}</div></div>`;
+   const B=q=>box.querySelector(`[data-m=${q}]`);if(B("demo"))B("demo").onclick=async()=>{if(typeof s.demo==="function")await s.demo();else await animateTo(el,s.demo);check()};
+   if(B("next"))B("next").onclick=()=>{k++;render();check()};if(B("again"))B("again").onclick=async()=>{done.clear();k=0;if(opt.reset)await opt.reset();render()}};
+  const check=()=>{if(done.has(k))return;let ok=false;try{ok=steps[k].ok()}catch(_){}if(ok){done.add(k);render()}};
+  el.addEventListener("input",()=>requestAnimationFrame(check));el.addEventListener("mission-check",check);render();return {check,render}}
+
+/* ---------- guided path: component map, idea cards, worked & faded examples, checks ---------- */
+const C=()=>({a1:css("--a1"),a2:css("--a2"),acc:css("--acc"),ink:css("--ink2"),ok:css("--ok"),bad:css("--bad"),warn:css("--warn"),bg:css("--bg2")});
+const compKey=()=>`tttc6544:comp:${D.key}`;
+const compDone=()=>new Set(store.get(compKey(),[]));
+function markComp(id){const s=compDone();s.add(id);store.set(compKey(),[...s]);document.querySelectorAll(".cmap").forEach(renderMap)}
+function compIndex(id){return (D.components||[]).findIndex(c=>c.id===id)}
+function renderMap(box){const cur=box.dataset.comp,done=compDone(),C=D.components||[];
+  box.innerHTML=`<span class="cml">${L("Toolkit","Kit alat")}</span>`+C.map((c,i)=>`<button class="cmc${c.id===cur?" cur":""}${done.has(c.id)?" done":""}" data-go="${c.id}" title="${tx(c.en,c.bm)}"><span class="cmi">${done.has(c.id)?"✓":i+1}</span><span class="cmt">${LL(c)}</span></button>`).join("");
+  box.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{const k=D.slides.findIndex(s=>s.comp===b.dataset.go);if(k>=0)go(k)})}
+const stageLbl={idea:["Idea","Idea"],watch:["Watch","Tonton"],turn:["Your turn","Giliran anda"],explore:["Explore","Teroka"],check:["Quick check","Semakan pantas"]};
+function compKicker(id,stage){return `<div class="kicker rv ck" data-comp="${id}" data-stage="${stage}"></div>`}
+function fillKicker(k){const i=compIndex(k.dataset.comp),c=D.components[i];const st=stageLbl[k.dataset.stage]||stageLbl.explore;k.innerHTML=`🧭 ${L("Component","Komponen")} ${i+1}/${D.components.length} · ${LL(c)} · <b>${L(st[0],st[1])}</b>`}
+const G={
+ idea(o){return {sec:o.sec,comp:o.comp,stage:"idea",t:o.t,notes:o.notes,html:`${compKicker(o.comp,"idea")}<h2 class="rv">${LL(o.t)}</h2>
+  <div class="cols c2" style="align-items:center"><div class="rv"><p class="bigidea">${LL(o.big)}</p>${o.like?`<div class="like">💡 <b>${L("Think of it like","Bayangkan seperti")}</b> ${LL(o.like)}</div>`:""}
+  ${o.job?`<div class="jobline">🌊 <b>${L("In the flood job","Dalam tugasan banjir")}:</b> ${LL(o.job)}</div>`:""}${o.can?`<div class="canline">🎯 <b>${L("After this you can","Selepas ini anda boleh")}:</b> ${LL(o.can)}</div>`:""}</div>
+  <div class="sim rv"><svg class="ipic"></svg>${o.cap?`<p class="small muted" style="text-align:center;margin:4px 0 0">${LL(o.cap)}</p>`:""}</div></div>`,
+  show(el){o.pic&&o.pic(el.querySelector(".ipic"),C())}}},
+ worked(o,stage="watch"){const S={sec:o.sec,comp:o.comp,stage,t:o.t,notes:o.notes,
+  html:`${compKicker(o.comp,stage)}<h2 class="rv">${LL(o.t)}</h2><div class="cols c2"><div class="sim rv"><svg class="wsvg"></svg></div>
+  <div class="rv">${o.setup?`<div class="wsetup">${LL(o.setup)}</div>`:""}<ol class="wsteps"></ol>
+  <div class="wbar"><button class="btn" data-w="prev" aria-label="${tx("Previous step","Langkah sebelum")}">◀</button><button class="btn pri" data-w="next">${L("Next step","Langkah seterusnya")} ▶</button>${stage==="watch"?`<button class="btn outline" data-w="play">▶ ${L("Play all","Main semua")}</button>`:""}<span class="small muted" data-w="n"></span></div></div></div>`,
+  init(el){let k=0,tm=null,solved=new Set(),tries=0;const N=o.steps.length,ol=el.querySelector(".wsteps");
+   const ask=i=>stage==="turn"&&o.steps[i].ask&&!solved.has(i);
+   const render=()=>{ol.innerHTML=o.steps.slice(0,k+1).map((s,i)=>{const blank=ask(i);return `<li class="${i===k?"cur":"past"}"><div>${LL(s.say)}</div>${s.eq&&!blank?`<div class="eq">${typeof s.eq==="function"?s.eq():s.eq}</div>`:""}${blank?`<div class="askrow"><span class="eq" style="display:inline-block">${LL(s.ask.lab)} = </span> <input class="ni wans" inputmode="decimal" autocomplete="off" style="width:6em" aria-label="${(typeof s.ask.lab==="string"?s.ask.lab:tx(s.ask.lab.en,s.ask.lab.bm)).replace(/<[^>]+>/g,"")}"> <button class="btn pri" data-w="chk">${L("Check","Semak")}</button>${tries>=2?` <button class="btn outline" data-w="show">👁 ${L("Show me","Tunjukkan")}</button>`:""}<div class="wfb small"></div>${s.ask.hint&&tries>=1?`<div class="small muted">💡 ${LL(s.ask.hint)}</div>`:""}</div>`:""}</li>`}).join("");
+    el.querySelector("[data-w=n]").textContent=`${k+1} / ${N}`;el.querySelector("[data-w=prev]").disabled=k===0;const nx=el.querySelector("[data-w=next]");nx.disabled=ask(k);
+    nx.innerHTML=k===N-1?(o.done?L("Done ✓","Selesai ✓"):L("Done ✓","Selesai ✓")):L("Next step","Langkah seterusnya")+" ▶";
+    try{o.draw(el.querySelector(".wsvg"),k,C())}catch(e){console.error(e)}
+    const cb=el.querySelector("[data-w=chk]");if(cb){const inp=el.querySelector(".wans");const go2=()=>{const v=+String(inp.value).replace(",",".");const s=o.steps[k];if(isFinite(v)&&inp.value!==""&&Math.abs(v-s.ask.ans)<=(s.ask.tol??.011)){solved.add(k);tries=0;render();el.querySelector(".wsteps li.cur").insertAdjacentHTML("beforeend",`<div class="wok">✅ ${L("Correct!","Betul!")}</div>`)}else{tries++;render();el.querySelector(".wfb").innerHTML="❌ "+L("Not yet — check the step above and try again.","Belum tepat — semak langkah di atas dan cuba lagi.");el.querySelector(".wans").focus()}};
+     cb.onclick=go2;inp.onkeydown=e=>{if(e.key==="Enter")go2()};const sh=el.querySelector("[data-w=show]");if(sh)sh.onclick=()=>{solved.add(k);tries=0;render()}}
+    if(k===N-1&&!ask(k))el.dispatchEvent(new Event("worked-done"))};
+   el.querySelector("[data-w=next]").onclick=()=>{clearInterval(tm);if(k<N-1){k++;render()}else if(D.slides.indexOf(S)<D.slides.length-1)go(D.slides.indexOf(S)+1)};
+   el.querySelector("[data-w=prev]").onclick=()=>{clearInterval(tm);if(k>0){k--;render()}};
+   const pb=el.querySelector("[data-w=play]");if(pb)pb.onclick=()=>{clearInterval(tm);k=0;render();tm=setInterval(()=>{if(k>=N-1||!el.classList.contains("on")){clearInterval(tm);return}k++;render()},3600)};
+   this.render=render;render()},
+  show(el){this.render&&this.render()}};return S},
+ turn(o){return G.worked(o,"turn")},
+ check(o){return {sec:o.sec,comp:o.comp,stage:"check",t:o.t||{en:"Quick check",bm:"Semakan pantas"},notes:o.notes,html:`${compKicker(o.comp,"check")}<h2 class="rv">${LL(o.q)}</h2>
+  <div class="cols c2"><div class="rv"><div class="qopts">${o.opts.map((p,i)=>`<button class="btn qopt" data-i="${i}">${LL(p)}</button>`).join("")}</div><div class="qfb" aria-live="polite"></div></div>
+  <div class="rv">${o.pic?`<div class="sim"><svg class="ipic"></svg></div>`:""}${o.recap?`<div class="call tip"><b>${L("Remember","Ingat")}</b>${LL(o.recap)}</div>`:""}</div></div>`,
+  init(el){const fb=el.querySelector(".qfb");el.querySelectorAll(".qopt").forEach(b=>b.onclick=()=>{const i=+b.dataset.i,ok=i===o.ans;b.classList.add(ok?"right":"wrong");
+   if(ok){el.querySelectorAll(".qopt").forEach(x=>x.disabled=true);markComp(o.comp);const ni=compIndex(o.comp)+1,nc=D.components[ni];fb.innerHTML=`<div class="call ${"fact"}"><b>✅ ${L("Yes!","Ya!")}</b>${LL(o.why)}</div>${nc?`<button class="btn pri" data-nx>${L("Next component","Komponen seterusnya")}: ${LL(nc)} →</button>`:`<button class="btn pri" data-nx>${L("Continue","Teruskan")} →</button>`}`;const me=this;fb.querySelector("[data-nx]").onclick=()=>go(D.slides.indexOf(me)+1)}
+   else fb.innerHTML=`<div class="call warn"><b>${L("Not quite","Belum tepat")}</b>${LL((o.miss&&o.miss[i])||o.hint||{en:"Look back at the worked example and try another option.",bm:"Lihat semula contoh kerja dan cuba pilihan lain."})}</div>`})},
+  show(el){o.pic&&o.pic(el.querySelector(".ipic"),C())}}}
+};
+
+/* ---------- plotting helper ---------- */
+function plot(svg,o){const W=o.w||600,H=o.h||300,p=o.pad||{l:40,r:14,t:14,b:34};svg.setAttribute("viewBox",`0 0 ${W} ${H}`);let api;
+  const X=x=>p.l+(x-o.x0)/(o.x1-o.x0)*(W-p.l-p.r), Y=y=>H-p.b-(y-o.y0)/(o.y1-o.y0)*(H-p.t-p.b);
+  const ns="http://www.w3.org/2000/svg";
+  api={X,Y,W,H,p,iX:px=>o.x0+(px-p.l)/(W-p.l-p.r)*(o.x1-o.x0),iY:py=>o.y0+(H-p.b-py)/(H-p.t-p.b)*(o.y1-o.y0),
+    el(tag,attrs,parent){const e=document.createElementNS(ns,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);(parent||svg).appendChild(e);return e},
+    clear(){svg.innerHTML=""},
+    path(f,n=200,x0=o.x0,x1=o.x1){let d="";for(let i=0;i<=n;i++){const x=x0+(x1-x0)*i/n;d+=(i?"L":"M")+X(x).toFixed(1)+","+Y(f(x)).toFixed(1)}return d},
+    area(f,n=200,x0=o.x0,x1=o.x1){return api.path(f,n,x0,x1)+`L${X(x1)},${Y(o.y0)}L${X(x0)},${Y(o.y0)}Z`},
+    band(fl,fu,n=200){let d="";for(let i=0;i<=n;i++){const x=o.x0+(o.x1-o.x0)*i/n;d+=(i?"L":"M")+X(x)+","+Y(fu(x))}for(let i=n;i>=0;i--){const x=o.x0+(o.x1-o.x0)*i/n;d+="L"+X(x)+","+Y(fl(x))}return d+"Z"},
+    axes(xl,yl,xt,yt){api.el("line",{x1:X(o.x0),y1:Y(o.y0),x2:X(o.x1),y2:Y(o.y0),class:"axis"});api.el("line",{x1:X(o.x0),y1:Y(o.y0),x2:X(o.x0),y2:Y(o.y1),class:"axis"});
+      (xt||[]).forEach(v=>{api.el("text",{x:X(v),y:H-p.b+16,"text-anchor":"middle","font-size":11}).textContent=v});
+      (yt||[]).forEach(v=>{api.el("line",{x1:X(o.x0),x2:X(o.x1),y1:Y(v),y2:Y(v),class:"gridl"});api.el("text",{x:p.l-6,y:Y(v)+4,"text-anchor":"end","font-size":11}).textContent=v});
+      if(xl)api.el("text",{x:W-p.r,y:Y(o.y0)-6,"text-anchor":"end","font-size":12,"font-weight":600}).textContent=xl;
+      if(yl){const t=api.el("text",{x:12,y:(H-p.b)/2,"text-anchor":"middle","font-size":12,transform:`rotate(-90 12 ${(H-p.b)/2})`});t.textContent=yl}}};
+  svg.__P=api;return api}
+const css=v=>getComputedStyle(document.body).getPropertyValue(v).trim();
+
+/* ---------- challenge kit: attempt → check → worked solution ---------- */
+const CODE_ALPH="ACDEFGHJKMNPQRTUVWXY3479";
+function myCode(){let c=store.get("tttc6544:code",null);if(!c){c=[...Array(4)].map(()=>CODE_ALPH[Math.floor(Math.random()*CODE_ALPH.length)]).join("");store.set("tttc6544:code",c)}return c}
+const FAC={code:null,show:false};const activeCode=()=>FAC.code||myCode();
+function hashStr(s){let h=2166136261;for(const ch of s){h^=ch.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0}
+function mkR(id){let a=hashStr(activeCode()+":"+id);const r=()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+ const R=()=>r();R.int=(lo,hi)=>lo+Math.floor(r()*(hi-lo+1));R.step=(lo,hi,s)=>+(lo+Math.round(r()*(hi-lo)/s)*s).toFixed(6);R.pick=arr=>arr[Math.floor(r()*arr.length)];
+ R.shuffle=arr=>{arr=arr.slice();for(let i=arr.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]]}return arr};R.derange=arr=>{let s;do{s=R.shuffle(arr)}while(arr.length>1&&s.some((v,i)=>v===arr[i]));return s};return R}
+const CHS=[];
+const chKey=()=>`tttc6544:ch:${D.key}:${activeCode()}`;
+const chState=()=>store.get(chKey(),{});
+function chSave(id,o){if(FAC.code)return;const st=chState();st[id]=Object.assign(st[id]||{},o);store.set(chKey(),st)}
+const VERB={drag:["✋","Drag","Seret"],type:["⌨️","Type","Taip"],link:["🔗","Link","Pautkan"],order:["↕️","Order","Susun"],choose:["☝️","Choose","Pilih"],write:["✍️","Write","Tulis"],move:["🧲","Move","Gerak"]};
+function num(body,cls){const el=body.querySelector("."+cls);if(!el)return NaN;const s=String(el.value).trim().replace(",",".");return s===""?NaN:+s}
+const near=(a,b,tol)=>isFinite(a)&&Math.abs(a-b)<=tol;
+const ni=(cls,w=6,ph="?")=>`<input class="ni ${cls}" type="text" inputmode="decimal" autocomplete="off" placeholder="${ph}" style="width:${w}em">`;
+function setGate(g,open){if(!g)return;g.classList.toggle("locked",!open)}
+function mountChallenge(box,spec,gate){
+  const R=mkR(spec.id);box.innerHTML=`<div class="chcard"><div class="chhead"><span class="chverb">${(spec.verbs||[]).map(v=>VERB[v][0]+" "+L(VERB[v][1],VERB[v][2])).join(" · ")}</span><b class="chtitle">${LL(spec.title)}</b><span class="chstat"></span></div><div class="chtask"></div><div class="chbody"></div>
+   <div class="chbar"><button class="btn pri" data-c="chk">✔ ${L("Check","Semak")}</button><button class="btn" data-c="hint">💡 ${L("Hint","Petunjuk")}</button><button class="btn" data-c="rev" hidden>👁 ${L("Show solution","Papar penyelesaian")}</button><button class="btn" data-c="sol" hidden>📖 ${L("Worked solution","Penyelesaian kerja")}</button></div>
+   <div class="chfb"></div><div class="chhint"></div><div class="chsol" hidden></div><div class="chkey" hidden></div></div>`;
+  const body=box.querySelector(".chbody"),api=spec.build(body,R)||{};box.querySelector(".chtask").innerHTML=LL(api.task||spec.task||"");
+  const fb=box.querySelector(".chfb"),hb=box.querySelector(".chhint"),sb=box.querySelector(".chsol"),kb=box.querySelector(".chkey"),stat=box.querySelector(".chstat");let hk=0;
+  const B=k=>box.querySelector(`[data-c=${k}]`);
+  const refresh=()=>{const s=chState()[spec.id]||{};stat.innerHTML=s.done==="solved"?"✅ "+L("Solved","Selesai"):s.done==="revealed"?"👁 "+L("Revealed","Didedahkan"):s.n?`${L("Attempts","Cubaan")}: ${s.n}`:"";
+   B("rev").hidden=!(s.n>=2&&!s.done);B("sol").hidden=!s.done;setGate(gate,!!s.done||!!FAC.code);updateMeter()};
+  const showSol=()=>{sb.hidden=false;sb.innerHTML=`<div class="kicker">📖 ${L("Worked solution (your numbers)","Penyelesaian kerja (nombor anda)")}</div>${api.sol?api.sol():""}`};
+  B("chk").onclick=()=>{const r=api.check();if(r.stage){fb.className="chfb ok";fb.innerHTML="➡️ "+LL(r.stage);return}
+   const s=chState()[spec.id]||{};if(r.ok){fb.className="chfb ok";fb.innerHTML="✅ "+(r.msg?LL(r.msg):L("Correct — well done!","Betul — syabas!"));chSave(spec.id,{done:s.done==="revealed"?"revealed":"solved",n:(s.n||0)+1,text:r.text});showSol()}
+   else{fb.className="chfb no";fb.innerHTML="❌ "+(r.msg?LL(r.msg):L("Not yet. Check your working, or take a hint.","Belum tepat. Semak pengiraan anda, atau ambil petunjuk."));chSave(spec.id,{n:(s.n||0)+1})}refresh()};
+  B("hint").onclick=()=>{const H=spec.hints||[];if(!H.length)return;hk=Math.min(hk+1,H.length);hb.innerHTML=H.slice(0,hk).map((h,i)=>`<div>💡 ${i+1}. ${LL(typeof h==="function"?h(api):h)}</div>`).join("")};
+  B("rev").onclick=()=>{chSave(spec.id,{done:"revealed"});if(api.reveal)api.reveal();showSol();refresh()};B("sol").onclick=()=>{sb.hidden?showSol():sb.hidden=true};
+  if(FAC.show&&api.answer){kb.hidden=false;kb.innerHTML="🔑 "+L("Answer","Jawapan")+": "+api.answer()}
+  CHS.push({spec,box,gate,api});refresh()}
+function updateMeter(){const m=document.querySelector("[data-act=code]");if(!m)return;const st=chState();const ids=[...new Set(CHS.map(c=>c.spec.id))];const s=ids.filter(i=>st[i]&&st[i].done==="solved").length,r=ids.filter(i=>st[i]&&st[i].done==="revealed").length;
+  m.innerHTML=`🔑 ${activeCode()}${FAC.code?" ("+L("facilitator","fasilitator")+")":""} · 🏅 ${s}${r?`+${r}👁`:""}/${ids.length}`}
+function snapCh(box){const v=[...box.querySelectorAll("input,textarea")].map(x=>x.type==="checkbox"||x.type==="radio"?x.checked:x.value);const c=[...box.querySelectorAll("[data-chip]")].map(ch=>{const d=ch.parentElement.closest("[data-drop]");return d?[...box.querySelectorAll("[data-drop]")].indexOf(d):-1});return {v,c}}
+function restoreCh(box,s){const ins=[...box.querySelectorAll("input,textarea")];s.v.forEach((v,i)=>{const x=ins[i];if(!x)return;if(x.type==="checkbox"||x.type==="radio")x.checked=v;else x.value=v});const drops=[...box.querySelectorAll("[data-drop]")];const chips=[...box.querySelectorAll("[data-chip]")];s.c.forEach((k,i)=>{if(k>=0&&drops[k]&&chips[i])drops[k].appendChild(chips[i])})}
+function relangCh(){const list=CHS.splice(0);list.forEach(c=>{const s=snapCh(c.box);mountChallenge(c.box,c.spec,c.gate);try{restoreCh(c.box,s)}catch(_){}})}
+addEventListener("langchange",()=>{if(CHS.length)relangCh();document.querySelectorAll(".slide.on .summary-box").forEach(renderSummary)});
+function remountAll(){const list=CHS.splice(0);list.forEach(c=>mountChallenge(c.box,c.spec,c.gate));document.querySelectorAll(".summary-box").forEach(renderSummary)}
+function renderSummary(el){const st=chState();const ids=[];const rows=CHS.filter(c=>{if(ids.includes(c.spec.id))return false;ids.push(c.spec.id);return true}).map(c=>{const s=st[c.spec.id]||{};return {t:LL(c.spec.title),tt:(c.spec.title.en||""),d:s.done||"",n:s.n||0,text:s.text}});
+  const solved=rows.filter(r=>r.d==="solved").length,rev=rows.filter(r=>r.d==="revealed").length;
+  el.innerHTML=`<div class="readout"><span class="r"><b>${L("Code","Kod")}</b>${activeCode()}</span><span class="r"><b>✅</b>${solved}</span><span class="r"><b>👁</b>${rev}</span><span class="r"><b>${L("Total","Jumlah")}</b>${rows.length}</span><span class="r"><b>${L("Mastery","Penguasaan")}</b>${Math.round((solved+.5*rev)/rows.length*100)}%</span></div>
+  <table class="t small" style="margin-top:8px"><tr><th>#</th><th>${L("Challenge","Cabaran")}</th><th>${L("Status","Status")}</th><th>${L("Attempts","Cubaan")}</th></tr>${rows.map((r,i)=>`<tr><td>${i+1}</td><td>${r.t}</td><td>${r.d==="solved"?"✅":r.d==="revealed"?"👁":"—"}</td><td>${r.n}</td></tr>`).join("")}</table>
+  <p style="margin-top:8px"><button class="btn pri" data-sum="copy">📋 ${L("Copy my completion summary","Salin ringkasan penyelesaian saya")}</button> <span class="small muted">${L("Paste it into your portfolio or the course LMS.","Tampal ke portfolio atau LMS kursus anda.")}</span></p>`;
+  el.querySelector("[data-sum=copy]").onclick=async()=>{const txt=[`TTTC6544 · ${(D.title.en)} · code ${activeCode()} · ${new Date().toISOString().slice(0,10)}`,`Solved ${solved} · revealed ${rev} · total ${rows.length} · mastery ${Math.round((solved+.5*rev)/rows.length*100)}%`,...rows.map((r,i)=>`${i+1}. ${r.tt} — ${r.d||"not attempted"} (${r.n} attempts)`),...rows.filter(r=>r.text).map(r=>`\n${r.tt}:\n${r.text}`)].join("\n");const ok=await copyText(txt);toast(ok?L("Copied ✓","Disalin ✓"):L("Select and copy manually","Pilih dan salin secara manual"))}}
+/* pointer helpers */
+function svgPt(svg,ev){const pt=svg.createSVGPoint();pt.x=ev.clientX;pt.y=ev.clientY;return pt.matrixTransform(svg.getScreenCTM().inverse())}
+function svgDrag(svg,handles,onMove){svg.style.touchAction="none";svg.addEventListener("pointerdown",e=>{const p=svgPt(svg,e),H=handles();if(!H.length)return;let best=null,bd=1e9;H.forEach(h=>{const d=Math.hypot((h.x??p.x)-p.x,(h.y??p.y)-p.y);if(d<bd){bd=d;best=h}});if(H.length>1&&bd>40)return;
+  e.preventDefault();svg.setPointerCapture(e.pointerId);onMove(best.id,p.x,p.y);const mv=ev=>{const q=svgPt(svg,ev);onMove(best.id,q.x,q.y)};const up=()=>{svg.removeEventListener("pointermove",mv);svg.removeEventListener("pointerup",up);svg.removeEventListener("pointercancel",up)};
+  svg.addEventListener("pointermove",mv);svg.addEventListener("pointerup",up);svg.addEventListener("pointercancel",up)})}
+function dnd(root,onDrop){let sel=null;const mark=()=>root.querySelectorAll("[data-chip]").forEach(x=>x.classList.toggle("picked",x===sel));
+  root.addEventListener("pointerdown",e=>{const c=e.target.closest("[data-chip]");if(!c||!root.contains(c))return;e.preventDefault();const sx=e.clientX,sy=e.clientY;let ghost=null;
+   const mv=ev=>{if(!ghost&&Math.hypot(ev.clientX-sx,ev.clientY-sy)>6){ghost=c.cloneNode(true);ghost.classList.add("ghost");document.body.appendChild(ghost)}if(ghost){ghost.style.left=ev.clientX+"px";ghost.style.top=ev.clientY+"px"}};
+   const up=ev=>{removeEventListener("pointermove",mv);removeEventListener("pointerup",up);if(ghost){ghost.remove();const t=document.elementFromPoint(ev.clientX,ev.clientY),d=t&&t.closest("[data-drop]");if(d&&root.contains(d)&&d!==c)onDrop(c,d);sel=null}
+    else if(sel&&sel!==c&&c.matches("[data-drop]")){onDrop(sel,c);sel=null}else sel=sel===c?null:c;mark()};addEventListener("pointermove",mv);addEventListener("pointerup",up)});
+  root.addEventListener("click",e=>{if(e.target.closest("[data-chip]"))return;const d=e.target.closest("[data-drop]");if(d&&sel&&root.contains(d)){onDrop(sel,d);sel=null;mark()}})}
+function facDrawer(){return `<aside class="drawer right" id="fac"><div class="kicker">🔑 ${L("Your challenge code","Kod cabaran anda")}</div><div class="big" style="font-size:2.4rem">${myCode()}</div>
+  <p class="small">${L("Your numbers are generated from this code, so classmates get different problems. Quote it when you submit your completion summary.","Nombor anda dijana daripada kod ini, jadi rakan sekelas mendapat soalan berbeza. Nyatakan kod ini semasa menghantar ringkasan penyelesaian.")}</p>
+  <hr style="border:0;border-top:1px solid var(--line);margin:14px 0"><div class="kicker">🧑‍🏫 ${L("Facilitator view","Paparan fasilitator")}</div>
+  <p class="small">${L("Enter a learner's code to load their exact problems. Tick “show answers” to see the key on every challenge. Nothing is saved to the learner's progress in this mode.","Masukkan kod pelajar untuk memuatkan soalan tepat mereka. Tandakan “papar jawapan” untuk melihat kunci pada setiap cabaran. Tiada apa-apa disimpan ke kemajuan pelajar dalam mod ini.")}</p>
+  <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap"><input id="facc" maxlength="4" placeholder="ABCD" style="width:6em;padding:6px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:700 1rem var(--fm);text-transform:uppercase">
+  <label class="small"><input type="checkbox" id="facs" checked> ${L("show answers","papar jawapan")}</label><button class="btn pri" id="facgo">${L("Load","Muat")}</button><button class="btn" id="facme">↩ ${L("My code","Kod saya")}</button></div></aside>`}
+function wireFac(){const d=document.getElementById("fac");if(!d)return;document.querySelector("[data-act=code]").onclick=()=>toggle("fac");
+  d.querySelector("#facgo").onclick=()=>{const c=d.querySelector("#facc").value.trim().toUpperCase();if(!/^[A-Z0-9]{4}$/.test(c)){toast(L("Enter a 4-character code","Masukkan kod 4 aksara"));return}FAC.code=c;FAC.show=d.querySelector("#facs").checked;remountAll();toast(L("Loaded ","Dimuat ")+c)};
+  d.querySelector("#facme").onclick=()=>{FAC.code=null;FAC.show=false;remountAll();toast(L("Back to your own code","Kembali ke kod anda"))}}
+
+/* ---------- deck runtime ---------- */
+let D,cur=0,inited=new Set();
+function markDone(){const d=store.get("tttc6544:done:"+D.key,{});d[cur]=1;store.set("tttc6544:done:"+D.key,d);buildToc()}
+function buildToc(){const t=document.querySelector("#toc .toc");if(!t)return;const done=store.get("tttc6544:done:"+D.key,{});let last=null,h="";
+  D.slides.forEach((s,i)=>{const g=JSON.stringify(s.sec);if(g!==last){h+=`<div class="grp">${LL(s.sec)}</div>`;last=g}
+    h+=`<a href="#s${i+1}" data-i="${i}" class="${i===cur?"cur":""} ${done[i]?"done":""}"><span class="n">${i+1}</span><span>${LL(s.t)}</span></a>`});t.innerHTML=h;
+  t.querySelectorAll("a").forEach(a=>a.onclick=e=>{e.preventDefault();go(+a.dataset.i);if(innerWidth<900)toggle("toc",false)})}
+function toggle(id,force){const d=document.getElementById(id);const open=force==null?!d.classList.contains("open"):force;d.classList.toggle("open",open)}
+function go(i){document.querySelectorAll("video").forEach(v=>{try{v.pause()}catch(_){}});i=Math.max(0,Math.min(D.slides.length-1,i));const sl=document.querySelectorAll(".slide");sl[cur]&&sl[cur].classList.remove("on");cur=i;const el=sl[i];el.classList.add("on");el.scrollTop=0;el.querySelectorAll(".cmap").forEach(renderMap);el.querySelectorAll(".ck").forEach(fillKicker);
+  const s=D.slides[i];if(s.init&&!inited.has(i)){try{s.init(el)}catch(e){console.error(e)}inited.add(i)}if(s.show)try{s.show(el)}catch(e){console.error(e)}requestAnimationFrame(()=>placeGrips(el));setTimeout(()=>placeGrips(el),900);
+  el.querySelectorAll(".summary-box").forEach(renderSummary);
+  document.querySelector(".count").textContent=`${i+1} / ${D.slides.length}`;document.querySelector(".progress").style.width=((i+1)/D.slides.length*100)+"%";
+  document.querySelector(".sec").innerHTML=LL(s.sec);document.querySelector("#notes .nb").innerHTML=s.notes?`<h3>${LL(s.t)}</h3>${LL(s.notes)}`:`<p class="muted">${L("No extra notes for this slide.","Tiada nota tambahan untuk slaid ini.")}</p>`;
+  document.querySelector(".notebtn").classList.toggle("has",!!s.notes);
+  if(location.hash!=="#s"+(i+1))history.replaceState(null,"","#s"+(i+1));store.set("tttc6544:pos:"+D.key,i);
+  const done=store.get("tttc6544:done:"+D.key,{});if(!s.noAutoDone){done[i]=1;store.set("tttc6544:done:"+D.key,done)}buildToc()}
+function setLang(l){document.querySelectorAll("video").forEach(v=>{try{v.pause()}catch(_){}});document.documentElement.dataset.lang=l;document.querySelectorAll("option[data-en]").forEach(o=>o.textContent=o.dataset[l]);store.set("tttc6544:lang",l);document.querySelectorAll("[data-lang-btn]").forEach(b=>b.classList.toggle("on",b.dataset.langBtn===l));document.documentElement.lang=l==="bm"?"ms":"en";
+  window.dispatchEvent(new Event("langchange"))}
+function setTheme(t){document.documentElement.dataset.theme=t;store.set("tttc6544:theme",t);document.querySelectorAll("[data-theme-btn]").forEach(b=>b.textContent=t==="dark"?"☀️":"🌙");setTimeout(()=>window.dispatchEvent(new Event("themechange")),50)}
+function shell(){return `<header class="top"><div class="brand"><span class="dot"></span><span class="hidden-sm">TTTC6544</span></div>
+  <button class="btn" data-act="toc" title="T">☰ <span class="hidden-sm">${L("Contents","Kandungan")}</span></button><div class="sec"></div>
+  <div class="seg" role="group" aria-label="Language"><button data-lang-btn="bm">BM</button><button data-lang-btn="en">EN</button></div>
+  <button class="btn" data-theme-btn title="D">🌙</button><button class="btn notebtn" data-act="notes" title="N">📝 <span class="hidden-sm">${L("Notes","Nota")}</span></button>
+  ${D.twin?`<a class="btn pri" href="${D.twin.href}" title="${D.twin.title||""}">${LL(D.twin.label)}</a>`:""}${D.hub?`<a class="btn hidden-sm" href="${D.hub}">🏠 ${L("Hub","Hab")}</a>`:""}</header><div class="progress"></div>
+  <main class="deck">${D.slides.map((s,i)=>`<section class="slide" id="s${i+1}" aria-label="slide ${i+1}"><div class="inner">${s.html}</div></section>`).join("")}</main>
+  <aside class="drawer left" id="toc"><h3>${LL(D.title)}</h3><div class="toc"></div></aside>
+  <aside class="drawer right" id="notes"><div class="kicker">📝 ${L("Deep-dive notes","Nota mendalam")}</div><div class="nb"></div>
+    <hr style="border:0;border-top:1px solid var(--line);margin:16px 0"><p class="small muted">${L("Keys","Kekunci")}: <kbd>←</kbd><kbd>→</kbd> ${L("move","gerak")} · <kbd>N</kbd> ${L("notes","nota")} · <kbd>T</kbd> ${L("contents","kandungan")} · <kbd>L</kbd> BM/EN · <kbd>D</kbd> ${L("dark mode","mod gelap")}</p></aside>
+  <footer class="bot"><button class="btn" data-act="prev">← ${L("Back","Kembali")}</button><span class="count"></span><button class="btn pri" data-act="next">${L("Next","Seterusnya")} →</button></footer>`}
+function start(deck){D=deck;const hasCh=D.slides.some(s=>s.ch);
+  D.slides.forEach(s=>{if(!s.ch)return;const k=s.html.indexOf("</h2>");const i=k<0?0:k+5;s.html=s.chOnly?s.html+`<div class="chal"></div>`:s.html.slice(0,i)+`<div class="chal"></div>`+(`<div class="gate locked"><div class="gatemsg">🔒 ${L("Try the challenge above first. The explorer and worked example unlock when you solve it, or when you choose “Show solution” (offered after two tries).","Cuba cabaran di atas dahulu. Penjelajah dan contoh kerja dibuka apabila anda menyelesaikannya, atau apabila anda memilih “Papar penyelesaian” (ditawarkan selepas dua cubaan).")}</div>${s.html.slice(i)}</div>`)});
+  D.slides.forEach(s=>{if(s.comp)s.html=`<nav class="cmap" data-comp="${s.comp}" aria-label="toolkit"></nav>`+s.html});
+  document.body.insertAdjacentHTML("afterbegin",shell());if(hasCh){document.querySelector(".notebtn").insertAdjacentHTML("beforebegin",`<button class="btn" data-act="code" title="code"></button>`);document.body.insertAdjacentHTML("beforeend",facDrawer());wireFac()}
+  document.querySelectorAll("option").forEach(o=>{if(o.textContent.includes("⟦")){const t=o.textContent;o.dataset.en=t.replace(/⟦(.*?)¦(.*?)⟧/g,"$1");o.dataset.bm=t.replace(/⟦(.*?)¦(.*?)⟧/g,"$2")}});
+  document.querySelectorAll(".code").forEach(el=>REG.code[el.id]&&hydrateCode(el,REG.code[el.id]));
+  document.querySelectorAll(".quiz").forEach(el=>REG.quiz[el.id]&&hydrateQuiz(el,REG.quiz[el.id]));
+  document.querySelectorAll(".slide").forEach((el,i)=>{const s=D.slides[i];if(s.ch)mountChallenge(el.querySelector(".chal"),s.ch,el.querySelector(".gate"));if(s.summary)el.querySelectorAll(".summary-box").forEach(b=>b.classList.add("pending"))});
+  document.querySelectorAll(".rv").forEach(el=>{if(!el.style.getPropertyValue("--i")){const sib=[...el.parentElement.querySelectorAll(":scope > .rv")];el.style.setProperty("--i",sib.indexOf(el))}});
+  setLang(store.get("tttc6544:lang","bm"));setTheme(store.get("tttc6544:theme",matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"));
+  document.querySelectorAll("[data-lang-btn]").forEach(b=>b.onclick=()=>setLang(b.dataset.langBtn));
+  document.querySelector("[data-theme-btn]").onclick=()=>setTheme(document.documentElement.dataset.theme==="dark"?"light":"dark");
+  document.querySelector('[data-act=toc]').onclick=()=>toggle("toc");document.querySelector('[data-act=notes]').onclick=()=>toggle("notes");
+  document.querySelector('[data-act=prev]').onclick=()=>go(cur-1);document.querySelector('[data-act=next]').onclick=()=>go(cur+1);
+  addEventListener("keydown",e=>{const tg=e.target.tagName;if(/INPUT|TEXTAREA|SELECT/.test(tg))return;
+    if(["ArrowRight","PageDown"].includes(e.key)){go(cur+1);e.preventDefault()}else if(["ArrowLeft","PageUp"].includes(e.key)){go(cur-1);e.preventDefault()}
+    else if(e.key==="Home")go(0);else if(e.key==="End")go(D.slides.length-1);else if(e.key==="n"||e.key==="N")toggle("notes");else if(e.key==="t"||e.key==="T")toggle("toc");
+    else if(e.key==="l"||e.key==="L")setLang(document.documentElement.dataset.lang==="en"?"bm":"en");else if(e.key==="d"||e.key==="D")setTheme(document.documentElement.dataset.theme==="dark"?"light":"dark")});
+  let tx=null;document.querySelector(".deck").addEventListener("touchstart",e=>{tx=e.touches[0].clientX},{passive:true});
+  document.querySelector(".deck").addEventListener("touchend",e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>70&&!e.target.closest("input,.sim,.code,.chcard,.gwrap,.grip,.mission,canvas,svg"))go(cur+(dx<0?1:-1));tx=null});
+  const fromHash=()=>{const m=location.hash.match(/^#s(\d+)$/);return m?+m[1]-1:null};
+  addEventListener("hashchange",()=>{const h=fromHash();if(h!=null&&h!==cur)go(h)});
+  go(fromHash()??store.get("tttc6544:pos:"+D.key,0));
+  const reshow=()=>{const s=D.slides[cur],sl=document.querySelectorAll(".slide")[cur];if(s.show)try{s.show(sl)}catch(e){console.error(e)}requestAnimationFrame(()=>placeGrips(sl))};
+  addEventListener("themechange",reshow);addEventListener("langchange",reshow);
+}
+const lang=()=>document.documentElement.dataset.lang||"bm";
+const tx=(en,bm)=>lang()==="en"?en:bm;
+window.T6544={G,markComp,ungrip,grip,mission,animateTo,setSlider,placeGrips,_chs:()=>CHS,ni,num,near,svgDrag,svgPt,dnd,mkR,mountSteps,practice,L,LL,OL,esc,lang,tx,code,quiz,plot,css,start,toast,copyText,store,go:i=>go(i)};
+})();
+
+</script>
+<script>
+/* Module B-M — The mathematics of neural networks */
+(function(){
+const {L,LL,OL,quiz,plot,css,tx,mountSteps,practice}=T6544;
+const f2=v=>(+v).toFixed(2),f3=v=>(+v).toFixed(3),f4=v=>(+v).toFixed(4);
+const C=()=>({a1:css("--a1"),a2:css("--a2"),acc:css("--acc"),ink:css("--ink2"),ok:css("--ok"),bad:css("--bad"),warn:css("--warn")});
+const slider=(id,lab,min,max,v,step=1)=>`<label class="ctrl"><span>${lab}</span><input type="range" id="${id}" min="${min}" max="${max}" value="${v}" step="${step}"><output id="${id}o">${v}</output></label>`;
+const bind=(el,ids,fn)=>{ids.forEach(i=>{const s=el.querySelector("#"+i);s.oninput=()=>{const o=el.querySelector("#"+i+"o");if(o)o.textContent=s.value;fn()}});fn()};
+const val=(el,id)=>+el.querySelector("#"+id).value;
+const sig=z=>1/(1+Math.exp(-z));const rnd=(a,b,s=.1)=>Math.round((a+Math.random()*(b-a))/s)*s;
+function rng(seed){let a=seed>>>0;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const gauss=r=>{let u=0,v=0;while(!u)u=r();while(!v)v=r();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)};
+const S0={en:"Linear algebra & the neuron",bm:"Algebra linear & neuron"},S1={en:"Gradients & backpropagation",bm:"Kecerunan & rambatan balik"},S2={en:"Optimisation & training maths",bm:"Matematik pengoptimuman & latihan"},S3={en:"Beyond the MLP",bm:"Melangkaui MLP"},S4={en:"Check & consolidate",bm:"Semak & kukuhkan"};
+const slides=[];const add=s=>slides.push(s);
+const mtxIn=(M,key)=>`<table class="mtx">${M.map((r,i)=>`<tr>${(Array.isArray(r)?r:[r]).map((v,j)=>`<td><input class="cell-in" data-k="${key}" data-i="${i}" data-j="${j}" type="number" step=".1" value="${v}"></td>`).join("")}</tr>`).join("")}</table>`;
+const wireIn=(el,obj,fn)=>el.querySelectorAll(".cell-in").forEach(c=>c.oninput=()=>{const M=obj[c.dataset.k];const v=+c.value||0;if(Array.isArray(M[0]))M[+c.dataset.i][+c.dataset.j]=v;else M[+c.dataset.i]=v;fn()});
+
+/* 1 TITLE */
+add({sec:S0,t:{en:"Title",bm:"Tajuk"},html:`
+<div class="cols c2" style="align-items:center"><div><div class="kicker rv">TTTC6544 · ${L("Module B-M","Modul B-M")} · ${L("Mathematics companion","Pendamping matematik")}</div>
+<h1 class="big rv"><span class="grad">${L("The maths of","Matematik")}</span><br>${L("neural networks","rangkaian neural")}</h1>
+<p class="lead rv">${L("Dot products, derivatives, the chain rule and the optimisers that train today's models — every equation computed in front of you.","Hasil darab titik, terbitan, petua rantai dan pengoptimum yang melatih model masa kini — setiap persamaan dikira di hadapan anda.")}</p>
+<div class="rv" style="display:flex;gap:8px;flex-wrap:wrap"><span class="pill">${L("Backprop stepper","Pelangkah rambatan balik")}</span><span class="pill">${L("Optimiser race","Perlumbaan pengoptimum")}</span><span class="pill">${L("Convolution explorer","Penjelajah konvolusi")}</span><span class="pill">${L("Attention by hand","Perhatian secara manual")}</span></div><p class="small rv" style="margin-top:12px;padding:10px 14px;border:1.5px solid var(--a2);border-radius:12px">🥭 ${L("<b>Optional support page.</b> In class, apply the tools in the <a href=\"gred-mangga.html\">Gred Mangga game</a>. Come back here on your own time to see the full maths behind each morning.","<b>Halaman sokongan pilihan.</b> Dalam kelas, aplikasikan alat dalam <a href=\"gred-mangga.html\">permainan Gred Mangga</a>. Kembali ke sini pada masa anda sendiri untuk melihat matematik penuh di sebalik setiap pagi.")}</p></div>
+<div class="rv sim"><div class="eq">z = Wx + b , a = φ(z)</div><div class="eq">δ<sup>L</sup> = ∇<sub>a</sub>L ⊙ φ′(z<sup>L</sup>)</div><div class="eq">δ<sup>l</sup> = (W<sup>l+1</sup>)<sup>⊤</sup>δ<sup>l+1</sup> ⊙ φ′(z<sup>l</sup>)</div><div class="eq">∂L/∂W<sup>l</sup> = δ<sup>l</sup> (a<sup>l−1</sup>)<sup>⊤</sup></div></div></div>`,
+ notes:{en:"<p>Use alongside Module B. Prerequisites: multiplying numbers, the idea of a slope, and reading a graph. Every computation shown is done live by the page, so you can change inputs and see each number update.</p>",bm:"<p>Gunakan bersama Modul B. Prasyarat: mendarab nombor, idea kecerunan, dan membaca graf. Setiap pengiraan dilakukan secara langsung oleh halaman, jadi anda boleh mengubah input dan melihat setiap nombor dikemas kini.</p>"}});
+
+/* 2 NOTATION */
+add({sec:S0,t:{en:"Notation & shapes",bm:"Tatatanda & bentuk"},html:`
+<div class="kicker rv">🔣 ${L("Notation","Tatatanda")}</div><h2 class="rv">${L("Keep track of shapes and most bugs disappear","Jejak bentuk dan kebanyakan pepijat hilang")}</h2>
+<table class="t rv"><tr><th>${L("Symbol","Simbol")}</th><th>${L("Meaning","Maksud")}</th><th>${L("Shape (2-3-1 net)","Bentuk (rangkaian 2-3-1)")}</th></tr>
+<tr><td>x</td><td>${L("input vector","vektor input")}</td><td>2 × 1</td></tr><tr><td>W<sup>1</sup>, b<sup>1</sup></td><td>${L("weights, biases of layer 1","pemberat, pincang lapisan 1")}</td><td>3 × 2 , 3 × 1</td></tr>
+<tr><td>z<sup>l</sup> = W<sup>l</sup>a<sup>l−1</sup> + b<sup>l</sup></td><td>${L("pre-activation","pra-pengaktifan")}</td><td>3 × 1</td></tr><tr><td>a<sup>l</sup> = φ(z<sup>l</sup>)</td><td>${L("activation (a⁰ = x)","pengaktifan (a⁰ = x)")}</td><td>3 × 1</td></tr>
+<tr><td>W<sup>2</sup>, b<sup>2</sup></td><td>${L("output layer","lapisan output")}</td><td>1 × 3 , 1 × 1</td></tr><tr><td>L(ŷ, t)</td><td>${L("loss for one example","kerugian bagi satu contoh")}</td><td>${L("scalar","skalar")}</td></tr>
+<tr><td>δ<sup>l</sup> = ∂L/∂z<sup>l</sup></td><td>${L("error signal of layer l","isyarat kesilapan lapisan l")}</td><td>${L("same as z<sup>l</sup>","sama seperti z<sup>l</sup>")}</td></tr><tr><td>⊙</td><td>${L("element-wise product","hasil darab unsur demi unsur")}</td><td>—</td></tr></table>
+<div class="call tip rv"><b>${L("Shape rule","Peraturan bentuk")}</b>${L("A gradient always has the same shape as the thing it differentiates. ∂L/∂W<sup>1</sup> is 3 × 2 because W<sup>1</sup> is 3 × 2.","Kecerunan sentiasa mempunyai bentuk yang sama dengan perkara yang dibezakan. ∂L/∂W<sup>1</sup> ialah 3 × 2 kerana W<sup>1</sup> ialah 3 × 2.")}</div>`});
+
+/* 3 MATRIX-VECTOR */
+add({sec:S0,t:{en:"Matrix × vector, visually",bm:"Matriks × vektor, secara visual"},html:`
+<div class="kicker rv">🧮 ${L("Interactive","Interaktif")}</div><h2 class="rv">${L("A layer is one matrix multiplication","Satu lapisan ialah satu pendaraban matriks")}</h2>
+<div class="cols c2"><div class="rv"><div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><div><div class="small">W (3×2)</div><div id="mvW"></div></div><div style="font-size:1.4rem">·</div><div><div class="small">x</div><div id="mvx"></div></div><div style="font-size:1.4rem">+</div><div><div class="small">b</div><div id="mvb"></div></div><div style="font-size:1.4rem">=</div><div><div class="small">z</div><div id="mvz"></div></div></div>
+<p class="small muted" style="margin-top:8px">${L("Click a cell of z. Edit any number.","Klik satu sel z. Ubah mana-mana nombor.")}</p></div>
+<div class="rv"><div id="mvx2" class="card"></div><div class="call fact"><b>${L("Read it as","Baca sebagai")}</b>${L("Row i of W holds neuron i's weights. z<sub>i</sub> = (row i) · x + b<sub>i</sub>. A layer of 3 neurons = 3 dot products at once — which is why GPUs, built for matrix maths, made deep learning fast.","Baris i bagi W memegang pemberat neuron i. z<sub>i</sub> = (baris i) · x + b<sub>i</sub>. Lapisan 3 neuron = 3 hasil darab titik serentak — sebab itu GPU, yang dibina untuk matematik matriks, mempercepatkan pembelajaran mendalam.")}</div></div></div>`,
+ init(el){this.d={W:[[.5,-1],[1.2,.3],[-.4,.8]],x:[2,1],b:[.5,-.2,0]};this.sel=0;el.querySelector("#mvW").innerHTML=mtxIn(this.d.W,"W");el.querySelector("#mvx").innerHTML=mtxIn(this.d.x,"x");el.querySelector("#mvb").innerHTML=mtxIn(this.d.b,"b");wireIn(el,this.d,()=>this.show(el));this.show(el)},
+ show(el){const {W,x,b}=this.d,z=W.map((r,i)=>r[0]*x[0]+r[1]*x[1]+b[i]),s=this.sel;
+  el.querySelector("#mvz").innerHTML=`<table class="mtx">${z.map((v,i)=>`<tr><td class="${i===s?"hl2":""}" data-i="${i}">${f2(v)}</td></tr>`).join("")}</table>`;el.querySelectorAll("#mvz td").forEach(td=>td.onclick=()=>{this.sel=+td.dataset.i;this.show(el)});
+  el.querySelectorAll("#mvW tr").forEach((tr,i)=>tr.querySelectorAll("td").forEach(td=>td.classList.toggle("hl",i===s)));el.querySelectorAll("#mvx td").forEach(td=>td.classList.add("hl"));el.querySelectorAll("#mvb tr").forEach((tr,i)=>tr.querySelector("td").classList.toggle("hl",i===s));
+  el.querySelector("#mvx2").innerHTML=`<b>z<sub>${s+1}</sub></b><div class="eq">= ${f2(W[s][0])}·${f2(x[0])} + ${f2(W[s][1])}·${f2(x[1])} + ${f2(b[s])}</div><div class="eq">= ${f2(W[s][0]*x[0])} + ${f2(W[s][1]*x[1])} + ${f2(b[s])} = <b>${f2(z[s])}</b></div>`}});
+
+/* 4 GEOMETRY */
+add({sec:S0,t:{en:"The geometry of a neuron",bm:"Geometri satu neuron"},html:`
+<div class="kicker rv">📐 ${L("Interactive","Interaktif")}</div><h2 class="rv">${L("w points across the boundary; b slides it","w menghala merentasi sempadan; b menggelongsorkannya")}</h2>
+<div class="cols c2"><div class="sim rv"><svg id="geo"></svg></div>
+<div class="rv">${slider("gth",L("Angle of w (°)","Sudut w (°)"),0,360,40)}${slider("gm",L("Length ‖w‖","Panjang ‖w‖"),.2,4,1.5,.1)}${slider("gb","b",-4,4,-1,.1)}${slider("gpx",L("Point x₁","Titik x₁"),-3,3,1.5,.1)}${slider("gpy",L("Point x₂","Titik x₂"),-3,3,1,.1)}
+<div class="readout" id="geor"></div><div class="eq">d = (w·x + b) / ‖w‖ · ŷ = σ(w·x + b)</div>
+<p class="small">${L("The boundary w·x + b = 0 is perpendicular to w at distance −b/‖w‖ from the origin. Increasing ‖w‖ doesn't move the line — it makes the sigmoid steeper, i.e. more confident.","Sempadan w·x + b = 0 berserenjang dengan w pada jarak −b/‖w‖ dari asalan. Menambah ‖w‖ tidak menggerakkan garis — ia menjadikan sigmoid lebih curam, iaitu lebih yakin.")}</p></div></div>`,
+ init(el){bind(el,["gth","gm","gb","gpx","gpy"],()=>this.show(el))},
+ show(el){const th=val(el,"gth")*Math.PI/180,m=val(el,"gm"),b=val(el,"gb"),px=val(el,"gpx"),py=val(el,"gpy"),c=C();const w=[m*Math.cos(th),m*Math.sin(th)];
+  const P=plot(el.querySelector("#geo"),{x0:-3.2,x1:3.2,y0:-3.2,y1:3.2,w:420,h:420,pad:{l:24,r:8,t:8,b:24}});P.clear();
+  const N=30;for(let i=0;i<N;i++)for(let j=0;j<N;j++){const x=-3.2+6.4*(i+.5)/N,y=-3.2+6.4*(j+.5)/N,o=sig(w[0]*x+w[1]*y+b);P.el("rect",{x:P.X(-3.2+6.4*i/N),y:P.Y(-3.2+6.4*(j+1)/N),width:P.X(6.4/N)-P.X(0)+.6,height:P.Y(0)-P.Y(6.4/N)+.6,fill:o>.5?c.a2:c.a1,"fill-opacity":.08+.5*Math.abs(o-.5)})}
+  P.axes("x₁","x₂",[-3,0,3],[-3,0,3]);const n=[-w[1],w[0]],p0=[-b*w[0]/(m*m),-b*w[1]/(m*m)];P.el("line",{x1:P.X(p0[0]-6*n[0]/m),y1:P.Y(p0[1]-6*n[1]/m),x2:P.X(p0[0]+6*n[0]/m),y2:P.Y(p0[1]+6*n[1]/m),stroke:c.ink,"stroke-width":2.5});
+  P.el("line",{x1:P.X(p0[0]),y1:P.Y(p0[1]),x2:P.X(p0[0]+w[0]/m*1.2),y2:P.Y(p0[1]+w[1]/m*1.2),stroke:c.acc,"stroke-width":4});P.el("circle",{cx:P.X(p0[0]+w[0]/m*1.2),cy:P.Y(p0[1]+w[1]/m*1.2),r:5,fill:c.acc});
+  const d=(w[0]*px+w[1]*py+b)/m;P.el("line",{x1:P.X(px),y1:P.Y(py),x2:P.X(px-d*w[0]/m),y2:P.Y(py-d*w[1]/m),stroke:c.bad,"stroke-dasharray":"4 3","stroke-width":2});P.el("circle",{cx:P.X(px),cy:P.Y(py),r:8,fill:c.bad});
+  el.querySelector("#geor").innerHTML=`<span class="r"><b>w</b>(${f2(w[0])}, ${f2(w[1])})</span><span class="r"><b>z = w·x+b</b>${f2(w[0]*px+w[1]*py+b)}</span><span class="r"><b>d</b>${f2(d)}</span><span class="r"><b>ŷ</b>${f3(sig(w[0]*px+w[1]*py+b))}</span>`}});
+
+/* 5 ACTIVATION DERIVATIVES */
+add({sec:S1,t:{en:"Deriving activation derivatives",bm:"Menerbitkan terbitan pengaktifan"},html:`
+<div class="kicker rv">✍️ ${L("Derivation","Terbitan")}</div><h2 class="rv">${L("Why σ′(z) = σ(z)(1 − σ(z))","Mengapa σ′(z) = σ(z)(1 − σ(z))")}</h2>
+<div class="cols c2"><div class="rv" id="adst"></div>
+<div class="rv"><table class="t small"><tr><th>φ(z)</th><th>φ′(z)</th><th>${L("in terms of output a","dalam sebutan output a")}</th></tr><tr><td>σ(z) = 1/(1+e<sup>−z</sup>)</td><td>σ(z)(1−σ(z))</td><td>a(1−a)</td></tr><tr><td>tanh z</td><td>1 − tanh²z</td><td>1 − a²</td></tr><tr><td>ReLU max(0,z)</td><td>1 (z&gt;0), 0 (z&lt;0)</td><td>—</td></tr><tr><td>softplus ln(1+e<sup>z</sup>)</td><td>σ(z)</td><td>—</td></tr></table>
+${slider("adz","z",-6,6,1,.1)}<div class="readout" id="adr"></div><div class="call fact"><b>${L("Why the “a” form matters","Mengapa bentuk “a” penting")}</b>${L("Backprop already stored a from the forward pass, so the derivative costs one multiply — no exponentials recomputed.","Rambatan balik sudah menyimpan a daripada hantaran ke hadapan, jadi terbitan berkos satu pendaraban — tiada eksponen dikira semula.")}</div></div></div>`,
+ init(el){mountSteps(el.querySelector("#adst"),[`<span class="mono">σ(z) = (1 + e<sup>−z</sup>)<sup>−1</sup></span>`,L("Chain rule on the outer power:","Petua rantai pada kuasa luar:")+`<div class="eq">σ′(z) = −(1 + e<sup>−z</sup>)<sup>−2</sup> · (−e<sup>−z</sup>) = e<sup>−z</sup> / (1 + e<sup>−z</sup>)²</div>`,
+  L("Split the fraction:","Pecahkan pecahan:")+`<div class="eq">= [1/(1+e<sup>−z</sup>)] · [e<sup>−z</sup>/(1+e<sup>−z</sup>)]</div>`,L("Notice the second factor is 1 − σ(z):","Perhatikan faktor kedua ialah 1 − σ(z):")+`<div class="eq">e<sup>−z</sup>/(1+e<sup>−z</sup>) = (1+e<sup>−z</sup>−1)/(1+e<sup>−z</sup>) = 1 − σ(z)</div>`,
+  `<b>σ′(z) = σ(z)(1 − σ(z))</b> — ${L("maximum 0.25 at z = 0.","maksimum 0.25 pada z = 0.")}`]);bind(el,["adz"],()=>this.show(el))},
+ show(el){const z=val(el,"adz"),s=sig(z),h=1e-5,num=(sig(z+h)-sig(z-h))/(2*h);el.querySelector("#adr").innerHTML=`<span class="r"><b>σ(z)</b>${f4(s)}</span><span class="r"><b>σ(1−σ)</b>${f4(s*(1-s))}</span><span class="r"><b>${tx("numerical","berangka")}</b>${f4(num)}</span><span class="r"><b>1−tanh²</b>${f4(1-Math.tanh(z)**2)}</span>`}});
+
+/* 6 SOFTMAX + CE */
+add({sec:S1,t:{en:"Softmax & cross-entropy",bm:"Softmax & entropi silang"},html:`
+<div class="kicker rv">📊 ${L("Interactive + derivation","Interaktif + terbitan")}</div><h2 class="rv">${L("From scores to probabilities to a gradient of p − y","Daripada skor ke kebarangkalian ke kecerunan p − y")}</h2>
+<div class="cols c2"><div class="sim rv"><svg id="smv"></svg>${slider("s1",L("logit: no flood","logit: tiada banjir"),-4,4,1.2,.1)}${slider("s2",L("logit: minor flood","logit: banjir kecil"),-4,4,.4,.1)}${slider("s3",L("logit: major flood","logit: banjir besar"),-4,4,-.5,.1)}
+<label class="ctrl"><span>${L("True class","Kelas sebenar")}</span><select id="sty"><option value="0">${OL("no flood","tiada banjir")}</option><option value="1" selected>${OL("minor","kecil")}</option><option value="2">${OL("major","besar")}</option></select><span></span></label></div>
+<div class="rv" id="smst"></div></div>`,
+ init(el){el.querySelector("#sty").onchange=()=>this.show(el);bind(el,["s1","s2","s3"],()=>this.show(el))},
+ show(el){const z=[val(el,"s1"),val(el,"s2"),val(el,"s3")],y=+el.querySelector("#sty").value,c=C();const m=Math.max(...z),e=z.map(v=>Math.exp(v-m)),S=e.reduce((a,b)=>a+b,0),p=e.map(v=>v/S),Lv=-Math.log(p[y]);
+  const P=plot(el.querySelector("#smv"),{x0:-.5,x1:2.5,y0:0,y1:1,w:520,h:200,pad:{l:30,r:10,t:10,b:26}});P.clear();P.axes("","p",[],[0,.5,1]);
+  p.forEach((v,i)=>{P.el("rect",{x:P.X(i-.3),width:P.X(.6)-P.X(0),y:P.Y(v),height:P.Y(0)-P.Y(v),fill:i===y?c.a2:c.a1});P.el("text",{x:P.X(i),y:P.Y(v)-4,"text-anchor":"middle","font-size":12,"font-weight":700}).textContent=f3(v)});
+  mountSteps(el.querySelector("#smst"),[`${L("Subtract the max for numerical safety","Tolak maksimum untuk keselamatan berangka")} (${f2(m)}): <span class="mono">z − max = [${z.map(v=>f2(v-m)).join(", ")}]</span>`,`<span class="mono">e<sup>z</sup> = [${e.map(f3).join(", ")}] · Σ = ${f3(S)}</span>`,`<span class="mono">p<sub>k</sub> = e<sup>z<sub>k</sub></sup>/Σ = [${p.map(f3).join(", ")}]</span>`,
+   `<span class="mono">L = −ln p<sub>y</sub> = −ln ${f3(p[y])} = ${f3(Lv)}</span>`,L("Derivative (one line of algebra): ∂L/∂z<sub>k</sub> = p<sub>k</sub> − 𝟙[k = y]","Terbitan (satu baris algebra): ∂L/∂z<sub>k</sub> = p<sub>k</sub> − 𝟙[k = y]")+`<div class="eq">∇<sub>z</sub>L = [${p.map((v,i)=>f3(v-(i===y?1:0))).join(", ")}]</div>`,L("Interpretation: raise the true class's logit, lower the others — in proportion to how wrong the probabilities are.","Tafsiran: naikkan logit kelas sebenar, turunkan yang lain — mengikut kadar sejauh mana kebarangkalian salah.")])}});
+
+/* 7 FORWARD MATRIX FORM */
+const NET0=()=>({x:[1,.5],t:1,W1:[[.4,-.6],[.7,.2]],b1:[.1,-.1],W2:[.8,-.5],b2:.2,eta:.5});
+function fwd(n){const z1=n.W1.map((r,i)=>r[0]*n.x[0]+r[1]*n.x[1]+n.b1[i]),a1=z1.map(sig),z2=n.W2[0]*a1[0]+n.W2[1]*a1[1]+n.b2,y=sig(z2),Lv=.5*(y-n.t)**2;return {z1,a1,z2,y,L:Lv}}
+function grads(n){const F=fwd(n),d2=(F.y-n.t)*F.y*(1-F.y),d1=[0,1].map(i=>n.W2[i]*d2*F.a1[i]*(1-F.a1[i]));return {F,d2,d1,gW2:[d2*F.a1[0],d2*F.a1[1]],gb2:d2,gW1:[0,1].map(i=>[d1[i]*n.x[0],d1[i]*n.x[1]]),gb1:d1}}
+const netEditor=(n)=>`<div class="small" style="display:grid;grid-template-columns:auto 1fr;gap:4px 10px;align-items:center"><span>x</span><div>${mtxIn([n.x],"x")}</div><span>t</span><div>${mtxIn([[n.t]],"t")}</div><span>W¹</span><div>${mtxIn(n.W1,"W1")}</div><span>b¹</span><div>${mtxIn([n.b1],"b1")}</div><span>W²</span><div>${mtxIn([n.W2],"W2")}</div><span>b²</span><div>${mtxIn([[n.b2]],"b2")}</div></div>`;
+function wireNet(el,obj,fn){el.querySelectorAll(".cell-in").forEach(c=>c.oninput=()=>{const k=c.dataset.k,v=+c.value||0,i=+c.dataset.i,j=+c.dataset.j,n=obj.n;if(k==="t")n.t=v;else if(k==="b2")n.b2=v;else if(k==="x"||k==="b1"||k==="W2")n[k][j]=v;else n[k][i][j]=v;fn()})}
+add({sec:S1,t:{en:"Forward pass in matrix form",bm:"Hantaran ke hadapan dalam bentuk matriks"},html:`
+<div class="kicker rv">➡️ ${L("Step solver","Penyelesai langkah")}</div><h2 class="rv">${L("A 2-2-1 network, every number shown","Rangkaian 2-2-1, setiap nombor dipaparkan")}</h2>
+<div class="cols c2"><div class="rv"><div id="fwed"></div><p class="small muted">${L("Sigmoid in both layers; loss L = ½(ŷ − t)². Edit any value.","Sigmoid pada kedua-dua lapisan; kerugian L = ½(ŷ − t)². Ubah mana-mana nilai.")}</p></div><div class="rv" id="fwst"></div></div>`,
+ init(el){this.n=NET0();el.querySelector("#fwed").innerHTML=netEditor(this.n);wireNet(el,this,()=>this.show(el));this.show(el)},
+ show(el){const n=this.n,F=fwd(n);mountSteps(el.querySelector("#fwst"),[`<div class="eq">z¹ = W¹x + b¹ = [${n.W1.map((r,i)=>`${f2(r[0])}·${f2(n.x[0])} + ${f2(r[1])}·${f2(n.x[1])} + ${f2(n.b1[i])}`).join(" ; ")}]</div><div class="eq">= [${F.z1.map(f4).join(", ")}]</div>`,
+  `<div class="eq">a¹ = σ(z¹) = [${F.a1.map(f4).join(", ")}]</div>`,`<div class="eq">z² = W²a¹ + b² = ${f2(n.W2[0])}·${f4(F.a1[0])} + ${f2(n.W2[1])}·${f4(F.a1[1])} + ${f2(n.b2)} = ${f4(F.z2)}</div>`,
+  `<div class="eq">ŷ = σ(z²) = ${f4(F.y)}</div>`,`<div class="eq">L = ½(ŷ − t)² = ½(${f4(F.y)} − ${f2(n.t)})² = <b>${f4(F.L)}</b></div>`])}});
+
+/* 8 COMPUTATIONAL GRAPH */
+add({sec:S1,t:{en:"Computational graph & chain rule",bm:"Graf pengiraan & petua rantai"},html:`
+<div class="kicker rv">🕸️ ${L("Animated","Beranimasi")}</div><h2 class="rv">${L("Values flow forward, gradients flow back","Nilai mengalir ke hadapan, kecerunan mengalir ke belakang")}</h2>
+<div class="sim rv"><svg id="cg"></svg><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px"><button class="btn pri" id="cgf">▶ ${L("Forward","Ke hadapan")}</button><button class="btn" id="cgb">◀ ${L("Backward","Ke belakang")}</button><button class="btn" id="cgr">↺</button></div></div>
+<div class="cols c4 rv" style="margin-top:8px">${slider("cx","x",-3,3,2,.1)}${slider("cw","w",-2,2,.5,.1)}${slider("cb","b",-2,2,0,.1)}${slider("ct","t",0,1,1,.1)}</div>`,
+ notes:{en:"<p>Each node only needs its local derivative. Multiply local derivatives along the path back from L to any parameter and you have that parameter's gradient. With x=2, w=0.5, b=0, t=1 you get ∂L/∂w = −0.212, the same as Module B slide 13 (which used L = (ŷ−t)²; here L = ½(ŷ−t)², so ∂L/∂w = −0.106).</p>",bm:"<p>Setiap nod hanya memerlukan terbitan setempatnya. Darabkan terbitan setempat sepanjang laluan dari L ke mana-mana parameter dan anda mendapat kecerunan parameter itu. Di sini L = ½(ŷ−t)², jadi dengan x=2, w=0.5, b=0, t=1, ∂L/∂w = −0.106 (separuh daripada nilai Modul B yang menggunakan (ŷ−t)²).</p>"},
+ init(el){this.stage=0;el.querySelector("#cgf").onclick=()=>{this.stage=Math.min(this.stage<4?this.stage+1:4,4);this.show(el)};el.querySelector("#cgb").onclick=()=>{this.stage=this.stage<4?4:Math.min(8,this.stage+1);this.show(el)};el.querySelector("#cgr").onclick=()=>{this.stage=0;this.show(el)};bind(el,["cx","cw","cb","ct"],()=>this.show(el))},
+ show(el){const x=val(el,"cx"),w=val(el,"cw"),b=val(el,"cb"),t=val(el,"ct"),c=C(),st=this.stage;const u=w*x,z=u+b,y=sig(z),Lv=.5*(y-t)**2,dy=y-t,dz=dy*y*(1-y),du=dz,dw=du*x,db=dz;
+  const N=[["w",60,60,w,dw,"∂z/∂w = x = "+f2(x)],["x",60,170,x,null,""],["u = w·x",230,115,u,du,"∂z/∂u = 1"],["b",230,230,b,db,"∂z/∂b = 1"],["z = u+b",400,170,z,dz,"∂ŷ/∂z = ŷ(1−ŷ) = "+f3(y*(1-y))],["ŷ = σ(z)",570,170,y,dy,"∂L/∂ŷ = ŷ−t = "+f3(dy)],["L = ½(ŷ−t)²",760,170,Lv,1,""]];
+  const E=[[0,2],[1,2],[2,4],[3,4],[4,5],[5,6]];const fwdShown=[[0,1,3],[2],[4],[5],[6]];const vis=new Set();for(let s=0;s<=Math.min(st,4);s++)fwdShown[s].forEach(i=>vis.add(i));const back=st>4?st-4:0;const backOrder=[6,5,4,2,0];const bvis=new Set(backOrder.slice(0,back+1));if(back>=3)bvis.add(3);
+  let s=`<svg viewBox="0 0 880 280" style="width:100%">`;E.forEach(([a,b2])=>{s+=`<line x1="${N[a][1]+50}" y1="${N[a][2]}" x2="${N[b2][1]-50}" y2="${N[b2][2]}" stroke="${c.ink}" stroke-width="2" opacity=".6"/>`});
+  N.forEach((n,i)=>{const on=vis.has(i);s+=`<g><rect x="${n[1]-55}" y="${n[2]-30}" width="110" height="60" rx="14" fill="var(--bg2)" stroke="${on?c.a1:c.ink}" stroke-width="${on?3:1.5}" opacity="${on?1:.5}"/><text x="${n[1]}" y="${n[2]-6}" text-anchor="middle" font-size="13" style="fill:var(--ink)">${n[0]}</text>${on?`<text x="${n[1]}" y="${n[2]+15}" text-anchor="middle" font-size="13" font-weight="700" style="fill:${c.a1}">${f3(n[3])}</text>`:""}
+   ${st>4&&bvis.has(i)&&n[4]!=null?`<text x="${n[1]}" y="${n[2]+50}" text-anchor="middle" font-size="13" font-weight="700" style="fill:${c.bad}">∂L/∂${n[0].split(" ")[0]} = ${f3(n[4])}</text><text x="${n[1]}" y="${n[2]-40}" text-anchor="middle" font-size="11" style="fill:${c.bad}">${n[5]}</text>`:""}</g>`});
+  el.querySelector("#cg").outerHTML=`<div id="cg">${s}</svg><p class="small muted center">${st===0?L("Press Forward to compute values node by node.","Tekan Ke hadapan untuk mengira nilai nod demi nod."):st<4?L("Forward pass in progress…","Hantaran ke hadapan sedang berjalan…"):st===4?L("Forward done. Press Backward to propagate gradients.","Hantaran ke hadapan selesai. Tekan Ke belakang untuk merambat kecerunan."):L(`Backward step ${back}: gradient = upstream gradient × local derivative.`,`Langkah ke belakang ${back}: kecerunan = kecerunan hulu × terbitan setempat.`)}</p></div>`}});
+
+/* 9 FOUR EQUATIONS */
+add({sec:S1,t:{en:"The four backprop equations",bm:"Empat persamaan rambatan balik"},html:`
+<div class="kicker rv">📜 ${L("The core","Teras")}</div><h2 class="rv">${L("Everything backprop does, in four lines","Semua yang dilakukan rambatan balik, dalam empat baris")}</h2>
+<div class="cols c2"><div class="rv"><div class="card"><b>BP1 · ${L("output error","kesilapan output")}</b><div class="eq">δ<sup>L</sup> = ∇<sub>a</sub>L ⊙ φ′(z<sup>L</sup>)</div><b>BP2 · ${L("propagate back","rambat ke belakang")}</b><div class="eq">δ<sup>l</sup> = ((W<sup>l+1</sup>)<sup>⊤</sup> δ<sup>l+1</sup>) ⊙ φ′(z<sup>l</sup>)</div>
+<b>BP3 · ${L("bias gradient","kecerunan pincang")}</b><div class="eq">∂L/∂b<sup>l</sup> = δ<sup>l</sup></div><b>BP4 · ${L("weight gradient","kecerunan pemberat")}</b><div class="eq">∂L/∂W<sup>l</sup> = δ<sup>l</sup> (a<sup>l−1</sup>)<sup>⊤</sup></div></div></div>
+<div class="rv"><table class="t small"><tr><th>${L("Equation","Persamaan")}</th><th>${L("In words","Dalam kata")}</th></tr><tr><td>BP1</td><td>${L("How wrong the output is × how sensitive the output neuron is.","Sejauh mana output salah × sejauh mana neuron output sensitif.")}</td></tr>
+<tr><td>BP2</td><td>${L("Send blame back through the same weights (transposed), scaled by each neuron's slope.","Hantar kesilapan ke belakang melalui pemberat yang sama (transpos), diskala oleh cerun setiap neuron.")}</td></tr><tr><td>BP3</td><td>${L("A bias gets exactly its neuron's error.","Pincang mendapat tepat kesilapan neuronnya.")}</td></tr><tr><td>BP4</td><td>${L("A weight's gradient = error at its output end × activation at its input end.","Kecerunan pemberat = kesilapan di hujung outputnya × pengaktifan di hujung inputnya.")}</td></tr></table>
+<div class="call fact"><b>${L("Memorable","Mudah diingat")}</b>${L("BP4 is Hebbian in reverse: “neurons that fire together get blamed together”.","BP4 ialah Hebbian terbalik: “neuron yang menyala bersama dipersalahkan bersama”.")}</div></div></div>`,
+ notes:{en:"<p>These are the four equations in the form popularised by Michael Nielsen's open textbook <i>Neural Networks and Deep Learning</i> (neuralnetworksanddeeplearning.com). The next slide applies them to every weight of a 2-2-1 network.</p>",bm:"<p>Ini ialah empat persamaan dalam bentuk yang dipopularkan oleh buku teks terbuka Michael Nielsen <i>Neural Networks and Deep Learning</i>. Slaid seterusnya mengaplikasikannya pada setiap pemberat rangkaian 2-2-1.</p>"}});
+
+/* 10 FULL BACKPROP */
+add({sec:S1,t:{en:"Full backprop, worked",bm:"Rambatan balik penuh, dikira"},html:`
+<div class="kicker rv">🔙 ${L("Step solver","Penyelesai langkah")}</div><h2 class="rv">${L("Every gradient of a 2-2-1 network — then one update","Setiap kecerunan rangkaian 2-2-1 — kemudian satu kemas kini")}</h2>
+<div class="cols c2"><div class="rv"><div id="bped"></div>${slider("bpe","η",.05,2,.5,.05)}<div id="bptab"></div></div><div class="rv" id="bpst"></div></div>`,
+ init(el){this.n=NET0();el.querySelector("#bped").innerHTML=netEditor(this.n);wireNet(el,this,()=>this.show(el));bind(el,["bpe"],()=>this.show(el))},
+ show(el){const n=this.n,G=grads(n),F=G.F,eta=val(el,"bpe");
+  const num=(set)=>{const h=1e-5;const a=JSON.parse(JSON.stringify(n)),b=JSON.parse(JSON.stringify(n));set(a,h);set(b,-h);return (fwd(a).L-fwd(b).L)/(2*h)};
+  const rows=[["W²₁",G.gW2[0],num((m,h)=>m.W2[0]+=h)],["W²₂",G.gW2[1],num((m,h)=>m.W2[1]+=h)],["b²",G.gb2,num((m,h)=>m.b2+=h)],["W¹₁₁",G.gW1[0][0],num((m,h)=>m.W1[0][0]+=h)],["W¹₁₂",G.gW1[0][1],num((m,h)=>m.W1[0][1]+=h)],["W¹₂₁",G.gW1[1][0],num((m,h)=>m.W1[1][0]+=h)],["W¹₂₂",G.gW1[1][1],num((m,h)=>m.W1[1][1]+=h)],["b¹₁",G.gb1[0],num((m,h)=>m.b1[0]+=h)],["b¹₂",G.gb1[1],num((m,h)=>m.b1[1]+=h)]];
+  const n2=JSON.parse(JSON.stringify(n));n2.W2=n2.W2.map((v,i)=>v-eta*G.gW2[i]);n2.b2-=eta*G.gb2;n2.W1=n2.W1.map((r,i)=>r.map((v,j)=>v-eta*G.gW1[i][j]));n2.b1=n2.b1.map((v,i)=>v-eta*G.gb1[i]);const F2=fwd(n2);
+  el.querySelector("#bptab").innerHTML=`<table class="t small mono" style="text-align:center;margin-top:8px"><tr><th>θ</th><th>∂L/∂θ (BP)</th><th>${tx("numerical","berangka")}</th></tr>${rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1].toExponential(3)}</td><td>${r[2].toExponential(3)}</td></tr>`).join("")}</table>`;
+  mountSteps(el.querySelector("#bpst"),[`${L("Forward (from previous slide)","Ke hadapan (daripada slaid sebelum)")}: <span class="mono">a¹ = [${F.a1.map(f4).join(", ")}], ŷ = ${f4(F.y)}, L = ${f4(F.L)}</span>`,
+   `<b>BP1</b><div class="eq">δ² = (ŷ − t)·ŷ(1 − ŷ) = (${f4(F.y)} − ${f2(n.t)})·${f4(F.y*(1-F.y))} = ${f4(G.d2)}</div>`,`<b>BP4, BP3 (${L("output layer","lapisan output")})</b><div class="eq">∂L/∂W² = δ²·a¹ = [${G.gW2.map(f4).join(", ")}] · ∂L/∂b² = ${f4(G.gb2)}</div>`,
+   `<b>BP2</b><div class="eq">δ¹ᵢ = W²ᵢ·δ²·a¹ᵢ(1 − a¹ᵢ) = [${[0,1].map(i=>`${f2(n.W2[i])}·${f4(G.d2)}·${f4(F.a1[i]*(1-F.a1[i]))}`).join(" ; ")}]</div><div class="eq">= [${G.d1.map(f4).join(", ")}]</div>`,
+   `<b>BP4, BP3 (${L("hidden layer","lapisan tersembunyi")})</b><div class="eq">∂L/∂W¹ = δ¹ xᵀ = [[${G.gW1[0].map(f4).join(", ")}], [${G.gW1[1].map(f4).join(", ")}]]</div><div class="eq">∂L/∂b¹ = [${G.gb1.map(f4).join(", ")}]</div>`,
+   `<b>${L("Update","Kemas kini")}</b> θ ← θ − ${eta}·∂L/∂θ<div class="eq">W² = [${n2.W2.map(f4).join(", ")}] · b² = ${f4(n2.b2)}</div><div class="eq">W¹ = [[${n2.W1[0].map(f4).join(", ")}], [${n2.W1[1].map(f4).join(", ")}]]</div>`,
+   `<b>${L("Check","Semak")}</b>: ${L("new loss","kerugian baharu")} = ${f4(F2.L)} ${F2.L<F.L?"↓ ✔":"↑ — "+L("η too large?","η terlalu besar?")} (${L("was","asal")} ${f4(F.L)})`])}});
+
+/* 11 GRADIENT CHECK */
+add({sec:S1,t:{en:"Gradient checking",bm:"Semakan kecerunan"},html:`
+<div class="kicker rv">🔍 ${L("Interactive","Interaktif")}</div><h2 class="rv">${L("Trust, but verify: numerical vs analytic gradients","Percaya, tetapi sahkan: kecerunan berangka lwn analitik")}</h2>
+<div class="cols c2"><div class="sim rv"><svg id="gcv"></svg>${slider("gce",L("log₁₀ ε","log₁₀ ε"),-12,-1,-5,.5)}<div class="readout" id="gcr"></div></div>
+<div class="rv"><div class="eq">∂L/∂θ ≈ [L(θ + ε) − L(θ − ε)] / 2ε</div><div class="eq">rel. error = |g<sub>num</sub> − g<sub>bp</sub>| / max(|g<sub>num</sub>|, |g<sub>bp</sub>|)</div>
+<p class="small">${L("Too large an ε: truncation error (the curve isn't straight). Too small: floating-point round-off. The sweet spot (~10⁻⁵ to 10⁻⁷ in double precision) gives relative errors below 10⁻⁷ — the plot shows the classic V shape.","ε terlalu besar: ralat pemangkasan (lengkung tidak lurus). Terlalu kecil: ralat pembundaran titik apung. Titik optimum (~10⁻⁵ hingga 10⁻⁷ dalam ketepatan berganda) memberi ralat relatif bawah 10⁻⁷ — plot menunjukkan bentuk V klasik.")}</p>
+<div class="call tip"><b>${L("Practice habit","Tabiat amalan")}</b>${L("Whenever you hand-code a new layer, gradient-check it on a tiny network first.","Setiap kali anda mengekod lapisan baharu, semak kecerunannya pada rangkaian kecil dahulu.")}</div></div></div>`,
+ init(el){bind(el,["gce"],()=>this.show(el))},
+ show(el){const n=NET0(),g=grads(n).gW1[0][0],c=C();const err=e=>{const a=JSON.parse(JSON.stringify(n)),b=JSON.parse(JSON.stringify(n));a.W1[0][0]+=e;b.W1[0][0]-=e;const gn=(fwd(a).L-fwd(b).L)/(2*e);return [gn,Math.max(1e-17,Math.abs(gn-g)/Math.max(Math.abs(gn),Math.abs(g)))]};
+  const P=plot(el.querySelector("#gcv"),{x0:-12,x1:-1,y0:-17,y1:0,w:520,h:240});P.clear();P.axes("log₁₀ ε","log₁₀ rel. err",[-12,-9,-6,-3,-1],[-16,-12,-8,-4,0]);
+  let d="";for(let k=-12;k<=-1;k+=.25){d+=(d?"L":"M")+P.X(k)+","+P.Y(Math.log10(err(10**k)[1]))}P.el("path",{d,fill:"none",stroke:c.a1,"stroke-width":2.5});
+  const e=val(el,"gce"),[gn,re]=err(10**e);P.el("circle",{cx:P.X(e),cy:P.Y(Math.log10(re)),r:7,fill:c.a2});
+  el.querySelector("#gcr").innerHTML=`<span class="r"><b>BP</b>${g.toExponential(6)}</span><span class="r"><b>${tx("numerical","berangka")}</b>${gn.toExponential(6)}</span><span class="r" style="color:${re<1e-7?c.ok:c.bad}"><b>rel.</b>${re.toExponential(1)}</span>`}});
+
+/* 12 OPTIMISER RACE */
+const FUN={bowl:{f:(x,y)=>.5*(x*x+12*y*y),g:(x,y)=>[x,12*y],st:[-4.5,1.6],lim:[-5,5,-2.5,2.5]},rosen:{f:(x,y)=>(1-x)**2+10*(y-x*x)**2,g:(x,y)=>[-2*(1-x)-40*x*(y-x*x),20*(y-x*x)],st:[-1.6,2.2],lim:[-2,2,-1,3]}};
+function runOpt(kind,F,eta,T){let [x,y]=F.st;const P=[[x,y]];let vx=0,vy=0,sx=0,sy=0,mx=0,my=0;for(let t=1;t<=T;t++){const [gx,gy]=F.g(x,y);
+  if(kind==="gd"){x-=eta*gx;y-=eta*gy}else if(kind==="mom"){vx=.9*vx+gx;vy=.9*vy+gy;x-=eta*vx;y-=eta*vy}else if(kind==="rms"){sx=.9*sx+.1*gx*gx;sy=.9*sy+.1*gy*gy;x-=eta*gx/(Math.sqrt(sx)+1e-8);y-=eta*gy/(Math.sqrt(sy)+1e-8)}
+  else{mx=.9*mx+.1*gx;my=.9*my+.1*gy;sx=.999*sx+.001*gx*gx;sy=.999*sy+.001*gy*gy;const mh=[mx/(1-.9**t),my/(1-.9**t)],sh=[sx/(1-.999**t),sy/(1-.999**t)];x-=eta*mh[0]/(Math.sqrt(sh[0])+1e-8);y-=eta*mh[1]/(Math.sqrt(sh[1])+1e-8)}
+  if(!isFinite(x)||Math.abs(x)>1e3||Math.abs(y)>1e3)break;P.push([x,y])}return P}
+add({sec:S2,t:{en:"Optimiser race",bm:"Perlumbaan pengoptimum"},html:`
+<div class="kicker rv">🏁 ${L("Interactive","Interaktif")}</div><h2 class="rv">${L("GD vs Momentum vs RMSProp vs Adam on the same landscape","PK lwn Momentum lwn RMSProp lwn Adam pada landskap yang sama")}</h2>
+<div class="cols c2"><div class="sim rv"><canvas id="orc" width="520" height="320" style="width:100%;border-radius:12px"></canvas><div class="readout" id="orr"></div></div>
+<div class="rv"><label class="ctrl"><span>${L("Landscape","Landskap")}</span><select id="ofn"><option value="bowl">${OL("Elongated bowl (ravine)","Mangkuk memanjang (gaung)")}</option><option value="rosen">${OL("Rosenbrock banana","Pisang Rosenbrock")}</option></select><span></span></label>
+${slider("oeta",L("log₁₀ η","log₁₀ η"),-3,-0.5,-1.3,.05)}${slider("ot",L("Steps","Langkah"),1,300,80)}
+<table class="t small"><tr><td style="color:#e03131">■ GD</td><td class="mono">θ ← θ − η g</td></tr><tr><td style="color:#f08c00">■ Momentum</td><td class="mono">v ← 0.9v + g ; θ ← θ − η v</td></tr><tr><td style="color:#2f9e44">■ RMSProp</td><td class="mono">s ← 0.9s + 0.1g² ; θ ← θ − η g/√s</td></tr><tr><td style="color:#7048e8">■ Adam</td><td class="mono">m̂, ŝ (bias-corrected) ; θ ← θ − η m̂/√ŝ</td></tr></table>
+<div class="call tip"><b>${L("Challenge","Cabaran")}</b>${L("On the ravine, raise η until GD starts zig-zagging across the valley. Which optimiser is least sensitive to η?","Pada gaung, naikkan η sehingga PK mula bergerak zig-zag merentasi lembah. Pengoptimum manakah paling kurang sensitif kepada η?")}</div></div></div>`,
+ init(el){el.querySelector("#ofn").onchange=()=>this.show(el);bind(el,["oeta","ot"],()=>this.show(el))},
+ show(el){const F=FUN[el.querySelector("#ofn").value],eta=10**val(el,"oeta"),T=val(el,"ot"),cv=el.querySelector("#orc"),g=cv.getContext("2d"),W=520,H=320,[x0,x1,y0,y1]=F.lim;const X=x=>(x-x0)/(x1-x0)*W,Y=y=>H-(y-y0)/(y1-y0)*H;
+  const dark=document.documentElement.dataset.theme==="dark";const img=g.createImageData(W,H);for(let j=0;j<H;j++)for(let i=0;i<W;i++){const x=x0+(x1-x0)*i/W,y=y1-(y1-y0)*j/H,v=Math.log1p(F.f(x,y)),band=(v*3)%1<.06?1:0,s=Math.min(1,v/5);const k=(j*W+i)*4;
+   const base=dark?[22+40*s,27+30*s,46+60*(1-s)]:[235-60*s,238-40*s,250-90*s];img.data[k]=band?base[0]-40:base[0];img.data[k+1]=band?base[1]-40:base[1];img.data[k+2]=band?base[2]-30:base[2];img.data[k+3]=255}g.putImageData(img,0,0);
+  const opt=F===FUN.bowl?[0,0]:[1,1];g.fillStyle="#fff";g.beginPath();g.arc(X(opt[0]),Y(opt[1]),6,0,7);g.fill();g.strokeStyle="#000";g.stroke();
+  const runs=[["gd","#e03131","GD"],["mom","#f08c00","Momentum"],["rms","#2f9e44","RMSProp"],["adam","#7048e8","Adam"]].map(([k,col,nm])=>{const P=runOpt(k,F,eta,T);g.strokeStyle=col;g.lineWidth=2.2;g.beginPath();P.forEach((p,i)=>i?g.lineTo(X(p[0]),Y(p[1])):g.moveTo(X(p[0]),Y(p[1])));g.stroke();const e=P[P.length-1];g.fillStyle=col;g.beginPath();g.arc(X(e[0]),Y(e[1]),5,0,7);g.fill();return [nm,col,F.f(...e),P.length<T+1]});
+  el.querySelector("#orr").innerHTML=runs.map(r=>`<span class="r" style="color:${r[1]}"><b>${r[0]}</b>${r[3]?tx("diverged","mencapah"):"L = "+(r[2]<1e-3?r[2].toExponential(1):f3(r[2]))}</span>`).join("")+`<span class="r"><b>η</b>${eta.toPrecision(2)}</span>`}});
+
+/* 13 CONVERGENCE */
+add({sec:S2,t:{en:"Why learning rates have a ceiling",bm:"Mengapa kadar pembelajaran mempunyai siling"},html:`
+<div class="kicker rv">📉 ${L("Derivation + interactive","Terbitan + interaktif")}</div><h2 class="rv">${L("On a quadratic, GD converges only if η &lt; 2/λ","Pada kuadratik, PK menumpu hanya jika η &lt; 2/λ")}</h2>
+<div class="cols c2"><div class="rv"><div id="cvst"></div>${slider("cl","λ (curvature)",.5,10,4,.5)}${slider("ce","η",.02,1,.3,.01)}<div class="readout" id="cvr"></div></div><div class="sim rv"><svg id="cvv"></svg></div></div>`,
+ init(el){mountSteps(el.querySelector("#cvst"),[`<span class="mono">L(w) = ½λw² → ∂L/∂w = λw</span>`,`<div class="eq">w<sub>t+1</sub> = w<sub>t</sub> − ηλw<sub>t</sub> = (1 − ηλ) w<sub>t</sub></div>`,`<div class="eq">w<sub>t</sub> = (1 − ηλ)<sup>t</sup> w<sub>0</sub></div>`,L("Converges iff |1 − ηλ| &lt; 1 ⇔ 0 &lt; η &lt; 2/λ. Fastest at η = 1/λ (one step!). Oscillates when 1/λ &lt; η &lt; 2/λ.","Menumpu jika dan hanya jika |1 − ηλ| &lt; 1 ⇔ 0 &lt; η &lt; 2/λ. Paling pantas pada η = 1/λ (satu langkah!). Berayun apabila 1/λ &lt; η &lt; 2/λ."),L("In many dimensions λ becomes the largest eigenvalue of the Hessian: the steepest direction sets the speed limit, the flattest sets the time to finish — the ravine problem from the last slide.","Dalam banyak dimensi λ menjadi nilai eigen terbesar Hessian: arah tercuram menetapkan had laju, yang terdatar menetapkan masa untuk selesai — masalah gaung pada slaid lepas.")]);bind(el,["cl","ce"],()=>this.show(el))},
+ show(el){const l=val(el,"cl"),e=val(el,"ce"),c=C(),r=1-e*l;const ws=[...Array(21)].map((_,t)=>2*r**t);const mx=Math.min(8,Math.max(2.2,...ws.map(Math.abs)));const P=plot(el.querySelector("#cvv"),{x0:0,x1:20,y0:-mx,y1:mx,w:520,h:260});P.clear();P.axes("t","w_t",[0,5,10,15,20],[-2,0,2]);
+  P.el("path",{d:ws.map((w,t)=>(t?"L":"M")+P.X(t)+","+P.Y(Math.max(-mx,Math.min(mx,w)))).join(""),fill:"none",stroke:c.a1,"stroke-width":2.5});ws.forEach((w,t)=>Math.abs(w)<=mx&&P.el("circle",{cx:P.X(t),cy:P.Y(w),r:4,fill:c.a2}));
+  el.querySelector("#cvr").innerHTML=`<span class="r"><b>1 − ηλ</b>${f3(r)}</span><span class="r"><b>2/λ</b>${f3(2/l)}</span><span class="r" style="color:${Math.abs(r)<1?c.ok:c.bad}"><b>${tx("status","status")}</b>${Math.abs(r)<1?(r<0?tx("converges, oscillating","menumpu, berayun"):tx("converges smoothly","menumpu dengan licin")):tx("diverges","mencapah")}</span>`}});
+
+/* 14 VANISHING / EXPLODING */
+add({sec:S2,t:{en:"Vanishing & exploding gradients",bm:"Kecerunan lenyap & meletup"},html:`
+<div class="kicker rv">🧪 ${L("Live simulation","Simulasi langsung")}</div><h2 class="rv">${L("Initialisation decides whether signals survive depth","Pengawalan menentukan sama ada isyarat bertahan merentasi kedalaman")}</h2>
+<div class="cols c2"><div class="sim rv"><svg id="vgv"></svg><svg id="vgg"></svg></div>
+<div class="rv">${slider("vd",L("Depth (layers)","Kedalaman (lapisan)"),2,30,15)}<label class="ctrl"><span>φ</span><select id="va"><option value="tanh">tanh</option><option value="relu">ReLU</option><option value="sigmoid">sigmoid</option></select><span></span></label>
+<label class="ctrl"><span>${L("Init","Pengawalan")}</span><select id="vi"><option value="small">${OL("N(0, 0.01²) — too small","N(0, 0.01²) — terlalu kecil")}</option><option value="big">${OL("N(0, 1) — too big","N(0, 1) — terlalu besar")}</option><option value="xavier" selected>Xavier: Var = 1/n</option><option value="he">He: Var = 2/n</option></select><span></span></label>
+<div class="eq">Var(z<sup>l</sup>) ≈ n · Var(w) · Var(a<sup>l−1</sup>)</div><p class="small">${L("Keep n·Var(w) ≈ 1 (Xavier, for tanh) or ≈ 2 (He, for ReLU, which zeroes half its inputs) and the activation spread stays roughly constant layer to layer — so do the gradients.","Kekalkan n·Var(w) ≈ 1 (Xavier, untuk tanh) atau ≈ 2 (He, untuk ReLU, yang mensifarkan separuh inputnya) dan sebaran pengaktifan kekal lebih kurang malar dari lapisan ke lapisan — begitu juga kecerunan.")}</p>
+<div class="call tip"><b>${L("Challenge","Cabaran")}</b>${L("Find the init that keeps ReLU alive at depth 30. Then try sigmoid with the same init — why do gradients still shrink?","Cari pengawalan yang mengekalkan ReLU hidup pada kedalaman 30. Kemudian cuba sigmoid dengan pengawalan sama — mengapa kecerunan masih mengecil?")}</div></div></div>`,
+ init(el){["va","vi"].forEach(i=>el.querySelector("#"+i).onchange=()=>this.show(el));bind(el,["vd"],()=>this.show(el))},
+ show(el){const D=val(el,"vd"),act=el.querySelector("#va").value,ini=el.querySelector("#vi").value,c=C(),n=48,B=32,r=rng(5);const A={tanh:[Math.tanh,a=>1-a*a],relu:[z=>Math.max(0,z),(a,z)=>z>0?1:0],sigmoid:[sig,a=>a*(1-a)]}[act];
+  const sd=ini==="small"?.01:ini==="big"?1:ini==="xavier"?Math.sqrt(1/n):Math.sqrt(2/n);let a=[...Array(B)].map(()=>[...Array(n)].map(()=>gauss(r)));const Ws=[],Zs=[],As=[a],stds=[];
+  for(let l=0;l<D;l++){const W=[...Array(n)].map(()=>[...Array(n)].map(()=>gauss(r)*sd));const Z=a.map(v=>W.map(row=>row.reduce((s,w,j)=>s+w*v[j],0)));a=Z.map(z=>z.map(A[0]));Ws.push(W);Zs.push(Z);As.push(a);const fl=a.flat(),m=fl.reduce((s,v)=>s+v,0)/fl.length;stds.push(Math.sqrt(fl.reduce((s,v)=>s+(v-m)**2,0)/fl.length))}
+  let g=a.map(()=>[...Array(n)].map(()=>gauss(r)));const gn=[];for(let l=D-1;l>=0;l--){const d=g.map((gv,b)=>gv.map((v,i)=>v*A[1](As[l+1][b][i],Zs[l][b][i])));gn[l]=Math.sqrt(d.flat().reduce((s,v)=>s+v*v,0)/B);g=d.map(dv=>[...Array(n)].map((_,j)=>Ws[l].reduce((s,row,i)=>s+row[j]*dv[i],0)))}
+  const bar=(svg,vals,lab,logy)=>{const ys=vals.map(v=>logy?Math.log10(Math.max(v,1e-30)):v);const lo=logy?Math.min(-8,...ys):0,hi=logy?Math.max(2,...ys):Math.max(1.2,...ys);const P=plot(svg,{x0:0,x1:D,y0:lo,y1:hi,w:520,h:170,pad:{l:42,r:8,t:8,b:24}});P.clear();P.axes(tx("layer","lapisan"),lab,[1,D],logy?[Math.round(lo),0,Math.round(hi)]:[0,+hi.toFixed(1)]);
+   ys.forEach((v,i)=>{const y0=logy?Math.max(lo,Math.min(0,v)):0;P.el("rect",{x:P.X(i+.1),width:P.X(.8)-P.X(0),y:P.Y(Math.max(v,y0)),height:Math.abs(P.Y(v)-P.Y(y0)),fill:logy?(v<-3||v>2?c.bad:c.a2):c.a1})})};
+  bar(el.querySelector("#vgv"),stds,tx("std(a)","sp(a)"),false);bar(el.querySelector("#vgg"),gn,"log₁₀ ‖δ‖",true)}});
+
+/* 15 REGULARISATION */
+add({sec:S2,t:{en:"Regularisation maths",bm:"Matematik regularisasi"},html:`
+<div class="kicker rv">🧷 ${L("Derivation + simulation","Terbitan + simulasi")}</div><h2 class="rv">${L("Weight decay and dropout, in equations","Susutan pemberat dan dropout, dalam persamaan")}</h2>
+<div class="cols c2"><div class="rv"><div class="card"><b>L2 / weight decay</b><div class="eq">L′ = L + (λ/2)‖w‖² → ∂L′/∂w = ∂L/∂w + λw</div><div class="eq">w ← (1 − ηλ) w − η ∂L/∂w</div><p class="small">${L("Every step first shrinks each weight by the factor (1 − ηλ) — hence “decay”.","Setiap langkah mula-mula mengecilkan setiap pemberat dengan faktor (1 − ηλ) — sebab itu “susutan”.")}</p>
+<b>${L("Inverted dropout","Dropout songsang")}</b><div class="eq">m<sub>i</sub> ~ Bernoulli(1 − p) , ã<sub>i</sub> = m<sub>i</sub> a<sub>i</sub> / (1 − p)</div><div class="eq">E[ã<sub>i</sub>] = (1 − p) · a<sub>i</sub>/(1 − p) = a<sub>i</sub></div><p class="small">${L("Scaling at training time keeps the expected activation unchanged, so nothing changes at test time.","Penskalaan semasa latihan mengekalkan jangkaan pengaktifan, jadi tiada perubahan semasa ujian.")}</p></div></div>
+<div class="sim rv"><svg id="dov"></svg>${slider("dop",L("Dropout rate p","Kadar dropout p"),0,.8,.5,.05)}<button class="btn" id="dor">🎲 ${L("New mask","Topeng baharu")}</button><div class="readout" id="dorr"></div></div></div>`,
+ init(el){this.seed=1;el.querySelector("#dor").onclick=()=>{this.seed++;this.show(el)};bind(el,["dop"],()=>this.show(el))},
+ show(el){const p=val(el,"dop"),c=C(),r=rng(this.seed),N=20,a=[...Array(N)].map((_,i)=>.3+.6*Math.abs(Math.sin(i*1.7)));const m=a.map(()=>r()>p?1:0),at=a.map((v,i)=>m[i]*v/(1-p||1));
+  const P=plot(el.querySelector("#dov"),{x0:0,x1:N,y0:0,y1:Math.max(2,...at)*1.05,w:520,h:220,pad:{l:30,r:8,t:8,b:24}});P.clear();P.axes(tx("neuron","neuron"),"a",[],[0,1,2]);
+  a.forEach((v,i)=>{P.el("rect",{x:P.X(i+.1),width:P.X(.38)-P.X(0),y:P.Y(v),height:P.Y(0)-P.Y(v),fill:c.ink,"fill-opacity":.35});P.el("rect",{x:P.X(i+.5),width:P.X(.38)-P.X(0),y:P.Y(at[i]),height:P.Y(0)-P.Y(at[i]),fill:m[i]?c.a1:c.bad})});
+  const s1=a.reduce((x,y)=>x+y,0),s2=at.reduce((x,y)=>x+y,0);el.querySelector("#dorr").innerHTML=`<span class="r"><b>Σa</b>${f2(s1)}</span><span class="r"><b>Σã (${tx("this mask","topeng ini")})</b>${f2(s2)}</span><span class="r"><b>${tx("kept","dikekal")}</b>${m.reduce((x,y)=>x+y,0)}/${N}</span><span class="r"><b>${tx("scale","skala")}</b>×${f2(1/(1-p||1))}</span>`}});
+
+/* 16 METRICS */
+add({sec:S2,t:{en:"Metrics, computed",bm:"Metrik, dikira"},html:`
+<div class="kicker rv">📏 ${L("Calculators","Kalkulator")}</div><h2 class="rv">${L("Classification and regression metrics from first principles","Metrik klasifikasi dan regresi daripada prinsip asas")}</h2>
+<div class="cols c2"><div class="rv"><div class="card"><b>${L("Confusion matrix","Matriks kekeliruan")}</b><table class="mtx" style="margin:8px 0"><tr><th></th><th>${L("pred +","ramal +")}</th><th>${L("pred −","ramal −")}</th></tr><tr><th>${L("actual +","sebenar +")}</th><td><input class="cell-in" id="mtp" type="number" value="34"></td><td><input class="cell-in" id="mfn" type="number" value="6"></td></tr><tr><th>${L("actual −","sebenar −")}</th><td><input class="cell-in" id="mfp" type="number" value="17"></td><td><input class="cell-in" id="mtn" type="number" value="143"></td></tr></table><div id="mcr"></div></div></div>
+<div class="rv"><div class="card"><b>${L("Regression (5 forecasts)","Regresi (5 ramalan)")}</b><table class="mtx" style="margin:8px 0" id="mreg"></table><div id="mrr"></div></div></div></div>`,
+ init(el){this.y=[62,70,55,81,48];this.p=[60,73,57,76,50];el.querySelector("#mreg").innerHTML=`<tr><th>y</th>${this.y.map((v,i)=>`<td><input class="cell-in" data-a="y" data-i="${i}" type="number" value="${v}"></td>`).join("")}</tr><tr><th>ŷ</th>${this.p.map((v,i)=>`<td><input class="cell-in" data-a="p" data-i="${i}" type="number" value="${v}"></td>`).join("")}</tr>`;
+  el.querySelectorAll("#mreg .cell-in").forEach(c=>c.oninput=()=>{this[c.dataset.a][+c.dataset.i]=+c.value||0;this.show(el)});["mtp","mfn","mfp","mtn"].forEach(i=>el.querySelector("#"+i).oninput=()=>this.show(el));this.show(el)},
+ show(el){const g=i=>Math.max(0,+el.querySelector("#"+i).value||0),TP=g("mtp"),FN=g("mfn"),FP=g("mfp"),TN=g("mtn"),N=TP+FN+FP+TN||1;const pr=TP/(TP+FP||1),re=TP/(TP+FN||1),sp=TN/(TN+FP||1),f1=2*pr*re/(pr+re||1);
+  el.querySelector("#mcr").innerHTML=`<div class="eq">${tx("Precision","Kepersisan")} = TP/(TP+FP) = ${TP}/${TP+FP} = ${f3(pr)}</div><div class="eq">${tx("Recall","Dapatan semula")} = TP/(TP+FN) = ${TP}/${TP+FN} = ${f3(re)}</div><div class="eq">${tx("Specificity","Kekhususan")} = TN/(TN+FP) = ${f3(sp)}</div><div class="eq">F1 = 2PR/(P+R) = ${f3(f1)} · ${tx("Accuracy","Ketepatan")} = ${f3((TP+TN)/N)}</div>`;
+  const y=this.y,p=this.p,n=y.length,e=y.map((v,i)=>v-p[i]),my=y.reduce((a,b)=>a+b,0)/n,mae=e.reduce((a,v)=>a+Math.abs(v),0)/n,mse=e.reduce((a,v)=>a+v*v,0)/n,sst=y.reduce((a,v)=>a+(v-my)**2,0);
+  el.querySelector("#mrr").innerHTML=`<div class="eq">e = y − ŷ = [${e.join(", ")}]</div><div class="eq">MAE = Σ|e|/n = ${f2(mae)}</div><div class="eq">RMSE = √(Σe²/n) = √${f2(mse)} = ${f2(Math.sqrt(mse))}</div><div class="eq">R² = 1 − Σe²/Σ(y−ȳ)² = 1 − ${f2(mse*n)}/${f2(sst)} = ${sst?f3(1-mse*n/sst):"—"}</div>`}});
+
+/* 17 CONVOLUTION */
+const IMG=[[0,0,0,0,0,0,0],[0,1,1,1,1,1,0],[0,0,0,0,1,1,0],[0,0,0,1,1,0,0],[0,0,1,1,0,0,0],[0,0,1,1,0,0,0],[0,0,0,0,0,0,0]];
+const KER={vedge:[[1,0,-1],[1,0,-1],[1,0,-1]],hedge:[[1,1,1],[0,0,0],[-1,-1,-1]],blur:[[1/9,1/9,1/9],[1/9,1/9,1/9],[1/9,1/9,1/9]],sharp:[[0,-1,0],[-1,5,-1],[0,-1,0]]};
+add({sec:S3,t:{en:"Convolution explorer",bm:"Penjelajah konvolusi"},html:`
+<div class="kicker rv">🖼️ ${L("Interactive","Interaktif")}</div><h2 class="rv">${L("A CNN slides a small weight grid over the image","CNN menggelongsorkan grid pemberat kecil di atas imej")}</h2>
+<div class="cols c2"><div class="rv"><div style="display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start"><div><div class="small">${L("Input (7×7, click to paint)","Input (7×7, klik untuk cat)")}</div><div id="cvin"></div></div><div><div class="small">${L("Kernel","Kernel")}</div><div id="cvk"></div></div><div><div class="small">${L("Feature map","Peta ciri")}</div><div id="cvout"></div></div></div>
+<label class="ctrl"><span>${L("Kernel","Kernel")}</span><select id="cks"><option value="vedge">${OL("vertical edge","tepi menegak")}</option><option value="hedge">${OL("horizontal edge","tepi mendatar")}</option><option value="blur">${OL("blur (average)","kabur (purata)")}</option><option value="sharp">${OL("sharpen","tajamkan")}</option></select><span></span></label>
+${slider("cps",L("Stride s","Langkah s"),1,2,1)}${slider("cpp",L("Padding p","Pelapik p"),0,1,0)}<button class="btn" id="cplay">▶ ${L("Animate the slide","Animasikan gelongsoran")}</button></div>
+<div class="rv"><div class="eq">${L("output size","saiz output")} = ⌊(n + 2p − k)/s⌋ + 1</div><div id="cvx" class="card"></div><div class="call fact"><b>${L("Why it works","Mengapa ia berfungsi")}</b>${L("The same 9 weights are reused at every position (weight sharing): an edge detector learned in one corner works everywhere, with far fewer parameters than a dense layer.","9 pemberat yang sama digunakan semula di setiap kedudukan (perkongsian pemberat): pengesan tepi yang dipelajari di satu sudut berfungsi di mana-mana, dengan parameter jauh lebih sedikit daripada lapisan padat.")}</div></div></div>`,
+ init(el){this.img=IMG.map(r=>r.slice());this.sel=[1,1];el.querySelector("#cks").onchange=()=>this.show(el);bind(el,["cps","cpp"],()=>{this.sel=[0,0];this.show(el)});
+  el.querySelector("#cplay").onclick=()=>{clearInterval(this._iv);let k=0;this._iv=setInterval(()=>{const o=this._osz||5;if(k>=o*o||!el.classList.contains("on")){clearInterval(this._iv);return}this.sel=[Math.floor(k/o),k%o];k++;this.show(el)},280)}},
+ show(el){const K=KER[el.querySelector("#cks").value],s=val(el,"cps"),p=val(el,"cpp"),n=7,k=3,o=Math.floor((n+2*p-k)/s)+1;this._osz=o;const I=(i,j)=>i<0||j<0||i>=n||j>=n?0:this.img[i][j];
+  const out=[...Array(o)].map((_,i)=>[...Array(o)].map((_,j)=>{let v=0;for(let a=0;a<3;a++)for(let b=0;b<3;b++)v+=K[a][b]*I(i*s-p+a,j*s-p+b);return v}));const [si,sj]=[Math.min(this.sel[0],o-1),Math.min(this.sel[1],o-1)];
+  const inR=(i,j)=>i>=si*s-p&&i<si*s-p+3&&j>=sj*s-p&&j<sj*s-p+3;const mx=Math.max(1e-9,...out.flat().map(Math.abs));
+  el.querySelector("#cvin").innerHTML=`<table class="mtx">${this.img.map((r,i)=>`<tr>${r.map((v,j)=>`<td data-i="${i}" data-j="${j}" class="${inR(i,j)?"hl":""}" style="min-width:1.9em;padding:4px;background:${v?"var(--ink)":"transparent"};color:${v?"var(--bg)":"var(--ink2)"}">${v}</td>`).join("")}</tr>`).join("")}</table>`;
+  el.querySelectorAll("#cvin td").forEach(td=>td.onclick=()=>{const i=+td.dataset.i,j=+td.dataset.j;this.img[i][j]=1-this.img[i][j];this.show(el)});
+  el.querySelector("#cvk").innerHTML=`<table class="mtx">${K.map(r=>`<tr>${r.map(v=>`<td style="min-width:2.4em;padding:4px">${Number.isInteger(v)?v:f2(v)}</td>`).join("")}</tr>`).join("")}</table>`;
+  el.querySelector("#cvout").innerHTML=`<table class="mtx">${out.map((r,i)=>`<tr>${r.map((v,j)=>`<td data-i="${i}" data-j="${j}" class="${i===si&&j===sj?"hl2":""}" style="min-width:2.4em;padding:4px;background:color-mix(in srgb,${v>=0?"var(--a2)":"var(--bad)"} ${Math.round(Math.abs(v)/mx*70)}%,transparent)">${Number.isInteger(v)?v:f2(v)}</td>`).join("")}</tr>`).join("")}</table>`;
+  el.querySelectorAll("#cvout td").forEach(td=>td.onclick=()=>{this.sel=[+td.dataset.i,+td.dataset.j];this.show(el)});
+  const terms=[];for(let a=0;a<3;a++)for(let b=0;b<3;b++){const iv=I(si*s-p+a,sj*s-p+b);if(K[a][b]&&iv)terms.push(`${Number.isInteger(K[a][b])?K[a][b]:f2(K[a][b])}·${iv}`)}
+  el.querySelector("#cvx").innerHTML=`<b>${tx("Output","Output")} (${si+1}, ${sj+1})</b> · ${tx("size","saiz")} ${o}×${o} = ⌊(7 + ${2*p} − 3)/${s}⌋ + 1<div class="eq" style="white-space:normal">Σ K ⊙ ${tx("patch","tampalan")} = ${terms.join(" + ")||"0"} = <b>${f2(out[si][sj])}</b></div>`}});
+
+/* 18 ATTENTION */
+add({sec:S3,t:{en:"Self-attention by hand",bm:"Perhatian kendiri secara manual"},html:`
+<div class="kicker rv">🔭 ${L("Step solver","Penyelesai langkah")}</div><h2 class="rv">${L("Attention(Q,K,V) = softmax(QKᵀ/√d)·V with three words","Attention(Q,K,V) = softmax(QKᵀ/√d)·V dengan tiga perkataan")}</h2>
+<div class="cols c2"><div class="rv"><p class="small">${L("Tokens: “hujan”, “lebat”, “banjir”. Each has a 2-D query, key and value (edit them).","Token: “hujan”, “lebat”, “banjir”. Setiap satu mempunyai query, key dan value 2-D (boleh diubah).")}</p>
+<div style="display:flex;gap:12px;flex-wrap:wrap"><div><div class="small">Q</div><div id="atQ"></div></div><div><div class="small">K</div><div id="atK"></div></div><div><div class="small">V</div><div id="atV"></div></div></div><div id="atH" style="margin-top:10px"></div></div>
+<div class="rv" id="atst"></div></div>`,
+ init(el){this.d={Q:[[1,0],[1,1],[0,1]],K:[[1,0],[.5,1],[0,1.5]],V:[[1,0],[0,1],[1,1]]};["Q","K","V"].forEach(k=>el.querySelector("#at"+k).innerHTML=mtxIn(this.d[k],k));wireIn(el,this.d,()=>this.show(el));this.show(el)},
+ show(el){const {Q,K,V}=this.d,d=2,c=C(),tok=["hujan","lebat","banjir"];const S=Q.map(q=>K.map(k=>(q[0]*k[0]+q[1]*k[1])/Math.sqrt(d)));const A=S.map(r=>{const m=Math.max(...r),e=r.map(v=>Math.exp(v-m)),s=e.reduce((a,b)=>a+b,0);return e.map(v=>v/s)});const O=A.map(r=>[0,1].map(j=>r.reduce((s,a,i)=>s+a*V[i][j],0)));
+  el.querySelector("#atH").innerHTML=`<div class="small">${L("Attention weights (row attends to column)","Pemberat perhatian (baris memberi perhatian kepada lajur)")}</div><table class="mtx"><tr><th></th>${tok.map(t=>`<th>${t}</th>`).join("")}</tr>${A.map((r,i)=>`<tr><th>${tok[i]}</th>${r.map(v=>`<td style="background:color-mix(in srgb,${c.a1} ${Math.round(v*85)}%,transparent)">${f2(v)}</td>`).join("")}</tr>`).join("")}</table>`;
+  mountSteps(el.querySelector("#atst"),[`<b>${L("Scores","Skor")}</b> S = QKᵀ/√2<div class="eq" style="white-space:normal">${S.map((r,i)=>`${tok[i]}: [${r.map(f3).join(", ")}]`).join("<br>")}</div>`,`<b>${L("Example","Contoh")}</b>: S(banjir, hujan) = (${Q[2][0]}·${K[0][0]} + ${Q[2][1]}·${K[0][1]})/√2 = ${f3(S[2][0])}`,
+   `<b>Softmax ${L("per row","setiap baris")}</b><div class="eq" style="white-space:normal">${A.map((r,i)=>`${tok[i]}: [${r.map(f3).join(", ")}]`).join("<br>")}</div>`,`<b>${L("Output","Output")}</b> = A·V<div class="eq" style="white-space:normal">${O.map((r,i)=>`${tok[i]} → [${r.map(f3).join(", ")}]`).join("<br>")}</div>`,
+   L("Each word's new representation is a weighted mix of every word's value. Why √d? Without it, dot products grow with dimension and softmax saturates — the same vanishing-gradient story.","Perwakilan baharu setiap perkataan ialah campuran berpemberat nilai setiap perkataan. Mengapa √d? Tanpanya, hasil darab titik membesar dengan dimensi dan softmax tepu — kisah kecerunan lenyap yang sama.")])}});
+
+/* 19 PARAMS */
+add({sec:S3,t:{en:"Counting parameters",bm:"Mengira parameter"},html:`
+<div class="kicker rv">🔢 ${L("Calculator","Kalkulator")}</div><h2 class="rv">${L("How big is my model?","Sebesar mana model saya?")}</h2>
+<div class="cols c2"><div class="rv"><div class="card"><b>${L("Dense network","Rangkaian padat")}</b><div class="eq">${L("params per layer","parameter setiap lapisan")} = n<sub>in</sub>·n<sub>out</sub> + n<sub>out</sub></div><label class="ctrl"><span>${L("Layer sizes","Saiz lapisan")}</span><input id="pcs" value="3,8,8,1" style="padding:6px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 .95rem var(--fm)"><span></span></label><div id="pct"></div></div></div>
+<div class="rv"><div class="card"><b>${L("Convolution layer","Lapisan konvolusi")}</b><div class="eq">k·k·c<sub>in</sub>·c<sub>out</sub> + c<sub>out</sub></div>${slider("pk","k",1,7,3)}${slider("pci","c_in",1,64,3)}${slider("pco","c_out",1,128,16)}<div id="pcc"></div>
+<div class="call fact"><b>${L("Compare","Bandingkan")}</b>${L("A 224×224×3 image fed to one dense layer of 16 units needs 2.4 million weights; a 3×3 conv with 16 filters needs 448.","Imej 224×224×3 yang dimasukkan ke satu lapisan padat 16 unit memerlukan 2.4 juta pemberat; konvolusi 3×3 dengan 16 penapis memerlukan 448.")}</div></div></div></div>`,
+ init(el){el.querySelector("#pcs").oninput=()=>this.show(el);bind(el,["pk","pci","pco"],()=>this.show(el))},
+ show(el){const s=el.querySelector("#pcs").value.split(/[ ,]+/).map(Number).filter(v=>v>0);let tot=0;const rows=s.slice(1).map((n,i)=>{const p=s[i]*n+n;tot+=p;return `<tr><td>${s[i]} → ${n}</td><td class="mono">${s[i]}·${n} + ${n}</td><td class="mono">${p.toLocaleString()}</td></tr>`}).join("");
+  el.querySelector("#pct").innerHTML=`<table class="t small"><tr><th>${tx("layer","lapisan")}</th><th>${tx("formula","formula")}</th><th>${tx("params","parameter")}</th></tr>${rows}<tr><th colspan="2">${tx("Total","Jumlah")}</th><th>${tot.toLocaleString()}</th></tr></table>`;
+  const k=val(el,"pk"),ci=val(el,"pci"),co=val(el,"pco");el.querySelector("#pcc").innerHTML=`<div class="eq">${k}·${k}·${ci}·${co} + ${co} = <b>${(k*k*ci*co+co).toLocaleString()}</b></div>`}});
+
+/* 20 PRACTICE */
+function genB(){const t=Math.floor(Math.random()*6);
+ if(t===0){const w=[rnd(-1,1),rnd(-1,1)],x=[rnd(0,2),rnd(0,2)],b=rnd(-1,1),z=w[0]*x[0]+w[1]*x[1]+b;return {lv:"l1",q:L(`w = [${f2(w[0])}, ${f2(w[1])}], x = [${f2(x[0])}, ${f2(x[1])}], b = ${f2(b)}. Compute ŷ = σ(w·x + b).`,`w = [${f2(w[0])}, ${f2(w[1])}], x = [${f2(x[0])}, ${f2(x[1])}], b = ${f2(b)}. Kira ŷ = σ(w·x + b).`),ans:sig(z),tol:.005,dp:3,sol:`<div class="eq">z = ${f2(w[0])}·${f2(x[0])} + ${f2(w[1])}·${f2(x[1])} + ${f2(b)} = ${f3(z)} ; σ(z) = 1/(1+e<sup>${f3(-z)}</sup>) = ${f3(sig(z))}</div>`}}
+ if(t===1){const z=rnd(-3,3);return {lv:"l1",q:L(`Compute σ′(z) at z = ${f2(z)}.`,`Kira σ′(z) pada z = ${f2(z)}.`),ans:sig(z)*(1-sig(z)),tol:.003,dp:3,sol:`<div class="eq">σ(${f2(z)}) = ${f4(sig(z))} ; σ′ = σ(1−σ) = ${f4(sig(z)*(1-sig(z)))}</div>`}}
+ if(t===2){const a=rnd(-2,2),b=rnd(-2,2),p=Math.exp(a)/(Math.exp(a)+Math.exp(b));return {lv:"l2",q:L(`Two logits z = [${f2(a)}, ${f2(b)}]. Softmax probability of class 1?`,`Dua logit z = [${f2(a)}, ${f2(b)}]. Kebarangkalian softmax kelas 1?`),ans:p,tol:.005,dp:3,sol:`<div class="eq">e<sup>${f2(a)}</sup>/(e<sup>${f2(a)}</sup> + e<sup>${f2(b)}</sup>) = ${f3(Math.exp(a))}/${f3(Math.exp(a)+Math.exp(b))} = ${f3(p)} (= σ(z₁ − z₂))</div>`}}
+ if(t===3){const n=[28,32,64][Math.floor(Math.random()*3)],k=[3,5][Math.floor(Math.random()*2)],p=Math.floor(Math.random()*3),s=1+Math.floor(Math.random()*2),o=Math.floor((n+2*p-k)/s)+1;return {lv:"l2",q:L(`Input ${n}×${n}, kernel ${k}×${k}, padding ${p}, stride ${s}. Output width?`,`Input ${n}×${n}, kernel ${k}×${k}, pelapik ${p}, langkah ${s}. Lebar output?`),ans:o,tol:0,dp:0,sol:`<div class="eq">⌊(${n} + ${2*p} − ${k})/${s}⌋ + 1 = ⌊${(n+2*p-k)/s}⌋ + 1 = ${o}</div>`}}
+ if(t===4){const s=[Math.ceil(Math.random()*6)+1,Math.ceil(Math.random()*12)+2,Math.ceil(Math.random()*3)];const p=s[0]*s[1]+s[1]+s[1]*s[2]+s[2];return {lv:"l2",q:L(`Dense network ${s.join("-")}. Total parameters?`,`Rangkaian padat ${s.join("-")}. Jumlah parameter?`),ans:p,tol:0,dp:0,sol:`<div class="eq">(${s[0]}·${s[1]} + ${s[1]}) + (${s[1]}·${s[2]} + ${s[2]}) = ${p}</div>`}}
+ const x=rnd(.5,2.5),w=rnd(-1,1),b=rnd(-.5,.5),tt=1,z=w*x+b,y=sig(z),g=(y-tt)*y*(1-y)*x;return {lv:"l3",q:L(`One neuron: x = ${f2(x)}, w = ${f2(w)}, b = ${f2(b)}, sigmoid, target 1, L = ½(ŷ−t)². Compute ∂L/∂w.`,`Satu neuron: x = ${f2(x)}, w = ${f2(w)}, b = ${f2(b)}, sigmoid, sasaran 1, L = ½(ŷ−t)². Kira ∂L/∂w.`),ans:g,tol:.003,dp:4,
+  sol:`<div class="eq" style="white-space:normal">z = ${f3(z)}, ŷ = ${f4(y)} ; ∂L/∂w = (ŷ−t)·ŷ(1−ŷ)·x = ${f4(y-1)}·${f4(y*(1-y))}·${f2(x)} = ${f4(g)}</div>`}}
+add({sec:S4,t:{en:"Practice: neural-network maths",bm:"Latihan: matematik rangkaian neural"},noAutoDone:true,html:`
+<div class="kicker rv">🎲 ${L("Unlimited practice","Latihan tanpa had")}</div><h2 class="rv">${L("Six problem types — neurons to convolutions","Enam jenis soalan — neuron hingga konvolusi")}</h2>
+<div class="cols c2"><div id="pba" class="rv"></div><div id="pbb" class="rv"></div></div>`,init(el){practice(el.querySelector("#pba"),genB);practice(el.querySelector("#pbb"),genB)}});
+
+/* 21 QUIZ */
+add({sec:S4,t:{en:"Maths checkpoint",bm:"Titik semak matematik"},noAutoDone:true,html:`
+<div class="kicker rv">✅ ${L("Formative assessment","Pentaksiran formatif")} · 6 ${L("items","item")}</div><h2 class="rv">${L("Maths checkpoint B-M","Titik semak matematik B-M")}</h2>
+<div class="rv">${quiz({id:"anM",items:[
+ {q:{en:"W is 4×3 and x is 3×1. The shape of Wx + b is…",bm:"W ialah 4×3 dan x ialah 3×1. Bentuk Wx + b ialah…"},o:["3×1","4×1","4×3","1×4"],a:1,why:{en:"(4×3)(3×1) = 4×1; b must also be 4×1.",bm:"(4×3)(3×1) = 4×1; b juga mesti 4×1."}},
+ {q:{en:"If a sigmoid outputs a = 0.8, its derivative is…",bm:"Jika sigmoid menghasilkan a = 0.8, terbitannya ialah…"},o:["0.8","0.2","0.16","0.64"],a:2,why:{en:"a(1 − a) = 0.8 · 0.2 = 0.16.",bm:"a(1 − a) = 0.8 · 0.2 = 0.16."}},
+ {q:{en:"For softmax + cross-entropy, ∂L/∂z equals…",bm:"Untuk softmax + entropi silang, ∂L/∂z bersamaan…"},o:[{en:"p − y",bm:"p − y"},{en:"y − p",bm:"y − p"},{en:"p(1 − p)",bm:"p(1 − p)"},{en:"−log p",bm:"−log p"}],a:0,why:{en:"The softmax Jacobian and the log cancel neatly to p − y (one-hot y).",bm:"Jacobian softmax dan log membatalkan dengan kemas menjadi p − y (y satu-panas)."}},
+ {q:{en:"GD on L = ½·5·w². Largest learning rate that still converges?",bm:"PK pada L = ½·5·w². Kadar pembelajaran terbesar yang masih menumpu?"},o:["η < 0.2","η < 0.4","η < 2","η < 5"],a:1,why:{en:"Converges iff η < 2/λ = 2/5 = 0.4.",bm:"Menumpu jika η < 2/λ = 2/5 = 0.4."}},
+ {q:{en:"BP4 says ∂L/∂W<sup>l</sup> = …",bm:"BP4 menyatakan ∂L/∂W<sup>l</sup> = …"},o:[{en:"δ<sup>l</sup>(a<sup>l−1</sup>)<sup>⊤</sup>",bm:"δ<sup>l</sup>(a<sup>l−1</sup>)<sup>⊤</sup>"},{en:"(W<sup>l</sup>)<sup>⊤</sup>δ<sup>l</sup>",bm:"(W<sup>l</sup>)<sup>⊤</sup>δ<sup>l</sup>"},{en:"δ<sup>l</sup> ⊙ φ′(z<sup>l</sup>)",bm:"δ<sup>l</sup> ⊙ φ′(z<sup>l</sup>)"},{en:"a<sup>l</sup> − y",bm:"a<sup>l</sup> − y"}],a:0,why:{en:"Error at the output end times the activation at the input end.",bm:"Kesilapan di hujung output didarab pengaktifan di hujung input."}},
+ {q:{en:"A 32×32 input, 5×5 kernel, padding 2, stride 1 gives an output of…",bm:"Input 32×32, kernel 5×5, pelapik 2, langkah 1 memberi output…"},o:["28×28","30×30","32×32","16×16"],a:2,why:{en:"(32 + 4 − 5)/1 + 1 = 32 — “same” padding.",bm:"(32 + 4 − 5)/1 + 1 = 32 — pelapik “sama”."}}]})}</div>`});
+
+/* 22 FORMULA SHEET */
+add({sec:S4,t:{en:"Formula sheet",bm:"Helaian formula"},html:`
+<div class="kicker rv">📄 ${L("Keep this","Simpan ini")}</div><h2 class="rv">${L("Neural-network formula sheet","Helaian formula rangkaian neural")}</h2>
+<div class="cols c3 rv"><div class="card small"><b>${L("Forward","Ke hadapan")}</b><div class="mono">z = Wa + b · a = φ(z)<br>σ′ = a(1−a) · tanh′ = 1−a²<br>softmax p<sub>k</sub> = e<sup>z<sub>k</sub></sup>/Σe<sup>z</sup><br>CE = −Σ y log p<br>MSE = ½(ŷ−t)²</div></div>
+<div class="card small"><b>${L("Backward","Ke belakang")}</b><div class="mono">δ<sup>L</sup> = ∇<sub>a</sub>L ⊙ φ′(z<sup>L</sup>)<br>δ<sup>l</sup> = (W<sup>l+1</sup>)<sup>⊤</sup>δ<sup>l+1</sup> ⊙ φ′(z<sup>l</sup>)<br>∂L/∂b = δ · ∂L/∂W = δ a<sup>⊤</sup><br>softmax+CE: δ = p − y<br>check: [L(θ+ε)−L(θ−ε)]/2ε</div></div>
+<div class="card small"><b>${L("Training","Latihan")}</b><div class="mono">GD: θ ← θ − ηg · η &lt; 2/λ<sub>max</sub><br>Mom: v ← βv + g<br>Adam: m̂/(√ŝ + ε)<br>L2: w ← (1−ηλ)w − ηg<br>Xavier 1/n · He 2/n<br>conv out ⌊(n+2p−k)/s⌋+1</div></div></div>
+<div class="cols c2" style="margin-top:12px"><ol class="refs rv">
+<li>Rumelhart, Hinton &amp; Williams (1986). Learning representations by back-propagating errors. <a href="https://doi.org/10.1038/323533a0" target="_blank" rel="noopener">doi.org/10.1038/323533a0</a></li>
+<li>Nielsen, M. (2015). <i>Neural Networks and Deep Learning</i> (open book). <a href="http://neuralnetworksanddeeplearning.com" target="_blank" rel="noopener">neuralnetworksanddeeplearning.com</a></li>
+<li>Goodfellow, Bengio &amp; Courville (2016). <i>Deep Learning</i>. MIT Press. <a href="https://www.deeplearningbook.org" target="_blank" rel="noopener">deeplearningbook.org</a></li>
+<li>Kingma &amp; Ba (2015). Adam: A method for stochastic optimization. <a href="https://arxiv.org/abs/1412.6980" target="_blank" rel="noopener">arxiv.org/abs/1412.6980</a></li></ol>
+<ol class="refs rv" start="5"><li>Glorot &amp; Bengio (2010). Understanding the difficulty of training deep feedforward neural networks. <a href="https://proceedings.mlr.press/v9/glorot10a.html" target="_blank" rel="noopener">proceedings.mlr.press/v9/glorot10a</a></li>
+<li>He et al. (2015). Delving deep into rectifiers. <a href="https://doi.org/10.1109/ICCV.2015.123" target="_blank" rel="noopener">doi.org/10.1109/ICCV.2015.123</a></li>
+<li>Srivastava et al. (2014). Dropout. <i>JMLR</i>, 15. <a href="https://jmlr.org/papers/v15/srivastava14a.html" target="_blank" rel="noopener">jmlr.org/papers/v15/srivastava14a</a></li>
+<li>Vaswani et al. (2017). Attention is all you need. <a href="https://arxiv.org/abs/1706.03762" target="_blank" rel="noopener">arxiv.org/abs/1706.03762</a></li></ol></div>
+<p class="rv"><a class="btn" href="deck-ann.html">← ${L("Module B","Modul B")}</a> <a class="btn pri" href="index.html">🏠 ${L("Hub","Hab")}</a></p>`});
+
+/* ===== Challenges (attempt → check → worked solution) ===== */
+const {ni,num,near,svgDrag,dnd,mkR}=T6544;
+const byT=en=>slides.find(s=>s.t.en===en);
+const chipHTML=(id,txt)=>`<span class="chip" data-chip data-id="${id}">${txt}</span>`;
+const linkDnd=body=>dnd(body,(ch,d)=>{const t=d.closest("[data-drop]");if(t.dataset.p!=="pool"){const ex=t.querySelector("[data-chip]");if(ex)body.querySelector('[data-p="pool"]').appendChild(ex)}t.appendChild(ch)});
+const slotsOK=body=>[...body.querySelectorAll('.slot[data-p]')].every(s=>{const c=s.querySelector("[data-chip]");return c&&c.dataset.id===s.dataset.p});
+const slotsFill=body=>body.querySelectorAll('.slot[data-p]').forEach(s=>{const c=[...body.querySelectorAll(`[data-chip][data-id="${s.dataset.p}"]`)].find(x=>!x.parentElement.matches(`.slot[data-p="${s.dataset.p}"]`)||x.parentElement===s);if(c)s.appendChild(c)});
+/* generic typed challenge: gen(R) → {task, fields:[[cls,label,ans,tol]], sol, pre?} */
+function typeCh(id,title,hints,gen,verbs=["type"]){return {id,title,hints,verbs,build(body,R){const g=gen(R);
+  body.innerHTML=(g.pre||"")+`<div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">${g.fields.map(f=>`<label>${f[1]} = ${ni(f[0],f[4]||5)}</label>`).join("")}</div>`;
+  return {task:g.task,check:()=>{const bad=g.fields.filter(f=>!near(num(body,f[0]),f[2],f[3]));return bad.length?{ok:false,msg:{en:"Recheck: "+bad.map(f=>f[1]).join(", "),bm:"Semak semula: "+bad.map(f=>f[1]).join(", ")}}:{ok:true}},
+   answer:()=>g.fields.map(f=>`${f[1]}=${f4(f[2])}`).join(" · "),reveal:()=>g.fields.forEach(f=>body.querySelector("."+f[0]).value=f4(f[2])),sol:g.sol}}}}
+const M=(m)=>`<table class="mtx">${m.map(r=>`<tr>${(Array.isArray(r)?r:[r]).map(v=>`<td>${v}</td>`).join("")}</tr>`).join("")}</table>`;
+
+/* 1 matrix × vector */
+byT("Matrix × vector, visually").ch=typeCh("am-mv",{en:"Multiply it out",bm:"Darabkan"},[{en:"Row i of W dotted with x, then add bᵢ.",bm:"Baris i bagi W didarab titik dengan x, kemudian tambah bᵢ."},{en:"Watch the signs: (−2)(−1) = +2.",bm:"Perhatikan tanda: (−2)(−1) = +2."}],R=>{
+ const W=[0,1,2].map(()=>[R.int(-3,3),R.int(-3,3)]),x=[R.int(-3,3),R.int(-3,3)],b=[0,1,2].map(()=>R.int(-2,2)),z=W.map((r,i)=>r[0]*x[0]+r[1]*x[1]+b[i]);
+ return {pre:`<div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:8px"><span>W =</span>${M(W)}<span>x =</span>${M(x)}<span>b =</span>${M(b)}</div>`,
+  task:{en:"Type z = Wx + b.",bm:"Taip z = Wx + b."},fields:z.map((v,i)=>["z"+i,`z<sub>${i+1}</sub>`,v,.01,3]),
+  sol:()=>`<div class="eq" style="white-space:normal">${z.map((v,i)=>`z<sub>${i+1}</sub> = (${W[i][0]})(${x[0]}) + (${W[i][1]})(${x[1]}) + (${b[i]}) = <b>${v}</b>`).join("<br>")}</div>`}});
+
+/* 2 geometry — drag a separating line */
+byT("The geometry of a neuron").ch={id:"am-geo",verbs:["drag"],title:{en:"Place the decision boundary",bm:"Letakkan sempadan keputusan"},
+ hints:[{en:"Drag the two white handles. The tinted side is where w·x + b > 0 (class ●).",bm:"Seret dua pemegang putih. Sisi berwarna ialah kawasan w·x + b > 0 (kelas ●)."},{en:"If everything is on the wrong side, swap the two handles — that flips w.",bm:"Jika semuanya di sisi salah, tukar kedua-dua pemegang — ini membalikkan w."}],
+ build(body,R){const th=R()*Math.PI*2,w=[Math.cos(th),Math.sin(th)],b=R.step(-.8,.8,.1);const pts=[];while(pts.length<8){const p=[R.step(-2.6,2.6,.1),R.step(-2.6,2.6,.1)],s=w[0]*p[0]+w[1]*p[1]+b;if(Math.abs(s)>.45)pts.push([...p,s>0?1:0])}
+  const H=[[-2,-2.4],[2,-2.4]];body.innerHTML=`<svg class="dragsvg" viewBox="0 0 420 420"></svg><div class="readout" style="justify-content:center"></div>`;const svg=body.querySelector("svg"),c=C(),P=plot(svg,{x0:-3,x1:3,y0:-3,y1:3,w:420,h:420,pad:{l:24,r:10,t:10,b:24}});
+  const wb=()=>{const [a,q]=H,d=[q[0]-a[0],q[1]-a[1]],n=[-d[1],d[0]];return {n,bb:-(n[0]*a[0]+n[1]*a[1])}};const cls=p=>{const {n,bb}=wb();return n[0]*p[0]+n[1]*p[1]+bb>0?1:0};
+  const draw=()=>{P.clear();P.axes("x₁","x₂",[-3,0,3],[-3,0,3]);const {n,bb}=wb();const ln=Math.hypot(...n)||1;const poly=[];for(let gx=-3;gx<=3;gx+=.25)for(let gy=-3;gy<=3;gy+=.25)if(n[0]*gx+n[1]*gy+bb>0)P.el("rect",{x:P.X(gx-.125),y:P.Y(gy+.125),width:P.X(.25)-P.X(0),height:P.Y(0)-P.Y(.25),fill:c.a2,"fill-opacity":.12});
+   const dx=-n[1]/ln,dy=n[0]/ln,m=[(H[0][0]+H[1][0])/2,(H[0][1]+H[1][1])/2];P.el("line",{x1:P.X(m[0]-dx*9),y1:P.Y(m[1]-dy*9),x2:P.X(m[0]+dx*9),y2:P.Y(m[1]+dy*9),stroke:c.ink,"stroke-width":2.5});
+   P.el("line",{x1:P.X(m[0]),y1:P.Y(m[1]),x2:P.X(m[0]+n[0]/ln*.8),y2:P.Y(m[1]+n[1]/ln*.8),stroke:c.a2,"stroke-width":3});P.el("text",{x:P.X(m[0]+n[0]/ln*.95),y:P.Y(m[1]+n[1]/ln*.95),"font-weight":700,fill:c.a2}).textContent="w";
+   let wrong=0;pts.forEach(p=>{const ok=cls(p)===p[2];if(!ok)wrong++;p[2]?P.el("circle",{cx:P.X(p[0]),cy:P.Y(p[1]),r:8,fill:c.a1,stroke:ok?"none":c.bad,"stroke-width":3}):P.el("rect",{x:P.X(p[0])-7,y:P.Y(p[1])-7,width:14,height:14,fill:c.acc,stroke:ok?"none":c.bad,"stroke-width":3})});
+   H.forEach(h=>P.el("circle",{cx:P.X(h[0]),cy:P.Y(h[1]),r:10,fill:"#fff",stroke:c.ink,"stroke-width":3}));body.querySelector(".readout").innerHTML=`<span class="r"><b>w</b>(${f2(n[0])}, ${f2(n[1])})</span><span class="r"><b>b</b>${f2(bb)}</span><span class="r"><b>${tx("misclassified","salah kelas")}</b>${wrong}</span>`;return wrong};
+  svgDrag(svg,()=>H.map((h,i)=>({id:i,x:P.X(h[0]),y:P.Y(h[1])})),(id,x,y)=>{H[id]=[Math.max(-3,Math.min(3,P.iX(x))),Math.max(-3,Math.min(3,P.iY(y)))];draw()});draw();
+  return {task:{en:"Drag the line so every ● is on the w side (w·x + b > 0) and every ■ on the other side.",bm:"Seret garis supaya setiap ● berada di sisi w (w·x + b > 0) dan setiap ■ di sisi lain."},
+   check:()=>{const k=draw();return k?{ok:false,msg:{en:`${k} point(s) on the wrong side (red outline).`,bm:`${k} titik di sisi salah (garis merah).`}}:{ok:true}},answer:()=>`w ≈ (${f2(w[0])}, ${f2(w[1])}), b ≈ ${f2(b)}`,
+   reveal:()=>{const p0=[-b*w[0],-b*w[1]],d=[-w[1],w[0]];H[0]=[p0[0]+1.5*d[0],p0[1]+1.5*d[1]];H[1]=[p0[0]-1.5*d[0],p0[1]-1.5*d[1]];draw()},
+   sol:()=>`<p class="small">${L("Any line with all ● on the positive side works. One such neuron: ","Mana-mana garis dengan semua ● di sisi positif boleh diterima. Satu neuron sedemikian: ")}w = (${f2(w[0])}, ${f2(w[1])}), b = ${f2(b)}. ${L("w is perpendicular to the boundary and points to the positive class; b shifts the line.","w berserenjang dengan sempadan dan menunjuk ke kelas positif; b menganjak garis.")}</p>`}}};
+
+/* 3 sigmoid derivative — order + type */
+byT("Deriving activation derivatives").ch={id:"am-dsig",verbs:["order","type"],title:{en:"Rebuild the derivation",bm:"Bina semula terbitan"},
+ hints:[{en:"Start from σ written as a power, apply the chain rule, then split the fraction into two factors.",bm:"Mula dengan σ ditulis sebagai kuasa, guna petua rantai, kemudian pisahkan pecahan kepada dua faktor."},{en:"σ′(z) = σ(z)(1 − σ(z)). Compute σ(z) first.",bm:"σ′(z) = σ(z)(1 − σ(z)). Kira σ(z) dahulu."}],
+ build(body,R){const z=R.step(-3,3,.5),s=sig(z),d=s*(1-s);const LN=["σ(z) = (1 + e<sup>−z</sup>)<sup>−1</sup>","σ′(z) = −(1 + e<sup>−z</sup>)<sup>−2</sup> · (−e<sup>−z</sup>)","= e<sup>−z</sup> / (1 + e<sup>−z</sup>)²","= [1/(1 + e<sup>−z</sup>)] · [e<sup>−z</sup>/(1 + e<sup>−z</sup>)]","= σ(z) · (1 − σ(z))"];
+  body.innerHTML=`<div class="pool" data-drop data-p="pool">${R.shuffle(LN.map((l,i)=>chipHTML("l"+i,l))).join("")}</div>${LN.map((_,i)=>`<div style="display:flex;align-items:center;gap:8px"><b>${i+1}.</b><div class="slot" style="flex:1;justify-content:flex-start" data-drop data-p="l${i}"></div></div>`).join("")}<p style="margin-top:8px"><label>σ′(${z}) = ${ni("d",5)}</label></p>`;linkDnd(body);
+  return {task:{en:`Drag the lines into the right order, then type σ′(z) at <b>z = ${z}</b> (3 decimals).`,bm:`Seret baris mengikut susunan yang betul, kemudian taip σ′(z) pada <b>z = ${z}</b> (3 tempat perpuluhan).`},
+   check:()=>slotsOK(body)?(near(num(body,"d"),d,.0015)?{ok:true}:{ok:false,msg:{en:"Order correct; recheck σ′.",bm:"Susunan betul; semak semula σ′."}}):{ok:false,msg:{en:"The order is not right yet.",bm:"Susunan belum betul."}},
+   answer:()=>`1-2-3-4-5 · σ′=${f3(d)}`,reveal:()=>{slotsFill(body);body.querySelector(".d").value=f3(d)},sol:()=>`<div class="eq">σ(${z}) = ${f4(s)} → σ′ = ${f4(s)}·${f4(1-s)} = <b>${f4(d)}</b></div><p class="small">${L("The maximum is 0.25 at z = 0 — one reason deep sigmoid stacks shrink gradients.","Maksimum ialah 0.25 pada z = 0 — satu sebab tindanan sigmoid dalam mengecilkan kecerunan.")}</p>`}}};
+
+/* 4 softmax — drag logits + type loss */
+byT("Softmax & cross-entropy").ch={id:"am-soft",verbs:["drag","type"],title:{en:"Make the model confident — then price it",bm:"Jadikan model yakin — kemudian kira kosnya"},
+ hints:[{en:"Raising the true class's logit, or lowering the others, both raise its probability.",bm:"Menaikkan logit kelas sebenar, atau menurunkan yang lain, kedua-duanya menaikkan kebarangkaliannya."},{en:"Cross-entropy for one example = −ln p(true class).",bm:"Entropi silang bagi satu contoh = −ln p(kelas sebenar)."}],
+ build(body,R){const names=[tx("cat","kucing"),tx("dog","anjing"),tx("bird","burung")],tr=R.int(0,2),Z=[0,1,2].map(i=>i===tr?R.step(-1.5,-.5,.5):R.step(0,1.5,.5));
+  const sm=()=>{const e=Z.map(Math.exp),s=e.reduce((a,b)=>a+b,0);return e.map(v=>v/s)};body.innerHTML=`<svg class="dragsvg" viewBox="0 0 480 240"></svg><label>L = −ln p<sub>${names[tr]}</sub> = ${ni("l",5)}</label>`;
+  const svg=body.querySelector("svg"),c=C(),P=plot(svg,{x0:-.6,x1:2.6,y0:-3,y1:4,w:480,h:240,pad:{l:30,r:10,t:10,b:26}});
+  const draw=()=>{P.clear();P.axes("","z",[],[-3,0,2,4]);const p=sm();Z.forEach((z,i)=>{P.el("rect",{x:P.X(i-.3),width:P.X(.6)-P.X(0),y:Math.min(P.Y(z),P.Y(0)),height:Math.abs(P.Y(z)-P.Y(0)),fill:i===tr?c.a1:c.ink,"fill-opacity":i===tr?.9:.4,rx:4});
+   P.el("circle",{cx:P.X(i),cy:P.Y(z),r:9,fill:"#fff",stroke:c.a2,"stroke-width":3});P.el("text",{x:P.X(i),y:P.H-8,"text-anchor":"middle","font-size":12,"font-weight":i===tr?700:400}).textContent=`${names[i]} z=${f2(z)} p=${f2(p[i])}`})};
+  svgDrag(svg,()=>Z.map((z,i)=>({id:i,x:P.X(i),y:P.Y(z)})),(id,x,y)=>{Z[id]=Math.max(-3,Math.min(4,Math.round(P.iY(y)*10)/10));draw()});draw();
+  return {task:{en:`True class: <b>${names[tr]}</b>. Drag the logits until p<sub>${names[tr]}</sub> ≥ 0.70, then type the loss at your logits.`,bm:`Kelas sebenar: <b>${names[tr]}</b>. Seret logit sehingga p<sub>${names[tr]}</sub> ≥ 0.70, kemudian taip kerugian pada logit anda.`},
+   check:()=>{const p=sm()[tr];if(p<.7)return {ok:false,msg:{en:`p = ${f2(p)} — not confident enough yet.`,bm:`p = ${f2(p)} — belum cukup yakin.`}};return near(num(body,"l"),-Math.log(p),.011)?{ok:true}:{ok:false,msg:{en:"Confident enough; recheck −ln p.",bm:"Cukup yakin; semak semula −ln p."}}},
+   answer:()=>tx("any logits with p ≥ 0.70; e.g. true 2, others 0 → L = ","sebarang logit dengan p ≥ 0.70; cth. sebenar 2, lain 0 → L = ")+f3(-Math.log(Math.exp(2)/(Math.exp(2)+2))),
+   reveal:()=>{Z.forEach((_,i)=>Z[i]=i===tr?2:0);draw();body.querySelector(".l").value=f3(-Math.log(sm()[tr]))},
+   sol:()=>{const e=Z.map(Math.exp),s=e.reduce((a,b)=>a+b,0);return `<div class="eq" style="white-space:normal">p = e<sup>${f2(Z[tr])}</sup> / (${Z.map(z=>`e<sup>${f2(z)}</sup>`).join(" + ")}) = ${f2(e[tr])}/${f2(s)} = ${f3(e[tr]/s)}<br>L = −ln ${f3(e[tr]/s)} = <b>${f3(-Math.log(e[tr]/s))}</b></div>`}}}};
+
+/* 5 forward pass */
+const mkNet=R=>({x:[R.step(0,1,.5),R.step(0,1,.5)],t:R.pick([0,1]),W1:[[R.step(-1,1,.1),R.step(-1,1,.1)],[R.step(-1,1,.1),R.step(-1,1,.1)]],b1:[R.step(-.5,.5,.1),R.step(-.5,.5,.1)],W2:[R.step(-1,1,.1),R.step(-1,1,.1)],b2:R.step(-.5,.5,.1)});
+const fwdN=n=>{const z1=n.W1.map((r,i)=>r[0]*n.x[0]+r[1]*n.x[1]+n.b1[i]),a1=z1.map(sig),z2=n.W2[0]*a1[0]+n.W2[1]*a1[1]+n.b2,y=sig(z2),Lo=.5*(y-n.t)**2,d2=(y-n.t)*y*(1-y),d1=[0,1].map(i=>d2*n.W2[i]*a1[i]*(1-a1[i]));return {z1,a1,z2,y,L:Lo,d2,gW2:[d2*a1[0],d2*a1[1]],d1,gW1:d1.map(d=>[d*n.x[0],d*n.x[1]])}};
+const netHTML=n=>`<div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:8px" class="small"><span>x = (${n.x.join(", ")}), t = ${n.t}</span><span>W¹ =</span>${M(n.W1.map(r=>r.map(f2)))}<span>b¹ = (${n.b1.map(f2).join(", ")})</span><span>W² = (${n.W2.map(f2).join(", ")})</span><span>b² = ${f2(n.b2)}</span><span>${L("sigmoid everywhere, L = ½(ŷ − t)²","sigmoid di semua lapisan, L = ½(ŷ − t)²")}</span></div>`;
+byT("Forward pass in matrix form").ch=typeCh("am-fwd",{en:"Run the forward pass",bm:"Jalankan hantaran ke hadapan"},[{en:"z¹ = W¹x + b¹, then squash each entry with σ.",bm:"z¹ = W¹x + b¹, kemudian mampatkan setiap entri dengan σ."},{en:"ŷ = σ(W²·a¹ + b²); L = ½(ŷ − t)².",bm:"ŷ = σ(W²·a¹ + b²); L = ½(ŷ − t)²."}],R=>{const n=mkNet(R),f=fwdN(n);
+ return {pre:netHTML(n),task:{en:"Type the hidden activations, the output and the loss (3 decimals).",bm:"Taip pengaktifan tersembunyi, output dan kerugian (3 tempat perpuluhan)."},fields:[["a1","a¹₁",f.a1[0],.0015],["a2","a¹₂",f.a1[1],.0015],["y","ŷ",f.y,.0015],["l","L",f.L,.0015]],
+  sol:()=>`<div class="eq" style="white-space:normal">z¹ = (${f.z1.map(f3).join(", ")}) → a¹ = (${f.a1.map(f3).join(", ")})<br>z² = ${f3(f.z2)} → ŷ = <b>${f3(f.y)}</b> · L = ½(${f3(f.y)} − ${n.t})² = <b>${f4(f.L)}</b></div>`}});
+
+/* 6 computational graph — chips on edges + type */
+byT("Computational graph & chain rule").ch={id:"am-graph",verbs:["link","type"],title:{en:"Label the edges, multiply along the path",bm:"Labelkan tepi, darab sepanjang laluan"},
+ hints:[{en:"Each edge carries the local derivative of the node it enters with respect to the node it leaves.",bm:"Setiap tepi membawa terbitan setempat nod yang dimasukinya terhadap nod yang ditinggalkannya."},{en:"∂L/∂w = (a − t) · a(1 − a) · x.",bm:"∂L/∂w = (a − t) · a(1 − a) · x."}],
+ build(body,R){const x=R.step(.5,2,.5),w=R.step(-1,1,.1),b=R.step(-.5,.5,.1),t=R.pick([0,1]),z=w*x+b,a=sig(z),g=(a-t)*a*(1-a)*x;
+  const E=[["e1","∂z/∂w","x"],["e2","∂a/∂z","a(1 − a)"],["e3","∂L/∂a","a − t"]];
+  body.innerHTML=`<div class="pool" data-drop data-p="pool">${R.shuffle([...E.map(e=>[e[0],e[2]]),["d1","w"],["d2","t − a"]]).map(e=>chipHTML(e[0],e[1])).join("")}</div>
+  <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-weight:600">w <span>→</span>${E.map((e,i)=>`<span class="small muted">${e[1]}</span><div class="slot" data-drop data-p="${e[0]}"></div><span>→ ${["z = wx + b","a = σ(z)","L = ½(a − t)²"][i]}</span>`).join(" ")}</div>
+  <p style="margin-top:8px">x = ${x}, w = ${f2(w)}, b = ${f2(b)}, t = ${t} · <label>∂L/∂w = ${ni("g",6)}</label></p>`;linkDnd(body);
+  return {task:{en:"Drop the right local derivative on each edge, then type ∂L/∂w (4 decimals).",bm:"Letakkan terbitan setempat yang betul pada setiap tepi, kemudian taip ∂L/∂w (4 tempat perpuluhan)."},
+   check:()=>slotsOK(body)?(near(num(body,"g"),g,.0006)?{ok:true}:{ok:false,msg:{en:"Edges right; recheck the product.",bm:"Tepi betul; semak semula hasil darab."}}):{ok:false,msg:{en:"At least one edge has the wrong derivative.",bm:"Sekurang-kurangnya satu tepi mempunyai terbitan yang salah."}},
+   answer:()=>`x · a(1−a) · (a−t) = ${f4(g)}`,reveal:()=>{slotsFill(body);body.querySelector(".g").value=f4(g)},sol:()=>`<div class="eq" style="white-space:normal">z = ${f3(z)}, a = ${f4(a)}<br>∂L/∂w = (${f4(a)} − ${t}) · ${f4(a)}(1 − ${f4(a)}) · ${x} = <b>${f4(g)}</b></div>`}}};
+
+/* 7 four equations — link */
+byT("The four backprop equations").ch={id:"am-bp4",verbs:["link"],title:{en:"Match each equation to its job",bm:"Padankan setiap persamaan dengan tugasnya"},
+ hints:[{en:"One starts the backward pass at the output, one moves it one layer back, two turn δ into gradients.",bm:"Satu memulakan hantaran ke belakang di output, satu menggerakkannya satu lapisan ke belakang, dua menukar δ kepada kecerunan."}],
+ build(body,R){const D=[["bp1","δ<sup>L</sup> = ∇<sub>a</sub>L ⊙ φ′(z<sup>L</sup>)",{en:"error at the output layer",bm:"ralat di lapisan output"}],["bp2","δ<sup>l</sup> = (W<sup>l+1</sup>)<sup>⊤</sup>δ<sup>l+1</sup> ⊙ φ′(z<sup>l</sup>)",{en:"send the error one layer back",bm:"hantar ralat satu lapisan ke belakang"}],["bp3","∂L/∂b<sup>l</sup> = δ<sup>l</sup>",{en:"gradient for the biases",bm:"kecerunan bagi pincang"}],["bp4","∂L/∂W<sup>l</sup> = δ<sup>l</sup>(a<sup>l−1</sup>)<sup>⊤</sup>",{en:"gradient for the weights",bm:"kecerunan bagi pemberat"}]];
+  const ord=R.shuffle(D);body.innerHTML=`<div class="pool" data-drop data-p="pool">${R.shuffle(D).map(d=>chipHTML(d[0],d[1])).join("")}</div>${ord.map(d=>`<div style="display:flex;align-items:center;gap:8px;margin:4px 0"><div class="slot" style="min-width:16em" data-drop data-p="${d[0]}"></div><span>${LL(d[2])}</span></div>`).join("")}`;linkDnd(body);
+  return {task:{en:"Drag each equation onto the job it does.",bm:"Seret setiap persamaan ke tugas yang dilakukannya."},check:()=>slotsOK(body)?{ok:true}:{ok:false},answer:()=>ord.map(d=>d[0].toUpperCase()).join(" · "),reveal:()=>slotsFill(body),sol:()=>`<p class="small">${D.map(d=>`${d[1]} — ${LL(d[2])}`).join("<br>")}</p>`}}};
+
+/* 8 full backprop */
+byT("Full backprop, worked").ch=typeCh("am-bp",{en:"Backpropagate one example",bm:"Rambat balik satu contoh"},[{en:"δ² = (ŷ − t)·ŷ(1 − ŷ). Then ∂L/∂W²ᵢ = δ²·a¹ᵢ.",bm:"δ² = (ŷ − t)·ŷ(1 − ŷ). Kemudian ∂L/∂W²ᵢ = δ²·a¹ᵢ."},{en:"δ¹₁ = δ²·W²₁·a¹₁(1 − a¹₁); ∂L/∂W¹₁₁ = δ¹₁·x₁.",bm:"δ¹₁ = δ²·W²₁·a¹₁(1 − a¹₁); ∂L/∂W¹₁₁ = δ¹₁·x₁."}],R=>{let n,f;do{n=mkNet(R);f=fwdN(n)}while(n.x[0]===0||Math.abs(f.d2)<.005);
+ return {pre:netHTML(n),task:{en:"Type the four quantities (4 decimals). Take the forward pass from the slide's method.",bm:"Taip empat kuantiti (4 tempat perpuluhan). Ambil hantaran ke hadapan mengikut kaedah slaid."},
+  fields:[["d2","δ²",f.d2,.0006,6],["g2","∂L/∂W²₁",f.gW2[0],.0006,6],["d1","δ¹₁",f.d1[0],.0006,6],["g1","∂L/∂W¹₁₁",f.gW1[0][0],.0006,6]],
+  sol:()=>`<div class="eq" style="white-space:normal">a¹ = (${f.a1.map(f4).join(", ")}), ŷ = ${f4(f.y)}<br>δ² = (${f4(f.y)} − ${n.t})·${f4(f.y)}·${f4(1-f.y)} = <b>${f4(f.d2)}</b><br>∂L/∂W²₁ = δ²·a¹₁ = <b>${f4(f.gW2[0])}</b><br>δ¹₁ = ${f4(f.d2)}·${f2(n.W2[0])}·${f4(f.a1[0])}·${f4(1-f.a1[0])} = <b>${f4(f.d1[0])}</b><br>∂L/∂W¹₁₁ = δ¹₁·${n.x[0]} = <b>${f4(f.gW1[0][0])}</b></div>`}});
+
+/* 9 gradient check */
+byT("Gradient checking").ch=typeCh("am-gc",{en:"Check a gradient numerically",bm:"Semak kecerunan secara berangka"},[{en:"Central difference: [f(w + ε) − f(w − ε)] / (2ε).",bm:"Beza tengah: [f(w + ε) − f(w − ε)] / (2ε)."},{en:"For f = w³ the error is exactly ε² — the reason central differences are preferred.",bm:"Bagi f = w³ ralat ialah tepat ε² — sebab beza tengah lebih disukai."}],R=>{const w=R.step(.5,2.5,.5),e=R.pick([.1,.05,.2]),est=((w+e)**3-(w-e)**3)/(2*e),an=3*w*w;
+ return {task:{en:`f(w) = w³, w = <b>${w}</b>, ε = <b>${e}</b>. Type the central-difference estimate and its error against the analytic gradient 3w².`,bm:`f(w) = w³, w = <b>${w}</b>, ε = <b>${e}</b>. Taip anggaran beza tengah dan ralatnya berbanding kecerunan analitik 3w².`},
+  fields:[["est",tx("estimate","anggaran"),est,.0006,6],["err",tx("estimate − 3w²","anggaran − 3w²"),est-an,.0006,6]],sol:()=>`<div class="eq">[(${w}+${e})³ − (${w}−${e})³]/(2·${e}) = ${f4(est)} · 3·${w}² = ${f4(an)} · ${tx("error","ralat")} = <b>${f4(est-an)}</b> = ε²</div>`}});
+
+/* 10 optimiser — stability limit */
+byT("Optimiser race").ch=typeCh("am-opt",{en:"Find the largest safe step",bm:"Cari langkah selamat terbesar"},[{en:"Plain GD on ½(a x² + b y²) is stable while η < 2/λ for every curvature λ.",bm:"GD biasa pada ½(a x² + b y²) stabil selagi η < 2/λ bagi setiap kelengkungan λ."},{en:"The steepest direction (largest λ) sets the limit.",bm:"Arah paling curam (λ terbesar) menetapkan had."}],R=>{const a=R.pick([1,2,4,5,8]),b=R.pick([10,16,20,25,40]);
+ return {task:{en:`f(x, y) = ½(${a}x² + ${b}y²). Type the largest learning rate for which plain gradient descent still converges, and the condition number κ = λmax/λmin.`,bm:`f(x, y) = ½(${a}x² + ${b}y²). Taip kadar pembelajaran terbesar yang masih menumpu bagi penurunan kecerunan biasa, dan nombor keadaan κ = λmaks/λmin.`},
+  fields:[["eta","η<sub>max</sub>",2/b,.0011],["k","κ",b/a,.011]],sol:()=>`<div class="eq">η<sub>max</sub> = 2/max(${a}, ${b}) = <b>${f3(2/b)}</b> · κ = ${b}/${a} = <b>${f2(b/a)}</b></div><p class="small">${L("A large κ is why plain GD zig-zags and momentum/Adam help.","κ yang besar ialah sebab GD biasa berzig-zag dan momentum/Adam membantu.")}</p>`}});
+
+/* 11 LR ceiling — drag + type */
+byT("Why learning rates have a ceiling").ch={id:"am-lr",verbs:["drag","type"],title:{en:"Fastest and largest step",bm:"Langkah terpantas dan terbesar"},
+ hints:[{en:"For L = ½λw², one step gives w ← (1 − ηλ)w. Make the factor 0 for the fastest step.",bm:"Bagi L = ½λw², satu langkah memberi w ← (1 − ηλ)w. Jadikan faktor 0 untuk langkah terpantas."},{en:"It diverges once |1 − ηλ| > 1, i.e. η > 2/λ.",bm:"Ia mencapah apabila |1 − ηλ| > 1, iaitu η > 2/λ."}],
+ build(body,R){const lam=R.pick([2,4,5,8,10]);let eta=.02;body.innerHTML=`<svg class="dragsvg" viewBox="0 0 560 200"></svg><label>${tx("divergence threshold","ambang mencapah")} η = ${ni("ce",5)}</label>`;const svg=body.querySelector("svg"),c=C(),P=plot(svg,{x0:0,x1:2.4/lam,y0:-1.2,y1:1.2,w:560,h:200,pad:{l:34,r:12,t:10,b:26}});
+  const draw=()=>{P.clear();P.axes("η","1 − ηλ",[0,1/lam,2/lam].map(v=>+v.toFixed(3)),[-1,0,1]);P.el("path",{d:P.path(e=>1-e*lam),fill:"none",stroke:c.a1,"stroke-width":2.5});P.el("rect",{x:P.X(0),y:P.Y(1),width:P.X(2/lam)-P.X(0),height:P.Y(-1)-P.Y(1),fill:c.ok,"fill-opacity":.08});
+   const k=1-eta*lam;let w=1,pth=[];for(let i=0;i<8;i++){pth.push(w);w*=k}P.el("line",{x1:P.X(eta),x2:P.X(eta),y1:P.Y(1.15),y2:P.Y(-1.15),stroke:c.a2,"stroke-width":3});P.el("circle",{cx:P.X(eta),cy:P.Y(k),r:10,fill:"#fff",stroke:c.a2,"stroke-width":3});
+   P.el("text",{x:P.X(eta)+8,y:P.Y(1.05),"font-size":12,"font-weight":700}).textContent=`η=${f3(eta)} · w: ${pth.slice(0,5).map(v=>Math.abs(v)>99?"∞":f2(v)).join(" → ")}`};
+  svgDrag(svg,()=>[{id:0,x:P.X(eta),y:P.Y(1-eta*lam)}],(id,x)=>{eta=Math.max(0,Math.min(2.4/lam,P.iX(x)));draw()});draw();
+  return {task:{en:`L(w) = ½·${lam}·w². Drag η to the value that reaches the minimum in one step, then type the η at which training starts to diverge.`,bm:`L(w) = ½·${lam}·w². Seret η ke nilai yang mencapai minimum dalam satu langkah, kemudian taip η di mana latihan mula mencapah.`},
+   check:()=>Math.abs(eta-1/lam)>.04/lam?{ok:false,msg:{en:`After one step w = ${f2(1-eta*lam)} — not zero yet.`,bm:`Selepas satu langkah w = ${f2(1-eta*lam)} — belum sifar.`}}:near(num(body,"ce"),2/lam,.002)?{ok:true}:{ok:false,msg:{en:"Fastest step found; recheck the ceiling.",bm:"Langkah terpantas dijumpai; semak semula had atas."}},
+   answer:()=>`η* = 1/λ = ${f3(1/lam)}, ${tx("ceiling","had")} 2/λ = ${f3(2/lam)}`,reveal:()=>{eta=1/lam;draw();body.querySelector(".ce").value=f3(2/lam)},sol:()=>`<div class="eq">w ← (1 − ${lam}η)w → η* = 1/${lam} = <b>${f3(1/lam)}</b> · |1 − ${lam}η| < 1 ⇔ η < <b>${f3(2/lam)}</b></div>`}}};
+
+/* 12 init — choose + type */
+byT("Vanishing & exploding gradients").ch={id:"am-init",verbs:["choose","type"],title:{en:"Initialise the layer",bm:"Mulakan lapisan"},
+ hints:[{en:"ReLU zeroes half its inputs, so it needs twice the variance.",bm:"ReLU mensifarkan separuh inputnya, jadi ia memerlukan dua kali ganda varians."},{en:"Xavier: σ = √(1/n). He: σ = √(2/n). n = number of inputs (fan-in).",bm:"Xavier: σ = √(1/n). He: σ = √(2/n). n = bilangan input (fan-in)."}],
+ build(body,R){const act=R.pick(["ReLU","tanh"]),n=R.pick([64,128,256,512,784]),he=act==="ReLU",sd=Math.sqrt((he?2:1)/n);let pick=null;
+  body.innerHTML=`<p>${["Xavier (Glorot)","He (Kaiming)",tx("N(0, 1)","N(0, 1)")].map((o,i)=>`<button class="btn ib" data-i="${i}">${o}</button>`).join(" ")}</p><label>σ = ${ni("s",6)}</label>`;
+  body.querySelectorAll(".ib").forEach(b=>b.onclick=()=>{pick=+b.dataset.i;body.querySelectorAll(".ib").forEach(x=>x.classList.toggle("pri",x===b))});
+  return {task:{en:`A deep stack of <b>${act}</b> layers, each with <b>${n}</b> inputs. Choose the initialisation and type the weight standard deviation (4 decimals).`,bm:`Tindanan dalam lapisan <b>${act}</b>, setiap satu dengan <b>${n}</b> input. Pilih pengawalan dan taip sisihan piawai pemberat (4 tempat perpuluhan).`},
+   check:()=>pick!==(he?1:0)?{ok:false,msg:{en:"Wrong scheme for this activation.",bm:"Skema salah bagi pengaktifan ini."}}:near(num(body,"s"),sd,.0006)?{ok:true}:{ok:false,msg:{en:"Right scheme; recheck σ.",bm:"Skema betul; semak semula σ."}},
+   answer:()=>`${he?"He":"Xavier"}, σ=${f4(sd)}`,reveal:()=>{body.querySelectorAll(".ib")[he?1:0].click();body.querySelector(".s").value=f4(sd)},sol:()=>`<div class="eq">${he?"He":"Xavier"}: σ = √(${he?2:1}/${n}) = <b>${f4(sd)}</b></div><p class="small">${L("N(0,1) would give each pre-activation a variance of n — the signal explodes within a few layers.","N(0,1) akan memberi setiap pra-pengaktifan varians n — isyarat meletup dalam beberapa lapisan.")}</p>`}}};
+
+/* 13 regularisation */
+byT("Regularisation maths").ch=typeCh("am-reg",{en:"Dropout scale and weight decay",bm:"Skala keciciran dan susutan pemberat"},[{en:"Inverted dropout divides surviving activations by the keep probability 1 − p.",bm:"Keciciran songsang membahagi pengaktifan yang kekal dengan kebarangkalian simpan 1 − p."},{en:"With zero data gradient, w ← (1 − ηλ)w each step.",bm:"Dengan kecerunan data sifar, w ← (1 − ηλ)w setiap langkah."}],R=>{const p=R.pick([.1,.2,.25,.3,.4,.5]),w=R.step(.5,2,.1),eta=R.pick([.1,.05,.01]),lam=R.pick([.1,.5,1,2]),st=R.pick([1,3,10]);const w1=w*(1-eta*lam)**st;
+ return {task:{en:`Dropout rate <b>p = ${p}</b>; and a weight <b>w = ${f2(w)}</b> trained with η = ${eta}, λ = ${lam} for <b>${st}</b> step(s) where the data gradient is 0.`,bm:`Kadar keciciran <b>p = ${p}</b>; dan pemberat <b>w = ${f2(w)}</b> dilatih dengan η = ${eta}, λ = ${lam} selama <b>${st}</b> langkah dengan kecerunan data 0.`},
+  fields:[["sc",tx("scale for kept units","skala unit yang kekal"),1/(1-p),.0011],["w",tx("w after decay","w selepas susutan"),w1,.0011]],sol:()=>`<div class="eq">1/(1 − ${p}) = <b>${f3(1/(1-p))}</b> · ${f2(w)}·(1 − ${eta}·${lam})<sup>${st}</sup> = <b>${f4(w1)}</b></div>`}});
+
+/* 14 metrics — threshold drag + F1 */
+byT("Metrics, computed").ch={id:"am-met",verbs:["drag","type"],title:{en:"Set the threshold for a recall target",bm:"Tetapkan ambang untuk sasaran ingat kembali"},
+ hints:[{en:"Lowering the threshold catches more positives but adds false alarms. Find the highest threshold that still meets the target.",bm:"Menurunkan ambang menangkap lebih banyak positif tetapi menambah penggera palsu. Cari ambang tertinggi yang masih mencapai sasaran."},{en:"F1 = 2PR/(P + R).",bm:"F1 = 2PR/(P + R)."}],
+ build(body,R){const pos=[...Array(8)].map(()=>R.step(.3,.98,.01)),neg=[...Array(12)].map(()=>R.step(.02,.75,.01)),tgt=R.pick([.75,.875]);let th=.95;
+  const st=t=>{const tp=pos.filter(s=>s>=t).length,fp=neg.filter(s=>s>=t).length,P=tp+fp?tp/(tp+fp):0,Rc=tp/8;return {tp,fp,P,R:Rc,F:P+Rc?2*P*Rc/(P+Rc):0}};
+  const need=Math.ceil(tgt*8),best=[...pos].sort((a,b)=>b-a)[need-1],bs=st(best);
+  body.innerHTML=`<svg class="dragsvg" viewBox="0 0 560 150"></svg><div class="readout"></div><label>F1 = ${ni("f",5)}</label>`;const svg=body.querySelector("svg"),c=C(),P=plot(svg,{x0:0,x1:1,y0:0,y1:1,w:560,h:150,pad:{l:14,r:14,t:10,b:26}});
+  const draw=()=>{P.clear();P.axes(tx("score","skor"),"",[0,.25,.5,.75,1],[]);P.el("rect",{x:P.X(th),y:P.Y(1),width:P.X(1)-P.X(th),height:P.Y(0)-P.Y(1),fill:c.a2,"fill-opacity":.1});
+   pos.forEach((s,i)=>P.el("circle",{cx:P.X(s),cy:P.Y(.7+(i%3)*.08),r:7,fill:c.a1}));neg.forEach((s,i)=>P.el("rect",{x:P.X(s)-6,y:P.Y(.3+(i%3)*.08)-6,width:12,height:12,fill:c.ink,"fill-opacity":.55}));
+   P.el("line",{x1:P.X(th),x2:P.X(th),y1:P.Y(1),y2:P.Y(0),stroke:c.a2,"stroke-width":3});P.el("circle",{cx:P.X(th),cy:P.Y(.5),r:10,fill:"#fff",stroke:c.a2,"stroke-width":3});
+   const s=st(th);body.querySelector(".readout").innerHTML=`<span class="r"><b>t</b>${f2(th)}</span><span class="r"><b>TP</b>${s.tp}</span><span class="r"><b>FP</b>${s.fp}</span><span class="r"><b>${tx("recall","ingat kembali")}</b>${f2(s.R)}</span><span class="r"><b>${tx("precision","kejituan")}</b>${f2(s.P)}</span>`};
+  svgDrag(svg,()=>[{id:0,x:P.X(th),y:P.Y(.5)}],(id,x)=>{th=Math.max(0,Math.min(1,Math.round(P.iX(x)*100)/100));draw()});draw();
+  return {task:{en:`● = positive (8), ■ = negative (12). Drag the threshold to the <b>highest</b> value that gives recall ≥ ${tgt}, then type F1 there. Predict positive when score ≥ t.`,bm:`● = positif (8), ■ = negatif (12). Seret ambang ke nilai <b>tertinggi</b> yang memberi ingat kembali ≥ ${tgt}, kemudian taip F1 di situ. Ramal positif apabila skor ≥ t.`},
+   check:()=>{const s=st(th);if(s.R<tgt)return {ok:false,msg:{en:"Recall is below the target.",bm:"Ingat kembali di bawah sasaran."}};if(s.fp>bs.fp)return {ok:false,msg:{en:"Target met, but a higher threshold would give fewer false alarms.",bm:"Sasaran dicapai, tetapi ambang lebih tinggi akan memberi kurang penggera palsu."}};
+    return near(num(body,"f"),s.F,.011)?{ok:true}:{ok:false,msg:{en:"Threshold right; recheck F1.",bm:"Ambang betul; semak semula F1."}}},
+   answer:()=>`t ≤ ${f2(best)} (TP ${bs.tp}, FP ${bs.fp}) · F1=${f3(bs.F)}`,reveal:()=>{th=best;draw();body.querySelector(".f").value=f3(bs.F)},sol:()=>`<div class="eq">t = ${f2(best)}: TP = ${bs.tp}, FP = ${bs.fp} → P = ${f3(bs.P)}, R = ${f3(bs.R)} → F1 = 2·${f3(bs.P)}·${f3(bs.R)}/(${f3(bs.P)}+${f3(bs.R)}) = <b>${f3(bs.F)}</b></div>`}}};
+
+/* 15 convolution */
+byT("Convolution explorer").ch=typeCh("am-conv",{en:"Output size and one output value",bm:"Saiz output dan satu nilai output"},[{en:"Output size = ⌊(n + 2p − k)/s⌋ + 1.",bm:"Saiz output = ⌊(n + 2p − k)/s⌋ + 1."},{en:"One output = sum of element-wise products of the 3×3 patch and the kernel.",bm:"Satu output = jumlah hasil darab unsur demi unsur tampalan 3×3 dan kernel."}],R=>{const n=R.pick([28,32,64,7,15]),k=R.pick([3,5]),p=R.pick([0,1,2]),s=R.pick([1,2]),o=Math.floor((n+2*p-k)/s)+1;
+ const X=[0,1,2].map(()=>[0,1,2].map(()=>R.int(0,3))),K=[0,1,2].map(()=>[0,1,2].map(()=>R.int(-1,1))),v=X.reduce((a,r,i)=>a+r.reduce((q,x,j)=>q+x*K[i][j],0),0);
+ return {pre:`<div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:8px"><span>${L("patch","tampalan")}</span>${M(X)}<span>⊛ ${L("kernel","kernel")}</span>${M(K)}</div>`,
+  task:{en:`Input <b>${n}×${n}</b>, kernel <b>${k}×${k}</b>, padding <b>${p}</b>, stride <b>${s}</b>: type the output width. Then type the output value for the patch and 3×3 kernel shown.`,bm:`Input <b>${n}×${n}</b>, kernel <b>${k}×${k}</b>, pelapik <b>${p}</b>, langkah <b>${s}</b>: taip lebar output. Kemudian taip nilai output bagi tampalan dan kernel 3×3 yang ditunjukkan.`},
+  fields:[["o",tx("output width","lebar output"),o,.01,4],["v",tx("output value","nilai output"),v,.01,4]],sol:()=>`<div class="eq">⌊(${n} + ${2*p} − ${k})/${s}⌋ + 1 = <b>${o}</b> · Σ x·k = <b>${v}</b></div>`}});
+
+/* 16 attention */
+byT("Self-attention by hand").ch={id:"am-att",verbs:["type","choose"],title:{en:"One row of attention weights",bm:"Satu baris pemberat perhatian"},
+ hints:[{en:"Scores = q·kⱼ / √d with d = 2. Then softmax across the three scores.",bm:"Skor = q·kⱼ / √d dengan d = 2. Kemudian softmax merentas tiga skor."}],
+ build(body,R){const q=[R.int(-2,2)||1,R.int(-2,2)],K=[0,1,2].map(()=>[R.int(-2,2),R.int(-2,2)]),wd=[tx("the","itu"),tx("bank","bank"),tx("river","sungai")];const sc=K.map(k=>(q[0]*k[0]+q[1]*k[1])/Math.SQRT2),e=sc.map(Math.exp),S=e.reduce((a,b)=>a+b,0),a=e.map(v=>v/S),top=a.indexOf(Math.max(...a));let pick=-1;
+  body.innerHTML=`<p>q = (${q.join(", ")}) · ${K.map((k,i)=>`k<sub>${wd[i]}</sub> = (${k.join(", ")})`).join(" · ")}</p><div style="display:flex;gap:12px;flex-wrap:wrap">${wd.map((w,i)=>`<label>α<sub>${w}</sub> = ${ni("a"+i,4)}</label>`).join("")}</div><p style="margin-top:6px">${L("Which token gets the most attention?","Token manakah mendapat perhatian paling banyak?")} ${wd.map((w,i)=>`<button class="btn tb" data-i="${i}">${w}</button>`).join(" ")}</p>`;
+  body.querySelectorAll(".tb").forEach(b=>b.onclick=()=>{pick=+b.dataset.i;body.querySelectorAll(".tb").forEach(x=>x.classList.toggle("pri",x===b))});
+  return {task:{en:"Type the three attention weights (2 decimals) and pick the winning token.",bm:"Taip tiga pemberat perhatian (2 tempat perpuluhan) dan pilih token yang menang."},
+   check:()=>{const bad=a.filter((v,i)=>!near(num(body,"a"+i),v,.011));if(bad.length)return {ok:false,msg:{en:"Recheck the weights (they must sum to 1).",bm:"Semak semula pemberat (jumlahnya mesti 1)."}};return Math.abs(a[pick]-a[top])<1e-9?{ok:true}:{ok:false,msg:{en:"Weights right; pick the largest.",bm:"Pemberat betul; pilih yang terbesar."}}},
+   answer:()=>a.map(f2).join(" · ")+" → "+wd[top],reveal:()=>{a.forEach((v,i)=>body.querySelector(".a"+i).value=f2(v));body.querySelectorAll(".tb")[top].click()},sol:()=>`<div class="eq" style="white-space:normal">${tx("scores","skor")} = (${sc.map(f3).join(", ")}) → softmax = (<b>${a.map(f3).join(", ")}</b>)</div>`}}};
+
+/* 17 parameters — drag sizes */
+byT("Counting parameters").ch={id:"am-par",verbs:["drag"],title:{en:"Hit the parameter budget exactly",bm:"Capai bajet parameter dengan tepat"},
+ hints:[{en:"A dense layer from m to n units has m·n + n parameters.",bm:"Lapisan padat daripada m ke n unit mempunyai m·n + n parameter."},{en:"Total = (in·h₁ + h₁) + (h₁·h₂ + h₂) + (h₂·out + out).",bm:"Jumlah = (in·h₁ + h₁) + (h₁·h₂ + h₂) + (h₂·out + out)."}],
+ build(body,R){const inp=R.pick([4,8,10,16]),out=R.pick([1,2,3,10]),S=[8,16,24,32,48,64],cnt=(a,b)=>inp*a+a+a*b+b+b*out+out;let h1=R.pick(S),h2=R.pick(S.filter(v=>v!==h1));const T=cnt(h1,h2);
+  body.innerHTML=`<div class="pool" data-drop data-p="pool">${S.map(v=>chipHTML("s"+v,v)).join("")}</div><p>${inp} → <span class="slot" data-drop data-p="h1"></span> → <span class="slot" data-drop data-p="h2"></span> → ${out} · ${L("parameters","parameter")}: <b class="pc">—</b> / ${T}</p>`;
+  const get=k=>{const c=body.querySelector(`[data-p="${k}"] [data-chip]`);return c?+c.textContent:null};const upd=()=>{const a=get("h1"),b=get("h2");body.querySelector(".pc").textContent=a&&b?cnt(a,b):"—"};
+  dnd(body,(ch,d)=>{const t=d.closest("[data-drop]");if(t.dataset.p!=="pool"){const ex=t.querySelector("[data-chip]");if(ex)body.querySelector('[data-p="pool"]').appendChild(ex)}t.appendChild(ch);upd()});
+  return {task:{en:`Input ${inp}, output ${out}. Drag two hidden-layer sizes so the network has exactly <b>${T}</b> parameters.`,bm:`Input ${inp}, output ${out}. Seret dua saiz lapisan tersembunyi supaya rangkaian mempunyai tepat <b>${T}</b> parameter.`},
+   check:()=>{const a=get("h1"),b=get("h2");if(!a||!b)return {ok:false,msg:{en:"Fill both hidden layers.",bm:"Isi kedua-dua lapisan tersembunyi."}};const n=cnt(a,b);return n===T?{ok:true}:{ok:false,msg:{en:`${n} parameters — ${n>T?"too many":"too few"}.`,bm:`${n} parameter — ${n>T?"terlalu banyak":"terlalu sedikit"}.`}}},
+   answer:()=>`${inp}-${h1}-${h2}-${out}`,reveal:()=>{[["h1",h1],["h2",h2]].forEach(([k,v])=>{const c=[...body.querySelectorAll(`.pool [data-chip]`)].find(x=>+x.textContent===v);if(c)body.querySelector(`[data-p="${k}"]`).appendChild(c)});upd()},
+   sol:()=>`<div class="eq">(${inp}·${h1} + ${h1}) + (${h1}·${h2} + ${h2}) + (${h2}·${out} + ${out}) = <b>${T}</b></div>`}}};
+
+/* ===== Capstone: rare-disease screening (synthetic) ===== */
+const SC={en:"Capstone: screening model",bm:"Projek akhir: model saringan"};
+let K;function recapB(){const R=mkR("cap-ann");const raw=[R.int(40,190),R.int(25,78),R.int(2,10)],rng=[[0,200],[20,80],[0,10]],x=raw.map((v,i)=>(v-rng[i][0])/(rng[i][1]-rng[i][0]));
+ const W=[[R.step(.5,1.5,.1),R.step(-.6,.6,.1),R.step(.2,1,.1)],[R.step(-1,-.2,.1),R.step(-.4,.4,.1),R.step(.4,1.2,.1)]],b=[R.step(-.5,.5,.1),R.step(-.5,.5,.1)],V=[R.step(.5,1.5,.1),R.step(-1,1,.1)],c=R.step(-1.2,-.4,.1);
+ const z=W.map((w,i)=>w[0]*x[0]+w[1]*x[1]+w[2]*x[2]+b[i]),h=z.map(sig),y=sig(V[0]*h[0]+V[1]*h[1]+c),eta=.5,d2=y-1,gV1=d2*h[0],d11=d2*V[0]*h[0]*(1-h[0]),V1n=V[0]-eta*gV1;
+ const pos=[...Array(10)].map(()=>R.step(.4,.97,.01)),neg=[...Array(90)].map(()=>+(.92*R()*Math.sqrt(R())).toFixed(2));const s9=[...pos].sort((p,q)=>q-p)[8],fp=neg.filter(v=>v>=s9).length;
+ K={raw,rng,x,W,b,V,c,z,h,y,eta,d2,gV1,d11,V1n,pos,neg,s9,fp,mse:(y-1)**2,ce:-Math.log(y)};
+ document.querySelectorAll(".capcardB").forEach(el=>el.innerHTML=`<div class="readout"><span class="r"><b>${tx("Stage","Peringkat")}</b>${el.dataset.n}/6</span><span class="r"><b>${tx("biomarker","biopenanda")}</b>${K.raw[0]} µg/L</span><span class="r"><b>${tx("age","umur")}</b>${K.raw[1]}</span><span class="r"><b>${tx("symptoms","simptom")}</b>${K.raw[2]}/10</span></div>`)}
+const cc=n=>`<div class="capcardB" data-n="${n}"></div>`;const capSlides=[];const capAdd=s=>capSlides.push(Object.assign({sec:SC,chOnly:true},s));
+capSlides.push({sec:SC,show:()=>recapB(),t:{en:"Capstone: the brief",bm:"Projek akhir: taklimat"},html:`
+<div class="kicker rv">🩺 ${L("Real-world capstone · ~20 min · synthetic data","Projek akhir dunia sebenar · ~20 minit · data sintetik")}</div><h2 class="rv">${L("A screening model for a rare disease","Model saringan untuk penyakit jarang")}</h2>
+<div class="cols c2"><div class="rv"><p class="lead">${L("A clinic wants a small neural network to flag patients for a confirmatory test. The disease affects about 1 in 10 referred patients. Missing a case is far worse than an extra test.","Sebuah klinik mahu rangkaian neural kecil untuk menanda pesakit bagi ujian pengesahan. Penyakit ini menjejaskan kira-kira 1 daripada 10 pesakit yang dirujuk. Terlepas satu kes jauh lebih buruk daripada ujian tambahan.")}</p>
+<ol class="tight"><li>${L("Scale the inputs","Skalakan input")}</li><li>${L("Forward pass through a 3-2-1 network","Hantaran ke hadapan melalui rangkaian 3-2-1")}</li><li>${L("Compare MSE and cross-entropy","Bandingkan MSE dan entropi silang")}</li><li>${L("One backprop step and update","Satu langkah rambatan balik dan kemas kini")}</li><li>${L("Pick a threshold for 90% recall","Pilih ambang untuk ingat kembali 90%")}</li><li>${L("Go deeper: choose an activation and justify","Lebih dalam: pilih pengaktifan dan wajarkan")}</li></ol></div>
+<div class="card rv"><h3>${L("Your patient","Pesakit anda")}</h3>${cc("—")}<p class="small" style="margin-top:8px">${L("Inputs: biomarker 0–200 µg/L, age 20–80 years, symptom score 0–10. Sigmoid in both layers. This patient's diagnosis was later confirmed: <b>t = 1</b>.","Input: biopenanda 0–200 µg/L, umur 20–80 tahun, skor simptom 0–10. Sigmoid di kedua-dua lapisan. Diagnosis pesakit ini kemudian disahkan: <b>t = 1</b>.")}</p>
+<div class="call eth" style="margin-top:8px"><b>${L("Data protection","Perlindungan data")}</b>${L("All patients here are synthetic. Never paste real patient records into an AI tool or a web page.","Semua pesakit di sini adalah sintetik. Jangan sekali-kali tampal rekod pesakit sebenar ke dalam alat AI atau laman web.")}</div></div></div>`});
+
+capAdd({t:{en:"Capstone 1: scale the inputs",bm:"Projek akhir 1: skalakan input"},html:`<div class="kicker">🩺 ${L("Capstone","Projek akhir")} 1/6</div><h2>${L("Put every input on the same scale","Letakkan setiap input pada skala yang sama")}</h2>${cc(1)}`,
+ ch:{id:"cap-b1",verbs:["type"],title:{en:"Min–max scaling",bm:"Penskalaan min–maks"},hints:[{en:"x′ = (x − min)/(max − min) using each variable's stated range.",bm:"x′ = (x − min)/(maks − min) menggunakan julat setiap pemboleh ubah."}],
+  build(body){recapB();body.innerHTML=["x′₁","x′₂","x′₃"].map((l,i)=>`<label style="margin-right:12px">${l} = ${ni("x"+i,5)}</label>`).join("");
+   return {task:{en:"Scale biomarker, age and symptom score to [0, 1] (3 decimals).",bm:"Skalakan biopenanda, umur dan skor simptom ke [0, 1] (3 tempat perpuluhan)."},check:()=>K.x.every((v,i)=>near(num(body,"x"+i),v,.0015))?{ok:true,msg:{en:"Correct. Without scaling, the biomarker (up to 200) would swamp the symptom score.",bm:"Betul. Tanpa penskalaan, biopenanda (sehingga 200) akan menenggelamkan skor simptom."}}:{ok:false},
+    answer:()=>K.x.map(f3).join(" · "),reveal:()=>K.x.forEach((v,i)=>body.querySelector(".x"+i).value=f3(v)),sol:()=>`<div class="eq" style="white-space:normal">${K.raw.map((v,i)=>`(${v} − ${K.rng[i][0]})/(${K.rng[i][1]} − ${K.rng[i][0]}) = <b>${f3(K.x[i])}</b>`).join("<br>")}</div>`}}}});
+
+capAdd({t:{en:"Capstone 2: forward pass",bm:"Projek akhir 2: hantaran ke hadapan"},html:`<div class="kicker">🩺 ${L("Capstone","Projek akhir")} 2/6</div><h2>${L("What does the model say about this patient?","Apakah kata model tentang pesakit ini?")}</h2>${cc(2)}`,
+ ch:{id:"cap-b2",verbs:["type"],title:{en:"3-2-1 forward pass",bm:"Hantaran ke hadapan 3-2-1"},hints:[{en:"hᵢ = σ(Wᵢ·x′ + bᵢ); ŷ = σ(V·h + c). Use the scaled inputs from stage 1.",bm:"hᵢ = σ(Wᵢ·x′ + bᵢ); ŷ = σ(V·h + c). Gunakan input berskala daripada peringkat 1."}],
+  build(body){recapB();body.innerHTML=`<div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center" class="small"><span>W =</span>${M(K.W.map(r=>r.map(f2)))}<span>b = (${K.b.map(f2).join(", ")})</span><span>V = (${K.V.map(f2).join(", ")})</span><span>c = ${f2(K.c)}</span></div><p style="margin-top:8px">${["h1","h2","y"].map((k,i)=>`<label style="margin-right:12px">${["h₁","h₂","ŷ"][i]} = ${ni(k,5)}</label>`).join("")}</p>`;
+   const A=[K.h[0],K.h[1],K.y];return {task:{en:"Type the two hidden activations and the predicted probability ŷ (3 decimals).",bm:"Taip dua pengaktifan tersembunyi dan kebarangkalian ramalan ŷ (3 tempat perpuluhan)."},check:()=>["h1","h2","y"].every((k,i)=>near(num(body,k),A[i],.002))?{ok:true}:{ok:false},
+    answer:()=>A.map(f3).join(" · "),reveal:()=>["h1","h2","y"].forEach((k,i)=>body.querySelector("."+k).value=f3(A[i])),sol:()=>`<div class="eq" style="white-space:normal">z = (${K.z.map(f3).join(", ")}) → h = (${K.h.map(f3).join(", ")})<br>ŷ = σ(${f2(K.V[0])}·${f3(K.h[0])} + ${f2(K.V[1])}·${f3(K.h[1])} + ${f2(K.c)}) = <b>${f3(K.y)}</b></div>`}}}});
+
+capAdd({t:{en:"Capstone 3: which loss?",bm:"Projek akhir 3: kerugian mana?"},html:`<div class="kicker">🩺 ${L("Capstone","Projek akhir")} 3/6</div><h2>${L("Price the mistake two ways","Kira kos kesilapan dua cara")}</h2>${cc(3)}`,
+ ch:{id:"cap-b3",verbs:["type","choose"],title:{en:"MSE vs cross-entropy",bm:"MSE lwn entropi silang"},hints:[{en:"With t = 1: MSE = (ŷ − 1)², CE = −ln ŷ.",bm:"Dengan t = 1: MSE = (ŷ − 1)², CE = −ln ŷ."},{en:"Which loss keeps a strong gradient when a sigmoid output is confidently wrong?",bm:"Kerugian manakah mengekalkan kecerunan kuat apabila output sigmoid yakin tetapi salah?"}],
+  build(body){recapB();let pick=-1;body.innerHTML=`<label style="margin-right:12px">MSE = ${ni("m",5)}</label><label>CE = ${ni("c",5)}</label><p style="margin-top:8px">${L("Train this classifier with:","Latih pengelas ini dengan:")} <button class="btn lb" data-i="0">MSE</button> <button class="btn lb" data-i="1">${L("Cross-entropy","Entropi silang")}</button></p>`;
+   body.querySelectorAll(".lb").forEach(b=>b.onclick=()=>{pick=+b.dataset.i;body.querySelectorAll(".lb").forEach(x=>x.classList.toggle("pri",x===b))});
+   return {task:{en:"Type both losses for this patient (3 decimals), then choose the loss to train with.",bm:"Taip kedua-dua kerugian bagi pesakit ini (3 tempat perpuluhan), kemudian pilih kerugian untuk latihan."},
+    check:()=>!(near(num(body,"m"),K.mse,.002)&&near(num(body,"c"),K.ce,.002))?{ok:false,msg:{en:"Recheck the two loss values.",bm:"Semak semula dua nilai kerugian."}}:pick!==1?{ok:false,msg:{en:"Values right. With a sigmoid output, MSE's gradient carries a ŷ(1 − ŷ) factor that vanishes when the model is confidently wrong — reconsider.",bm:"Nilai betul. Dengan output sigmoid, kecerunan MSE membawa faktor ŷ(1 − ŷ) yang lenyap apabila model yakin tetapi salah — fikir semula."}}:{ok:true},
+    answer:()=>`MSE ${f3(K.mse)} · CE ${f3(K.ce)} · CE`,reveal:()=>{body.querySelector(".m").value=f3(K.mse);body.querySelector(".c").value=f3(K.ce);body.querySelectorAll(".lb")[1].click()},
+    sol:()=>`<div class="eq">MSE = (${f3(K.y)} − 1)² = <b>${f3(K.mse)}</b> · CE = −ln ${f3(K.y)} = <b>${f3(K.ce)}</b></div><p class="small">${L("With sigmoid + CE, ∂L/∂z = ŷ − t: no ŷ(1 − ŷ) factor, so a confident wrong answer still gets a strong push.","Dengan sigmoid + CE, ∂L/∂z = ŷ − t: tiada faktor ŷ(1 − ŷ), jadi jawapan salah yang yakin masih menerima tolakan kuat.")}</p>`}}}});
+
+capAdd({t:{en:"Capstone 4: one learning step",bm:"Projek akhir 4: satu langkah pembelajaran"},html:`<div class="kicker">🩺 ${L("Capstone","Projek akhir")} 4/6</div><h2>${L("Backpropagate and update","Rambat balik dan kemas kini")}</h2>${cc(4)}`,
+ ch:{id:"cap-b4",verbs:["type"],title:{en:"Backprop with cross-entropy",bm:"Rambatan balik dengan entropi silang"},hints:[{en:"δ² = ŷ − t. ∂L/∂V₁ = δ²·h₁.",bm:"δ² = ŷ − t. ∂L/∂V₁ = δ²·h₁."},{en:"δ¹₁ = δ²·V₁·h₁(1 − h₁). New V₁ = V₁ − η·∂L/∂V₁ with η = 0.5.",bm:"δ¹₁ = δ²·V₁·h₁(1 − h₁). V₁ baharu = V₁ − η·∂L/∂V₁ dengan η = 0.5."}],
+  build(body){recapB();const F=[["d2","δ²",K.d2],["g","∂L/∂V₁",K.gV1],["d1","δ¹₁",K.d11],["v","V₁ (new / baharu)",K.V1n]];body.innerHTML=F.map(f=>`<label style="margin-right:12px">${f[1]} = ${ni(f[0],6)}</label>`).join("");
+   return {task:{en:"Type the four quantities (4 decimals). Does V₁ move up or down — and does that raise ŷ for this patient?",bm:"Taip empat kuantiti (4 tempat perpuluhan). Adakah V₁ naik atau turun — dan adakah itu menaikkan ŷ bagi pesakit ini?"},
+    check:()=>{const bad=F.filter(f=>!near(num(body,f[0]),f[2],.0006));return bad.length?{ok:false,msg:{en:"Recheck: "+bad.map(f=>f[1]).join(", "),bm:"Semak semula: "+bad.map(f=>f[1]).join(", ")}}:{ok:true}},
+    answer:()=>F.map(f=>`${f[1]}=${f4(f[2])}`).join(" · "),reveal:()=>F.forEach(f=>body.querySelector("."+f[0]).value=f4(f[2])),
+    sol:()=>`<div class="eq" style="white-space:normal">δ² = ${f4(K.y)} − 1 = <b>${f4(K.d2)}</b><br>∂L/∂V₁ = ${f4(K.d2)}·${f4(K.h[0])} = <b>${f4(K.gV1)}</b><br>δ¹₁ = ${f4(K.d2)}·${f2(K.V[0])}·${f4(K.h[0])}·${f4(1-K.h[0])} = <b>${f4(K.d11)}</b><br>V₁ ← ${f2(K.V[0])} − 0.5·(${f4(K.gV1)}) = <b>${f4(K.V1n)}</b></div><p class="small">${L("The gradient is negative, so V₁ grows; h₁ > 0, so ŷ for this patient rises — the step moves toward the confirmed label.","Kecerunan negatif, jadi V₁ bertambah; h₁ > 0, jadi ŷ bagi pesakit ini meningkat — langkah bergerak ke arah label yang disahkan.")}</p>`}}}});
+
+capAdd({t:{en:"Capstone 5: choose the threshold",bm:"Projek akhir 5: pilih ambang"},html:`<div class="kicker">🩺 ${L("Capstone","Projek akhir")} 5/6</div><h2>${L("Catch 9 of 10 cases with the fewest false alarms","Tangkap 9 daripada 10 kes dengan penggera palsu paling sedikit")}</h2>${cc(5)}`,
+ ch:{id:"cap-b5",verbs:["drag","type"],title:{en:"Threshold for 90% recall",bm:"Ambang untuk ingat kembali 90%"},hints:[{en:"Recall ≥ 90% means at least 9 of the 10 ● must be at or above the line.",bm:"Ingat kembali ≥ 90% bermaksud sekurang-kurangnya 9 daripada 10 ● mesti berada pada atau di atas garis."},{en:"Put the line exactly on the 9th-highest ●; count the ■ at or above it.",bm:"Letakkan garis tepat pada ● kesembilan tertinggi; kira ■ pada atau di atasnya."}],
+  build(body){recapB();let th=.9;body.innerHTML=`<svg class="dragsvg" viewBox="0 0 600 190"></svg><div class="readout"></div><label>${tx("false alarms at your threshold","penggera palsu pada ambang anda")} = ${ni("fp",4)}</label>`;const svg=body.querySelector("svg"),c=C(),P=plot(svg,{x0:0,x1:1,y0:0,y1:1,w:600,h:190,pad:{l:14,r:14,t:10,b:26}});
+   const st=t=>({tp:K.pos.filter(s=>s>=t).length,fp:K.neg.filter(s=>s>=t).length});
+   const draw=()=>{P.clear();P.axes(tx("model score ŷ","skor model ŷ"),"",[0,.25,.5,.75,1],[]);P.el("rect",{x:P.X(th),y:P.Y(1),width:P.X(1)-P.X(th),height:P.Y(0)-P.Y(1),fill:c.a2,"fill-opacity":.1});
+    K.neg.forEach((s,i)=>P.el("rect",{x:P.X(s)-4,y:P.Y(.12+(i%9)*.045)-4,width:8,height:8,fill:c.ink,"fill-opacity":.45}));K.pos.forEach((s,i)=>P.el("circle",{cx:P.X(s),cy:P.Y(.65+(i%5)*.06),r:7,fill:c.bad}));
+    P.el("line",{x1:P.X(th),x2:P.X(th),y1:P.Y(1),y2:P.Y(0),stroke:c.a2,"stroke-width":3});P.el("circle",{cx:P.X(th),cy:P.Y(.55),r:10,fill:"#fff",stroke:c.a2,"stroke-width":3});
+    const s=st(th);body.querySelector(".readout").innerHTML=`<span class="r"><b>t</b>${f2(th)}</span><span class="r"><b>${tx("cases caught","kes ditangkap")}</b>${s.tp}/10</span><span class="r"><b>${tx("tests ordered","ujian dipesan")}</b>${s.tp+s.fp}</span>`};
+   svgDrag(svg,()=>[{id:0,x:P.X(th),y:P.Y(.55)}],(id,x)=>{th=Math.max(0,Math.min(1,Math.round(P.iX(x)*100)/100));draw()});draw();
+   return {task:{en:"100 synthetic referrals: ● = disease (10), ■ = healthy (90). Drag the threshold to reach recall ≥ 90% with as few false alarms as possible, then type how many false alarms remain.",bm:"100 rujukan sintetik: ● = berpenyakit (10), ■ = sihat (90). Seret ambang untuk mencapai ingat kembali ≥ 90% dengan penggera palsu sesedikit mungkin, kemudian taip bilangan penggera palsu yang tinggal."},
+    check:()=>{const s=st(th);if(s.tp<9)return {ok:false,msg:{en:`Only ${s.tp}/10 cases caught.`,bm:`Hanya ${s.tp}/10 kes ditangkap.`}};if(s.fp>K.fp)return {ok:false,msg:{en:"Recall met, but you can raise the line and lose false alarms.",bm:"Ingat kembali dicapai, tetapi anda boleh menaikkan garis dan mengurangkan penggera palsu."}};
+     return Math.round(num(body,"fp"))===s.fp?{ok:true,msg:{en:`Yes. Precision here is ${f2(9/(9+K.fp))} — most flagged patients are healthy, which is acceptable only because the follow-up test is cheap and safe.`,bm:`Ya. Kejituan di sini ialah ${f2(9/(9+K.fp))} — kebanyakan pesakit yang ditanda adalah sihat, yang hanya boleh diterima kerana ujian susulan murah dan selamat.`}}:{ok:false,msg:{en:"Threshold right; recount the ■.",bm:"Ambang betul; kira semula ■."}}},
+    answer:()=>`t = ${f2(K.s9)}, FP = ${K.fp}`,reveal:()=>{th=K.s9;draw();body.querySelector(".fp").value=K.fp},sol:()=>`<div class="eq">${tx("9th-highest ● score","skor ● kesembilan tertinggi")} = ${f2(K.s9)} → ${tx("false alarms","penggera palsu")} = <b>${K.fp}</b> · ${tx("precision","kejituan")} = 9/${9+K.fp} = ${f2(9/(9+K.fp))}</div>`}}}});
+
+capAdd({t:{en:"Capstone 6: go deeper, justify",bm:"Projek akhir 6: lebih dalam, wajarkan"},html:`<div class="kicker">🩺 ${L("Capstone","Projek akhir")} 6/6</div><h2>${L("The clinic wants a 15-layer version","Klinik mahukan versi 15 lapisan")}</h2>${cc(6)}`,
+ ch:{id:"cap-b6",verbs:["choose","write"],title:{en:"Choose the hidden activation and justify",bm:"Pilih pengaktifan tersembunyi dan wajarkan"},hints:[{en:"σ′ ≤ 0.25, so 15 sigmoid layers can shrink a gradient by up to 0.25¹⁵ ≈ 10⁻⁹.",bm:"σ′ ≤ 0.25, jadi 15 lapisan sigmoid boleh mengecilkan kecerunan sehingga 0.25¹⁵ ≈ 10⁻⁹."}],
+  build(body){recapB();const O=[["sig","Sigmoid"],["relu","ReLU + He"],["gelu","GELU + He"],["tanh","tanh + Xavier"]];const rub=[{en:"I explained vanishing gradients with a number (e.g. 0.25ⁿ)",bm:"Saya menerangkan kecerunan lenyap dengan nombor (cth. 0.25ⁿ)"},{en:"I matched the initialisation to the activation",bm:"Saya memadankan pengawalan dengan pengaktifan"},{en:"I said what stays sigmoid (the output) and why",bm:"Saya menyatakan apa yang kekal sigmoid (output) dan sebabnya"},{en:"I named a safeguard: validation on held-out data, monitoring recall, or a clinician reviewing flags",bm:"Saya menamakan satu perlindungan: pengesahan pada data simpanan, pemantauan ingat kembali, atau klinisian menyemak tanda"}];
+   body.innerHTML=`<div>${O.map(o=>`<label style="display:inline-flex;gap:6px;margin:4px 10px 4px 0"><input type="radio" name="capb" value="${o[0]}"> ${o[1]}</label>`).join("")}</div><textarea class="jt" rows="6" style="width:100%;margin-top:8px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:8px;font:inherit" placeholder="${tx("Justify in 60–120 words…","Wajarkan dalam 60–120 perkataan…")}"></textarea><div class="small muted wc">0</div>
+   <div class="small" style="margin-top:6px"><b>${L("Self-check rubric (tick when true)","Rubrik semakan kendiri (tanda apabila benar)")}</b>${rub.map((r,i)=>`<div><label><input type="checkbox" class="rb${i}"> ${LL(r)}</label></div>`).join("")}</div>`;
+   const ta=body.querySelector(".jt"),wc=()=>ta.value.trim().split(/\s+/).filter(Boolean).length;ta.oninput=()=>body.querySelector(".wc").textContent=wc()+" "+tx("words","perkataan");
+   return {task:{en:"Choose the hidden-layer activation for the 15-layer network, justify it in 60–120 words, and tick the rubric items your answer meets.",bm:"Pilih pengaktifan lapisan tersembunyi bagi rangkaian 15 lapisan, wajarkan dalam 60–120 perkataan, dan tandakan item rubrik yang dipenuhi jawapan anda."},
+    check:()=>{const ch=body.querySelector("input[name=capb]:checked");if(!ch)return {ok:false,msg:{en:"Choose an activation.",bm:"Pilih satu pengaktifan."}};if(ch.value==="sig")return {ok:false,msg:{en:"Fifteen sigmoid layers: σ′ ≤ 0.25 per layer — the early layers would barely learn. Reconsider.",bm:"Lima belas lapisan sigmoid: σ′ ≤ 0.25 setiap lapisan — lapisan awal hampir tidak belajar. Fikir semula."}};
+     if(wc()<60)return {ok:false,msg:{en:`Write at least 60 words (now ${wc()}).`,bm:`Tulis sekurang-kurangnya 60 perkataan (kini ${wc()}).`}};if(!rub.every((_,i)=>body.querySelector(".rb"+i).checked))return {ok:false,msg:{en:"Revise until your answer meets every rubric item, then tick them.",bm:"Semak semula sehingga jawapan anda memenuhi setiap item rubrik, kemudian tandakannya."}};
+     return {ok:true,msg:{en:"Recorded in your completion summary.",bm:"Direkodkan dalam ringkasan penyelesaian anda."},text:`[${ch.value}] ${ta.value.trim()}`}},
+    answer:()=>tx("ReLU/GELU + He (tanh + Xavier acceptable with reasons); mark the text with the rubric","ReLU/GELU + He (tanh + Xavier boleh diterima dengan alasan); nilai teks dengan rubrik"),
+    sol:()=>`<p class="small">${L("A strong answer: use ReLU or GELU with He initialisation in the hidden layers because their derivative is 1 on the active side, so gradients survive 15 layers (0.25¹⁵ ≈ 9×10⁻¹⁰ for sigmoid). Keep a sigmoid output with cross-entropy to give a probability. Add residual connections or batch normalisation if training still stalls, validate recall on held-out synthetic or properly governed data, and keep a clinician reviewing every flag.","Jawapan yang kukuh: gunakan ReLU atau GELU dengan pengawalan He di lapisan tersembunyi kerana terbitannya ialah 1 pada sisi aktif, jadi kecerunan bertahan merentas 15 lapisan (0.25¹⁵ ≈ 9×10⁻¹⁰ bagi sigmoid). Kekalkan output sigmoid dengan entropi silang untuk memberi kebarangkalian. Tambah sambungan baki atau penormalan kelompok jika latihan masih terhenti, sahkan ingat kembali pada data simpanan sintetik atau data yang ditadbir dengan betul, dan pastikan klinisian menyemak setiap tanda.")}</p>`}}}});
+
+capSlides.push({sec:SC,t:{en:"Your results",bm:"Keputusan anda"},summary:true,html:`<div class="kicker rv">🏅 ${L("Completion summary","Ringkasan penyelesaian")}</div><h2 class="rv">${L("Your challenges in this deck","Cabaran anda dalam dek ini")}</h2><div class="summary-box rv"></div>`});
+{const fi=slides.findIndex(s=>s.t.en==="Formula sheet");slides.splice(fi,0,...capSlides)}
+
+T6544.start({key:"annmath",title:{en:"Module B-M · Maths of neural networks",bm:"Modul B-M · Matematik rangkaian neural"},hub:"index.html",twin:{href:"deck-ann.html",label:{en:"📘 Main deck",bm:"📘 Dek utama"}},slides});
+})();
+
+</script>
 </body></html>

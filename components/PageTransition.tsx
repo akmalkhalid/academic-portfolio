@@ -41,6 +41,7 @@ const ROUTE_LABEL: Record<string, string> = {
   '/playground': 'Playground',
   '/teaching': 'Educator',
   '/cv': 'Collaborator',
+  '/creator': 'Creator',
   '/contact': 'Connect',
   '/postgraduate-guide': 'Postgraduate Guide',
 }

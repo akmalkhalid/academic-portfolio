@@ -248,6 +248,37 @@ export type Toolkit = {
 
 let _toolkit: Toolkit | null = null
 
+// ---- Creator page (content/creations.yml) -----------------------------------
+
+export type CreationKind = { id: string; title: string; lede?: string }
+export type Creation = {
+  id: string; kind: string; title: string; tagline: string; blurb: string; href: string
+  cover?: string; emoji?: string; topics?: string[]; facts?: string[]
+  course?: { label: string; href: string }; cta?: string
+}
+export type Creations = { kinds: CreationKind[]; items: Creation[] }
+
+let _creations: Creations | null = null
+
+export function getCreations(): Creations {
+  if (_creations) return _creations
+  const raw = fs.readFileSync(path.join(CONTENT_DIR, 'creations.yml'), 'utf-8')
+  const data = yaml.load(raw) as Creations
+  // Fail the build on a typo rather than silently dropping a card.
+  const kinds = new Set(data.kinds.map((k) => k.id))
+  const ids = new Set<string>()
+  for (const c of data.items) {
+    if (!kinds.has(c.kind)) throw new Error(`creations.yml: unknown kind "${c.kind}" on ${c.title}`)
+    if (ids.has(c.id)) throw new Error(`creations.yml: duplicate id "${c.id}"`)
+    ids.add(c.id)
+    for (const f of ['title', 'tagline', 'blurb', 'href'] as const) {
+      if (!c[f]) throw new Error(`creations.yml: ${c.id} is missing ${f}`)
+    }
+  }
+  _creations = data
+  return _creations
+}
+
 export function getToolkit(): Toolkit {
   if (_toolkit) return _toolkit
   const raw = fs.readFileSync(path.join(CONTENT_DIR, 'toolkit.yml'), 'utf-8')

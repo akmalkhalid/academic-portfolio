@@ -1,11 +1,1190 @@
 <!DOCTYPE html>
 <html lang="ms" data-lang="bm" data-theme="light">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<head><meta charset="utf-8"><!-- Links: leave both empty when all seven files sit in one folder. Otherwise give the folder URL ending in "/":
+     tttc-hub   = where index.html and the deck-*.html files are (e.g. https://example.com/tttc6544/)
+     tttc-games = where kopi-kabur.html and gred-mangga.html are (e.g. https://example.com/games/) -->
+<meta name="tttc-hub" content="/courses/tttc6544-l12-fuzzy-ann/">
+<meta name="tttc-games" content="/games/">
+<script>
+/* single-file build: game assets are embedded below; links to the hub use <meta name="tttc-hub"> */
+(function(){var A=window.__ASSETS={};
+var mh=document.querySelector('meta[name="tttc-hub"]'),HUB=mh?mh.content.trim():"";
+var mg=document.querySelector('meta[name="tttc-games"]'),GAM=mg?mg.content.trim():"";
+var reA=/(?:game|media)\/[\w\-\/]+\.(?:webp|mp3|woff2|png|mp4)/g,reH=/(href=["'])((?:index|deck-[\w-]+)\.html)/g,reG=/(href=["'])((?:kopi-kabur|gred-mangga)\.html)/g;
+function fix(s){if(typeof s!=="string")return s;s=s.replace(reA,function(m){return A[m]||m});if(HUB)s=s.replace(reH,function(m,a,b){return a+HUB+b});if(GAM)s=s.replace(reG,function(m,a,b){return a+GAM+b});return s}
+function fixUrl(v){if(typeof v!=="string")return v;if(A[v])return A[v];if(HUB&&/^(index|deck-[\w-]+)\.html/.test(v))return HUB+v;if(GAM&&/^(kopi-kabur|gred-mangga)\.html/.test(v))return GAM+v;return v}
+var sa=Element.prototype.setAttribute;Element.prototype.setAttribute=function(n,v){if(n==="href"||n==="src"||n==="xlink:href")v=fixUrl(v);return sa.call(this,n,v)};
+var d=Object.getOwnPropertyDescriptor(Element.prototype,"innerHTML");Object.defineProperty(Element.prototype,"innerHTML",{get:d.get,set:function(v){d.set.call(this,fix(v))},configurable:true});
+var ia=Element.prototype.insertAdjacentHTML;Element.prototype.insertAdjacentHTML=function(p,h){return ia.call(this,p,fix(h))};
+var di=Object.getOwnPropertyDescriptor(HTMLImageElement.prototype,"src");Object.defineProperty(HTMLImageElement.prototype,"src",{get:di.get,set:function(v){di.set.call(this,fixUrl(v))},configurable:true});
+var AU=window.Audio;window.Audio=function(s){return new AU(fixUrl(s))};window.Audio.prototype=AU.prototype;
+document.addEventListener("DOMContentLoaded",function(){document.querySelectorAll("a[href]").forEach(function(a){var h=a.getAttribute("href"),v=fixUrl(h);if(v!==h)a.setAttribute("href",v)});document.querySelectorAll("video[src],img[src]").forEach(function(e){var h=e.getAttribute("src"),v=fixUrl(h);if(v!==h)e.setAttribute("src",v)})});
+})();
+</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Modul A-M · Matematik Logik Kabur | TTTC6544</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<style>
+/* TTTC6544 · Shared deck styles — bilingual (EN/BM), light/dark */
+:root{
+  --bg:#f6f6fb; --bg2:#ffffff; --ink:#151827; --ink2:#4a4f66; --line:#e2e3ee; --chip:#eef0f8;
+  --a1:#d6336c; --a2:#f08c00; --acc:#0c8599; --ok:#2b8a3e; --bad:#c92a2a; --warn:#e67700;
+  --shadow:0 10px 30px rgba(20,24,50,.08); --r:18px;
+  --fh:"Space Grotesk","DM Sans",system-ui,sans-serif; --fb:"Inter","DM Sans",system-ui,sans-serif; --fm:"JetBrains Mono",ui-monospace,"DejaVu Sans Mono",monospace;
+}
+body.ann{ --a1:#4c6ef5; --a2:#12b886; --acc:#f59f00; }
+body.hub{ --a1:#7048e8; --a2:#0c8599; --acc:#f08c00; }
+html[data-theme=dark]{ --bg:#0e1120; --bg2:#171b2e; --ink:#eceef8; --ink2:#a9aec8; --line:#2a2f4a; --chip:#222843; --shadow:0 10px 30px rgba(0,0,0,.35); --ok:#51cf66; --bad:#ff6b6b; --warn:#ffa94d;}
+html[data-theme=dark] body.fuzzy{ --a1:#f06595; --a2:#ffa94d; --acc:#3bc9db; }
+html[data-theme=dark] body.ann{ --a1:#748ffc; --a2:#38d9a9; --acc:#ffd43b; }
+html[data-theme=dark] body.hub{ --a1:#9775fa; --a2:#3bc9db; --acc:#ffa94d; }
+*{box-sizing:border-box} html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 var(--fb);-webkit-font-smoothing:antialiased;transition:background .3s,color .3s}
+a{color:var(--a1)} a:hover{text-decoration-thickness:2px}
+html[data-lang=en] .bm, html[data-lang=bm] .en{display:none!important}
+h1,h2,h3,h4{font-family:var(--fh);line-height:1.15;margin:.2em 0 .45em}
+code,kbd,pre{font-family:var(--fm)}
+kbd{background:var(--chip);border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:0 .4em;font-size:.85em}
+.grad{background:linear-gradient(90deg,var(--a1),var(--a2));-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* top bar */
+.top{position:fixed;inset:0 0 auto 0;height:56px;display:flex;align-items:center;gap:10px;padding:0 14px;background:color-mix(in srgb,var(--bg2) 86%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);z-index:50}
+.brand{font-family:var(--fh);font-weight:700;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.brand .dot{width:12px;height:12px;border-radius:50%;background:linear-gradient(135deg,var(--a1),var(--a2))}
+.sec{color:var(--ink2);font-size:.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
+.btn{border:1px solid var(--line);background:var(--bg2);color:var(--ink);border-radius:999px;padding:6px 12px;font:600 .85rem var(--fb);cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:transform .15s,border-color .2s}
+.btn:hover{border-color:var(--a1);transform:translateY(-1px)} .btn:focus-visible{outline:3px solid var(--a2);outline-offset:2px}
+.btn.pri{background:linear-gradient(90deg,var(--a1),var(--a2));color:#fff;border:0}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.seg button{border:0;background:transparent;color:var(--ink2);padding:6px 10px;font:700 .8rem var(--fb);cursor:pointer}
+.seg button.on{background:var(--a1);color:#fff}
+.progress{position:fixed;top:56px;left:0;height:3px;background:linear-gradient(90deg,var(--a1),var(--a2));z-index:51;transition:width .35s}
+
+/* slides */
+.deck{position:fixed;inset:56px 0 58px 0;overflow:hidden}
+.slide{position:absolute;inset:0;overflow-y:auto;padding:26px clamp(16px,4vw,64px) 30px;display:none}
+.slide.on{display:block}
+.slide>.inner{max-width:1240px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;justify-content:center}
+.slide h2{font-size:clamp(1.6rem,3.2vw,2.6rem)} .slide h3{font-size:1.2rem}
+.kicker{font:700 .78rem var(--fb);letter-spacing:.12em;text-transform:uppercase;color:var(--a1);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.lead{font-size:clamp(1.05rem,1.6vw,1.3rem);color:var(--ink2);max-width:62ch}
+.big{font-size:clamp(2.2rem,6vw,4.6rem);font-family:var(--fh);font-weight:700;line-height:1.02;margin:.1em 0}
+.cols{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.cols.c2{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.cols.c3{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.cols.c4{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;box-shadow:var(--shadow);position:relative}
+.card h3,.card h4{margin-top:0}
+.card .ic{font-size:1.6rem;line-height:1;margin-bottom:6px}
+.card.tint{background:linear-gradient(160deg,color-mix(in srgb,var(--a1) 10%,var(--bg2)),var(--bg2))}
+.pill{display:inline-block;font:700 .72rem var(--fb);padding:2px 9px;border-radius:999px;background:var(--chip);color:var(--ink2);margin:2px 4px 2px 0}
+.pill.l1{background:#d3f9d8;color:#2b8a3e}.pill.l2{background:#fff3bf;color:#a65f00}.pill.l3{background:#ffe3e3;color:#c92a2a}
+html[data-theme=dark] .pill.l1{background:#1f3a26;color:#8ce99a}html[data-theme=dark] .pill.l2{background:#3d3317;color:#ffe066}html[data-theme=dark] .pill.l3{background:#3f1f22;color:#ffa8a8}
+.pill.new{background:linear-gradient(90deg,var(--a1),var(--a2));color:#fff}
+.muted{color:var(--ink2)} .small{font-size:.86rem} .center{text-align:center}
+ul.tight{margin:.3em 0;padding-left:1.2em} ul.tight li{margin:.2em 0}
+.call{border-radius:14px;padding:12px 14px 12px 46px;position:relative;margin:10px 0;border:1px solid var(--line);background:var(--bg2)}
+.call::before{position:absolute;left:12px;top:10px;font-size:1.25rem}
+.call.fact::before{content:"💡"} .call.new::before{content:"🆕"} .call.eth::before{content:"🛡️"} .call.val::before{content:"🌱"} .call.tip::before{content:"🧭"} .call.warn::before{content:"⚠️"} .call.dt::before{content:"🎨"}
+.call.new{border-color:color-mix(in srgb,var(--a1) 45%,var(--line))}
+.call.eth{border-color:color-mix(in srgb,var(--ok) 45%,var(--line))}
+.call b:first-child{display:block;font-family:var(--fh)}
+table.t{border-collapse:collapse;width:100%;font-size:.92rem;background:var(--bg2);border-radius:12px;overflow:hidden}
+table.t th,table.t td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+table.t th{background:var(--chip);font-family:var(--fh)}
+.dtbar{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.dtbar>span{padding:4px 10px;border-radius:999px;border:1px dashed var(--line);font:600 .75rem var(--fb);color:var(--ink2)}
+.dtbar>span.on{border-style:solid;background:var(--a1);color:#fff;border-color:var(--a1)}
+
+/* reveal animation */
+.slide.on .rv{animation:rv .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0) * 110ms + 80ms)}
+@keyframes rv{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:none}}
+.float{animation:float 6s ease-in-out infinite} @keyframes float{50%{transform:translateY(-8px)}}
+.dash{stroke-dasharray:6 6;animation:dash 1.4s linear infinite} @keyframes dash{to{stroke-dashoffset:-24}}
+.drawon{stroke-dasharray:1000;stroke-dashoffset:1000} .slide.on .drawon{animation:draw 2.2s ease forwards .3s} @keyframes draw{to{stroke-dashoffset:0}}
+.pulse{animation:pulse 2s ease-in-out infinite} @keyframes pulse{50%{opacity:.45}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.drawon{stroke-dashoffset:0}}
+
+/* bottom nav */
+.bot{position:fixed;inset:auto 0 0 0;height:58px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 14px;border-top:1px solid var(--line);background:color-mix(in srgb,var(--bg2) 90%,transparent);backdrop-filter:blur(10px);z-index:50}
+.count{font:600 .9rem var(--fm);color:var(--ink2)}
+
+/* drawers */
+.drawer{position:fixed;top:56px;bottom:58px;width:min(420px,92vw);background:var(--bg2);border:1px solid var(--line);box-shadow:var(--shadow);z-index:60;overflow-y:auto;padding:18px;transition:transform .3s}
+.drawer.left{left:0;transform:translateX(-105%)} .drawer.right{right:0;transform:translateX(105%)}
+.drawer.open{transform:none}
+.toc a{display:flex;gap:8px;padding:6px 8px;border-radius:10px;text-decoration:none;color:var(--ink);font-size:.9rem}
+.toc a:hover,.toc a.cur{background:var(--chip)} .toc a .n{font:600 .8rem var(--fm);color:var(--ink2);min-width:2.2em}
+.toc .grp{font:700 .72rem var(--fb);letter-spacing:.1em;text-transform:uppercase;color:var(--a1);margin:12px 0 4px}
+.toc .done::after{content:"✓";margin-left:auto;color:var(--ok)}
+
+/* code component */
+.code{background:#0f1324;color:#e6e8f2;border-radius:16px;overflow:hidden;border:1px solid #262c48;box-shadow:var(--shadow)}
+.code .tabs{display:flex;flex-wrap:wrap;gap:4px;padding:8px;background:#161b33;border-bottom:1px solid #262c48}
+.code .tabs button{border:0;background:transparent;color:#a9aec8;padding:6px 10px;border-radius:10px;font:600 .8rem var(--fb);cursor:pointer}
+.code .tabs button.on{background:#262c48;color:#fff}
+.code .bar{display:flex;gap:6px;align-items:center;padding:6px 10px;background:#121730;font-size:.78rem;color:#a9aec8;flex-wrap:wrap}
+.code .bar .sp{flex:1}
+.code .bar button{border:1px solid #2f365a;background:#1b2140;color:#e6e8f2;border-radius:8px;padding:3px 9px;font:600 .75rem var(--fb);cursor:pointer}
+.code .bar button:hover{border-color:#748ffc}
+.code .body{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+@media (max-width:860px){.code .body{grid-template-columns:1fr}}
+.code ol{margin:0;padding:10px 0;counter-reset:ln;max-height:360px;overflow:auto;font:13px/1.6 var(--fm)}
+.code li{list-style:none;padding:0 12px 0 0;white-space:pre;cursor:pointer;display:flex}
+.code li::before{counter-increment:ln;content:counter(ln);width:3em;text-align:right;padding-right:12px;color:#5c6388;flex:none}
+.code li:hover{background:#1a2040} .code li.sel{background:#28305a}
+.code li .cm{color:#7c84ad} .code li .kw{color:#ff8cc6} .code li .st{color:#a5e075} .code li .nu{color:#ffcb6b}
+.code .ex{border-left:1px solid #262c48;padding:12px 14px;font-size:.88rem;background:#121730;max-height:360px;overflow:auto}
+.code .ex .h{font:700 .72rem var(--fb);letter-spacing:.1em;text-transform:uppercase;color:#91a7ff;margin-bottom:6px}
+.code .out{border-top:1px solid #262c48;background:#0b0e1c;padding:10px 14px;font:12.5px/1.55 var(--fm);white-space:pre-wrap;color:#b2f2bb;display:none}
+.code .out.show{display:block}
+.code .inline-ex{display:none;color:#91a7ff;font-family:var(--fb);font-size:.8rem;white-space:normal;padding:0 12px 4px 3.7em}
+.code.allex .inline-ex{display:block}
+.code .desc{padding:8px 14px;font-size:.85rem;background:#141a36;color:#c8cce0;border-bottom:1px solid #262c48}
+
+/* quiz */
+.quiz .q{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:10px 0}
+.quiz .q h4{margin:0 0 8px;font-size:1rem}
+.quiz .opt{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:8px 12px;margin:6px 0;cursor:pointer;font:inherit;transition:border-color .2s,transform .15s}
+.quiz .opt:hover{border-color:var(--a1);transform:translateX(3px)}
+.quiz .opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--bg))}
+.quiz .opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--bg))}
+.quiz .fb{display:none;margin-top:8px;padding:8px 12px;border-radius:10px;font-size:.92rem}
+.quiz .fb.show{display:block} .quiz .fb.ok{background:color-mix(in srgb,var(--ok) 14%,transparent)} .quiz .fb.no{background:color-mix(in srgb,var(--bad) 12%,transparent)}
+.quiz .score{font:700 1rem var(--fh)}
+.qgrid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr))}
+
+/* sims */
+.sim{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:14px;box-shadow:var(--shadow)}
+.sim svg,.sim canvas{width:100%;height:auto;display:block}
+.ctrl{display:grid;grid-template-columns:auto 1fr auto;gap:6px 10px;align-items:center;font-size:.88rem;margin:8px 0}
+.ctrl input[type=range]{width:100%;accent-color:var(--a1)}
+.ctrl output{font:600 .85rem var(--fm);min-width:4.5em;text-align:right}
+.readout{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.readout .r{background:var(--chip);border-radius:10px;padding:6px 10px;font:600 .85rem var(--fm)}
+.readout .r b{font-family:var(--fb);font-weight:600;color:var(--ink2);margin-right:4px}
+svg text{font-family:var(--fb);fill:var(--ink2)}
+.axis{stroke:var(--ink2);stroke-width:1;opacity:.6} .gridl{stroke:var(--line);stroke-width:1}
+select{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:4px 8px;font:inherit}
+
+/* timeline */
+.tl{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(150px,1fr);gap:12px;overflow-x:auto;padding:8px 2px 14px}
+.tl .ev{border-top:4px solid var(--a1);background:var(--bg2);border-radius:0 0 14px 14px;padding:10px 12px;box-shadow:var(--shadow);font-size:.88rem}
+.tl .ev:nth-child(even){border-top-color:var(--a2)} .tl .ev .y{font:700 1.15rem var(--fh)}
+.tl .ev.now{border-top-color:var(--acc)}
+
+/* refs */
+.refs li{margin:.35em 0;font-size:.9rem} .refs a{word-break:break-all}
+video{width:100%;border-radius:16px;background:#000;box-shadow:var(--shadow)}
+.notebtn.has::after{content:"";width:7px;height:7px;border-radius:50%;background:var(--a2);display:inline-block}
+.toast{position:fixed;bottom:72px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:999px;font:600 .85rem var(--fb);opacity:0;transition:opacity .25s;z-index:80;pointer-events:none}
+.toast.show{opacity:1}
+.hidden-sm{} @media (max-width:640px){.hidden-sm{display:none!important}.top{gap:6px}.btn{padding:5px 9px}}
+
+.code .exbody,.code .exbody p{color:#d5d8ea}.code .exbody.muted{color:#a9aec8}
+@media (max-width:640px){table.t{display:block;overflow-x:auto}.slide{padding:16px 12px 24px}.big{font-size:2.1rem}}
+
+.steps{display:grid;gap:6px}.stp{display:none;gap:10px;align-items:flex-start;background:var(--bg2);border:1px solid var(--line);border-left:4px solid var(--a1);border-radius:12px;padding:8px 12px;font-size:.93rem}
+.stp.on{display:flex;animation:rv .4s ease both}.stp .sn{flex:none;width:1.7em;height:1.7em;border-radius:50%;background:var(--a1);color:#fff;display:grid;place-items:center;font:700 .8rem var(--fb)}
+.stp code,.mono{font-family:var(--fm);font-size:.9em}.eq{font-family:var(--fm);background:var(--chip);border-radius:10px;padding:8px 12px;margin:6px 0;overflow-x:auto;white-space:nowrap}
+.mtx{border-collapse:collapse;font:600 .9rem var(--fm)}.mtx td{border:1px solid var(--line);padding:6px 10px;text-align:center;min-width:3em;cursor:pointer;transition:background .2s}
+.mtx td.hl{background:color-mix(in srgb,var(--a2) 35%,transparent)}.mtx td.hl2{background:color-mix(in srgb,var(--a1) 30%,transparent)}.mtx th{padding:4px 8px;font:600 .8rem var(--fb);color:var(--ink2)}
+.cell-in{width:4.2em;padding:4px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 .9rem var(--fm);text-align:center}
+.stp>div{min-width:0;flex:1}.stp .eq{max-width:100%}
+.mtx td.hl{box-shadow:inset 0 0 0 3px var(--a2)}
+
+a.btn{text-decoration:none}
+
+/* challenge kit */
+.chcard{background:linear-gradient(160deg,color-mix(in srgb,var(--a2) 12%,var(--bg2)),var(--bg2));border:2px solid color-mix(in srgb,var(--a2) 55%,var(--line));border-radius:18px;padding:14px 16px;margin:6px 0 14px;box-shadow:var(--shadow)}
+.chhead{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.chverb{font:700 .72rem var(--fb);letter-spacing:.08em;text-transform:uppercase;background:var(--a2);color:#fff;padding:3px 9px;border-radius:999px}
+.chtitle{font-family:var(--fh);font-size:1.05rem}.chstat{margin-left:auto;font:600 .85rem var(--fb);color:var(--ink2)}
+.chtask{margin:8px 0;font-size:.97rem}.chbody{margin:6px 0}.chbar{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.chfb{margin-top:8px;padding:0;border-radius:10px;font-size:.93rem}.chfb.ok,.chfb.no{padding:8px 12px}.chfb.ok{background:color-mix(in srgb,var(--ok) 15%,transparent)}.chfb.no{background:color-mix(in srgb,var(--bad) 13%,transparent)}
+.chhint{font-size:.9rem;margin-top:6px;color:var(--ink2)}.chhint div{margin:3px 0}.chsol{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
+.chkey{margin-top:8px;padding:6px 10px;border-radius:10px;background:color-mix(in srgb,var(--acc) 25%,transparent);font:600 .88rem var(--fm)}
+.ni{padding:5px 8px;border-radius:9px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:600 .95rem var(--fm);text-align:center}.ni:focus{outline:2px solid var(--a2);border-color:var(--a2)}
+.gate{position:relative}.gate .gatemsg{display:none}.gate.locked>*:not(.gatemsg){filter:blur(5px) grayscale(.6);opacity:.35;pointer-events:none;user-select:none}
+.gate.locked .gatemsg{display:block;position:sticky;top:8px;z-index:3;margin:0 auto 8px;max-width:560px;text-align:center;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:.88rem;box-shadow:var(--shadow)}
+.chip{display:inline-block;padding:6px 12px;border-radius:10px;border:2px solid var(--a1);background:var(--bg2);color:var(--ink);cursor:grab;user-select:none;touch-action:none;font:600 .88rem var(--fb);margin:3px}
+.chip.picked{outline:3px solid var(--a2);outline-offset:2px}.ghost{position:fixed;pointer-events:none;z-index:999;transform:translate(-50%,-50%) rotate(-3deg);opacity:.9;box-shadow:var(--shadow)}
+.slot{display:inline-flex;align-items:center;justify-content:center;min-width:5.5em;min-height:2.4em;border:2px dashed var(--line);border-radius:10px;padding:3px;margin:3px;vertical-align:middle;background:var(--bg)}
+.slot.over,.slot:hover{border-color:var(--a2)}.pool{padding:6px;border-radius:12px;background:var(--chip);margin:6px 0;min-height:2.8em}
+.dragsvg{touch-action:none;cursor:grab}.lk{display:inline-block;min-width:1.6em;text-align:center;border-radius:50%;background:var(--a1);color:#fff;font:700 .75rem var(--fb);margin-left:6px;padding:1px 4px}
+.summary-box{margin-top:8px}
+[hidden]{display:none!important}
+.chbody svg.dragsvg{display:block;width:100%;max-width:640px;margin:0 auto;max-height:46vh}
+.chbody .cols svg{max-height:none}
+.chcard{max-width:100%;overflow-x:auto;box-sizing:border-box}
+.chbody .mtx{display:inline-table}
+@media (max-width:600px){.chbody .slot{min-width:4em}.chcard{padding:10px}.chip{padding:5px 8px;font-size:.82rem}}
+.stp,.steps{max-width:100%;overflow-x:auto}.eq{max-width:100%;overflow-x:auto}
+@media (max-width:600px){.mtx{font-size:.8rem}.mtx td,.mtx th{padding:3px 4px}.cell-in{width:3.2em}}
+/* direct manipulation */
+.gwrap{position:relative}.gwrap>svg{display:block}
+svg.tappable{cursor:crosshair}
+.grip{position:absolute;z-index:4;transform:translate(-50%,-50%);width:34px;height:34px;padding:0;border:0;background:transparent;cursor:grab;touch-action:none;display:grid;place-items:center}
+.grip .gdot{width:22px;height:22px;border-radius:50%;background:#fff;border:4px solid var(--gc);box-shadow:0 2px 8px rgb(0 0 0/.25);transition:transform .15s}
+.grip:hover .gdot,.grip.drag .gdot,.grip:focus-visible .gdot{transform:scale(1.2)}
+.grip:focus-visible{outline:none}.grip:focus-visible .gdot{box-shadow:0 0 0 4px color-mix(in srgb,var(--gc) 40%,transparent)}
+.grip.drag{cursor:grabbing}
+.grip .gtag{position:absolute;bottom:100%;left:50%;transform:translate(-50%,-4px);white-space:nowrap;background:color-mix(in srgb,var(--gc) 16%,var(--bg2));color:var(--ink);border:1.5px solid var(--gc);font:700 .76rem var(--fb);padding:1px 8px;border-radius:999px;pointer-events:none;box-shadow:0 1px 4px rgb(0 0 0/.12)}
+.grip.tagdown .gtag{bottom:auto;top:100%;transform:translate(-50%,4px)}
+.grip.notag .gtag{display:none}
+.slide:not(.touched) .grip:not(.nopulse) .gdot{animation:gpulse 1.6s ease-in-out infinite}
+@keyframes gpulse{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--gc) 55%,transparent)}50%{box-shadow:0 0 0 12px transparent}}
+.demoing .grip .gdot::after{content:"✋";position:absolute;transform:translate(10px,12px);font-size:20px}
+.ctrl.gripped{display:none}
+.mission{border:2px solid color-mix(in srgb,var(--a2) 55%,var(--line));background:color-mix(in srgb,var(--a2) 8%,var(--bg2));border-radius:16px;padding:12px 14px}
+.mission.won{border-color:color-mix(in srgb,var(--ok) 60%,var(--line))}
+.mhead{display:flex;align-items:center;gap:10px}.mtag{font:800 .76rem var(--fb);letter-spacing:.06em;text-transform:uppercase;color:var(--ink2)}
+.mdots{display:flex;gap:5px;margin-left:auto}.mdots i{width:9px;height:9px;border-radius:50%;background:var(--line)}.mdots i.d{background:var(--ok)}.mdots i.c{outline:2px solid var(--a2);outline-offset:1px}
+.mdo{font-size:1.02rem;margin:6px 0;font-weight:600}.mthen{font-size:.94rem;margin:6px 0;padding:8px 10px;border-radius:10px;background:color-mix(in srgb,var(--ok) 13%,transparent)}
+.mbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px}
+.btn.outline{background:transparent;border:1.5px dashed var(--a2)}
+details.more{margin-top:8px}details.more>summary{cursor:pointer;font:600 .85rem var(--fb);color:var(--ink2)}
+.plain{font-size:1.05rem;font-weight:600;margin:6px 0}.plain b{color:inherit;font-weight:800;background:color-mix(in srgb,var(--a2) 20%,transparent);padding:0 .22em;border-radius:4px}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:.82rem;margin-top:4px}.legend i{display:inline-block;width:14px;height:4px;border-radius:2px;vertical-align:middle;margin-right:4px}
+@media (prefers-reduced-motion:reduce){.slide .grip .gdot{animation:none!important}}
+.slide .seg{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}.slide .seg .btn{padding:5px 11px;font-size:.84rem}
+.ctrl.keep{display:flex}
+
+@media (pointer:coarse){.grip{width:44px;height:44px}.grip .gdot{width:26px;height:26px}}
+.sw{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:middle}
+.plain b[style]{color:var(--ink)!important}
+/* guided path */
+.cmap{display:flex;gap:4px;flex-wrap:wrap;align-items:center;margin:0 0 10px;padding:6px 8px;border-radius:12px;background:var(--chip)}
+.cml{font:800 .68rem var(--fb);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);margin-right:4px}
+.cmc{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);background:var(--bg2);color:var(--ink2);border-radius:999px;padding:2px 9px 2px 3px;font:600 .74rem var(--fb);cursor:pointer;min-height:26px}
+.cmc .cmi{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:var(--line);color:var(--ink);font-size:.7rem;font-weight:800}
+.cmc.done .cmi{background:var(--ok);color:#fff}.cmc.cur{border-color:var(--a1);color:var(--ink);background:color-mix(in srgb,var(--a1) 14%,var(--bg2))}.cmc.cur .cmi{background:var(--a1);color:#fff}
+@media (max-width:900px){.cmc:not(.cur) .cmt{display:none}.cmc:not(.cur){padding:2px}}
+.bigidea{font:700 clamp(1.3rem,2.4vw,1.85rem)/1.3 var(--fh);margin:4px 0 14px}
+.like,.jobline,.canline{font-size:1rem;margin:8px 0;padding:10px 12px;border-radius:12px;background:var(--chip)}
+.jobline{background:color-mix(in srgb,var(--a2) 12%,var(--bg2))}
+.ipic,.wsvg{width:100%;display:block}
+.wsetup{font-size:.98rem;padding:10px 12px;border-radius:12px;background:var(--chip);margin-bottom:8px}
+.wsteps{margin:0;padding-left:1.4em;display:grid;gap:8px}.wsteps li{font-size:1rem;line-height:1.45}.wsteps li.past{opacity:.55}.wsteps li.cur{font-weight:600}
+.wsteps li.cur::marker{color:var(--a1);font-weight:800}.wsteps .eq{font-weight:600;margin:4px 0 0;white-space:normal}
+.askrow{margin-top:6px;padding:10px;border-radius:12px;border:2px dashed var(--a2);background:color-mix(in srgb,var(--a2) 8%,var(--bg2))}
+.wok{color:var(--ok);font-weight:700;margin-top:4px}
+.wbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.qopts{display:grid;gap:8px}.qopt{text-align:left;padding:12px 14px;font-size:1rem;white-space:normal;justify-content:flex-start}.qopt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,var(--bg2))}.qopt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--bg2))}
+.qfb{margin-top:10px}.qfb .btn{margin-top:8px}
+.toolmap{list-style:none;margin:0;padding:0;display:grid;gap:6px}.toolmap li{display:grid;grid-template-columns:2em 1fr;column-gap:8px;align-items:center;padding:6px 8px;border-radius:10px;background:var(--bg2);border:1px solid var(--line)}
+.toolmap .tmn{grid-row:span 2;width:1.8em;height:1.8em;border-radius:50%;display:grid;place-items:center;background:var(--a1);color:#fff;font-weight:800}
+
+.wbar{position:sticky;bottom:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);padding:8px 0;backdrop-filter:blur(4px)}
+
+</style>
 </head>
 <body class="fuzzy">
-<script src="engine.js"></script>
-<script src="fuzzy-math.js"></script>
+<script>
+/* TTTC6544 deck engine — bilingual slides, notes, TOC, code labs, quizzes, plotting helpers.
+   Pure vanilla JS. Every interactive piece works offline; storage is optional (try/catch). */
+(function(){
+"use strict";
+const store={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const L=(en,bm)=>`<span class="en">${en}</span><span class="bm">${bm==null?en:bm}</span>`;
+const OL=(en,bm)=>"⟦"+en+"¦"+(bm==null?en:bm)+"⟧";
+const LL=o=>o==null?"":(typeof o==="string"?o:L(o.en,o.bm));
+const REG={code:{},quiz:{}}; let uid=0;
+function toast(msg){let t=document.querySelector(".toast");if(!t){t=document.createElement("div");t.className="toast";document.body.appendChild(t)}t.innerHTML=msg;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),1600)}
+async function copyText(txt){try{await navigator.clipboard.writeText(txt);return true}catch(e){try{const ta=document.createElement("textarea");ta.value=txt;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();const ok=document.execCommand("copy");ta.remove();return ok}catch(e2){return false}}}
+
+/* ---------- tiny syntax highlighter ---------- */
+const KW={python:/\b(import|from|as|def|return|for|in|if|elif|else|while|print|lambda|and|or|not|True|False|None|with|class|range|len)\b/g,
+  excel:/\b(IF|MAX|MIN|AND|OR|SUMPRODUCT|SUM|LET|EXP|ROUND|LAMBDA|MAP|SEQUENCE)\b/g, prompt:/^$/g,text:/^$/g};
+function hl(line,lang){
+  if(lang==="prompt"||lang==="text") return esc(line).replace(/(\[[^\]]+\])/g,'<span class="nu">$1</span>').replace(/^(#.*)$/,'<span class="cm">$1</span>');
+  let out="",i=0,cm=lang==="python"?"#":(lang==="excel"?"'":null);
+  const seg=(s)=>esc(s).replace(KW[lang]||/^$/g,'<span class="kw">$1</span>').replace(/\b(\d+\.?\d*)\b/g,'<span class="nu">$1</span>');
+  let buf="";
+  while(i<line.length){const c=line[i];
+    if(c==='"'||(c==="'"&&lang==="python")){out+=seg(buf);buf="";let j=i+1;while(j<line.length&&line[j]!==c)j++;out+='<span class="st">'+esc(line.slice(i,j+1))+'</span>';i=j+1;continue}
+    if(cm&&c===cm&&lang==="python"){out+=seg(buf);buf="";out+='<span class="cm">'+esc(line.slice(i))+'</span>';i=line.length;continue}
+    buf+=c;i++}
+  return out+seg(buf);
+}
+
+/* ---------- code lab component ---------- */
+function code(spec){const id="cd"+(uid++);REG.code[id]=spec;return `<div class="code" id="${id}"></div>`}
+const LV={l1:{en:"L1 · No-code",bm:"T1 · Tanpa kod"},l2:{en:"L2 · Low-code",bm:"T2 · Kod rendah"},l3:{en:"L3 · Code",bm:"T3 · Berkod"}};
+function hydrateCode(el,spec){
+  let cur=0; const v=()=>spec.variants[cur];
+  function render(){
+    const V=v();
+    el.innerHTML=`<div class="tabs">${spec.variants.map((x,i)=>`<button class="${i===cur?"on":""}" data-i="${i}">${LL(x.label)}</button>`).join("")}</div>
+    ${V.desc?`<div class="desc">${LL(V.desc)}</div>`:""}
+    <div class="bar"><span class="pill ${V.level}">${LL(LV[V.level])}</span><span>${esc(V.tool||V.lang)}</span><span class="sp"></span>
+      <button data-a="copy">📋 ${L("Copy","Salin")}</button><button data-a="out">▶ ${L("Expected output","Output dijangka")}</button><button data-a="ex">📖 ${L("Explain all lines","Terangkan semua baris")}</button></div>
+    <div class="body"><ol>${V.lines.map((ln,i)=>`<li data-i="${i}"><span>${hl(ln[0],V.lang)||" "}</span></li><div class="inline-ex">↳ ${L(ln[1]||"",ln[2]||ln[1]||"")}</div>`).join("")}</ol>
+      <div class="ex"><div class="h">${L("Line-by-line explanation","Penerangan baris demi baris")}</div><div class="exbody muted">${L("Click any line to see what it does and why.","Klik mana-mana baris untuk melihat fungsinya dan sebabnya.")}</div></div></div>
+    <div class="out"><b>${L("Expected output","Output dijangka")}:</b>\n${esc(V.out||"")}</div>`;
+    el.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{cur=+b.dataset.i;render()});
+    el.querySelectorAll("li").forEach(li=>li.onclick=()=>{el.querySelectorAll("li.sel").forEach(x=>x.classList.remove("sel"));li.classList.add("sel");const ln=V.lines[+li.dataset.i];
+      el.querySelector(".exbody").innerHTML=`<div class="small" style="opacity:.7">${L("Line","Baris")} ${+li.dataset.i+1}</div><code style="color:#ffcb6b;white-space:pre-wrap">${esc(ln[0]||"(blank)")}</code><p>${L(ln[1]||"—",ln[2]||ln[1]||"—")}</p>`});
+    el.querySelector('[data-a=copy]').onclick=async()=>{const ok=await copyText(V.lines.map(l=>l[0]).join("\n"));toast(ok?L("Copied ✓","Disalin ✓"):L("Select the text and press Ctrl+C","Pilih teks dan tekan Ctrl+C"))};
+    el.querySelector('[data-a=out]').onclick=()=>el.querySelector(".out").classList.toggle("show");
+    el.querySelector('[data-a=ex]').onclick=()=>el.classList.toggle("allex");
+  }
+  render();
+}
+
+/* ---------- quiz component ---------- */
+function quiz(spec){const id=spec.id||("qz"+(uid++));REG.quiz[id]=spec;return `<div class="quiz" id="${id}"></div>`}
+function hydrateQuiz(el,spec){
+  const key="tttc6544:quiz:"+el.id; let st=store.get(key,{});
+  const perm=(qi,n)=>{let h=2166136261;for(const ch of el.id+":"+qi){h^=ch.charCodeAt(0);h=Math.imul(h,16777619)}const a=[...Array(n).keys()];for(let i=n-1;i>0;i--){h=Math.imul(h^(h>>>13),1597334677)>>>0;const j=h%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+  function render(){
+    const answered=Object.keys(st).length, right=Object.values(st).filter(x=>x.ok).length;
+    el.innerHTML=`<div class="qgrid">${spec.items.map((it,qi)=>`<div class="q" data-q="${qi}"><h4>${qi+1}. ${LL(it.q)}</h4>
+      ${perm(qi,it.o.length).map((oi,pos)=>`<button class="opt" data-o="${oi}">${String.fromCharCode(65+pos)}. ${LL(it.o[oi])}</button>`).join("")}
+      <div class="fb"></div></div>`).join("")}</div>
+      <div style="display:flex;gap:10px;align-items:center;margin-top:8px;flex-wrap:wrap"><span class="score">${L("Score","Skor")}: ${right}/${spec.items.length}</span><span class="muted small">${L("First attempt counts. Feedback is immediate.","Cubaan pertama dikira. Maklum balas serta-merta.")}</span><button class="btn" data-reset>↺ ${L("Reset","Set semula")}</button></div>`;
+    el.querySelectorAll(".q").forEach(qe=>{const qi=+qe.dataset.q,it=spec.items[qi];
+      const pm=perm(qi,it.o.length),letter=String.fromCharCode(65+pm.indexOf(it.a));
+      const show=(oi)=>{const ok=oi===it.a;qe.querySelectorAll(".opt").forEach(b=>{const bo=+b.dataset.o;b.disabled=true;if(bo===it.a)b.classList.add("right");else if(bo===oi)b.classList.add("wrong")});
+        const fb=qe.querySelector(".fb");fb.className="fb show "+(ok?"ok":"no");
+        fb.innerHTML=(ok?"✅ "+L("Correct!","Betul!"):"❌ "+L("Not quite — the answer is ","Belum tepat — jawapannya ")+letter+".")+" "+LL(it.why);};
+      if(st[qi]) show(st[qi].o);
+      qe.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{const oi=+b.dataset.o;if(st[qi])return;st[qi]={o:oi,ok:oi===it.a};store.set(key,st);show(oi);
+        const sc=el.querySelector(".score");const r=Object.values(st).filter(x=>x.ok).length;sc.innerHTML=L("Score","Skor")+": "+r+"/"+spec.items.length;
+        if(Object.keys(st).length===spec.items.length){toast(r===spec.items.length?L("🎉 Perfect score!","🎉 Skor penuh!"):L("Done! Review the explanations.","Selesai! Semak penerangan."));markDone()}});
+    });
+    el.querySelector("[data-reset]").onclick=()=>{st={};store.set(key,st);render()};
+  }
+  render();
+}
+
+
+/* ---------- step-by-step solver & practice generator ---------- */
+function mountSteps(box,steps){if(box._k==null)box._k=1;box._k=Math.min(Math.max(1,box._k),steps.length);
+  const draw=()=>{box.innerHTML=`<div class="steps">${steps.map((s,i)=>`<div class="stp ${i<box._k?"on":""}"><span class="sn">${i+1}</span><div>${s}</div></div>`).join("")}</div>
+  <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px"><button class="btn" data-s="-1">◀ ${L("Back","Undur")}</button><button class="btn pri" data-s="1">${L("Next step","Langkah seterusnya")} ▶</button><button class="btn" data-s="all">⏭ ${L("Show all","Papar semua")}</button><button class="btn" data-s="0">↺</button><span class="small muted" style="align-self:center">${box._k}/${steps.length}</span></div>`;
+  box.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{const v=b.dataset.s;box._k=v==="all"?steps.length:v==="0"?1:box._k+(+v);mountSteps(box,steps)})};draw()}
+function practice(box,gen){let cur=gen();const draw=()=>{box.innerHTML=`<div class="card"><div class="kicker">🎲 ${L("Practice generator","Penjana latihan")} · <span class="pill ${cur.lv||"l2"}">${cur.lv==="l1"?L("easy","mudah"):cur.lv==="l3"?L("hard","sukar"):L("medium","sederhana")}</span></div><div style="margin:8px 0">${cur.q}</div>
+  <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"><input type="number" step="any" class="pin" style="width:9em;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 1rem var(--fm)" placeholder="?">
+  <button class="btn pri" data-p="chk">✔ ${L("Check","Semak")}</button><button class="btn" data-p="sol">💡 ${L("Solution","Penyelesaian")}</button><button class="btn" data-p="new">🎲 ${L("New problem","Soalan baharu")}</button></div><div class="pfb small" style="margin-top:8px"></div><div class="psol" style="display:none;margin-top:8px"></div></div>`;
+  const fb=box.querySelector(".pfb"),sol=box.querySelector(".psol");
+  box.querySelector('[data-p=chk]').onclick=()=>{const v=parseFloat(box.querySelector(".pin").value);if(isNaN(v)){fb.innerHTML=L("Type a number first.","Taip nombor dahulu.");return}
+   const ok=Math.abs(v-cur.ans)<=(cur.tol??0.01);fb.innerHTML=ok?`✅ ${L("Correct!","Betul!")} (${cur.ans.toFixed(cur.dp??2)})`:`❌ ${L("Not yet — try again or open the solution.","Belum tepat — cuba lagi atau buka penyelesaian.")}`;fb.style.color=ok?"var(--ok)":"var(--bad)"};
+  box.querySelector('[data-p=sol]').onclick=()=>{sol.style.display="block";sol.innerHTML=cur.sol};box.querySelector('[data-p=new]').onclick=()=>{cur=gen();draw()}};draw()}
+
+/* ---------- direct manipulation kit: grips, missions, show-me ---------- */
+function svgScale(svg){const r=svg.getBoundingClientRect(),vb=svg.viewBox.baseVal;if(!vb||!vb.width||!r.width)return null;const s=Math.min(r.width/vb.width,r.height/vb.height);return {r,s,ox:(r.width-vb.width*s)/2,oy:(r.height-vb.height*s)/2}}
+function sliderOf(el,id){return el.querySelector("#"+id)}
+function setSlider(el,id,v){const s=sliderOf(el,id);if(!s)return;const mn=+s.min,mx=+s.max,st=+s.step||1;v=Math.max(mn,Math.min(mx,Math.round((v-mn)/st)*st+mn));v=+v.toFixed(6);if(+s.value===v)return;s.value=v;s.dispatchEvent(new Event("input",{bubbles:true}))}
+const GRIPS=new WeakMap();const GRIP_OWNERS=new Set();
+function ungrip(el,pred=()=>true){/* remove every grip drawn inside el, whichever element it was registered under:
+  a chart's host changes once grip() wraps its svg in .gwrap, so keying by el alone left old grips behind */
+  GRIP_OWNERS.forEach(k=>{if(!k.isConnected&&k!==el){GRIP_OWNERS.delete(k);return}const l=GRIPS.get(k)||[];GRIPS.set(k,l.filter(g=>{if((k===el||el.contains(g.b))&&pred(g)){g.b.remove();return false}return true}))})}
+function placeGrips(el){(GRIPS.get(el)||[]).forEach(g=>g.place())}
+function grip(el,spec){const svg=typeof spec.svg==="string"?el.querySelector(spec.svg):spec.svg;if(!svg)return;
+  let wrap=svg.parentElement;if(!wrap.classList.contains("gwrap")){wrap=document.createElement("div");wrap.className="gwrap";svg.parentNode.insertBefore(wrap,svg);wrap.appendChild(svg)}
+  const ids=spec.sliders||(spec.slider?[spec.slider]:[]);ids.forEach(id=>{const s=sliderOf(el,id);if(s&&!spec.keepSlider){const c=s.closest(".ctrl");if(c)c.classList.add("gripped")}});
+  const get=spec.get||(()=>ids.map(id=>+sliderOf(el,id).value));const set=spec.set||(v=>{v.forEach((x,i)=>setSlider(el,ids[i],x))});
+  const pos=spec.pos||(v=>({x:v[0],y:spec.y??0})),inv=spec.inv||((x,y)=>spec.axis==="y"?[y]:[x]);
+  const b=document.createElement("button");b.type="button";b.className="grip"+(spec.cls?" "+spec.cls:"");b.setAttribute("role","slider");b.style.setProperty("--gc",spec.color||"var(--a2)");
+  b.innerHTML=`<span class="gdot"></span><span class="gtag"></span>`;wrap.appendChild(b);
+  const lab=()=>typeof spec.label==="function"?spec.label(get()):LL(spec.label||{en:"",bm:""});
+  const g={b,svg,spec,place(){const P=svg.__P,k=svgScale(svg);if(!P||!k){b.hidden=true;return}b.hidden=false;const p=pos(get());const wr=wrap.getBoundingClientRect(),f=(wr.width/(wrap.offsetWidth||wr.width))||1;
+      b.style.left=((k.r.left-wr.left+k.ox+P.X(p.x)*k.s)/f)+"px";b.style.top=((k.r.top-wr.top+k.oy+P.Y(p.y)*k.s)/f)+"px";b.querySelector(".gtag").innerHTML=lab();
+      const v=get();b.setAttribute("aria-valuenow",v[0]);b.setAttribute("aria-valuetext",b.querySelector(".gtag").textContent);b.setAttribute("aria-label",b.querySelector(".gtag").textContent)},
+    moveTo(cx,cy){const P=svg.__P,k=svgScale(svg);if(!P||!k)return;const x=P.iX((cx-k.r.left-k.ox)/k.s),y=P.iY((cy-k.r.top-k.oy)/k.s);set(inv(x,y,get()));placeGrips(el)}};
+  const list=GRIPS.get(el)||[];list.push(g);GRIPS.set(el,list);GRIP_OWNERS.add(el);
+  const start=(e,gg)=>{e.preventDefault();el.classList.add("touched");gg.b.classList.add("drag");const mv=ev=>gg.moveTo(ev.clientX,ev.clientY);const up=()=>{gg.b.classList.remove("drag");removeEventListener("pointermove",mv);removeEventListener("pointerup",up);removeEventListener("pointercancel",up)};
+    addEventListener("pointermove",mv);addEventListener("pointerup",up);addEventListener("pointercancel",up);if(e.type==="pointerdown"&&e.currentTarget===svg)gg.moveTo(e.clientX,e.clientY)};
+  b.addEventListener("pointerdown",e=>start(e,g));b.style.touchAction="none";
+  if(!svg.__gripTap&&spec.tap!==false){svg.__gripTap=1;svg.style.touchAction=(ids.length>1||(spec.get&&spec.get().length>1))?"none":"pan-y";svg.classList.add("tappable");svg.addEventListener("pointerdown",e=>{const own=(GRIPS.get(el)||[]).filter(x=>x.svg===svg&&x.spec.tap!==false);if(!own.length)return;
+    let best=own[0],bd=1e9;own.forEach(x=>{const r=x.b.getBoundingClientRect(),d=Math.hypot(r.left+r.width/2-e.clientX,r.top+r.height/2-e.clientY);if(d<bd){bd=d;best=x}});start(e,best)})}
+  b.addEventListener("keydown",e=>{const v=get(),stp=spec.keyStep||(ids[0]?(+sliderOf(el,ids[0]).step||1):1),m=e.shiftKey?10:1;let d=null;
+    if(e.key==="ArrowRight"||e.key==="ArrowUp")d=[stp*m,ids.length>1?(e.key==="ArrowUp"?stp*m:0):0];if(e.key==="ArrowLeft"||e.key==="ArrowDown")d=[-stp*m,0];
+    if(ids.length>1){if(e.key==="ArrowUp")d=[0,stp*m];if(e.key==="ArrowDown")d=[0,-stp*m];if(e.key==="ArrowRight")d=[stp*m,0];if(e.key==="ArrowLeft")d=[-stp*m,0]}
+    if(!d)return;if(spec.keyIndex!=null){const s=d[0]||d[1];d=v.map((_,i)=>i===spec.keyIndex?s:0)}e.preventDefault();e.stopPropagation();el.classList.add("touched");set(v.map((x,i)=>x+(d[i]||0)));placeGrips(el)});
+  if(!el.__gripObs){el.__gripObs=1;el.addEventListener("input",()=>requestAnimationFrame(()=>placeGrips(el)));addEventListener("resize",()=>placeGrips(el))}
+  requestAnimationFrame(()=>g.place());return g}
+/* animate sliders to targets (Show me) — eased, then control returns to the learner */
+function animateTo(el,targets,ms=1300){if(matchMedia("(prefers-reduced-motion: reduce)").matches)ms=1;return new Promise(res=>{const ids=Object.keys(targets),from=ids.map(id=>+sliderOf(el,id).value),t0=performance.now();el.classList.add("demoing");
+  const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;const step=now=>{const t=Math.min(1,(now-t0)/ms);ids.forEach((id,i)=>{const s=sliderOf(el,id);const v=from[i]+(targets[id]-from[i])*ease(t);s.value=v;s.dispatchEvent(new Event("input",{bubbles:true}))});
+   if(t<1)requestAnimationFrame(step);else{ids.forEach(id=>setSlider(el,id,targets[id]));el.classList.remove("demoing");res()}};requestAnimationFrame(step)})}
+function mission(el,box,steps,opt={}){box=typeof box==="string"?el.querySelector(box):box;if(!box)return;let k=0,done=new Set();
+  const render=()=>{const s=steps[k],fin=done.has(k);box.setAttribute("aria-live","polite");box.innerHTML=`<div class="mission${fin?" won":""}"><div class="mhead"><span class="mtag">🎯 ${L("Mission","Misi")} ${k+1}/${steps.length}</span><span class="mdots">${steps.map((_,i)=>`<i class="${done.has(i)?"d":""}${i===k?" c":""}"></i>`).join("")}</span></div>
+   <div class="mdo">${LL(s.do)}</div>${fin?`<div class="mthen">✅ ${LL(s.then)}</div>`:""}
+   <div class="mbar">${!fin&&s.demo?`<button class="btn outline" data-m="demo">▶ ${L("Show me","Tunjukkan")}</button>`:""}${fin&&k<steps.length-1?`<button class="btn pri" data-m="next">${L("Next mission","Misi seterusnya")} →</button>`:""}${fin&&k===steps.length-1?`<span class="small"><b>🎉 ${L("All missions done.","Semua misi selesai.")}</b></span> <button class="btn outline" data-m="again">↺ ${L("Start again","Mula semula")}</button>`:""}${!fin&&s.hint?`<span class="small muted">💡 ${LL(s.hint)}</span>`:""}</div></div>`;
+   const B=q=>box.querySelector(`[data-m=${q}]`);if(B("demo"))B("demo").onclick=async()=>{if(typeof s.demo==="function")await s.demo();else await animateTo(el,s.demo);check()};
+   if(B("next"))B("next").onclick=()=>{k++;render();check()};if(B("again"))B("again").onclick=async()=>{done.clear();k=0;if(opt.reset)await opt.reset();render()}};
+  const check=()=>{if(done.has(k))return;let ok=false;try{ok=steps[k].ok()}catch(_){}if(ok){done.add(k);render()}};
+  el.addEventListener("input",()=>requestAnimationFrame(check));el.addEventListener("mission-check",check);render();return {check,render}}
+
+/* ---------- guided path: component map, idea cards, worked & faded examples, checks ---------- */
+const C=()=>({a1:css("--a1"),a2:css("--a2"),acc:css("--acc"),ink:css("--ink2"),ok:css("--ok"),bad:css("--bad"),warn:css("--warn"),bg:css("--bg2")});
+const compKey=()=>`tttc6544:comp:${D.key}`;
+const compDone=()=>new Set(store.get(compKey(),[]));
+function markComp(id){const s=compDone();s.add(id);store.set(compKey(),[...s]);document.querySelectorAll(".cmap").forEach(renderMap)}
+function compIndex(id){return (D.components||[]).findIndex(c=>c.id===id)}
+function renderMap(box){const cur=box.dataset.comp,done=compDone(),C=D.components||[];
+  box.innerHTML=`<span class="cml">${L("Toolkit","Kit alat")}</span>`+C.map((c,i)=>`<button class="cmc${c.id===cur?" cur":""}${done.has(c.id)?" done":""}" data-go="${c.id}" title="${tx(c.en,c.bm)}"><span class="cmi">${done.has(c.id)?"✓":i+1}</span><span class="cmt">${LL(c)}</span></button>`).join("");
+  box.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{const k=D.slides.findIndex(s=>s.comp===b.dataset.go);if(k>=0)go(k)})}
+const stageLbl={idea:["Idea","Idea"],watch:["Watch","Tonton"],turn:["Your turn","Giliran anda"],explore:["Explore","Teroka"],check:["Quick check","Semakan pantas"]};
+function compKicker(id,stage){return `<div class="kicker rv ck" data-comp="${id}" data-stage="${stage}"></div>`}
+function fillKicker(k){const i=compIndex(k.dataset.comp),c=D.components[i];const st=stageLbl[k.dataset.stage]||stageLbl.explore;k.innerHTML=`🧭 ${L("Component","Komponen")} ${i+1}/${D.components.length} · ${LL(c)} · <b>${L(st[0],st[1])}</b>`}
+const G={
+ idea(o){return {sec:o.sec,comp:o.comp,stage:"idea",t:o.t,notes:o.notes,html:`${compKicker(o.comp,"idea")}<h2 class="rv">${LL(o.t)}</h2>
+  <div class="cols c2" style="align-items:center"><div class="rv"><p class="bigidea">${LL(o.big)}</p>${o.like?`<div class="like">💡 <b>${L("Think of it like","Bayangkan seperti")}</b> ${LL(o.like)}</div>`:""}
+  ${o.job?`<div class="jobline">🌊 <b>${L("In the flood job","Dalam tugasan banjir")}:</b> ${LL(o.job)}</div>`:""}${o.can?`<div class="canline">🎯 <b>${L("After this you can","Selepas ini anda boleh")}:</b> ${LL(o.can)}</div>`:""}</div>
+  <div class="sim rv"><svg class="ipic"></svg>${o.cap?`<p class="small muted" style="text-align:center;margin:4px 0 0">${LL(o.cap)}</p>`:""}</div></div>`,
+  show(el){o.pic&&o.pic(el.querySelector(".ipic"),C())}}},
+ worked(o,stage="watch"){const S={sec:o.sec,comp:o.comp,stage,t:o.t,notes:o.notes,
+  html:`${compKicker(o.comp,stage)}<h2 class="rv">${LL(o.t)}</h2><div class="cols c2"><div class="sim rv"><svg class="wsvg"></svg></div>
+  <div class="rv">${o.setup?`<div class="wsetup">${LL(o.setup)}</div>`:""}<ol class="wsteps"></ol>
+  <div class="wbar"><button class="btn" data-w="prev" aria-label="${tx("Previous step","Langkah sebelum")}">◀</button><button class="btn pri" data-w="next">${L("Next step","Langkah seterusnya")} ▶</button>${stage==="watch"?`<button class="btn outline" data-w="play">▶ ${L("Play all","Main semua")}</button>`:""}<span class="small muted" data-w="n"></span></div></div></div>`,
+  init(el){let k=0,tm=null,solved=new Set(),tries=0;const N=o.steps.length,ol=el.querySelector(".wsteps");
+   const ask=i=>stage==="turn"&&o.steps[i].ask&&!solved.has(i);
+   const render=()=>{ol.innerHTML=o.steps.slice(0,k+1).map((s,i)=>{const blank=ask(i);return `<li class="${i===k?"cur":"past"}"><div>${LL(s.say)}</div>${s.eq&&!blank?`<div class="eq">${typeof s.eq==="function"?s.eq():s.eq}</div>`:""}${blank?`<div class="askrow"><span class="eq" style="display:inline-block">${LL(s.ask.lab)} = </span> <input class="ni wans" inputmode="decimal" autocomplete="off" style="width:6em" aria-label="${(typeof s.ask.lab==="string"?s.ask.lab:tx(s.ask.lab.en,s.ask.lab.bm)).replace(/<[^>]+>/g,"")}"> <button class="btn pri" data-w="chk">${L("Check","Semak")}</button>${tries>=2?` <button class="btn outline" data-w="show">👁 ${L("Show me","Tunjukkan")}</button>`:""}<div class="wfb small"></div>${s.ask.hint&&tries>=1?`<div class="small muted">💡 ${LL(s.ask.hint)}</div>`:""}</div>`:""}</li>`}).join("");
+    el.querySelector("[data-w=n]").textContent=`${k+1} / ${N}`;el.querySelector("[data-w=prev]").disabled=k===0;const nx=el.querySelector("[data-w=next]");nx.disabled=ask(k);
+    nx.innerHTML=k===N-1?(o.done?L("Done ✓","Selesai ✓"):L("Done ✓","Selesai ✓")):L("Next step","Langkah seterusnya")+" ▶";
+    try{o.draw(el.querySelector(".wsvg"),k,C())}catch(e){console.error(e)}
+    const cb=el.querySelector("[data-w=chk]");if(cb){const inp=el.querySelector(".wans");const go2=()=>{const v=+String(inp.value).replace(",",".");const s=o.steps[k];if(isFinite(v)&&inp.value!==""&&Math.abs(v-s.ask.ans)<=(s.ask.tol??.011)){solved.add(k);tries=0;render();el.querySelector(".wsteps li.cur").insertAdjacentHTML("beforeend",`<div class="wok">✅ ${L("Correct!","Betul!")}</div>`)}else{tries++;render();el.querySelector(".wfb").innerHTML="❌ "+L("Not yet — check the step above and try again.","Belum tepat — semak langkah di atas dan cuba lagi.");el.querySelector(".wans").focus()}};
+     cb.onclick=go2;inp.onkeydown=e=>{if(e.key==="Enter")go2()};const sh=el.querySelector("[data-w=show]");if(sh)sh.onclick=()=>{solved.add(k);tries=0;render()}}
+    if(k===N-1&&!ask(k))el.dispatchEvent(new Event("worked-done"))};
+   el.querySelector("[data-w=next]").onclick=()=>{clearInterval(tm);if(k<N-1){k++;render()}else if(D.slides.indexOf(S)<D.slides.length-1)go(D.slides.indexOf(S)+1)};
+   el.querySelector("[data-w=prev]").onclick=()=>{clearInterval(tm);if(k>0){k--;render()}};
+   const pb=el.querySelector("[data-w=play]");if(pb)pb.onclick=()=>{clearInterval(tm);k=0;render();tm=setInterval(()=>{if(k>=N-1||!el.classList.contains("on")){clearInterval(tm);return}k++;render()},3600)};
+   this.render=render;render()},
+  show(el){this.render&&this.render()}};return S},
+ turn(o){return G.worked(o,"turn")},
+ check(o){return {sec:o.sec,comp:o.comp,stage:"check",t:o.t||{en:"Quick check",bm:"Semakan pantas"},notes:o.notes,html:`${compKicker(o.comp,"check")}<h2 class="rv">${LL(o.q)}</h2>
+  <div class="cols c2"><div class="rv"><div class="qopts">${o.opts.map((p,i)=>`<button class="btn qopt" data-i="${i}">${LL(p)}</button>`).join("")}</div><div class="qfb" aria-live="polite"></div></div>
+  <div class="rv">${o.pic?`<div class="sim"><svg class="ipic"></svg></div>`:""}${o.recap?`<div class="call tip"><b>${L("Remember","Ingat")}</b>${LL(o.recap)}</div>`:""}</div></div>`,
+  init(el){const fb=el.querySelector(".qfb");el.querySelectorAll(".qopt").forEach(b=>b.onclick=()=>{const i=+b.dataset.i,ok=i===o.ans;b.classList.add(ok?"right":"wrong");
+   if(ok){el.querySelectorAll(".qopt").forEach(x=>x.disabled=true);markComp(o.comp);const ni=compIndex(o.comp)+1,nc=D.components[ni];fb.innerHTML=`<div class="call ${"fact"}"><b>✅ ${L("Yes!","Ya!")}</b>${LL(o.why)}</div>${nc?`<button class="btn pri" data-nx>${L("Next component","Komponen seterusnya")}: ${LL(nc)} →</button>`:`<button class="btn pri" data-nx>${L("Continue","Teruskan")} →</button>`}`;const me=this;fb.querySelector("[data-nx]").onclick=()=>go(D.slides.indexOf(me)+1)}
+   else fb.innerHTML=`<div class="call warn"><b>${L("Not quite","Belum tepat")}</b>${LL((o.miss&&o.miss[i])||o.hint||{en:"Look back at the worked example and try another option.",bm:"Lihat semula contoh kerja dan cuba pilihan lain."})}</div>`})},
+  show(el){o.pic&&o.pic(el.querySelector(".ipic"),C())}}}
+};
+
+/* ---------- plotting helper ---------- */
+function plot(svg,o){const W=o.w||600,H=o.h||300,p=o.pad||{l:40,r:14,t:14,b:34};svg.setAttribute("viewBox",`0 0 ${W} ${H}`);let api;
+  const X=x=>p.l+(x-o.x0)/(o.x1-o.x0)*(W-p.l-p.r), Y=y=>H-p.b-(y-o.y0)/(o.y1-o.y0)*(H-p.t-p.b);
+  const ns="http://www.w3.org/2000/svg";
+  api={X,Y,W,H,p,iX:px=>o.x0+(px-p.l)/(W-p.l-p.r)*(o.x1-o.x0),iY:py=>o.y0+(H-p.b-py)/(H-p.t-p.b)*(o.y1-o.y0),
+    el(tag,attrs,parent){const e=document.createElementNS(ns,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);(parent||svg).appendChild(e);return e},
+    clear(){svg.innerHTML=""},
+    path(f,n=200,x0=o.x0,x1=o.x1){let d="";for(let i=0;i<=n;i++){const x=x0+(x1-x0)*i/n;d+=(i?"L":"M")+X(x).toFixed(1)+","+Y(f(x)).toFixed(1)}return d},
+    area(f,n=200,x0=o.x0,x1=o.x1){return api.path(f,n,x0,x1)+`L${X(x1)},${Y(o.y0)}L${X(x0)},${Y(o.y0)}Z`},
+    band(fl,fu,n=200){let d="";for(let i=0;i<=n;i++){const x=o.x0+(o.x1-o.x0)*i/n;d+=(i?"L":"M")+X(x)+","+Y(fu(x))}for(let i=n;i>=0;i--){const x=o.x0+(o.x1-o.x0)*i/n;d+="L"+X(x)+","+Y(fl(x))}return d+"Z"},
+    axes(xl,yl,xt,yt){api.el("line",{x1:X(o.x0),y1:Y(o.y0),x2:X(o.x1),y2:Y(o.y0),class:"axis"});api.el("line",{x1:X(o.x0),y1:Y(o.y0),x2:X(o.x0),y2:Y(o.y1),class:"axis"});
+      (xt||[]).forEach(v=>{api.el("text",{x:X(v),y:H-p.b+16,"text-anchor":"middle","font-size":11}).textContent=v});
+      (yt||[]).forEach(v=>{api.el("line",{x1:X(o.x0),x2:X(o.x1),y1:Y(v),y2:Y(v),class:"gridl"});api.el("text",{x:p.l-6,y:Y(v)+4,"text-anchor":"end","font-size":11}).textContent=v});
+      if(xl)api.el("text",{x:W-p.r,y:Y(o.y0)-6,"text-anchor":"end","font-size":12,"font-weight":600}).textContent=xl;
+      if(yl){const t=api.el("text",{x:12,y:(H-p.b)/2,"text-anchor":"middle","font-size":12,transform:`rotate(-90 12 ${(H-p.b)/2})`});t.textContent=yl}}};
+  svg.__P=api;return api}
+const css=v=>getComputedStyle(document.body).getPropertyValue(v).trim();
+
+/* ---------- challenge kit: attempt → check → worked solution ---------- */
+const CODE_ALPH="ACDEFGHJKMNPQRTUVWXY3479";
+function myCode(){let c=store.get("tttc6544:code",null);if(!c){c=[...Array(4)].map(()=>CODE_ALPH[Math.floor(Math.random()*CODE_ALPH.length)]).join("");store.set("tttc6544:code",c)}return c}
+const FAC={code:null,show:false};const activeCode=()=>FAC.code||myCode();
+function hashStr(s){let h=2166136261;for(const ch of s){h^=ch.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0}
+function mkR(id){let a=hashStr(activeCode()+":"+id);const r=()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+ const R=()=>r();R.int=(lo,hi)=>lo+Math.floor(r()*(hi-lo+1));R.step=(lo,hi,s)=>+(lo+Math.round(r()*(hi-lo)/s)*s).toFixed(6);R.pick=arr=>arr[Math.floor(r()*arr.length)];
+ R.shuffle=arr=>{arr=arr.slice();for(let i=arr.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]]}return arr};R.derange=arr=>{let s;do{s=R.shuffle(arr)}while(arr.length>1&&s.some((v,i)=>v===arr[i]));return s};return R}
+const CHS=[];
+const chKey=()=>`tttc6544:ch:${D.key}:${activeCode()}`;
+const chState=()=>store.get(chKey(),{});
+function chSave(id,o){if(FAC.code)return;const st=chState();st[id]=Object.assign(st[id]||{},o);store.set(chKey(),st)}
+const VERB={drag:["✋","Drag","Seret"],type:["⌨️","Type","Taip"],link:["🔗","Link","Pautkan"],order:["↕️","Order","Susun"],choose:["☝️","Choose","Pilih"],write:["✍️","Write","Tulis"],move:["🧲","Move","Gerak"]};
+function num(body,cls){const el=body.querySelector("."+cls);if(!el)return NaN;const s=String(el.value).trim().replace(",",".");return s===""?NaN:+s}
+const near=(a,b,tol)=>isFinite(a)&&Math.abs(a-b)<=tol;
+const ni=(cls,w=6,ph="?")=>`<input class="ni ${cls}" type="text" inputmode="decimal" autocomplete="off" placeholder="${ph}" style="width:${w}em">`;
+function setGate(g,open){if(!g)return;g.classList.toggle("locked",!open)}
+function mountChallenge(box,spec,gate){
+  const R=mkR(spec.id);box.innerHTML=`<div class="chcard"><div class="chhead"><span class="chverb">${(spec.verbs||[]).map(v=>VERB[v][0]+" "+L(VERB[v][1],VERB[v][2])).join(" · ")}</span><b class="chtitle">${LL(spec.title)}</b><span class="chstat"></span></div><div class="chtask"></div><div class="chbody"></div>
+   <div class="chbar"><button class="btn pri" data-c="chk">✔ ${L("Check","Semak")}</button><button class="btn" data-c="hint">💡 ${L("Hint","Petunjuk")}</button><button class="btn" data-c="rev" hidden>👁 ${L("Show solution","Papar penyelesaian")}</button><button class="btn" data-c="sol" hidden>📖 ${L("Worked solution","Penyelesaian kerja")}</button></div>
+   <div class="chfb"></div><div class="chhint"></div><div class="chsol" hidden></div><div class="chkey" hidden></div></div>`;
+  const body=box.querySelector(".chbody"),api=spec.build(body,R)||{};box.querySelector(".chtask").innerHTML=LL(api.task||spec.task||"");
+  const fb=box.querySelector(".chfb"),hb=box.querySelector(".chhint"),sb=box.querySelector(".chsol"),kb=box.querySelector(".chkey"),stat=box.querySelector(".chstat");let hk=0;
+  const B=k=>box.querySelector(`[data-c=${k}]`);
+  const refresh=()=>{const s=chState()[spec.id]||{};stat.innerHTML=s.done==="solved"?"✅ "+L("Solved","Selesai"):s.done==="revealed"?"👁 "+L("Revealed","Didedahkan"):s.n?`${L("Attempts","Cubaan")}: ${s.n}`:"";
+   B("rev").hidden=!(s.n>=2&&!s.done);B("sol").hidden=!s.done;setGate(gate,!!s.done||!!FAC.code);updateMeter()};
+  const showSol=()=>{sb.hidden=false;sb.innerHTML=`<div class="kicker">📖 ${L("Worked solution (your numbers)","Penyelesaian kerja (nombor anda)")}</div>${api.sol?api.sol():""}`};
+  B("chk").onclick=()=>{const r=api.check();if(r.stage){fb.className="chfb ok";fb.innerHTML="➡️ "+LL(r.stage);return}
+   const s=chState()[spec.id]||{};if(r.ok){fb.className="chfb ok";fb.innerHTML="✅ "+(r.msg?LL(r.msg):L("Correct — well done!","Betul — syabas!"));chSave(spec.id,{done:s.done==="revealed"?"revealed":"solved",n:(s.n||0)+1,text:r.text});showSol()}
+   else{fb.className="chfb no";fb.innerHTML="❌ "+(r.msg?LL(r.msg):L("Not yet. Check your working, or take a hint.","Belum tepat. Semak pengiraan anda, atau ambil petunjuk."));chSave(spec.id,{n:(s.n||0)+1})}refresh()};
+  B("hint").onclick=()=>{const H=spec.hints||[];if(!H.length)return;hk=Math.min(hk+1,H.length);hb.innerHTML=H.slice(0,hk).map((h,i)=>`<div>💡 ${i+1}. ${LL(typeof h==="function"?h(api):h)}</div>`).join("")};
+  B("rev").onclick=()=>{chSave(spec.id,{done:"revealed"});if(api.reveal)api.reveal();showSol();refresh()};B("sol").onclick=()=>{sb.hidden?showSol():sb.hidden=true};
+  if(FAC.show&&api.answer){kb.hidden=false;kb.innerHTML="🔑 "+L("Answer","Jawapan")+": "+api.answer()}
+  CHS.push({spec,box,gate,api});refresh()}
+function updateMeter(){const m=document.querySelector("[data-act=code]");if(!m)return;const st=chState();const ids=[...new Set(CHS.map(c=>c.spec.id))];const s=ids.filter(i=>st[i]&&st[i].done==="solved").length,r=ids.filter(i=>st[i]&&st[i].done==="revealed").length;
+  m.innerHTML=`🔑 ${activeCode()}${FAC.code?" ("+L("facilitator","fasilitator")+")":""} · 🏅 ${s}${r?`+${r}👁`:""}/${ids.length}`}
+function snapCh(box){const v=[...box.querySelectorAll("input,textarea")].map(x=>x.type==="checkbox"||x.type==="radio"?x.checked:x.value);const c=[...box.querySelectorAll("[data-chip]")].map(ch=>{const d=ch.parentElement.closest("[data-drop]");return d?[...box.querySelectorAll("[data-drop]")].indexOf(d):-1});return {v,c}}
+function restoreCh(box,s){const ins=[...box.querySelectorAll("input,textarea")];s.v.forEach((v,i)=>{const x=ins[i];if(!x)return;if(x.type==="checkbox"||x.type==="radio")x.checked=v;else x.value=v});const drops=[...box.querySelectorAll("[data-drop]")];const chips=[...box.querySelectorAll("[data-chip]")];s.c.forEach((k,i)=>{if(k>=0&&drops[k]&&chips[i])drops[k].appendChild(chips[i])})}
+function relangCh(){const list=CHS.splice(0);list.forEach(c=>{const s=snapCh(c.box);mountChallenge(c.box,c.spec,c.gate);try{restoreCh(c.box,s)}catch(_){}})}
+addEventListener("langchange",()=>{if(CHS.length)relangCh();document.querySelectorAll(".slide.on .summary-box").forEach(renderSummary)});
+function remountAll(){const list=CHS.splice(0);list.forEach(c=>mountChallenge(c.box,c.spec,c.gate));document.querySelectorAll(".summary-box").forEach(renderSummary)}
+function renderSummary(el){const st=chState();const ids=[];const rows=CHS.filter(c=>{if(ids.includes(c.spec.id))return false;ids.push(c.spec.id);return true}).map(c=>{const s=st[c.spec.id]||{};return {t:LL(c.spec.title),tt:(c.spec.title.en||""),d:s.done||"",n:s.n||0,text:s.text}});
+  const solved=rows.filter(r=>r.d==="solved").length,rev=rows.filter(r=>r.d==="revealed").length;
+  el.innerHTML=`<div class="readout"><span class="r"><b>${L("Code","Kod")}</b>${activeCode()}</span><span class="r"><b>✅</b>${solved}</span><span class="r"><b>👁</b>${rev}</span><span class="r"><b>${L("Total","Jumlah")}</b>${rows.length}</span><span class="r"><b>${L("Mastery","Penguasaan")}</b>${Math.round((solved+.5*rev)/rows.length*100)}%</span></div>
+  <table class="t small" style="margin-top:8px"><tr><th>#</th><th>${L("Challenge","Cabaran")}</th><th>${L("Status","Status")}</th><th>${L("Attempts","Cubaan")}</th></tr>${rows.map((r,i)=>`<tr><td>${i+1}</td><td>${r.t}</td><td>${r.d==="solved"?"✅":r.d==="revealed"?"👁":"—"}</td><td>${r.n}</td></tr>`).join("")}</table>
+  <p style="margin-top:8px"><button class="btn pri" data-sum="copy">📋 ${L("Copy my completion summary","Salin ringkasan penyelesaian saya")}</button> <span class="small muted">${L("Paste it into your portfolio or the course LMS.","Tampal ke portfolio atau LMS kursus anda.")}</span></p>`;
+  el.querySelector("[data-sum=copy]").onclick=async()=>{const txt=[`TTTC6544 · ${(D.title.en)} · code ${activeCode()} · ${new Date().toISOString().slice(0,10)}`,`Solved ${solved} · revealed ${rev} · total ${rows.length} · mastery ${Math.round((solved+.5*rev)/rows.length*100)}%`,...rows.map((r,i)=>`${i+1}. ${r.tt} — ${r.d||"not attempted"} (${r.n} attempts)`),...rows.filter(r=>r.text).map(r=>`\n${r.tt}:\n${r.text}`)].join("\n");const ok=await copyText(txt);toast(ok?L("Copied ✓","Disalin ✓"):L("Select and copy manually","Pilih dan salin secara manual"))}}
+/* pointer helpers */
+function svgPt(svg,ev){const pt=svg.createSVGPoint();pt.x=ev.clientX;pt.y=ev.clientY;return pt.matrixTransform(svg.getScreenCTM().inverse())}
+function svgDrag(svg,handles,onMove){svg.style.touchAction="none";svg.addEventListener("pointerdown",e=>{const p=svgPt(svg,e),H=handles();if(!H.length)return;let best=null,bd=1e9;H.forEach(h=>{const d=Math.hypot((h.x??p.x)-p.x,(h.y??p.y)-p.y);if(d<bd){bd=d;best=h}});if(H.length>1&&bd>40)return;
+  e.preventDefault();svg.setPointerCapture(e.pointerId);onMove(best.id,p.x,p.y);const mv=ev=>{const q=svgPt(svg,ev);onMove(best.id,q.x,q.y)};const up=()=>{svg.removeEventListener("pointermove",mv);svg.removeEventListener("pointerup",up);svg.removeEventListener("pointercancel",up)};
+  svg.addEventListener("pointermove",mv);svg.addEventListener("pointerup",up);svg.addEventListener("pointercancel",up)})}
+function dnd(root,onDrop){let sel=null;const mark=()=>root.querySelectorAll("[data-chip]").forEach(x=>x.classList.toggle("picked",x===sel));
+  root.addEventListener("pointerdown",e=>{const c=e.target.closest("[data-chip]");if(!c||!root.contains(c))return;e.preventDefault();const sx=e.clientX,sy=e.clientY;let ghost=null;
+   const mv=ev=>{if(!ghost&&Math.hypot(ev.clientX-sx,ev.clientY-sy)>6){ghost=c.cloneNode(true);ghost.classList.add("ghost");document.body.appendChild(ghost)}if(ghost){ghost.style.left=ev.clientX+"px";ghost.style.top=ev.clientY+"px"}};
+   const up=ev=>{removeEventListener("pointermove",mv);removeEventListener("pointerup",up);if(ghost){ghost.remove();const t=document.elementFromPoint(ev.clientX,ev.clientY),d=t&&t.closest("[data-drop]");if(d&&root.contains(d)&&d!==c)onDrop(c,d);sel=null}
+    else if(sel&&sel!==c&&c.matches("[data-drop]")){onDrop(sel,c);sel=null}else sel=sel===c?null:c;mark()};addEventListener("pointermove",mv);addEventListener("pointerup",up)});
+  root.addEventListener("click",e=>{if(e.target.closest("[data-chip]"))return;const d=e.target.closest("[data-drop]");if(d&&sel&&root.contains(d)){onDrop(sel,d);sel=null;mark()}})}
+function facDrawer(){return `<aside class="drawer right" id="fac"><div class="kicker">🔑 ${L("Your challenge code","Kod cabaran anda")}</div><div class="big" style="font-size:2.4rem">${myCode()}</div>
+  <p class="small">${L("Your numbers are generated from this code, so classmates get different problems. Quote it when you submit your completion summary.","Nombor anda dijana daripada kod ini, jadi rakan sekelas mendapat soalan berbeza. Nyatakan kod ini semasa menghantar ringkasan penyelesaian.")}</p>
+  <hr style="border:0;border-top:1px solid var(--line);margin:14px 0"><div class="kicker">🧑‍🏫 ${L("Facilitator view","Paparan fasilitator")}</div>
+  <p class="small">${L("Enter a learner's code to load their exact problems. Tick “show answers” to see the key on every challenge. Nothing is saved to the learner's progress in this mode.","Masukkan kod pelajar untuk memuatkan soalan tepat mereka. Tandakan “papar jawapan” untuk melihat kunci pada setiap cabaran. Tiada apa-apa disimpan ke kemajuan pelajar dalam mod ini.")}</p>
+  <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap"><input id="facc" maxlength="4" placeholder="ABCD" style="width:6em;padding:6px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:700 1rem var(--fm);text-transform:uppercase">
+  <label class="small"><input type="checkbox" id="facs" checked> ${L("show answers","papar jawapan")}</label><button class="btn pri" id="facgo">${L("Load","Muat")}</button><button class="btn" id="facme">↩ ${L("My code","Kod saya")}</button></div></aside>`}
+function wireFac(){const d=document.getElementById("fac");if(!d)return;document.querySelector("[data-act=code]").onclick=()=>toggle("fac");
+  d.querySelector("#facgo").onclick=()=>{const c=d.querySelector("#facc").value.trim().toUpperCase();if(!/^[A-Z0-9]{4}$/.test(c)){toast(L("Enter a 4-character code","Masukkan kod 4 aksara"));return}FAC.code=c;FAC.show=d.querySelector("#facs").checked;remountAll();toast(L("Loaded ","Dimuat ")+c)};
+  d.querySelector("#facme").onclick=()=>{FAC.code=null;FAC.show=false;remountAll();toast(L("Back to your own code","Kembali ke kod anda"))}}
+
+/* ---------- deck runtime ---------- */
+let D,cur=0,inited=new Set();
+function markDone(){const d=store.get("tttc6544:done:"+D.key,{});d[cur]=1;store.set("tttc6544:done:"+D.key,d);buildToc()}
+function buildToc(){const t=document.querySelector("#toc .toc");if(!t)return;const done=store.get("tttc6544:done:"+D.key,{});let last=null,h="";
+  D.slides.forEach((s,i)=>{const g=JSON.stringify(s.sec);if(g!==last){h+=`<div class="grp">${LL(s.sec)}</div>`;last=g}
+    h+=`<a href="#s${i+1}" data-i="${i}" class="${i===cur?"cur":""} ${done[i]?"done":""}"><span class="n">${i+1}</span><span>${LL(s.t)}</span></a>`});t.innerHTML=h;
+  t.querySelectorAll("a").forEach(a=>a.onclick=e=>{e.preventDefault();go(+a.dataset.i);if(innerWidth<900)toggle("toc",false)})}
+function toggle(id,force){const d=document.getElementById(id);const open=force==null?!d.classList.contains("open"):force;d.classList.toggle("open",open)}
+function go(i){document.querySelectorAll("video").forEach(v=>{try{v.pause()}catch(_){}});i=Math.max(0,Math.min(D.slides.length-1,i));const sl=document.querySelectorAll(".slide");sl[cur]&&sl[cur].classList.remove("on");cur=i;const el=sl[i];el.classList.add("on");el.scrollTop=0;el.querySelectorAll(".cmap").forEach(renderMap);el.querySelectorAll(".ck").forEach(fillKicker);
+  const s=D.slides[i];if(s.init&&!inited.has(i)){try{s.init(el)}catch(e){console.error(e)}inited.add(i)}if(s.show)try{s.show(el)}catch(e){console.error(e)}requestAnimationFrame(()=>placeGrips(el));setTimeout(()=>placeGrips(el),900);
+  el.querySelectorAll(".summary-box").forEach(renderSummary);
+  document.querySelector(".count").textContent=`${i+1} / ${D.slides.length}`;document.querySelector(".progress").style.width=((i+1)/D.slides.length*100)+"%";
+  document.querySelector(".sec").innerHTML=LL(s.sec);document.querySelector("#notes .nb").innerHTML=s.notes?`<h3>${LL(s.t)}</h3>${LL(s.notes)}`:`<p class="muted">${L("No extra notes for this slide.","Tiada nota tambahan untuk slaid ini.")}</p>`;
+  document.querySelector(".notebtn").classList.toggle("has",!!s.notes);
+  if(location.hash!=="#s"+(i+1))history.replaceState(null,"","#s"+(i+1));store.set("tttc6544:pos:"+D.key,i);
+  const done=store.get("tttc6544:done:"+D.key,{});if(!s.noAutoDone){done[i]=1;store.set("tttc6544:done:"+D.key,done)}buildToc()}
+function setLang(l){document.querySelectorAll("video").forEach(v=>{try{v.pause()}catch(_){}});document.documentElement.dataset.lang=l;document.querySelectorAll("option[data-en]").forEach(o=>o.textContent=o.dataset[l]);store.set("tttc6544:lang",l);document.querySelectorAll("[data-lang-btn]").forEach(b=>b.classList.toggle("on",b.dataset.langBtn===l));document.documentElement.lang=l==="bm"?"ms":"en";
+  window.dispatchEvent(new Event("langchange"))}
+function setTheme(t){document.documentElement.dataset.theme=t;store.set("tttc6544:theme",t);document.querySelectorAll("[data-theme-btn]").forEach(b=>b.textContent=t==="dark"?"☀️":"🌙");setTimeout(()=>window.dispatchEvent(new Event("themechange")),50)}
+function shell(){return `<header class="top"><div class="brand"><span class="dot"></span><span class="hidden-sm">TTTC6544</span></div>
+  <button class="btn" data-act="toc" title="T">☰ <span class="hidden-sm">${L("Contents","Kandungan")}</span></button><div class="sec"></div>
+  <div class="seg" role="group" aria-label="Language"><button data-lang-btn="bm">BM</button><button data-lang-btn="en">EN</button></div>
+  <button class="btn" data-theme-btn title="D">🌙</button><button class="btn notebtn" data-act="notes" title="N">📝 <span class="hidden-sm">${L("Notes","Nota")}</span></button>
+  ${D.twin?`<a class="btn pri" href="${D.twin.href}" title="${D.twin.title||""}">${LL(D.twin.label)}</a>`:""}${D.hub?`<a class="btn hidden-sm" href="${D.hub}">🏠 ${L("Hub","Hab")}</a>`:""}</header><div class="progress"></div>
+  <main class="deck">${D.slides.map((s,i)=>`<section class="slide" id="s${i+1}" aria-label="slide ${i+1}"><div class="inner">${s.html}</div></section>`).join("")}</main>
+  <aside class="drawer left" id="toc"><h3>${LL(D.title)}</h3><div class="toc"></div></aside>
+  <aside class="drawer right" id="notes"><div class="kicker">📝 ${L("Deep-dive notes","Nota mendalam")}</div><div class="nb"></div>
+    <hr style="border:0;border-top:1px solid var(--line);margin:16px 0"><p class="small muted">${L("Keys","Kekunci")}: <kbd>←</kbd><kbd>→</kbd> ${L("move","gerak")} · <kbd>N</kbd> ${L("notes","nota")} · <kbd>T</kbd> ${L("contents","kandungan")} · <kbd>L</kbd> BM/EN · <kbd>D</kbd> ${L("dark mode","mod gelap")}</p></aside>
+  <footer class="bot"><button class="btn" data-act="prev">← ${L("Back","Kembali")}</button><span class="count"></span><button class="btn pri" data-act="next">${L("Next","Seterusnya")} →</button></footer>`}
+function start(deck){D=deck;const hasCh=D.slides.some(s=>s.ch);
+  D.slides.forEach(s=>{if(!s.ch)return;const k=s.html.indexOf("</h2>");const i=k<0?0:k+5;s.html=s.chOnly?s.html+`<div class="chal"></div>`:s.html.slice(0,i)+`<div class="chal"></div>`+(`<div class="gate locked"><div class="gatemsg">🔒 ${L("Try the challenge above first. The explorer and worked example unlock when you solve it, or when you choose “Show solution” (offered after two tries).","Cuba cabaran di atas dahulu. Penjelajah dan contoh kerja dibuka apabila anda menyelesaikannya, atau apabila anda memilih “Papar penyelesaian” (ditawarkan selepas dua cubaan).")}</div>${s.html.slice(i)}</div>`)});
+  D.slides.forEach(s=>{if(s.comp)s.html=`<nav class="cmap" data-comp="${s.comp}" aria-label="toolkit"></nav>`+s.html});
+  document.body.insertAdjacentHTML("afterbegin",shell());if(hasCh){document.querySelector(".notebtn").insertAdjacentHTML("beforebegin",`<button class="btn" data-act="code" title="code"></button>`);document.body.insertAdjacentHTML("beforeend",facDrawer());wireFac()}
+  document.querySelectorAll("option").forEach(o=>{if(o.textContent.includes("⟦")){const t=o.textContent;o.dataset.en=t.replace(/⟦(.*?)¦(.*?)⟧/g,"$1");o.dataset.bm=t.replace(/⟦(.*?)¦(.*?)⟧/g,"$2")}});
+  document.querySelectorAll(".code").forEach(el=>REG.code[el.id]&&hydrateCode(el,REG.code[el.id]));
+  document.querySelectorAll(".quiz").forEach(el=>REG.quiz[el.id]&&hydrateQuiz(el,REG.quiz[el.id]));
+  document.querySelectorAll(".slide").forEach((el,i)=>{const s=D.slides[i];if(s.ch)mountChallenge(el.querySelector(".chal"),s.ch,el.querySelector(".gate"));if(s.summary)el.querySelectorAll(".summary-box").forEach(b=>b.classList.add("pending"))});
+  document.querySelectorAll(".rv").forEach(el=>{if(!el.style.getPropertyValue("--i")){const sib=[...el.parentElement.querySelectorAll(":scope > .rv")];el.style.setProperty("--i",sib.indexOf(el))}});
+  setLang(store.get("tttc6544:lang","bm"));setTheme(store.get("tttc6544:theme",matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"));
+  document.querySelectorAll("[data-lang-btn]").forEach(b=>b.onclick=()=>setLang(b.dataset.langBtn));
+  document.querySelector("[data-theme-btn]").onclick=()=>setTheme(document.documentElement.dataset.theme==="dark"?"light":"dark");
+  document.querySelector('[data-act=toc]').onclick=()=>toggle("toc");document.querySelector('[data-act=notes]').onclick=()=>toggle("notes");
+  document.querySelector('[data-act=prev]').onclick=()=>go(cur-1);document.querySelector('[data-act=next]').onclick=()=>go(cur+1);
+  addEventListener("keydown",e=>{const tg=e.target.tagName;if(/INPUT|TEXTAREA|SELECT/.test(tg))return;
+    if(["ArrowRight","PageDown"].includes(e.key)){go(cur+1);e.preventDefault()}else if(["ArrowLeft","PageUp"].includes(e.key)){go(cur-1);e.preventDefault()}
+    else if(e.key==="Home")go(0);else if(e.key==="End")go(D.slides.length-1);else if(e.key==="n"||e.key==="N")toggle("notes");else if(e.key==="t"||e.key==="T")toggle("toc");
+    else if(e.key==="l"||e.key==="L")setLang(document.documentElement.dataset.lang==="en"?"bm":"en");else if(e.key==="d"||e.key==="D")setTheme(document.documentElement.dataset.theme==="dark"?"light":"dark")});
+  let tx=null;document.querySelector(".deck").addEventListener("touchstart",e=>{tx=e.touches[0].clientX},{passive:true});
+  document.querySelector(".deck").addEventListener("touchend",e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>70&&!e.target.closest("input,.sim,.code,.chcard,.gwrap,.grip,.mission,canvas,svg"))go(cur+(dx<0?1:-1));tx=null});
+  const fromHash=()=>{const m=location.hash.match(/^#s(\d+)$/);return m?+m[1]-1:null};
+  addEventListener("hashchange",()=>{const h=fromHash();if(h!=null&&h!==cur)go(h)});
+  go(fromHash()??store.get("tttc6544:pos:"+D.key,0));
+  const reshow=()=>{const s=D.slides[cur],sl=document.querySelectorAll(".slide")[cur];if(s.show)try{s.show(sl)}catch(e){console.error(e)}requestAnimationFrame(()=>placeGrips(sl))};
+  addEventListener("themechange",reshow);addEventListener("langchange",reshow);
+}
+const lang=()=>document.documentElement.dataset.lang||"bm";
+const tx=(en,bm)=>lang()==="en"?en:bm;
+window.T6544={G,markComp,ungrip,grip,mission,animateTo,setSlider,placeGrips,_chs:()=>CHS,ni,num,near,svgDrag,svgPt,dnd,mkR,mountSteps,practice,L,LL,OL,esc,lang,tx,code,quiz,plot,css,start,toast,copyText,store,go:i=>go(i)};
+})();
+
+</script>
+<script>
+/* Module A-M — The mathematics of fuzzy logic (Type-1 & interval Type-2) */
+(function(){
+const {L,LL,OL,quiz,plot,css,tx,mountSteps,practice}=T6544;
+const tri=(x,a,b,c)=>Math.max(0,Math.min(b>a?(x-a)/(b-a):(x>=a?1:0),c>b?(c-x)/(c-b):(x<=c?1:0)));
+const trap=(x,a,b,c,d)=>Math.max(0,Math.min(b>a?(x-a)/(b-a):(x>=a?1:0),1,d>c?(d-x)/(d-c):(x<=d?1:0)));
+const f2=v=>(+v).toFixed(2),f3=v=>(+v).toFixed(3);
+const C=()=>({a1:css("--a1"),a2:css("--a2"),acc:css("--acc"),ink:css("--ink2"),ok:css("--ok"),bad:css("--bad"),warn:css("--warn")});
+const slider=(id,lab,min,max,v,step=1)=>`<label class="ctrl"><span>${lab}</span><input type="range" id="${id}" min="${min}" max="${max}" value="${v}" step="${step}"><output id="${id}o">${v}</output></label>`;
+const bind=(el,ids,fn)=>{ids.forEach(i=>{const s=el.querySelector("#"+i);s.oninput=()=>{const o=el.querySelector("#"+i+"o");if(o)o.textContent=s.value;fn()}});fn()};
+const val=(el,id)=>+el.querySelector("#"+id).value;
+const rnd=(a,b,s=1)=>Math.round((a+Math.random()*(b-a))/s)*s;
+const MF={rain:{light:[0,0,10,30],moderate:[10,35,35,60],heavy:[40,70,100,100]},level:{normal:[0,0,40,60],alert:[40,65,65,85],danger:[70,90,100,100]},risk:{low:[0,0,20,40],medium:[25,50,50,75],high:[60,80,100,100]}};
+const mu=(p,x)=>trap(x,...p);
+const RULES=[["light","normal","low"],["light","alert","medium"],["light","danger","high"],["moderate","normal","low"],["moderate","alert","medium"],["moderate","danger","high"],["heavy","normal","medium"],["heavy","alert","high"],["heavy","danger","high"]];
+const NM={light:["Light","Ringan"],moderate:["Moderate","Sederhana"],heavy:["Heavy","Lebat"],normal:["Normal","Normal"],alert:["Alert","Waspada"],danger:["Danger","Bahaya"],low:["Low","Rendah"],medium:["Medium","Sederhana"],high:["High","Tinggi"]};
+const nm=k=>tx(NM[k][0],NM[k][1]);
+const S0={en:"Foundations",bm:"Asas"},S1={en:"Type-1 inference maths",bm:"Matematik inferens Jenis-1"},S2={en:"Interval Type-2 maths",bm:"Matematik Jenis-2 selang"},S3={en:"Check & consolidate",bm:"Semak & kukuhkan"};
+const slides=[];const add=s=>slides.push(s);
+
+/* KM iterative (Karnik–Mendel 2001) with full trace */
+function kmTrace(y,fl,fu,side){const o=y.map((_,i)=>i).sort((a,b)=>y[a]-y[b]);const Y=o.map(i=>y[i]),FL=o.map(i=>fl[i]),FU=o.map(i=>fu[i]),N=Y.length;
+  const wavg=w=>{const s=w.reduce((a,b)=>a+b,0);return s?w.reduce((a,v,i)=>a+v*Y[i],0)/s:NaN};
+  let yp=wavg(FL.map((v,i)=>(v+FU[i])/2));const it=[];for(let n=0;n<20;n++){let k=0;for(let i=0;i<N-1;i++)if(Y[i]<=yp+1e-12&&yp<=Y[i+1]+1e-12){k=i+1;break}
+   if(yp>=Y[N-1])k=N;const w=Y.map((_,i)=>side==="l"?(i<k?FU[i]:FL[i]):(i<k?FL[i]:FU[i]));const yn=wavg(w);it.push({yp,k,w,yn});if(Math.abs(yn-yp)<1e-9)break;yp=yn}
+  return {Y,FL,FU,it,val:it[it.length-1].yn}}
+
+/* 1 TITLE */
+add({sec:S0,t:{en:"Title",bm:"Tajuk"},html:`
+<div class="cols c2" style="align-items:center"><div><div class="kicker rv">TTTC6544 · ${L("Module A-M","Modul A-M")} · ${L("Mathematics companion","Pendamping matematik")}</div>
+<h1 class="big rv"><span class="grad">${L("The maths of","Matematik")}</span><br>${L("fuzzy logic","logik kabur")}</h1>
+<p class="lead rv">${L("Every formula behind Type-1 and interval Type-2 systems — with step-by-step solvers you can drive and a practice generator that never runs out of questions.","Setiap formula di sebalik sistem Jenis-1 dan Jenis-2 selang — dengan penyelesai langkah demi langkah yang boleh anda kawal dan penjana latihan yang tidak pernah kehabisan soalan.")}</p>
+<div class="rv" style="display:flex;gap:8px;flex-wrap:wrap"><span class="pill">${L("Step solvers","Penyelesai langkah")}</span><span class="pill">${L("Editable matrices","Matriks boleh suntin")}</span><span class="pill">${L("KM iteration stepper","Pelangkah lelaran KM")}</span><span class="pill">${L("Practice generator","Penjana latihan")}</span></div><p class="small rv" style="margin-top:12px;padding:10px 14px;border:1.5px solid var(--a2);border-radius:12px">🎮 ${L("<b>Optional support page.</b> In class, apply the tools in the <a href=\"kopi-kabur.html\">Kopi Kabur game</a>. Come back here on your own time to see the full maths behind each night.","<b>Halaman sokongan pilihan.</b> Dalam kelas, aplikasikan alat dalam <a href=\"kopi-kabur.html\">permainan Kopi Kabur</a>. Kembali ke sini pada masa anda sendiri untuk melihat matematik penuh di sebalik setiap malam.")}</p></div>
+<div class="rv sim"><div class="eq">μ<sub>A∩B</sub>(x) = min(μ<sub>A</sub>(x), μ<sub>B</sub>(x))</div><div class="eq">T = R ∘ S : T(i,k) = max<sub>j</sub> min(R(i,j), S(j,k))</div><div class="eq">y* = Σ μ(y)·y / Σ μ(y)</div><div class="eq">y<sub>l</sub> = min<sub>k</sub> (Σ<sub>i≤k</sub> f̄<sub>i</sub>y<sub>i</sub> + Σ<sub>i&gt;k</sub> f̲<sub>i</sub>y<sub>i</sub>) / (Σ<sub>i≤k</sub> f̄<sub>i</sub> + Σ<sub>i&gt;k</sub> f̲<sub>i</sub>)</div></div></div>`,
+ notes:{en:"<p>Use this deck alongside Module A. Each slide states the formula, shows it applied to the same flood example, and lets you change the numbers. The practice generators produce unlimited problems with worked solutions.</p>",bm:"<p>Gunakan dek ini bersama Modul A. Setiap slaid menyatakan formula, menunjukkannya pada contoh banjir yang sama, dan membenarkan anda mengubah nombor. Penjana latihan menghasilkan soalan tanpa had dengan penyelesaian.</p>"}});
+
+/* 2 NOTATION */
+add({sec:S0,t:{en:"Notation & roadmap",bm:"Tatatanda & peta jalan"},html:`
+<div class="kicker rv">🔣 ${L("Notation","Tatatanda")}</div><h2 class="rv">${L("The symbols you'll meet","Simbol yang akan anda temui")}</h2>
+<div class="cols c2"><table class="t rv"><tr><th>${L("Symbol","Simbol")}</th><th>${L("Meaning","Maksud")}</th></tr>
+<tr><td>X</td><td>${L("universe of discourse (e.g. rain 0–100 mm/h)","semesta wacana (cth. hujan 0–100 mm/j)")}</td></tr>
+<tr><td>μ<sub>A</sub>(x)</td><td>${L("membership of x in fuzzy set A, in [0,1]","keahlian x dalam set kabur A, dalam [0,1]")}</td></tr>
+<tr><td>A = Σ μ<sub>A</sub>(x<sub>i</sub>)/x<sub>i</sub></td><td>${L("discrete set (“/” pairs a grade with an element — not division)","set diskret (“/” memasangkan gred dengan unsur — bukan bahagi)")}</td></tr>
+<tr><td>A<sub>α</sub></td><td>${L("α-cut: {x | μ<sub>A</sub>(x) ≥ α}","potongan-α: {x | μ<sub>A</sub>(x) ≥ α}")}</td></tr>
+<tr><td>T, S</td><td>${L("t-norm (AND), t-conorm (OR)","norma-t (DAN), konorma-t (ATAU)")}</td></tr>
+<tr><td>f<sub>i</sub></td><td>${L("firing strength of rule i","kekuatan nyalaan peraturan i")}</td></tr>
+<tr><td>μ̲, μ̄ · f̲, f̄</td><td>${L("lower / upper membership and firing (Type-2)","keahlian dan nyalaan bawah / atas (Jenis-2)")}</td></tr>
+<tr><td>[y<sub>l</sub>, y<sub>r</sub>]</td><td>${L("type-reduced interval","selang terturun jenis")}</td></tr></table>
+<div class="rv"><div class="card"><h3>${L("Roadmap","Peta jalan")}</h3><ol class="tight">
+<li>${L("Sets, operations, α-cuts, extension principle","Set, operasi, potongan-α, prinsip lanjutan")}</li><li>${L("Relations &amp; composition — the algebra of rules","Hubungan &amp; gubahan — algebra peraturan")}</li>
+<li>${L("Implication, aggregation, centroid (discrete &amp; continuous)","Implikasi, agregat, sentroid (diskret &amp; selanjar)")}</li><li>${L("First-order Sugeno","Sugeno tertib pertama")}</li>
+<li>${L("IT2: firing intervals, Karnik–Mendel, closed-form alternatives","IT2: selang nyalaan, Karnik–Mendel, alternatif bentuk tertutup")}</li></ol></div>
+<div class="call tip"><b>${L("How to study","Cara belajar")}</b>${L("Predict the next step before pressing “Next step”. Then check yourself with the practice generator at the end of each section.","Ramal langkah seterusnya sebelum menekan “Langkah seterusnya”. Kemudian uji diri dengan penjana latihan di akhir setiap bahagian.")}</div></div></div>`});
+
+/* 3 DISCRETE SET CALCULATOR */
+add({sec:S0,t:{en:"Discrete set operations",bm:"Operasi set diskret"},html:`
+<div class="kicker rv">🧮 ${L("Calculator","Kalkulator")}</div><h2 class="rv">${L("Operate on fuzzy sets element by element","Kendalikan set kabur unsur demi unsur")}</h2>
+<div class="cols c2"><div class="sim rv"><p class="small muted">${L("Edit the grades (0–1). X = river level bands.","Ubah gred (0–1). X = jalur paras sungai.")}</p><div id="dsin"></div>${slider("dsa",L("α for the α-cut","α untuk potongan-α"),0,1,.5,.05)}<svg id="dsp"></svg></div>
+<div class="rv"><div id="dst"></div><div class="readout" id="dsr"></div><div class="call fact"><b>${L("Formulas","Formula")}</b><span class="mono">|A| = Σμ<sub>A</sub>(x) · h(A) = max μ<sub>A</sub> · S(A,B) = |A∩B| / |A|</span><br>${L("S(A,B) is subsethood: how much A is contained in B.","S(A,B) ialah darjah subset: sejauh mana A terkandung dalam B.")}</div></div></div>`,
+ notes:{en:"<p>Sigma-count |A| generalises cardinality. Subsethood S(A,B) (Kosko) equals 1 exactly when μ<sub>A</sub>(x) ≤ μ<sub>B</sub>(x) everywhere. Try making A ⊆ B and watch S become 1.</p>",bm:"<p>Kiraan sigma |A| mengitlakkan kekardinalan. Darjah subset S(A,B) (Kosko) bernilai 1 tepat apabila μ<sub>A</sub>(x) ≤ μ<sub>B</sub>(x) di semua titik. Cuba jadikan A ⊆ B dan lihat S menjadi 1.</p>"},
+ init(el){const X=["20%","40%","60%","80%","100%"],A=[0,.2,.7,1,.6],B=[.1,.5,.9,.8,.3];this.d={X,A,B};
+  el.querySelector("#dsin").innerHTML=`<table class="mtx"><tr><th>x</th>${X.map(x=>`<th>${x}</th>`).join("")}</tr><tr><th>μA</th>${A.map((v,i)=>`<td><input class="cell-in" data-s="A" data-i="${i}" type="number" min="0" max="1" step=".1" value="${v}"></td>`).join("")}</tr><tr><th>μB</th>${B.map((v,i)=>`<td><input class="cell-in" data-s="B" data-i="${i}" type="number" min="0" max="1" step=".1" value="${v}"></td>`).join("")}</tr></table>`;
+  el.querySelectorAll(".cell-in").forEach(c=>c.oninput=()=>{this.d[c.dataset.s][+c.dataset.i]=Math.max(0,Math.min(1,+c.value||0));this.show(el)});bind(el,["dsa"],()=>this.show(el))},
+ show(el){const {X,A,B}=this.d,a=val(el,"dsa"),c=C();const rows=[["A∪B · max",A.map((v,i)=>Math.max(v,B[i]))],["A∩B · min",A.map((v,i)=>Math.min(v,B[i]))],["¬A · 1−μ",A.map(v=>1-v)],["A·B",A.map((v,i)=>v*B[i])],["A+B−A·B",A.map((v,i)=>v+B[i]-v*B[i])],[tx("very A · μ²","sangat A · μ²"),A.map(v=>v*v)]];
+  el.querySelector("#dst").innerHTML=`<table class="t small" style="text-align:center"><tr><th></th>${X.map(x=>`<th>${x}</th>`).join("")}</tr>${rows.map(r=>`<tr><td style="text-align:left">${r[0]}</td>${r[1].map(v=>`<td class="mono">${f2(v)}</td>`).join("")}</tr>`).join("")}</table>`;
+  const sA=A.reduce((s,v)=>s+v,0),sI=A.reduce((s,v,i)=>s+Math.min(v,B[i]),0),cut=X.filter((x,i)=>A[i]>=a-1e-9);
+  el.querySelector("#dsr").innerHTML=`<span class="r"><b>|A|</b>${f2(sA)}</span><span class="r"><b>h(A)</b>${f2(Math.max(...A))}</span><span class="r"><b>supp(A)</b>{${X.filter((x,i)=>A[i]>0).join(", ")}}</span><span class="r"><b>core(A)</b>{${X.filter((x,i)=>A[i]>=1).join(", ")||"∅"}}</span><span class="r"><b>A<sub>${a}</sub></b>{${cut.join(", ")||"∅"}}</span><span class="r"><b>S(A,B)</b>${sA?f2(sI/sA):"—"}</span>`;
+  const P=plot(el.querySelector("#dsp"),{x0:-.5,x1:4.5,y0:0,y1:1.05,w:520,h:200,pad:{l:30,r:10,t:10,b:28}});P.clear();P.axes("","μ",[],[0,.5,1]);
+  X.forEach((x,i)=>{P.el("rect",{x:P.X(i-.32),width:P.X(.3)-P.X(0),y:P.Y(A[i]),height:P.Y(0)-P.Y(A[i]),fill:c.a1});P.el("rect",{x:P.X(i+.02),width:P.X(.3)-P.X(0),y:P.Y(B[i]),height:P.Y(0)-P.Y(B[i]),fill:c.acc});P.el("text",{x:P.X(i),y:P.H-8,"text-anchor":"middle","font-size":11}).textContent=x});
+  P.el("line",{x1:P.X(-.5),x2:P.X(4.5),y1:P.Y(a),y2:P.Y(a),stroke:c.a2,"stroke-width":2,"stroke-dasharray":"5 4"})}});
+
+/* 4 MF STEP SOLVER */
+add({sec:S0,t:{en:"Evaluating a membership function",bm:"Menilai fungsi keahlian"},html:`
+<div class="kicker rv">🪜 ${L("Step solver","Penyelesai langkah")}</div><h2 class="rv">${L("Piecewise formulas, one case at a time","Formula cebisan, satu kes pada satu masa")}</h2>
+<div class="cols c2"><div class="rv"><div class="eq">tri(x; a,b,c) = 0 if x≤a · (x−a)/(b−a) if a&lt;x≤b · (c−x)/(c−b) if b&lt;x&lt;c · 0 if x≥c</div>
+<div class="sim">${slider("ma","a",0,100,10)}${slider("mb","b",0,100,35)}${slider("mc","c",0,100,60)}${slider("mx","x",0,100,45)}<svg id="msv"></svg></div></div>
+<div class="rv"><div id="mst"></div><div id="mpr" style="margin-top:12px"></div></div></div>`,
+ init(el){bind(el,["ma","mb","mc","mx"],()=>this.show(el));
+  practice(el.querySelector("#mpr"),()=>{const a=rnd(0,40,5),b=a+rnd(10,30,5),c=b+rnd(10,30,5),x=rnd(a,c,1),m=tri(x,a,b,c);return {lv:"l1",q:L(`Compute μ(${x}) for tri(${a}, ${b}, ${c}).`,`Kira μ(${x}) bagi tri(${a}, ${b}, ${c}).`),ans:m,tol:.01,
+   sol:`<div class="eq">${x<=a||x>=c?`x outside (a, c) → μ = 0`:x<=b?`(x−a)/(b−a) = (${x}−${a})/(${b}−${a}) = ${f3(m)}`:`(c−x)/(c−b) = (${c}−${x})/(${c}−${b}) = ${f3(m)}`}</div>`}})},
+ show(el){let [a,b,c]=[val(el,"ma"),val(el,"mb"),val(el,"mc")].sort((p,q)=>p-q);const x=val(el,"mx"),m=tri(x,a,b,c),col=C();
+  const steps=[L(`Sort the parameters so a ≤ b ≤ c: <span class="mono">a=${a}, b=${b}, c=${c}</span>.`,`Susun parameter supaya a ≤ b ≤ c: <span class="mono">a=${a}, b=${b}, c=${c}</span>.`),
+   L(`Locate x = ${x}: ${x<=a?"x ≤ a (left of the support)":x<=b?"a &lt; x ≤ b (rising edge)":x<c?"b &lt; x &lt; c (falling edge)":"x ≥ c (right of the support)"}.`,`Kedudukan x = ${x}: ${x<=a?"x ≤ a (kiri sokongan)":x<=b?"a &lt; x ≤ b (tepi menaik)":x<c?"b &lt; x &lt; c (tepi menurun)":"x ≥ c (kanan sokongan)"}.`),
+   `<span class="mono">${x<=a||x>=c?"μ = 0":x<=b?`μ = (x−a)/(b−a) = (${x}−${a})/(${b}−${a}) = ${x-a}/${b-a||1}`:`μ = (c−x)/(c−b) = (${c}−${x})/(${c}−${b}) = ${c-x}/${c-b||1}`}</span>`,
+   `<b>μ(${x}) = ${f3(m)}</b> — ${L("cross-check on the plot: the dot sits at this height.","semak silang pada plot: titik berada pada ketinggian ini.")}`];
+  mountSteps(el.querySelector("#mst"),steps);
+  const P=plot(el.querySelector("#msv"),{x0:0,x1:100,y0:0,y1:1.08,w:520,h:200,pad:{l:30,r:10,t:10,b:28}});P.clear();P.axes("x","μ",[0,a,b,c,100].filter((v,i,s)=>s.indexOf(v)===i),[0,.5,1]);
+  P.el("path",{d:P.path(z=>tri(z,a,b,c),300),fill:"none",stroke:col.a1,"stroke-width":3});P.el("line",{x1:P.X(x),x2:P.X(x),y1:P.Y(0),y2:P.Y(m),stroke:col.a2,"stroke-width":2});P.el("circle",{cx:P.X(x),cy:P.Y(m),r:6,fill:col.a2})}});
+
+/* 5 ALPHA CUTS */
+add({sec:S0,t:{en:"α-cuts & the resolution principle",bm:"Potongan-α & prinsip resolusi"},html:`
+<div class="kicker rv">✂️ ${L("Concepts + calculator","Konsep + kalkulator")}</div><h2 class="rv">${L("Slice a fuzzy set into crisp intervals","Hiris set kabur kepada selang rangup")}</h2>
+<div class="cols c2"><div class="sim rv"><svg id="acs"></svg>${slider("aa","α",0,1,.4,.05)}${slider("an",L("Number of slices","Bilangan hirisan"),1,12,5)}</div>
+<div class="rv"><div class="eq">A<sub>α</sub> = [a + α(b − a), c − α(c − b)] ${L("for tri(a,b,c)","bagi tri(a,b,c)")}</div><div class="eq">μ<sub>A</sub>(x) = sup<sub>α∈[0,1]</sub> α · 𝟙<sub>A<sub>α</sub></sub>(x)</div>
+<div id="acr" class="readout"></div><p class="small">${L("The resolution (decomposition) principle: stacking all α-cuts, each lifted to height α, rebuilds the set. More slices → a closer staircase. This is how fuzzy arithmetic and α-plane Type-2 methods compute — interval maths, slice by slice.","Prinsip resolusi (penguraian): menindan semua potongan-α, setiap satu diangkat ke ketinggian α, membina semula set. Lebih banyak hirisan → tangga lebih hampir. Beginilah aritmetik kabur dan kaedah Jenis-2 satah-α mengira — matematik selang, hirisan demi hirisan.")}</p>
+<div id="apr"></div></div></div>`,
+ init(el){bind(el,["aa","an"],()=>this.show(el));practice(el.querySelector("#apr"),()=>{const a=rnd(0,30,5),b=a+rnd(10,30,5),c=b+rnd(10,30,5),al=rnd(.1,.9,.1),side=Math.random()<.5;const v=side?a+al*(b-a):c-al*(c-b);
+  return {lv:"l2",q:L(`For tri(${a}, ${b}, ${c}) give the ${side?"left":"right"} end of the α-cut at α = ${f2(al)}.`,`Bagi tri(${a}, ${b}, ${c}) berikan hujung ${side?"kiri":"kanan"} potongan-α pada α = ${f2(al)}.`),ans:v,tol:.05,sol:`<div class="eq">${side?`a + α(b−a) = ${a} + ${f2(al)}·${b-a} = ${f2(v)}`:`c − α(c−b) = ${c} − ${f2(al)}·${c-b} = ${f2(v)}`}</div>`}})},
+ show(el){const al=val(el,"aa"),n=val(el,"an"),c=C(),[a,b,cc]=[20,50,80];const P=plot(el.querySelector("#acs"),{x0:0,x1:100,y0:0,y1:1.08,w:520,h:240});P.clear();P.axes("x","μ",[0,20,50,80,100],[0,.5,1]);
+  for(let k=1;k<=n;k++){const h=k/n,l=a+h*(b-a),r=cc-h*(cc-b);P.el("rect",{x:P.X(l),width:P.X(r)-P.X(l),y:P.Y(h),height:P.Y((k-1)/n)-P.Y(h),fill:c.acc,"fill-opacity":.25,stroke:c.acc,"stroke-opacity":.5})}
+  P.el("path",{d:P.path(z=>tri(z,a,b,cc)),fill:"none",stroke:c.a1,"stroke-width":3});const l=a+al*(b-a),r=cc-al*(cc-b);
+  P.el("line",{x1:P.X(l),x2:P.X(r),y1:P.Y(al),y2:P.Y(al),stroke:c.a2,"stroke-width":6,"stroke-linecap":"round"});
+  el.querySelector("#acr").innerHTML=`<span class="r"><b>A<sub>${al}</sub></b>[${f2(l)}, ${f2(r)}]</span><span class="r"><b>${tx("width","lebar")}</b>${f2(r-l)}</span>`}});
+
+/* 6 EXTENSION PRINCIPLE */
+add({sec:S0,t:{en:"The extension principle",bm:"Prinsip lanjutan"},html:`
+<div class="kicker rv">🔁 ${L("Concepts + worked example","Konsep + contoh kerja")}</div><h2 class="rv">${L("Push a fuzzy input through any function","Tolak input kabur melalui sebarang fungsi")}</h2>
+<div class="cols c2"><div class="rv"><div class="eq">μ<sub>B</sub>(y) = sup<sub>x : f(x)=y</sub> μ<sub>A</sub>(x)</div>
+<p class="small">${L("Example: “about zero” A on x ∈ {−2,…,2} and f(x) = x². Several x map to the same y, so we keep the <b>largest</b> grade.","Contoh: “lebih kurang sifar” A pada x ∈ {−2,…,2} dan f(x) = x². Beberapa x dipetakan ke y yang sama, jadi kita kekalkan gred <b>terbesar</b>.")}</p>
+<div id="exin"></div><div id="exst" style="margin-top:10px"></div></div>
+<div class="sim rv"><svg id="exsv"></svg><div class="call fact"><b>${L("Why it matters","Mengapa penting")}</b>${L("It defines fuzzy arithmetic (“about 3” + “about 5”) and how uncertain inputs propagate through models — the same idea Type-2 uses for uncertain memberships.","Ia mentakrif aritmetik kabur (“lebih kurang 3” + “lebih kurang 5”) dan cara input tidak pasti merambat melalui model — idea sama yang digunakan Jenis-2 untuk keahlian tidak pasti.")}</div></div></div>`,
+ init(el){this.A=[.3,.7,1,.6,.2];el.querySelector("#exin").innerHTML=`<table class="mtx"><tr><th>x</th>${[-2,-1,0,1,2].map(x=>`<th>${x}</th>`).join("")}</tr><tr><th>μA</th>${this.A.map((v,i)=>`<td><input class="cell-in" data-i="${i}" type="number" min="0" max="1" step=".1" value="${v}"></td>`).join("")}</tr></table>`;
+  el.querySelectorAll(".cell-in").forEach(c=>c.oninput=()=>{this.A[+c.dataset.i]=Math.max(0,Math.min(1,+c.value||0));this.show(el)});this.show(el)},
+ show(el){const xs=[-2,-1,0,1,2],A=this.A,c=C();const ys=[0,1,4];const B=ys.map(y=>Math.max(...xs.map((x,i)=>x*x===y?A[i]:0)));
+  mountSteps(el.querySelector("#exst"),[L("List images: f(−2)=f(2)=4, f(−1)=f(1)=1, f(0)=0.","Senarai imej: f(−2)=f(2)=4, f(−1)=f(1)=1, f(0)=0."),`<span class="mono">μB(0) = μA(0) = ${f2(B[0])}</span>`,`<span class="mono">μB(1) = max(μA(−1), μA(1)) = max(${f2(A[1])}, ${f2(A[3])}) = ${f2(B[1])}</span>`,`<span class="mono">μB(4) = max(μA(−2), μA(2)) = max(${f2(A[0])}, ${f2(A[4])}) = ${f2(B[2])}</span>`,`<b>B = ${f2(B[0])}/0 + ${f2(B[1])}/1 + ${f2(B[2])}/4</b>`]);
+  const P=plot(el.querySelector("#exsv"),{x0:-2.6,x1:4.6,y0:0,y1:1.08,w:520,h:220});P.clear();P.axes("x  →  y = x²","μ",[-2,-1,0,1,2,4],[0,.5,1]);
+  xs.forEach((x,i)=>{P.el("rect",{x:P.X(x-.15),width:P.X(.3)-P.X(0),y:P.Y(A[i]),height:P.Y(0)-P.Y(A[i]),fill:c.a1,"fill-opacity":.7});P.el("path",{d:`M${P.X(x)},${P.Y(A[i])} Q ${P.X((x+x*x)/2)},${P.Y(1.05)} ${P.X(x*x)},${P.Y(B[ys.indexOf(x*x)])}`,stroke:c.ink,"stroke-dasharray":"3 3",fill:"none"})});
+  ys.forEach((y,i)=>P.el("circle",{cx:P.X(y),cy:P.Y(B[i]),r:8,fill:c.a2}))}});
+
+/* 7 RELATIONS & COMPOSITION */
+add({sec:S1,t:{en:"Fuzzy relations & max–min composition",bm:"Hubungan kabur & gubahan maks–min"},html:`
+<div class="kicker rv">🧩 ${L("Interactive matrices","Matriks interaktif")}</div><h2 class="rv">${L("Chaining rules is matrix maths with min and max","Merantai peraturan ialah matematik matriks dengan min dan maks")}</h2>
+<div class="cols c2"><div class="rv"><div class="eq">T(i,k) = max<sub>j</sub> [ R(i,j) ⋆ S(j,k) ] , ⋆ = min ${L("or","atau")} ×</div>
+<label class="ctrl"><span>⋆</span><select id="rcop"><option value="min">max–min</option><option value="prod">max–product</option></select><span></span></label>
+<div id="rcm" style="overflow-x:auto"></div></div>
+<div class="rv"><div id="rcx"></div><div class="call tip"><b>${L("Try","Cuba")}</b>${L("Click any cell of T to see its computation. Edit R or S and watch only the affected cells change.","Klik mana-mana sel T untuk melihat pengiraannya. Ubah R atau S dan lihat hanya sel yang terkesan berubah.")}</div>
+<p class="small">${L("Here R relates rain → river level (how strongly each rain band leads to each level band) and S relates level → risk. T = R∘S is the derived rain → risk relation. Zadeh's compositional rule of inference uses the same operation: B′ = A′ ∘ R.","Di sini R menghubungkan hujan → paras sungai dan S menghubungkan paras → risiko. T = R∘S ialah hubungan terbitan hujan → risiko. Peraturan inferens gubahan Zadeh menggunakan operasi yang sama: B′ = A′ ∘ R.")}</p></div></div>`,
+ init(el){this.R=[[.9,.3,0],[.4,.8,.3],[.1,.6,.9]];this.S=[[.9,.2,0],[.3,.9,.3],[0,.4,1]];this.sel=[1,1];el.querySelector("#rcop").onchange=()=>this.show(el);this.show(el)},
+ show(el){const op=el.querySelector("#rcop").value,f=(a,b)=>op==="min"?Math.min(a,b):a*b,R=this.R,S=this.S;const T=R.map(r=>S[0].map((_,k)=>Math.max(...r.map((v,j)=>f(v,S[j][k])))));
+  const [si,sk]=this.sel,rl=[tx("Light","Ringan"),tx("Moderate","Sederhana"),tx("Heavy","Lebat")],ll=[tx("Normal","Normal"),tx("Alert","Waspada"),tx("Danger","Bahaya")],kl=[tx("Low","Rendah"),tx("Med","Sed"),tx("High","Tinggi")];
+  const mat=(M,name,rows,cols,edit,hl)=>`<div style="display:inline-block;margin:4px 8px 4px 0;vertical-align:top"><div class="small" style="font-weight:700">${name}</div><table class="mtx"><tr><th></th>${cols.map(c=>`<th>${c}</th>`).join("")}</tr>${M.map((r,i)=>`<tr><th>${rows[i]}</th>${r.map((v,j)=>`<td class="${hl(i,j)}" data-m="${name}" data-i="${i}" data-j="${j}">${edit?`<input class="cell-in" type="number" min="0" max="1" step=".1" value="${v}">`:f2(v)}</td>`).join("")}</tr>`).join("")}</table></div>`;
+  el.querySelector("#rcm").innerHTML=mat(R,"R",rl,ll,1,(i,j)=>i===si?"hl":"")+mat(S,"S",ll,kl,1,(i,j)=>j===sk?"hl":"")+mat(T,"T = R∘S",rl,kl,0,(i,j)=>i===si&&j===sk?"hl2":"");
+  el.querySelectorAll('td[data-m="T = R∘S"]').forEach(td=>td.onclick=()=>{this.sel=[+td.dataset.i,+td.dataset.j];this.show(el)});
+  el.querySelectorAll('td[data-m="R"] input,td[data-m="S"] input').forEach(inp=>inp.oninput=()=>{const td=inp.parentElement;this[td.dataset.m][+td.dataset.i][+td.dataset.j]=Math.max(0,Math.min(1,+inp.value||0));clearTimeout(this._t);this._t=setTimeout(()=>this.show(el),350)});
+  const terms=R[si].map((v,j)=>`${op}(${f2(v)}, ${f2(S[j][sk])}) = ${f2(f(v,S[j][sk]))}`);
+  el.querySelector("#rcx").innerHTML=`<div class="card"><b>T(${rl[si]}, ${kl[sk]})</b><div class="eq" style="white-space:normal">= max[ ${terms.join(" , ")} ]</div><div class="eq">= <b>${f2(T[si][sk])}</b></div><p class="small muted">${L("Read: the strongest chain rain → some level → risk, where each chain is only as strong as its weakest link.","Baca: rantai terkuat hujan → sesuatu paras → risiko, di mana setiap rantai hanya sekuat pautan terlemahnya.")}</p></div>`}});
+
+/* 8 IMPLICATION OPERATORS */
+add({sec:S1,t:{en:"Implication operators",bm:"Pengendali implikasi"},html:`
+<div class="kicker rv">➡️ ${L("Compare","Bandingkan")}</div><h2 class="rv">${L("What “THEN” does to the consequent","Apa yang “MAKA” lakukan pada akibat")}</h2>
+<div class="cols c2"><div class="sim rv"><svg id="imp"></svg>${slider("ia",L("Firing strength α","Kekuatan nyalaan α"),0,1,.6,.05)}<div class="readout" id="imr"></div></div>
+<div class="rv"><table class="t small"><tr><th>${L("Name","Nama")}</th><th>μ<sub>B′</sub>(y)</th><th>${L("Family","Keluarga")}</th></tr>
+<tr><td style="color:var(--a1)">■ Mamdani (min)</td><td class="mono">min(α, μ<sub>B</sub>(y))</td><td>${L("conjunctive — clips","konjungtif — memotong")}</td></tr>
+<tr><td style="color:var(--a2)">■ Larsen (product)</td><td class="mono">α · μ<sub>B</sub>(y)</td><td>${L("conjunctive — scales","konjungtif — menskala")}</td></tr>
+<tr><td style="color:var(--acc)">■ Łukasiewicz</td><td class="mono">min(1, 1 − α + μ<sub>B</sub>(y))</td><td>${L("logical implication","implikasi logik")}</td></tr>
+<tr><td style="color:var(--ok)">■ Kleene–Dienes</td><td class="mono">max(1 − α, μ<sub>B</sub>(y))</td><td>${L("logical implication","implikasi logik")}</td></tr></table>
+<div class="call fact"><b>${L("Key insight","Pencerahan utama")}</b>${L("Engineering systems use conjunctive operators (Mamdani, Larsen) and aggregate with max. Logical implications raise the floor to 1 − α and are aggregated with min — mixing the two families gives nonsense.","Sistem kejuruteraan menggunakan pengendali konjungtif (Mamdani, Larsen) dan mengagregat dengan max. Implikasi logik menaikkan lantai kepada 1 − α dan diagregat dengan min — mencampurkan dua keluarga ini memberi hasil tidak bermakna.")}</div></div></div>`,
+ init(el){bind(el,["ia"],()=>this.show(el))},
+ show(el){const a=val(el,"ia"),c=C(),B=y=>tri(y,25,50,75);const F=[[y=>Math.min(a,B(y)),c.a1],[y=>a*B(y),c.a2],[y=>Math.min(1,1-a+B(y)),c.acc],[y=>Math.max(1-a,B(y)),c.ok]];
+  const P=plot(el.querySelector("#imp"),{x0:0,x1:100,y0:0,y1:1.08,w:520,h:250});P.clear();P.axes(tx("risk y","risiko y"),"μ",[0,25,50,75,100],[0,.5,1]);
+  P.el("path",{d:P.path(B),fill:"none",stroke:c.ink,"stroke-dasharray":"4 4","stroke-width":1.5});F.forEach(g=>P.el("path",{d:P.path(g[0],300),fill:"none",stroke:g[1],"stroke-width":2.5}));
+  el.querySelector("#imr").innerHTML=`<span class="r"><b>${tx("Mamdani area","Luas Mamdani")}</b>${f2(Array.from({length:101},(_,i)=>F[0][0](i)).reduce((s,v)=>s+v,0))}</span><span class="r"><b>${tx("Larsen area","Luas Larsen")}</b>${f2(Array.from({length:101},(_,i)=>F[1][0](i)).reduce((s,v)=>s+v,0))}</span><span class="r"><b>${tx("floor (logical)","lantai (logik)")}</b>${f2(1-a)}</span>`}});
+
+/* 9 DISCRETE MAMDANI TABLE */
+add({sec:S1,t:{en:"Mamdani by hand: the full table",bm:"Mamdani secara manual: jadual penuh"},html:`
+<div class="kicker rv">📋 ${L("Every number, every row","Setiap nombor, setiap baris")}</div><h2 class="rv">${L("Discrete centroid on a coarse grid","Sentroid diskret pada grid kasar")}</h2>
+<div class="cols c2"><div class="rv">${slider("tr",L("Rain","Hujan"),0,100,45)}${slider("tw",L("Level","Paras"),0,100,70)}${slider("tg",L("Grid step Δy","Langkah grid Δy"),1,25,10)}<div id="tst"></div></div>
+<div class="rv"><div id="ttab" style="max-height:52vh;overflow:auto"></div><div class="readout" id="tres"></div></div></div>`,
+ notes:{en:"<p>The discrete centroid y* = Σ μ(y<sub>k</sub>)·y<sub>k</sub> / Σ μ(y<sub>k</sub>) depends on the grid. With Δy = 10 you can do it on paper in five minutes; shrink Δy and it converges to the continuous centroid (56.4 for 45/70).</p>",bm:"<p>Sentroid diskret y* = Σ μ(y<sub>k</sub>)·y<sub>k</sub> / Σ μ(y<sub>k</sub>) bergantung pada grid. Dengan Δy = 10 anda boleh melakukannya di atas kertas dalam lima minit; kecilkan Δy dan ia menumpu kepada sentroid selanjar (56.4 untuk 45/70).</p>"},
+ init(el){bind(el,["tr","tw","tg"],()=>this.show(el))},
+ show(el){const r=val(el,"tr"),w=val(el,"tw"),g=val(el,"tg");const fr=Object.fromEntries(Object.entries(MF.rain).map(([k,p])=>[k,mu(p,r)])),fw=Object.fromEntries(Object.entries(MF.level).map(([k,p])=>[k,mu(p,w)]));
+  const fire=RULES.map(([a,b,o])=>({a,b,o,f:Math.min(fr[a],fw[b])})),act=fire.filter(x=>x.f>0);const cl={low:0,medium:0,high:0};act.forEach(x=>cl[x.o]=Math.max(cl[x.o],x.f));
+  mountSteps(el.querySelector("#tst"),[`${L("Fuzzify rain","Kaburkan hujan")}: ${Object.entries(fr).map(([k,v])=>`${nm(k)} ${f2(v)}`).join(" · ")}`,`${L("Fuzzify level","Kaburkan paras")}: ${Object.entries(fw).map(([k,v])=>`${nm(k)} ${f2(v)}`).join(" · ")}`,
+   `${L("Active rules (min)","Peraturan aktif (min)")}: ${act.map(x=>`${nm(x.a)}∧${nm(x.b)}→${nm(x.o)} = ${f2(x.f)}`).join("; ")||"—"}`,`${L("Clip level per output set (max over rules)","Aras potong setiap set output (max atas peraturan)")}: ${Object.entries(cl).map(([k,v])=>`${nm(k)} ${f2(v)}`).join(" · ")}`,
+   L("Fill the table: μ(y) = max over sets of min(clip, μ<sub>set</sub>(y)); multiply by y; sum both columns.","Isi jadual: μ(y) = max atas set bagi min(potongan, μ<sub>set</sub>(y)); darab dengan y; jumlahkan kedua-dua lajur.")]);
+  let sm=0,smy=0,rows="";for(let y=0;y<=100;y+=g){const c3=["low","medium","high"].map(k=>Math.min(cl[k],mu(MF.risk[k],y))),m=Math.max(...c3);sm+=m;smy+=m*y;rows+=`<tr${m>0?"":` style="opacity:.45"`}><td>${y}</td>${c3.map(v=>`<td>${f2(v)}</td>`).join("")}<td><b>${f2(m)}</b></td><td>${f2(m*y)}</td></tr>`}
+  el.querySelector("#ttab").innerHTML=`<table class="t small mono" style="text-align:center"><tr><th>y</th><th>${nm("low")}</th><th>${nm("medium")}</th><th>${nm("high")}</th><th>μ(y)</th><th>μ·y</th></tr>${rows}<tr><th colspan="4">Σ</th><th>${f2(sm)}</th><th>${f2(smy)}</th></tr></table>`;
+  el.querySelector("#tres").innerHTML=`<span class="r" style="font-size:1.05rem"><b>y* = ${f2(smy)} / ${f2(sm)}</b> = ${sm?f2(smy/sm):"—"}</span><span class="r"><b>Δy</b>${g}</span>`}});
+
+/* 10 CONTINUOUS CENTROID */
+add({sec:S1,t:{en:"The continuous centroid",bm:"Sentroid selanjar"},html:`
+<div class="kicker rv">∫ ${L("Derivation","Terbitan")}</div><h2 class="rv">${L("Areas and moments of straight-line pieces","Luas dan momen cebisan garis lurus")}</h2>
+<div class="cols c2"><div class="rv"><div class="eq">y* = ∫ y μ(y) dy / ∫ μ(y) dy</div>
+<p class="small">${L("An aggregated Mamdani output is piecewise linear, so split it into segments [y₁, y₂] with heights h₁, h₂. Each segment is a trapezoid:","Output Mamdani teragregat adalah linear cebisan, jadi bahagikannya kepada segmen [y₁, y₂] dengan ketinggian h₁, h₂. Setiap segmen ialah trapezium:")}</p>
+<div class="eq">A<sub>s</sub> = (y₂ − y₁)(h₁ + h₂)/2</div><div class="eq">ȳ<sub>s</sub> = y₁ + (y₂ − y₁)(h₁ + 2h₂) / (3(h₁ + h₂))</div><div class="eq">y* = Σ A<sub>s</sub> ȳ<sub>s</sub> / Σ A<sub>s</sub></div>
+<p class="small muted">${L("Special cases: h₁ = h₂ → centre; h₁ = 0 → 2/3 of the way; h₂ = 0 → 1/3 of the way.","Kes khas: h₁ = h₂ → pusat; h₁ = 0 → 2/3 jarak; h₂ = 0 → 1/3 jarak.")}</p></div>
+<div class="rv sim">${slider("cr",L("Rain","Hujan"),0,100,45)}${slider("cw",L("Level","Paras"),0,100,70)}<svg id="ccv"></svg><div id="cct"></div></div></div>`,
+ init(el){bind(el,["cr","cw"],()=>this.show(el))},
+ show(el){const r=val(el,"cr"),w=val(el,"cw"),c=C();const f=RULES.map(([a,b])=>Math.min(mu(MF.rain[a],r),mu(MF.level[b],w)));const agg=y=>Math.max(0,...RULES.map((R,i)=>Math.min(f[i],mu(MF.risk[R[2]],y))));
+  /* breakpoints: every 1 unit is exact enough for straight pieces; group into visible segments where slope constant */
+  const pts=[];for(let y=0;y<=100;y++)pts.push([y,agg(y)]);const seg=[];let s0=0;for(let i=1;i<pts.length;i++){const sl=(p,q)=>q[1]-p[1];if(i===pts.length-1||Math.abs(sl(pts[i],pts[i+1])-sl(pts[i-1],pts[i]))>1e-9){seg.push([pts[s0],pts[i]]);s0=i}}
+  let A=0,M=0;const rows=seg.filter(s=>s[0][1]+s[1][1]>0).map(([p,q])=>{const a=(q[0]-p[0])*(p[1]+q[1])/2,yb=p[0]+(q[0]-p[0])*(p[1]+2*q[1])/(3*(p[1]+q[1]));A+=a;M+=a*yb;return [p[0],q[0],p[1],q[1],a,yb]});
+  const P=plot(el.querySelector("#ccv"),{x0:0,x1:100,y0:0,y1:1.05,w:520,h:180,pad:{l:30,r:10,t:8,b:26}});P.clear();P.axes(tx("risk","risiko"),"μ",[0,25,50,75,100],[0,1]);
+  rows.forEach((s,i)=>P.el("path",{d:`M${P.X(s[0])},${P.Y(0)}L${P.X(s[0])},${P.Y(s[2])}L${P.X(s[1])},${P.Y(s[3])}L${P.X(s[1])},${P.Y(0)}Z`,fill:i%2?c.a1:c.a2,"fill-opacity":.45,stroke:c.ink}));
+  if(A)P.el("line",{x1:P.X(M/A),x2:P.X(M/A),y1:P.Y(0),y2:P.Y(1),stroke:c.bad,"stroke-width":3});
+  el.querySelector("#cct").innerHTML=`<table class="t small mono" style="text-align:center"><tr><th>[y₁,y₂]</th><th>h₁</th><th>h₂</th><th>A</th><th>ȳ</th></tr>${rows.map(s=>`<tr><td>[${s[0]},${s[1]}]</td><td>${f2(s[2])}</td><td>${f2(s[3])}</td><td>${f2(s[4])}</td><td>${f2(s[5])}</td></tr>`).join("")}<tr><th colspan="3">Σ</th><th>${f2(A)}</th><th>y* = ${A?f2(M/A):"—"}</th></tr></table>`}});
+
+/* 11 SUGENO FIRST ORDER */
+const SUG={low:[.1,.1,5],medium:[.3,.3,15],high:[.4,.4,40]};
+add({sec:S1,t:{en:"First-order Sugeno, computed",bm:"Sugeno tertib pertama, dikira"},html:`
+<div class="kicker rv">📐 ${L("Worked system","Sistem kerja")}</div><h2 class="rv">${L("Each rule outputs a plane; the system averages the planes","Setiap peraturan menghasilkan satah; sistem mempuratakan satah")}</h2>
+<div class="cols c2"><div class="rv"><div class="eq">z<sub>i</sub> = p<sub>i</sub>·r + q<sub>i</sub>·w + c<sub>i</sub> · y = Σ f<sub>i</sub> z<sub>i</sub> / Σ f<sub>i</sub> = Σ f̄<sub>i</sub> z<sub>i</sub></div>
+<table class="t small"><tr><th>${L("Consequent","Akibat")}</th><th>z = p·r + q·w + c</th></tr><tr><td>${nm("low")}</td><td class="mono">0.1r + 0.1w + 5</td></tr><tr><td>${nm("medium")}</td><td class="mono">0.3r + 0.3w + 15</td></tr><tr><td>${nm("high")}</td><td class="mono">0.4r + 0.4w + 40</td></tr></table>
+${slider("sr",L("Rain","Hujan"),0,100,45)}${slider("sw",L("Level","Paras"),0,100,70)}</div>
+<div class="rv"><div id="stab"></div><div class="readout" id="sres"></div><div class="call fact"><b>${L("Why ANFIS loves this","Mengapa ANFIS menyukainya")}</b>${L("y is linear in p, q, c once the firing strengths are fixed — so least squares fits the consequents in one shot, while gradient descent tunes the memberships.","y adalah linear dalam p, q, c apabila kekuatan nyalaan ditetapkan — jadi kuasa dua terkecil memuatkan akibat sekali gus, manakala penurunan kecerunan menala keahlian.")}</div></div></div>`,
+ init(el){bind(el,["sr","sw"],()=>this.show(el))},
+ show(el){const r=val(el,"sr"),w=val(el,"sw");const rows=RULES.map(([a,b,o])=>{const f=Math.min(mu(MF.rain[a],r),mu(MF.level[b],w)),p=SUG[o],z=p[0]*r+p[1]*w+p[2];return {a,b,o,f,z}}).filter(x=>x.f>0);const sf=rows.reduce((s,x)=>s+x.f,0);
+  el.querySelector("#stab").innerHTML=`<table class="t small mono" style="text-align:center"><tr><th>${tx("rule","peraturan")}</th><th>f</th><th>f̄ = f/Σf</th><th>z</th><th>f̄·z</th></tr>${rows.map(x=>`<tr><td style="font-family:var(--fb)">${nm(x.a)}∧${nm(x.b)}→${nm(x.o)}</td><td>${f3(x.f)}</td><td>${f3(x.f/sf)}</td><td>${f2(x.z)}</td><td>${f2(x.f/sf*x.z)}</td></tr>`).join("")}<tr><th>Σ</th><th>${f3(sf)}</th><th>1.000</th><th></th><th>${f2(rows.reduce((s,x)=>s+x.f/sf*x.z,0))}</th></tr></table>`;
+  el.querySelector("#sres").innerHTML=`<span class="r" style="font-size:1.05rem"><b>y</b>${sf?f2(rows.reduce((s,x)=>s+x.f*x.z,0)/sf):"—"}</span>`}});
+
+/* 12 PRACTICE T1 */
+function genT1(){const t=Math.floor(Math.random()*4);
+ if(t===0){const a=rnd(.1,.9,.1),b=rnd(.1,.9,.1),prod=Math.random()<.5;return {lv:"l1",q:L(`μ<sub>A</sub> = ${f2(a)}, μ<sub>B</sub> = ${f2(b)}. Firing strength with AND = ${prod?"product":"min"}?`,`μ<sub>A</sub> = ${f2(a)}, μ<sub>B</sub> = ${f2(b)}. Kekuatan nyalaan dengan DAN = ${prod?"hasil darab":"min"}?`),ans:prod?a*b:Math.min(a,b),sol:`<div class="eq">${prod?`${f2(a)} × ${f2(b)} = ${f3(a*b)}`:`min(${f2(a)}, ${f2(b)}) = ${f2(Math.min(a,b))}`}</div>`}}
+ if(t===1){const f1=rnd(.1,.9,.1),f2v=rnd(.1,.9,.1),z1=rnd(10,40,5),z2=rnd(50,90,5),y=(f1*z1+f2v*z2)/(f1+f2v);return {lv:"l2",q:L(`Zero-order Sugeno: rule 1 fires ${f2(f1)} with z₁ = ${z1}; rule 2 fires ${f2(f2v)} with z₂ = ${z2}. Output y?`,`Sugeno tertib sifar: peraturan 1 menyala ${f2(f1)} dengan z₁ = ${z1}; peraturan 2 menyala ${f2(f2v)} dengan z₂ = ${z2}. Output y?`),ans:y,tol:.05,sol:`<div class="eq">(${f2(f1)}·${z1} + ${f2(f2v)}·${z2}) / (${f2(f1)} + ${f2(f2v)}) = ${f2(f1*z1+f2v*z2)} / ${f2(f1+f2v)} = ${f2(y)}</div>`}}
+ if(t===2){const ys=[20,40,60,80],ms=ys.map(()=>rnd(0,1,.1));if(ms.every(m=>!m))ms[1]=.5;const s=ms.reduce((a,b)=>a+b,0),y=ms.reduce((a,m,i)=>a+m*ys[i],0)/s;return {lv:"l2",q:L(`Discrete output: μ(20)=${f2(ms[0])}, μ(40)=${f2(ms[1])}, μ(60)=${f2(ms[2])}, μ(80)=${f2(ms[3])}. Centroid?`,`Output diskret: μ(20)=${f2(ms[0])}, μ(40)=${f2(ms[1])}, μ(60)=${f2(ms[2])}, μ(80)=${f2(ms[3])}. Sentroid?`),ans:y,tol:.05,sol:`<div class="eq" style="white-space:normal">Σμ·y = ${ms.map((m,i)=>`${f2(m)}·${ys[i]}`).join(" + ")} = ${f2(s*y)} ; Σμ = ${f2(s)} ; y* = ${f2(y)}</div>`}}
+ const r=rnd(5,95,1),k=["light","moderate","heavy"][Math.floor(Math.random()*3)],p=MF.rain[k],m=mu(p,r);return {lv:"l3",q:L(`Using the flood sets, rain = ${r} mm/h. μ<sub>${NM[k][0]}</sub>(${r})? (set = trap(${p.join(", ")}))`,`Menggunakan set banjir, hujan = ${r} mm/j. μ<sub>${NM[k][1]}</sub>(${r})? (set = trap(${p.join(", ")}))`),ans:m,sol:`<div class="eq">trap(${r}; ${p.join(", ")}) = max(0, min((${r}−${p[0]})/(${p[1]}−${p[0]}), 1, (${p[3]}−${r})/(${p[3]}−${p[2]}))) = ${f3(m)}</div>`}}
+add({sec:S1,t:{en:"Practice: Type-1 calculations",bm:"Latihan: pengiraan Jenis-1"},noAutoDone:true,html:`
+<div class="kicker rv">🎲 ${L("Unlimited practice","Latihan tanpa had")}</div><h2 class="rv">${L("Four problem types, three levels","Empat jenis soalan, tiga tahap")}</h2>
+<div class="cols c2"><div id="p1a" class="rv"></div><div id="p1b" class="rv"></div></div>
+<div class="call tip rv"><b>${L("Aim","Sasaran")}</b>${L("Five correct in a row without opening the solution. Use a calculator — the point is the method, not mental arithmetic.","Lima betul berturut-turut tanpa membuka penyelesaian. Guna kalkulator — yang penting ialah kaedah, bukan aritmetik mental.")}</div>`,
+ init(el){practice(el.querySelector("#p1a"),genT1);practice(el.querySelector("#p1b"),genT1)}});
+
+/* 13 IT2 DEFINITIONS */
+add({sec:S2,t:{en:"Interval Type-2: the definitions",bm:"Jenis-2 selang: takrifan"},html:`
+<div class="kicker rv">📐 ${L("Formal definitions","Takrifan formal")}</div><h2 class="rv">${L("From a curve to a region","Daripada lengkung kepada kawasan")}</h2>
+<div class="cols c2"><div class="rv"><div class="eq">Ã = ∫<sub>x∈X</sub> ∫<sub>u∈J<sub>x</sub></sub> 1/(x,u) , J<sub>x</sub> ⊆ [0,1]</div><div class="eq">J<sub>x</sub> = [μ̲<sub>Ã</sub>(x), μ̄<sub>Ã</sub>(x)]</div><div class="eq">FOU(Ã) = ∪<sub>x∈X</sub> J<sub>x</sub></div>
+<div class="eq">f̲<sub>i</sub> = T(μ̲<sub>1</sub>(x₁), μ̲<sub>2</sub>(x₂)) · f̄<sub>i</sub> = T(μ̄<sub>1</sub>(x₁), μ̄<sub>2</sub>(x₂))</div></div>
+<div class="rv"><div class="card"><b>${L("Embedded sets (Mendel–John)","Set terbenam (Mendel–John)")}</b><p class="small">${L("Any Type-1 curve that stays inside the FOU is an embedded set. With N sample points and M grade levels per point there are M<sup>N</sup> of them — the IT2 set is their union. That is why IT2 maths reduces to working with just two of them: the upper and lower bounds.","Sebarang lengkung Jenis-1 yang kekal dalam FOU ialah set terbenam. Dengan N titik sampel dan M aras gred setiap titik terdapat M<sup>N</sup> daripadanya — set IT2 ialah kesatuannya. Sebab itu matematik IT2 berkurang kepada bekerja dengan dua sahaja: batas atas dan bawah.")}</p></div>
+<div class="call fact"><b>${L("Monotonicity does the work","Keekanadaan melakukan kerja")}</b>${L("t-norms are monotone, so the smallest firing comes from all lower grades and the largest from all upper grades. No search needed for the firing interval.","Norma-t adalah ekanada, jadi nyalaan terkecil datang daripada semua gred bawah dan terbesar daripada semua gred atas. Tiada carian diperlukan untuk selang nyalaan.")}</div></div></div>`});
+
+/* 14 IT2 FIRING CALC */
+add({sec:S2,t:{en:"Firing-interval calculator",bm:"Kalkulator selang nyalaan"},html:`
+<div class="kicker rv">🧮 ${L("Calculator","Kalkulator")}</div><h2 class="rv">${L("Two IT2 antecedents → one firing interval","Dua anteseden IT2 → satu selang nyalaan")}</h2>
+<div class="cols c2"><div class="sim rv">${slider("fx1",L("x₁ (rain)","x₁ (hujan)"),0,100,45)}${slider("fx2",L("x₂ (level)","x₂ (paras)"),0,100,70)}${slider("fu",L("FOU width U","Lebar FOU U"),0,15,5)}
+<label class="ctrl"><span>T</span><select id="ftn"><option value="min">min</option><option value="prod">${OL("product","hasil darab")}</option></select><span></span></label><svg id="fsv"></svg></div>
+<div class="rv"><div id="fst"></div></div></div>`,
+ init(el){el.querySelector("#ftn").onchange=()=>this.show(el);bind(el,["fx1","fx2","fu"],()=>this.show(el))},
+ show(el){const x1=val(el,"fx1"),x2=val(el,"fx2"),U=val(el,"fu"),T=el.querySelector("#ftn").value==="min"?Math.min:(a,b)=>a*b,c=C();
+  const lo1=tri(x1,10+U,35,60-U),hi1=tri(x1,10-U,35,60+U),lo2=tri(x2,40+U,65,85-U),hi2=tri(x2,40-U,65,85+U);
+  mountSteps(el.querySelector("#fst"),[L(`Antecedent 1 = ${nm("moderate")} rain, tri(10, 35, 60) with FOU ±${U}:`,`Anteseden 1 = hujan ${nm("moderate")}, tri(10, 35, 60) dengan FOU ±${U}:`)+`<div class="eq">μ̲₁ = tri(${x1}; ${10+U}, 35, ${60-U}) = ${f3(lo1)} · μ̄₁ = tri(${x1}; ${10-U}, 35, ${60+U}) = ${f3(hi1)}</div>`,
+   L(`Antecedent 2 = ${nm("alert")} level, tri(40, 65, 85):`,`Anteseden 2 = paras ${nm("alert")}, tri(40, 65, 85):`)+`<div class="eq">μ̲₂ = ${f3(lo2)} · μ̄₂ = ${f3(hi2)}</div>`,
+   `<div class="eq">f̲ = T(${f3(lo1)}, ${f3(lo2)}) = ${f3(T(lo1,lo2))}</div><div class="eq">f̄ = T(${f3(hi1)}, ${f3(hi2)}) = ${f3(T(hi1,hi2))}</div>`,`<b>[f̲, f̄] = [${f3(T(lo1,lo2))}, ${f3(T(hi1,hi2))}]</b> — ${L("width","lebar")} ${f3(T(hi1,hi2)-T(lo1,lo2))}`]);
+  const P=plot(el.querySelector("#fsv"),{x0:0,x1:100,y0:0,y1:1.05,w:520,h:200,pad:{l:30,r:10,t:8,b:26}});P.clear();P.axes("x","μ",[0,25,50,75,100],[0,1]);
+  [[10,35,60,x1,c.a1],[40,65,85,x2,c.acc]].forEach(([a,b,cc,x,col])=>{P.el("path",{d:P.band(z=>tri(z,a+U,b,cc-U),z=>tri(z,a-U,b,cc+U)),fill:col,"fill-opacity":.25});P.el("line",{x1:P.X(x),x2:P.X(x),y1:P.Y(tri(x,a+U,b,cc-U)),y2:P.Y(tri(x,a-U,b,cc+U)),stroke:col,"stroke-width":6,"stroke-linecap":"round"})})}});
+
+/* 15 KM STEPPER */
+add({sec:S2,t:{en:"Karnik–Mendel, iteration by iteration",bm:"Karnik–Mendel, lelaran demi lelaran"},html:`
+<div class="kicker rv">🔁 ${L("Algorithm stepper","Pelangkah algoritma")}</div><h2 class="rv">${L("Find the switch point, update, repeat","Cari titik suis, kemas kini, ulang")}</h2>
+<div class="cols c2"><div class="rv"><div class="card small"><b>KM ${L("for","untuk")} y<sub>l</sub></b><ol class="tight"><li>${L("Sort rules by y<sub>i</sub>. Start with average weights f<sub>i</sub> = (f̲<sub>i</sub>+f̄<sub>i</sub>)/2 → y′.","Isih peraturan mengikut y<sub>i</sub>. Mula dengan pemberat purata f<sub>i</sub> = (f̲<sub>i</sub>+f̄<sub>i</sub>)/2 → y′.")}</li>
+<li>${L("Find k with y<sub>k</sub> ≤ y′ ≤ y<sub>k+1</sub>.","Cari k dengan y<sub>k</sub> ≤ y′ ≤ y<sub>k+1</sub>.")}</li><li>${L("Weights: f̄ for i ≤ k, f̲ for i &gt; k → new y″.","Pemberat: f̄ untuk i ≤ k, f̲ untuk i &gt; k → y″ baharu.")}</li><li>${L("If y″ = y′ stop; else y′ ← y″ and go to 2.","Jika y″ = y′ berhenti; jika tidak y′ ← y″ dan ke langkah 2.")}</li></ol>${L("For y<sub>r</sub> swap: f̲ for i ≤ k, f̄ for i &gt; k.","Untuk y<sub>r</sub> tukar: f̲ untuk i ≤ k, f̄ untuk i &gt; k.")}</div>
+<div id="kmin" style="overflow-x:auto;margin-top:8px"></div><div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap"><button class="btn" id="kmf">🌊 ${L("Flood example (45/70)","Contoh banjir (45/70)")}</button><button class="btn" id="kmr">🎲 ${L("Random 5-rule example","Contoh rawak 5 peraturan")}</button></div></div>
+<div class="rv"><label class="ctrl"><span>${L("Compute","Kira")}</span><select id="kms"><option value="l">y_l</option><option value="r">y_r</option></select><span></span></label><div id="kmst"></div><div class="readout" id="kmres"></div></div></div>`,
+ notes:{en:"<p>KM converges monotonically in at most N iterations (usually 2–4). The default example is the flood system at 45 mm/h, 70%, U = 5: four active rules with centres 50, 85, 85, 85. Compare the result with the exhaustive search in the Module A simulator — they agree.</p>",bm:"<p>KM menumpu secara ekanada dalam paling banyak N lelaran (lazimnya 2–4). Contoh lalai ialah sistem banjir pada 45 mm/j, 70%, U = 5: empat peraturan aktif dengan pusat 50, 85, 85, 85. Bandingkan hasil dengan carian menyeluruh dalam simulator Modul A — keputusannya sama.</p>"},
+ init(el){const flood=()=>{this.d={y:[50,85,85,85],fl:[.5,0,0,0],fu:[2/3,.2,2/7,.2]};this.show(el)};const rand=()=>{const y=[...Array(5)].map(()=>rnd(10,90,5)),fl=y.map(()=>rnd(0,.6,.05));this.d={y,fl,fu:fl.map(v=>Math.min(1,v+rnd(.05,.4,.05)))};this.show(el)};
+  el.querySelector("#kmf").onclick=flood;el.querySelector("#kmr").onclick=rand;el.querySelector("#kms").onchange=()=>{el.querySelector("#kmst")._k=1;this.show(el)};flood()},
+ show(el){const d=this.d,side=el.querySelector("#kms").value;el.querySelector("#kmin").innerHTML=`<table class="mtx"><tr><th>i</th>${d.y.map((_,i)=>`<th>${i+1}</th>`).join("")}</tr>${[["y","y"],["f̲","fl"],["f̄","fu"]].map(([lab,k])=>`<tr><th>${lab}</th>${d[k].map((v,i)=>`<td><input class="cell-in" data-k="${k}" data-i="${i}" type="number" step=".01" value="${k==="y"?v:(+v).toFixed(3)}"></td>`).join("")}</tr>`).join("")}</table>`;
+  el.querySelectorAll("#kmin .cell-in").forEach(c=>c.onchange=()=>{let v=+c.value||0;if(c.dataset.k!=="y")v=Math.max(0,Math.min(1,v));d[c.dataset.k][+c.dataset.i]=v;if(c.dataset.k==="fl"&&d.fu[+c.dataset.i]<v)d.fu[+c.dataset.i]=v;this.show(el)});
+  const R=kmTrace(d.y,d.fl,d.fu,side);const steps=[`${L("Sorted","Diisih")}: <span class="mono">y = [${R.Y.join(", ")}] · f̲ = [${R.FL.map(f3).join(", ")}] · f̄ = [${R.FU.map(f3).join(", ")}]</span>`];
+  R.it.forEach((s,n)=>steps.push(`<b>${L("Iteration","Lelaran")} ${n+1}</b>: y′ = ${f3(s.yp)} → k = ${s.k} → ${L("weights","pemberat")} <span class="mono">[${s.w.map(f3).join(", ")}]</span><div class="eq">y″ = Σw·y / Σw = ${f3(s.w.reduce((a,v,i)=>a+v*R.Y[i],0))} / ${f3(s.w.reduce((a,b)=>a+b,0))} = ${f3(s.yn)}</div>${Math.abs(s.yn-s.yp)<1e-9?"✔ "+L("y″ = y′ → converged","y″ = y′ → menumpu"):""}`));
+  steps.push(`<b>y<sub>${side}</sub> = ${f3(R.val)}</b>`);mountSteps(el.querySelector("#kmst"),steps);
+  const Lr=kmTrace(d.y,d.fl,d.fu,"l").val,Rr=kmTrace(d.y,d.fl,d.fu,"r").val;el.querySelector("#kmres").innerHTML=`<span class="r"><b>[y<sub>l</sub>, y<sub>r</sub>]</b>[${f2(Lr)}, ${f2(Rr)}]</span><span class="r"><b>y</b>${f2((Lr+Rr)/2)}</span><span class="r"><b>${tx("iterations","lelaran")}</b>${R.it.length}</span>`}});
+
+/* 16 CLOSED FORMS */
+add({sec:S2,t:{en:"Closed-form alternatives to KM",bm:"Alternatif bentuk tertutup kepada KM"},html:`
+<div class="kicker rv">⚡ ${L("Compare","Bandingkan")}</div><h2 class="rv">${L("When you can't afford iterations","Apabila lelaran tidak mampu ditanggung")}</h2>
+<div class="cols c2"><div class="rv"><table class="t small"><tr><th>${L("Method","Kaedah")}</th><th>${L("Formula","Formula")}</th></tr>
+<tr><td>Nie–Tan (NT)</td><td class="mono">Σ y<sub>i</sub>(f̲<sub>i</sub>+f̄<sub>i</sub>) / Σ(f̲<sub>i</sub>+f̄<sub>i</sub>)</td></tr>
+<tr><td>Begian–Melek–Mendel (BMM)</td><td class="mono">m·Σf̲<sub>i</sub>y<sub>i</sub>/Σf̲<sub>i</sub> + n·Σf̄<sub>i</sub>y<sub>i</sub>/Σf̄<sub>i</sub> (m=n=½)</td></tr>
+<tr><td>${L("KM midpoint","Titik tengah KM")}</td><td class="mono">(y<sub>l</sub> + y<sub>r</sub>)/2</td></tr>
+<tr><td>${L("Two-rule closed form","Bentuk tertutup dua peraturan")}</td><td class="mono">y<sub>l</sub> = (f̄₁y₁+f̲₂y₂)/(f̄₁+f̲₂), y<sub>r</sub> = (f̲₁y₁+f̄₂y₂)/(f̲₁+f̄₂), y₁&lt;y₂</td></tr></table>
+<div class="call fact"><b>${L("Trade-off","Pertukaran")}</b>${L("NT and BMM are O(N) and differentiable — popular in learned IT2 systems. KM gives the exact centroid interval (the uncertainty information) at O(N log N) plus iterations.","NT dan BMM berkos O(N) dan boleh dibeza — popular dalam sistem IT2 yang dipelajari. KM memberi selang sentroid tepat (maklumat ketidakpastian) pada O(N log N) serta lelaran.")}</div></div>
+<div class="sim rv">${slider("cu",L("FOU width U (flood 45/70)","Lebar FOU U (banjir 45/70)"),0,15,5)}<svg id="cfv"></svg><div class="readout" id="cfr"></div></div></div>`,
+ init(el){bind(el,["cu"],()=>this.show(el))},
+ show(el){const U=val(el,"cu"),r=45,w=70,c=C();const it=(p,x)=>{const [a,b,cc,d]=p;return [trap(x,a===b?a:Math.min(a+U,b),b,cc,cc===d?d:Math.max(d-U,cc)),trap(x,a===b?a:a-U,b,cc,cc===d?d:d+U)]};
+  const CEN={low:15,medium:50,high:85};const y=[],fl=[],fu=[];RULES.forEach(([a,b,o])=>{const A=it(MF.rain[a],r),B=it(MF.level[b],w);if(Math.min(A[1],B[1])>0){y.push(CEN[o]);fl.push(Math.min(A[0],B[0]));fu.push(Math.min(A[1],B[1]))}});
+  const yl=kmTrace(y,fl,fu,"l").val,yr=kmTrace(y,fl,fu,"r").val,s=(a)=>a.reduce((p,q)=>p+q,0);const nt=s(y.map((v,i)=>v*(fl[i]+fu[i])))/s(fl.map((v,i)=>v+fu[i]));const sl=s(fl),su=s(fu);const upA=su?s(y.map((v,i)=>v*fu[i]))/su:NaN,loA=sl?s(y.map((v,i)=>v*fl[i]))/sl:upA,bmm=.5*loA+.5*upA;
+  const V=[["KM",(yl+yr)/2,c.a1],["Nie–Tan",nt,c.a2],["BMM",bmm,c.acc]];const P=plot(el.querySelector("#cfv"),{x0:40,x1:80,y0:0,y1:3.5,w:520,h:170,pad:{l:80,r:10,t:8,b:26}});P.clear();P.axes(tx("risk","risiko"),"",[40,50,60,70,80],[]);
+  P.el("rect",{x:P.X(yl),width:Math.max(2,P.X(yr)-P.X(yl)),y:P.Y(3.4),height:P.Y(0)-P.Y(3.4),fill:c.a1,"fill-opacity":.12});V.forEach((v,i)=>{P.el("circle",{cx:P.X(v[1]),cy:P.Y(2.8-i),r:8,fill:v[2]});P.el("text",{x:8,y:P.Y(2.8-i)+4,"font-size":13,fill:v[2],"font-weight":700}).textContent=v[0]});
+  el.querySelector("#cfr").innerHTML=`<span class="r"><b>[y<sub>l</sub>, y<sub>r</sub>]</b>[${f2(yl)}, ${f2(yr)}]</span>${V.map(v=>`<span class="r" style="color:${v[2]}"><b>${v[0]}</b>${f2(v[1])}</span>`).join("")}`}});
+
+/* 17 PRACTICE IT2 */
+function genT2(){const t=Math.floor(Math.random()*3);
+ if(t===0){const a=[rnd(.1,.6,.05),0],b=[rnd(.1,.6,.05),0];a[1]=Math.min(1,a[0]+rnd(.1,.4,.05));b[1]=Math.min(1,b[0]+rnd(.1,.4,.05));const up=Math.random()<.5;return {lv:"l1",q:L(`Antecedents [${f2(a[0])}, ${f2(a[1])}] and [${f2(b[0])}, ${f2(b[1])}], T = min. ${up?"Upper":"Lower"} firing?`,`Anteseden [${f2(a[0])}, ${f2(a[1])}] dan [${f2(b[0])}, ${f2(b[1])}], T = min. Nyalaan ${up?"atas":"bawah"}?`),ans:up?Math.min(a[1],b[1]):Math.min(a[0],b[0]),sol:`<div class="eq">${up?`f̄ = min(${f2(a[1])}, ${f2(b[1])})`:`f̲ = min(${f2(a[0])}, ${f2(b[0])})`} = ${f2(up?Math.min(a[1],b[1]):Math.min(a[0],b[0]))}</div>`}}
+ const y1=rnd(10,40,5),y2=rnd(55,90,5),l1=rnd(.1,.5,.05),u1=Math.min(1,l1+rnd(.1,.4,.05)),l2=rnd(.1,.5,.05),u2=Math.min(1,l2+rnd(.1,.4,.05));
+ if(t===1){const nt=(y1*(l1+u1)+y2*(l2+u2))/(l1+u1+l2+u2);return {lv:"l2",q:L(`Two rules: y₁=${y1} [${f2(l1)}, ${f2(u1)}], y₂=${y2} [${f2(l2)}, ${f2(u2)}]. Nie–Tan output?`,`Dua peraturan: y₁=${y1} [${f2(l1)}, ${f2(u1)}], y₂=${y2} [${f2(l2)}, ${f2(u2)}]. Output Nie–Tan?`),ans:nt,tol:.05,sol:`<div class="eq" style="white-space:normal">(${y1}·${f2(l1+u1)} + ${y2}·${f2(l2+u2)}) / (${f2(l1+u1)} + ${f2(l2+u2)}) = ${f2(nt)}</div>`}}
+ const left=Math.random()<.5,v=left?(u1*y1+l2*y2)/(u1+l2):(l1*y1+u2*y2)/(l1+u2);return {lv:"l3",q:L(`Two rules: y₁=${y1} [${f2(l1)}, ${f2(u1)}], y₂=${y2} [${f2(l2)}, ${f2(u2)}]. Compute y<sub>${left?"l":"r"}</sub>.`,`Dua peraturan: y₁=${y1} [${f2(l1)}, ${f2(u1)}], y₂=${y2} [${f2(l2)}, ${f2(u2)}]. Kira y<sub>${left?"l":"r"}</sub>.`),ans:v,tol:.05,
+  sol:`<div class="eq">${left?`(f̄₁y₁ + f̲₂y₂)/(f̄₁ + f̲₂) = (${f2(u1)}·${y1} + ${f2(l2)}·${y2})/(${f2(u1)} + ${f2(l2)})`:`(f̲₁y₁ + f̄₂y₂)/(f̲₁ + f̄₂) = (${f2(l1)}·${y1} + ${f2(u2)}·${y2})/(${f2(l1)} + ${f2(u2)})`} = ${f2(v)}</div>`}}
+add({sec:S2,t:{en:"Practice: IT2 calculations",bm:"Latihan: pengiraan IT2"},noAutoDone:true,html:`
+<div class="kicker rv">🎲 ${L("Unlimited practice","Latihan tanpa had")}</div><h2 class="rv">${L("Firing intervals, Nie–Tan and two-rule KM","Selang nyalaan, Nie–Tan dan KM dua peraturan")}</h2>
+<div class="cols c2"><div id="p2a" class="rv"></div><div id="p2b" class="rv"></div></div>`,
+ init(el){practice(el.querySelector("#p2a"),genT2);practice(el.querySelector("#p2b"),genT2)}});
+
+/* 18 QUIZ */
+add({sec:S3,t:{en:"Maths checkpoint",bm:"Titik semak matematik"},noAutoDone:true,html:`
+<div class="kicker rv">✅ ${L("Formative assessment","Pentaksiran formatif")} · 6 ${L("items","item")}</div><h2 class="rv">${L("Maths checkpoint A-M","Titik semak matematik A-M")}</h2>
+<div class="rv">${quiz({id:"fzM",items:[
+ {q:{en:"A = 0.2/1 + 0.7/2 + 1/3. What is |A| (sigma-count)?",bm:"A = 0.2/1 + 0.7/2 + 1/3. Berapakah |A| (kiraan sigma)?"},o:["1.0","1.9","3","0.63"],a:1,why:{en:"Sum the grades: 0.2 + 0.7 + 1 = 1.9. The “/” pairs grade with element.",bm:"Jumlahkan gred: 0.2 + 0.7 + 1 = 1.9. “/” memasangkan gred dengan unsur."}},
+ {q:{en:"α-cut of tri(20, 50, 80) at α = 0.5?",bm:"Potongan-α bagi tri(20, 50, 80) pada α = 0.5?"},o:["[25, 75]","[35, 65]","[40, 60]","[20, 80]"],a:1,why:{en:"[20 + 0.5·30, 80 − 0.5·30] = [35, 65].",bm:"[20 + 0.5·30, 80 − 0.5·30] = [35, 65]."}},
+ {q:{en:"Max–min composition: R row = (0.9, 0.3), S column = (0.4, 0.8). T = ?",bm:"Gubahan maks–min: baris R = (0.9, 0.3), lajur S = (0.4, 0.8). T = ?"},o:["0.3","0.4","0.8","0.36"],a:1,why:{en:"max(min(0.9,0.4), min(0.3,0.8)) = max(0.4, 0.3) = 0.4.",bm:"max(min(0.9,0.4), min(0.3,0.8)) = max(0.4, 0.3) = 0.4."}},
+ {q:{en:"A trapezoid segment from y=40 (h=0.6) to y=50 (h=0.6) has area…",bm:"Segmen trapezium dari y=40 (h=0.6) hingga y=50 (h=0.6) mempunyai luas…"},o:["3","6","0.6","12"],a:1,why:{en:"(50−40)(0.6+0.6)/2 = 6; its centroid is the midpoint 45.",bm:"(50−40)(0.6+0.6)/2 = 6; sentroidnya ialah titik tengah 45."}},
+ {q:{en:"In KM for y_l, rules left of the switch point use…",bm:"Dalam KM untuk y_l, peraturan di kiri titik suis menggunakan…"},o:[{en:"lower firing f̲",bm:"nyalaan bawah f̲"},{en:"upper firing f̄",bm:"nyalaan atas f̄"},{en:"the average",bm:"purata"},{en:"zero",bm:"sifar"}],a:1,why:{en:"To minimise the weighted average, give the small y values as much weight as possible: f̄ on the left, f̲ on the right.",bm:"Untuk meminimumkan purata berpemberat, beri nilai y kecil pemberat sebanyak mungkin: f̄ di kiri, f̲ di kanan."}},
+ {q:{en:"Two rules y₁=20 [0.2,0.6], y₂=80 [0.4,0.5]. Nie–Tan output?",bm:"Dua peraturan y₁=20 [0.2,0.6], y₂=80 [0.4,0.5]. Output Nie–Tan?"},o:["50.0","51.8","44.7","55.3"],a:1,why:{en:"Weights are f̲+f̄: 0.8 and 0.9. (20·0.8 + 80·0.9)/(0.8 + 0.9) = 88/1.7 ≈ 51.8.",bm:"Pemberat ialah f̲+f̄: 0.8 dan 0.9. (20·0.8 + 80·0.9)/(0.8 + 0.9) = 88/1.7 ≈ 51.8."}}]})}</div>`});
+
+/* 19 FORMULA SHEET */
+add({sec:S3,t:{en:"Formula sheet",bm:"Helaian formula"},html:`
+<div class="kicker rv">📄 ${L("Keep this","Simpan ini")}</div><h2 class="rv">${L("Fuzzy logic formula sheet","Helaian formula logik kabur")}</h2>
+<div class="cols c3 rv">
+<div class="card small"><b>${L("Sets","Set")}</b><div class="mono">∪ max · ∩ min · ¬ 1−μ<br>|A| = Σμ · h = max μ<br>A<sub>α</sub> = [a+α(b−a), c−α(c−b)]<br>very μ² · somewhat √μ<br>S(A,B) = |A∩B|/|A|</div></div>
+<div class="card small"><b>${L("Inference (T1)","Inferens (J1)")}</b><div class="mono">f<sub>i</sub> = T(μ<sub>1</sub>, μ<sub>2</sub>)<br>Mamdani: min(f, μ<sub>B</sub>) · Larsen: f·μ<sub>B</sub><br>agg: max<sub>i</sub><br>y* = Σμy/Σμ<br>A<sub>s</sub>=(Δy)(h₁+h₂)/2<br>Sugeno: Σf<sub>i</sub>z<sub>i</sub>/Σf<sub>i</sub></div></div>
+<div class="card small"><b>IT2</b><div class="mono">J<sub>x</sub> = [μ̲(x), μ̄(x)]<br>f̲ = T(μ̲…), f̄ = T(μ̄…)<br>y<sub>l</sub>: f̄ left / f̲ right<br>y<sub>r</sub>: f̲ left / f̄ right<br>y = (y<sub>l</sub>+y<sub>r</sub>)/2<br>NT: Σy(f̲+f̄)/Σ(f̲+f̄)</div></div></div>
+<div class="cols c2" style="margin-top:12px"><ol class="refs rv">
+<li>Zadeh, L. A. (1965). Fuzzy sets. <a href="https://doi.org/10.1016/S0019-9958(65)90241-X" target="_blank" rel="noopener">doi.org/10.1016/S0019-9958(65)90241-X</a></li>
+<li>Zadeh, L. A. (1975). The concept of a linguistic variable… <a href="https://doi.org/10.1016/0020-0255(75)90036-5" target="_blank" rel="noopener">doi.org/10.1016/0020-0255(75)90036-5</a></li>
+<li>Takagi, T., &amp; Sugeno, M. (1985). <a href="https://doi.org/10.1109/TSMC.1985.6313399" target="_blank" rel="noopener">doi.org/10.1109/TSMC.1985.6313399</a></li></ol>
+<ol class="refs rv" start="4"><li>Karnik, N. N., Mendel, J. M., &amp; Liang, Q. (1999). Type-2 fuzzy logic systems. <a href="https://doi.org/10.1109/91.811231" target="_blank" rel="noopener">doi.org/10.1109/91.811231</a></li>
+<li>Mendel, J. M., &amp; John, R. I. (2002). Type-2 fuzzy sets made simple. <a href="https://doi.org/10.1109/91.995115" target="_blank" rel="noopener">doi.org/10.1109/91.995115</a></li>
+<li>Mendel, J. M. (2017). <i>Uncertain Rule-Based Fuzzy Systems</i> (2nd ed.). <a href="https://doi.org/10.1007/978-3-319-51370-6" target="_blank" rel="noopener">doi.org/10.1007/978-3-319-51370-6</a></li></ol></div>
+<p class="rv"><a class="btn" href="deck-fuzzy.html">← ${L("Module A","Modul A")}</a> <a class="btn pri" href="deck-ann-math.html">${L("Module B-M: maths of neural networks","Modul B-M: matematik rangkaian neural")} →</a></p>`});
+
+/* ===== Challenges (attempt → check → worked solution) ===== */
+const {ni,num,near,svgDrag,dnd,mkR}=T6544;
+const SC={en:"Capstone: smart cooling",bm:"Projek akhir: penyejukan pintar"};
+const cent=(agg,x0=0,x1=100,st=.5)=>{let A=0,M=0;for(let y=x0;y<x1-1e-9;y+=st){const a=agg(y),b=agg(y+st);if(a+b<=0)continue;const ar=st*(a+b)/2,yb=y+st*(a+2*b)/(3*(a+b));A+=ar;M+=ar*yb}return A?M/A:NaN};
+const byT=(en)=>slides.find(s=>s.t.en===en);
+const chipHTML=(id,txt,cls="")=>`<span class="chip ${cls}" data-chip data-id="${id}">${txt}</span>`;
+
+/* 1 set operations — drag bars */
+byT("Discrete set operations").ch={id:"fm-sets",verbs:["drag"],title:{en:"Build the result set",bm:"Bina set hasil"},
+ hints:[{en:"Work element by element: each column only depends on the two bars above it.",bm:"Kerja unsur demi unsur: setiap lajur hanya bergantung pada dua bar di atasnya."},{en:"Union keeps the taller bar, intersection the shorter, complement is 1 − μ, ‘very’ squares μ.",bm:"Kesatuan mengekalkan bar lebih tinggi, persilangan yang lebih rendah, pelengkap ialah 1 − μ, ‘sangat’ mengkuasaduakan μ."}],
+ build(body,R){const X=["20%","40%","60%","80%","100%"],A=X.map(()=>R.step(0,1,.1)),B=X.map(()=>R.step(0,1,.1)),op=R.pick(["u","i","n","v"]);
+  const OPS={u:[(a,b)=>Math.max(a,b),"A ∪ B","max"],i:[(a,b)=>Math.min(a,b),"A ∩ B","min"],n:[a=>1-a,"¬A","1 − μA"],v:[a=>a*a,tx("very A","sangat A"),"μA²"]};const T=A.map((a,i)=>OPS[op][0](a,B[i])),U=X.map(()=>0);
+  body.innerHTML=`<svg class="dragsvg" viewBox="0 0 560 240"></svg><p class="small muted">${L("Thin bars: <b style='color:var(--a1)'>A</b> and <b style='color:var(--acc)'>B</b>. Drag the wide bars (snap 0.05).","Bar nipis: <b style='color:var(--a1)'>A</b> dan <b style='color:var(--acc)'>B</b>. Seret bar lebar (lompatan 0.05).")}</p>`;const svg=body.querySelector("svg"),c=C();
+  const P=plot(svg,{x0:-.6,x1:4.6,y0:0,y1:1.08,w:560,h:240,pad:{l:30,r:10,t:10,b:28}});
+  const draw=()=>{P.clear();P.axes("","μ",[],[0,.5,1]);X.forEach((x,i)=>{const bw=P.X(.14)-P.X(0);P.el("rect",{x:P.X(i-.42),width:bw,y:P.Y(A[i]),height:P.Y(0)-P.Y(A[i]),fill:c.a1});P.el("rect",{x:P.X(i-.25),width:bw,y:P.Y(B[i]),height:P.Y(0)-P.Y(B[i]),fill:c.acc});
+   P.el("rect",{x:P.X(i-.05),width:P.X(.42)-P.X(0),y:P.Y(U[i]),height:P.Y(0)-P.Y(U[i]),fill:c.a2,"fill-opacity":.75,rx:4});P.el("circle",{cx:P.X(i+.16),cy:P.Y(U[i]),r:9,fill:"#fff",stroke:c.a2,"stroke-width":3});
+   P.el("text",{x:P.X(i+.16),y:P.Y(U[i])-14,"text-anchor":"middle","font-size":11,"font-weight":700}).textContent=U[i].toFixed(2);P.el("text",{x:P.X(i),y:P.H-8,"text-anchor":"middle","font-size":11}).textContent=x})};
+  svgDrag(svg,()=>X.map((_,i)=>({id:i,x:P.X(i+.16),y:P.Y(U[i])})),(id,x,y)=>{U[id]=Math.max(0,Math.min(1,Math.round(P.iY(y)/.05)*.05));draw()});draw();
+  return {task:{en:`Drag the wide bars to build <b>${OPS[op][1]}</b> (${OPS[op][2]}).`,bm:`Seret bar lebar untuk membina <b>${OPS[op][1]}</b> (${OPS[op][2]}).`},
+   check:()=>{const bad=U.map((u,i)=>Math.abs(u-T[i])>.03?X[i]:null).filter(Boolean);return bad.length?{ok:false,msg:{en:"Check these elements: "+bad.join(", "),bm:"Semak unsur ini: "+bad.join(", ")}}:{ok:true}},
+   answer:()=>T.map(f2).join(" · "),reveal:()=>{T.forEach((t,i)=>U[i]=t);draw()},sol:()=>`<div class="eq" style="white-space:normal">${X.map((x,i)=>`${x}: ${op==="u"?`max(${f2(A[i])}, ${f2(B[i])})`:op==="i"?`min(${f2(A[i])}, ${f2(B[i])})`:op==="n"?`1 − ${f2(A[i])}`:`${f2(A[i])}²`} = <b>${f2(T[i])}</b>`).join("<br>")}</div>`}}};
+
+/* 2 membership evaluation — type */
+byT("Evaluating a membership function").ch={id:"fm-mf",verbs:["type"],title:{en:"Evaluate three points",bm:"Nilai tiga titik"},
+ hints:[{en:"First decide which piece each x falls in: left of a, rising edge, falling edge, or right of c.",bm:"Mula-mula tentukan cebisan bagi setiap x: kiri a, tepi menaik, tepi menurun, atau kanan c."},{en:"Rising edge: (x − a)/(b − a). Falling edge: (c − x)/(c − b).",bm:"Tepi menaik: (x − a)/(b − a). Tepi menurun: (c − x)/(c − b)."}],
+ build(body,R){const a=R.step(0,30,5),b=a+R.step(15,30,5),c=b+R.step(15,30,5);const xs=[R.int(a+1,b-1),R.int(b+1,c-1),R.pick([b,Math.max(0,a-R.int(1,5)),c+R.int(1,5)])];const ans=xs.map(x=>tri(x,a,b,c));
+  body.innerHTML=`<div style="display:flex;gap:14px;flex-wrap:wrap">${xs.map((x,i)=>`<label>μ(${x}) = ${ni("m"+i)}</label>`).join("")}</div>`;
+  return {task:{en:`For <b>tri(${a}, ${b}, ${c})</b>, type the membership at each x (2 decimals).`,bm:`Bagi <b>tri(${a}, ${b}, ${c})</b>, taip keahlian pada setiap x (2 tempat perpuluhan).`},
+   check:()=>{const w=xs.filter((x,i)=>!near(num(body,"m"+i),ans[i],.011));return w.length?{ok:false,msg:{en:"Recheck μ("+w.join("), μ(")+")",bm:"Semak semula μ("+w.join("), μ(")+")"}}:{ok:true}},
+   answer:()=>ans.map(f2).join(" · "),reveal:()=>ans.forEach((v,i)=>body.querySelector(".m"+i).value=f2(v)),
+   sol:()=>`<div class="eq" style="white-space:normal">${xs.map((x,i)=>`μ(${x}) = ${x<=a||x>=c?"0 (outside support)":x<=b?`(${x}−${a})/(${b}−${a})`:`(${c}−${x})/(${c}−${b})`} = <b>${f3(ans[i])}</b>`).join("<br>")}</div>`}}};
+
+/* 3 alpha-cut — drag two handles */
+byT("α-cuts & the resolution principle").ch={id:"fm-alpha",verbs:["drag"],title:{en:"Mark the α-cut",bm:"Tandakan potongan-α"},
+ hints:[{en:"The α-cut is where the curve is at or above the dashed line.",bm:"Potongan-α ialah kawasan di mana lengkung berada pada atau di atas garis putus-putus."},{en:"Left end: a + α(b − a). Right end: c − α(c − b).",bm:"Hujung kiri: a + α(b − a). Hujung kanan: c − α(c − b)."}],
+ build(body,R){const a=R.step(5,30,5),b=a+R.step(15,30,5),c=b+R.step(15,30,5),al=R.step(.2,.8,.1),L0=a+al*(b-a),R0=c-al*(c-b);const H=[3,97];
+  body.innerHTML=`<svg class="dragsvg" viewBox="0 0 560 230"></svg>`;const svg=body.querySelector("svg"),col=C();const P=plot(svg,{x0:0,x1:100,y0:0,y1:1.08,w:560,h:230});
+  const draw=()=>{P.clear();P.axes("x","μ",[0,25,50,75,100],[0,al,1]);P.el("path",{d:P.path(z=>tri(z,a,b,c),300),fill:"none",stroke:col.a1,"stroke-width":3});P.el("line",{x1:P.X(0),x2:P.X(100),y1:P.Y(al),y2:P.Y(al),stroke:col.ink,"stroke-dasharray":"5 4"});
+   P.el("rect",{x:P.X(Math.min(...H)),width:Math.abs(P.X(H[1])-P.X(H[0])),y:P.Y(0)-10,height:10,fill:col.a2,"fill-opacity":.6});H.forEach(h=>{P.el("line",{x1:P.X(h),x2:P.X(h),y1:P.Y(0),y2:P.Y(1.05),stroke:col.a2,"stroke-width":2});P.el("circle",{cx:P.X(h),cy:P.Y(0),r:10,fill:"#fff",stroke:col.a2,"stroke-width":3});P.el("text",{x:P.X(h),y:P.Y(1.05)-2,"text-anchor":"middle","font-size":11,"font-weight":700}).textContent=h.toFixed(1)})};
+  svgDrag(svg,()=>H.map((h,i)=>({id:i,x:P.X(h),y:P.Y(0)})),(id,x)=>{H[id]=Math.max(0,Math.min(100,Math.round(P.iX(x)*2)/2));draw()});draw();
+  return {task:{en:`Drag the two markers to the ends of the α-cut of <b>tri(${a}, ${b}, ${c})</b> at <b>α = ${f2(al)}</b>.`,bm:`Seret dua penanda ke hujung potongan-α bagi <b>tri(${a}, ${b}, ${c})</b> pada <b>α = ${f2(al)}</b>.`},
+   check:()=>{const l=Math.min(...H),r=Math.max(...H);return near(l,L0,1)&&near(r,R0,1)?{ok:true}:{ok:false,msg:{en:`Your interval [${l}, ${r}] is off.`,bm:`Selang anda [${l}, ${r}] tidak tepat.`}}},
+   answer:()=>`[${f2(L0)}, ${f2(R0)}]`,reveal:()=>{H[0]=L0;H[1]=R0;draw()},sol:()=>`<div class="eq">A<sub>${f2(al)}</sub> = [${a} + ${f2(al)}·${b-a}, ${c} − ${f2(al)}·${c-b}] = <b>[${f2(L0)}, ${f2(R0)}]</b></div>`}}};
+
+/* 4 extension principle — link + type */
+byT("The extension principle").ch={id:"fm-ext",verbs:["link","type"],title:{en:"Map, then take the max",bm:"Petakan, kemudian ambil maksimum"},
+ hints:[{en:"Compute f(x) for each x first — two x values share each nonzero y.",bm:"Kira f(x) bagi setiap x dahulu — dua nilai x berkongsi setiap y bukan sifar."},{en:"μB(y) is the largest μA among the x values you dropped on that y.",bm:"μB(y) ialah μA terbesar antara nilai x yang anda letak pada y itu."}],
+ build(body,R){const xs=[-2,-1,0,1,2],A=xs.map(()=>R.step(.1,1,.1)),fsq=R()<.5,f=x=>fsq?x*x:Math.abs(x),ys=fsq?[0,1,4]:[0,1,2],MB=ys.map(y=>Math.max(...xs.map((x,i)=>f(x)===y?A[i]:0)));
+  body.innerHTML=`<div class="pool" data-drop data-y="pool">${xs.map((x,i)=>chipHTML(x,`x=${x} · μ=${f2(A[i])}`)).join("")}</div><div style="display:flex;gap:10px;flex-wrap:wrap">${ys.map(y=>`<div style="flex:1;min-width:150px"><div class="small"><b>y = ${y}</b> · μB(${y}) = ${ni("y"+y,4)}</div><div class="slot" style="display:flex;flex-wrap:wrap;width:100%;min-height:3em" data-drop data-y="${y}"></div></div>`).join("")}</div>`;
+  dnd(body,(c,d)=>{const t=d.closest("[data-drop]");t.appendChild(c)});
+  return {task:{en:`f(x) = <b>${fsq?"x²":"|x|"}</b>. Drag each x into the y it maps to, then type μB(y).`,bm:`f(x) = <b>${fsq?"x²":"|x|"}</b>. Seret setiap x ke y yang dipetakan, kemudian taip μB(y).`},
+   check:()=>{const wrong=[...body.querySelectorAll("[data-chip]")].filter(c=>{const p=c.parentElement.dataset.y;return p==="pool"||+p!==f(+c.dataset.id)});if(wrong.length)return {ok:false,msg:{en:"Some x are not in the right y (or still in the pool).",bm:"Sesetengah x tidak berada di y yang betul (atau masih dalam takungan)."}};
+    const bad=ys.filter((y,k)=>!near(num(body,"y"+y),MB[k],.011));return bad.length?{ok:false,msg:{en:"Mapping is right; check μB at y = "+bad.join(", "),bm:"Pemetaan betul; semak μB pada y = "+bad.join(", ")}}:{ok:true}},
+   answer:()=>ys.map((y,k)=>`μB(${y})=${f2(MB[k])}`).join(" · "),reveal:()=>{body.querySelectorAll("[data-chip]").forEach(c=>body.querySelector(`[data-y="${f(+c.dataset.id)}"]`).appendChild(c));ys.forEach((y,k)=>body.querySelector(".y"+y).value=f2(MB[k]))},
+   sol:()=>`<div class="eq" style="white-space:normal">${ys.map((y,k)=>`μB(${y}) = max(${xs.filter(x=>f(x)===y).map(x=>`μA(${x})=${f2(A[xs.indexOf(x)])}`).join(", ")}) = <b>${f2(MB[k])}</b>`).join("<br>")}</div>`}}};
+
+/* 5 composition — type matrix + choose chain */
+byT("Fuzzy relations & max–min composition").ch={id:"fm-comp",verbs:["type","choose"],title:{en:"Compose two relations",bm:"Gubah dua hubungan"},
+ hints:[{en:"T(i,k): go along row i of R and down column k of S; take min of each pair, then the max.",bm:"T(i,k): sepanjang baris i bagi R dan ke bawah lajur k bagi S; ambil min setiap pasangan, kemudian maksimum."},{en:"The winning chain is the j whose min(R(1,j), S(j,1)) equals T(1,1).",bm:"Rantai pemenang ialah j yang min(R(1,j), S(j,1)) bersamaan T(1,1)."}],
+ build(body,R){const Rm=[0,1].map(()=>[0,1,2].map(()=>R.step(0,1,.1))),Sm=[0,1,2].map(()=>[0,1].map(()=>R.step(0,1,.1)));const T=[0,1].map(i=>[0,1].map(k=>Math.max(...[0,1,2].map(j=>Math.min(Rm[i][j],Sm[j][k])))));
+  const cand=[0,1,2].map(j=>Math.min(Rm[0][j],Sm[j][0]));let pick=-1;const lv=[tx("Normal","Normal"),tx("Alert","Waspada"),tx("Danger","Bahaya")],rl=[tx("Light","Ringan"),tx("Heavy","Lebat")],kl=[tx("Low","Rendah"),tx("High","Tinggi")];
+  const M=(m,rows,cols)=>`<table class="mtx"><tr><th></th>${cols.map(c=>`<th>${c}</th>`).join("")}</tr>${m.map((r,i)=>`<tr><th>${rows[i]}</th>${r.map(v=>`<td>${f2(v)}</td>`).join("")}</tr>`).join("")}</table>`;
+  body.innerHTML=`<div style="display:flex;gap:14px;flex-wrap:wrap;align-items:flex-start"><div><div class="small"><b>R</b> (${tx("rain → level","hujan → paras")})</div>${M(Rm,rl,lv)}</div><div><div class="small"><b>S</b> (${tx("level → risk","paras → risiko")})</div>${M(Sm,lv,kl)}</div>
+  <div><div class="small"><b>T = R∘S</b></div><table class="mtx"><tr><th></th>${kl.map(k=>`<th>${k}</th>`).join("")}</tr>${[0,1].map(i=>`<tr><th>${rl[i]}</th>${[0,1].map(k=>`<td>${ni(`t${i}${k}`,3.6)}</td>`).join("")}</tr>`).join("")}</table></div></div>
+  <p class="small" style="margin-top:8px">${L(`Which level carries the strongest chain for T(${rl[0]}, ${kl[0]})?`,`Paras manakah membawa rantai terkuat bagi T(${rl[0]}, ${kl[0]})?`)} ${lv.map((l,j)=>`<button class="btn lvb" data-j="${j}">${l}</button>`).join(" ")}</p>`;
+  body.querySelectorAll(".lvb").forEach(b=>b.onclick=()=>{pick=+b.dataset.j;body.querySelectorAll(".lvb").forEach(x=>x.classList.toggle("pri",x===b))});
+  return {task:{en:"Type every cell of T = R∘S (max–min), then pick the level that wins the first cell.",bm:"Taip setiap sel T = R∘S (maks–min), kemudian pilih paras yang menang bagi sel pertama."},
+   check:()=>{const bad=[];[0,1].forEach(i=>[0,1].forEach(k=>{if(!near(num(body,`t${i}${k}`),T[i][k],.011))bad.push(`T(${rl[i]}, ${kl[k]})`)}));if(bad.length)return {ok:false,msg:{en:"Recheck "+bad.join(", "),bm:"Semak semula "+bad.join(", ")}};
+    return pick>=0&&Math.abs(cand[pick]-T[0][0])<1e-9?{ok:true}:{ok:false,msg:{en:"Matrix correct — now pick the level whose min equals T(1,1).",bm:"Matriks betul — sekarang pilih paras yang min-nya sama dengan T(1,1)."}}},
+   answer:()=>`T=[[${T[0].map(f2)}],[${T[1].map(f2)}]] · ${lv[cand.indexOf(T[0][0])]}`,reveal:()=>{[0,1].forEach(i=>[0,1].forEach(k=>body.querySelector(`.t${i}${k}`).value=f2(T[i][k])));const j=cand.indexOf(T[0][0]);body.querySelectorAll(".lvb")[j].click()},
+   sol:()=>`<div class="eq" style="white-space:normal">${[0,1].map(i=>[0,1].map(k=>`T(${rl[i]},${kl[k]}) = max(${[0,1,2].map(j=>`min(${f2(Rm[i][j])},${f2(Sm[j][k])})`).join(", ")}) = <b>${f2(T[i][k])}</b>`).join("<br>")).join("<br>")}</div>`}}};
+
+/* 6 implication — drag cards onto plots */
+byT("Implication operators").ch={id:"fm-impl",verbs:["drag"],title:{en:"Name each implied set",bm:"Namakan setiap set terimplikasi"},
+ hints:[{en:"Clipped flat top → min. Same shape but shorter → product.",bm:"Puncak rata dipotong → min. Bentuk sama tetapi lebih rendah → hasil darab."},{en:"Logical implications never drop below 1 − α: Kleene–Dienes is max(1−α, μ); Łukasiewicz adds μ to 1 − α.",bm:"Implikasi logik tidak pernah jatuh bawah 1 − α: Kleene–Dienes ialah max(1−α, μ); Łukasiewicz menambah μ kepada 1 − α."}],
+ build(body,R){const a=R.step(.3,.8,.1),B=y=>tri(y,25,50,75);const OP=[["mam","Mamdani (min)",y=>Math.min(a,B(y))],["lar","Larsen (×)",y=>a*B(y)],["luk","Łukasiewicz",y=>Math.min(1,1-a+B(y))],["kd","Kleene–Dienes",y=>Math.max(1-a,B(y))]];const order=R.shuffle([0,1,2,3]),c=C();
+  body.innerHTML=`<div class="pool" data-drop data-p="pool">${R.shuffle(OP).map(o=>chipHTML(o[0],o[1])).join("")}</div><div class="cols c4" style="gap:8px">${order.map((k,i)=>`<div class="card" style="padding:8px"><svg viewBox="0 0 240 130" class="mini${i}"></svg><div class="slot" style="width:100%" data-drop data-p="${OP[k][0]}"></div></div>`).join("")}</div>`;
+  order.forEach((k,i)=>{const P=plot(body.querySelector(".mini"+i),{x0:0,x1:100,y0:0,y1:1.08,w:240,h:130,pad:{l:20,r:6,t:6,b:16}});P.axes("","",[],[0,1]);P.el("path",{d:P.path(B),fill:"none",stroke:c.ink,"stroke-dasharray":"3 3"});P.el("path",{d:P.path(OP[k][2],200),fill:"none",stroke:c.a1,"stroke-width":3})});
+  dnd(body,(ch,d)=>{const t=d.closest("[data-drop]");if(t.dataset.p!=="pool"){const ex=t.querySelector("[data-chip]");if(ex)body.querySelector('[data-p="pool"]').appendChild(ex)}t.appendChild(ch)});
+  return {task:{en:`Firing strength <b>α = ${f2(a)}</b>; dashed curve = consequent B. Drag each operator onto the shape it produces.`,bm:`Kekuatan nyalaan <b>α = ${f2(a)}</b>; lengkung putus-putus = akibat B. Seret setiap pengendali ke bentuk yang dihasilkannya.`},
+   check:()=>{const ok=[...body.querySelectorAll('.slot[data-p]')].every(s=>{const ch=s.querySelector("[data-chip]");return ch&&ch.dataset.id===s.dataset.p});return ok?{ok:true}:{ok:false}},
+   answer:()=>order.map(k=>OP[k][1]).join(" | "),reveal:()=>body.querySelectorAll('.slot[data-p]').forEach(s=>s.appendChild(body.querySelector(`[data-chip][data-id="${s.dataset.p}"]`))),
+   sol:()=>`<div class="eq" style="white-space:normal">min(${f2(a)}, μB) · ${f2(a)}·μB · min(1, ${f2(1-a)} + μB) · max(${f2(1-a)}, μB)</div>`}}};
+
+/* 7 Mamdani table — type clips, then drag centroid (two stages) */
+byT("Mamdani by hand: the full table").ch={id:"fm-mam",verbs:["type","drag"],title:{en:"Clip, aggregate, balance",bm:"Potong, agregat, imbang"},
+ hints:[{en:"Fuzzify both inputs, fire each rule with min, then for each output set keep the largest firing.",bm:"Kaburkan kedua-dua input, nyalakan setiap peraturan dengan min, kemudian bagi setiap set output kekalkan nyalaan terbesar."},{en:"Centroid = balance point: more area on one side pulls the line that way.",bm:"Sentroid = titik imbang: lebih banyak luas di satu sisi menarik garis ke sisi itu."}],
+ build(body,R){const r=R.int(15,85),w=R.int(30,95);const fr=k=>mu(MF.rain[k],r),fw=k=>mu(MF.level[k],w);const cl={low:0,medium:0,high:0};RULES.forEach(([a,b,o])=>cl[o]=Math.max(cl[o],Math.min(fr(a),fw(b))));
+  const agg=y=>Math.max(...["low","medium","high"].map(k=>Math.min(cl[k],mu(MF.risk[k],y))));const yc=cent(agg);let stage=0,line=50;
+  body.innerHTML=`<div style="display:flex;gap:14px;flex-wrap:wrap">${["low","medium","high"].map(k=>`<label>${tx("clip","potong")} ${nm(k)} = ${ni("c"+k,4)}</label>`).join("")}</div><div class="st2" hidden><svg class="dragsvg" viewBox="0 0 560 220"></svg></div>`;
+  const svg=body.querySelector("svg"),c=C(),P=plot(svg,{x0:0,x1:100,y0:0,y1:1.08,w:560,h:220});
+  const draw=()=>{P.clear();P.axes(tx("risk","risiko"),"μ",[0,25,50,75,100],[0,.5,1]);P.el("path",{d:P.area(agg,200),fill:c.a1,"fill-opacity":.35,stroke:c.a1,"stroke-width":2});P.el("line",{x1:P.X(line),x2:P.X(line),y1:P.Y(0),y2:P.Y(1.05),stroke:c.bad,"stroke-width":3});P.el("polygon",{points:`${P.X(line)},${P.Y(0)} ${P.X(line)-10},${P.Y(0)+14} ${P.X(line)+10},${P.Y(0)+14}`,fill:c.bad});P.el("text",{x:P.X(line)+6,y:P.Y(1)+4,"font-size":12,"font-weight":700,fill:c.bad}).textContent=line.toFixed(1)};
+  svgDrag(svg,()=>[{id:0,x:P.X(line)}],(id,x)=>{line=Math.max(0,Math.min(100,Math.round(P.iX(x)*2)/2));draw()});
+  return {task:{en:`Rain <b>${r} mm/h</b>, level <b>${w}%</b> (flood system). ① Type the clip level of each output set. ② Then drag the red line to the centroid.`,bm:`Hujan <b>${r} mm/j</b>, paras <b>${w}%</b> (sistem banjir). ① Taip aras potong setiap set output. ② Kemudian seret garis merah ke sentroid.`},
+   check:()=>{if(!stage){const bad=["low","medium","high"].filter(k=>!near(num(body,"c"+k),cl[k],.011));if(bad.length)return {ok:false,msg:{en:"Recheck the clip for "+bad.map(nm).join(", "),bm:"Semak semula aras potong bagi "+bad.map(nm).join(", ")}};stage=1;body.querySelector(".st2").hidden=false;draw();return {stage:{en:"Clips correct! The aggregated shape is drawn — drag the red line to its balance point and press Check.",bm:"Aras potong betul! Bentuk teragregat dilukis — seret garis merah ke titik imbangnya dan tekan Semak."}}}
+    return near(line,yc,2)?{ok:true,msg:{en:`Balanced! Exact centroid ${f2(yc)}.`,bm:`Seimbang! Sentroid tepat ${f2(yc)}.`}}:{ok:false,msg:{en:line<yc?"Too far left — the shape is heavier to the right.":"Too far right — the shape is heavier to the left.",bm:line<yc?"Terlalu ke kiri — bentuk lebih berat ke kanan.":"Terlalu ke kanan — bentuk lebih berat ke kiri."}}},
+   answer:()=>`${["low","medium","high"].map(k=>f2(cl[k])).join(" · ")} → y* ≈ ${f2(yc)}`,reveal:()=>{["low","medium","high"].forEach(k=>body.querySelector(".c"+k).value=f2(cl[k]));stage=1;body.querySelector(".st2").hidden=false;line=Math.round(yc*2)/2;draw()},
+   sol:()=>`<div class="eq" style="white-space:normal">${tx("rain","hujan")}: ${Object.keys(MF.rain).map(k=>`${nm(k)} ${f2(fr(k))}`).join(", ")}<br>${tx("level","paras")}: ${Object.keys(MF.level).map(k=>`${nm(k)} ${f2(fw(k))}`).join(", ")}<br>${RULES.filter(([a,b])=>Math.min(fr(a),fw(b))>0).map(([a,b,o])=>`${nm(a)}∧${nm(b)}→${nm(o)} = ${f2(Math.min(fr(a),fw(b)))}`).join("<br>")}<br>${tx("clips","aras potong")}: ${["low","medium","high"].map(k=>`${nm(k)} ${f2(cl[k])}`).join(", ")}<br>y* = ∫yμ/∫μ = <b>${f2(yc)}</b></div>`}}};
+
+/* 8 continuous centroid — type */
+byT("The continuous centroid").ch={id:"fm-trap",verbs:["type"],title:{en:"One segment's area and centroid",bm:"Luas dan sentroid satu segmen"},
+ hints:[{en:"Area of a trapezoid = width × average height.",bm:"Luas trapezium = lebar × purata ketinggian."},{en:"ȳ = y₁ + (y₂ − y₁)(h₁ + 2h₂) / (3(h₁ + h₂)).",bm:"ȳ = y₁ + (y₂ − y₁)(h₁ + 2h₂) / (3(h₁ + h₂))."}],
+ build(body,R){const y1=R.step(20,60,5),y2=y1+R.step(5,20,5);let h1=R.step(0,1,.1),h2=R.step(.1,1,.1);if(h1===h2)h1=Math.max(0,h1-.3);const A=(y2-y1)*(h1+h2)/2,yb=y1+(y2-y1)*(h1+2*h2)/(3*(h1+h2));
+  body.innerHTML=`<label>A = ${ni("a",5)}</label> &nbsp; <label>ȳ = ${ni("y",5)}</label>`;
+  return {task:{en:`Segment from <b>y₁ = ${y1}</b> (h₁ = ${f2(h1)}) to <b>y₂ = ${y2}</b> (h₂ = ${f2(h2)}). Type its area and centroid.`,bm:`Segmen dari <b>y₁ = ${y1}</b> (h₁ = ${f2(h1)}) hingga <b>y₂ = ${y2}</b> (h₂ = ${f2(h2)}). Taip luas dan sentroidnya.`},
+   check:()=>near(num(body,"a"),A,.06)&&near(num(body,"y"),yb,.1)?{ok:true}:{ok:false,msg:near(num(body,"a"),A,.06)?{en:"Area right; recheck ȳ.",bm:"Luas betul; semak semula ȳ."}:{en:"Recheck the area first.",bm:"Semak semula luas dahulu."}},
+   answer:()=>`A=${f2(A)}, ȳ=${f2(yb)}`,reveal:()=>{body.querySelector(".a").value=f2(A);body.querySelector(".y").value=f2(yb)},
+   sol:()=>`<div class="eq">A = (${y2}−${y1})(${f2(h1)}+${f2(h2)})/2 = <b>${f2(A)}</b></div><div class="eq">ȳ = ${y1} + ${y2-y1}(${f2(h1)} + 2·${f2(h2)})/(3·${f2(h1+h2)}) = <b>${f2(yb)}</b></div>`}}};
+
+/* 9 Sugeno — type */
+byT("First-order Sugeno, computed").ch={id:"fm-sug",verbs:["type"],title:{en:"Two planes, one answer",bm:"Dua satah, satu jawapan"},
+ hints:[{en:"Evaluate each rule's linear function at the inputs first.",bm:"Nilai fungsi linear setiap peraturan pada input dahulu."},{en:"y = (f₁z₁ + f₂z₂)/(f₁ + f₂).",bm:"y = (f₁z₁ + f₂z₂)/(f₁ + f₂)."}],
+ build(body,R){const r=R.int(10,90),w=R.int(10,90),f=[R.step(.1,.9,.05),R.step(.1,.9,.05)],p=[0,1].map(()=>[R.step(.1,.5,.1),R.step(.1,.5,.1),R.step(0,20,5)]);const z=p.map(q=>q[0]*r+q[1]*w+q[2]),y=(f[0]*z[0]+f[1]*z[1])/(f[0]+f[1]);
+  body.innerHTML=`<label>z₁ = ${ni("z1",5)}</label> &nbsp; <label>z₂ = ${ni("z2",5)}</label> &nbsp; <label>y = ${ni("y",5)}</label>`;
+  return {task:{en:`r = ${r}, w = ${w}. Rule 1 fires <b>${f2(f[0])}</b> with z₁ = ${p[0][0]}r + ${p[0][1]}w + ${p[0][2]}; rule 2 fires <b>${f2(f[1])}</b> with z₂ = ${p[1][0]}r + ${p[1][1]}w + ${p[1][2]}.`,bm:`r = ${r}, w = ${w}. Peraturan 1 menyala <b>${f2(f[0])}</b> dengan z₁ = ${p[0][0]}r + ${p[0][1]}w + ${p[0][2]}; peraturan 2 menyala <b>${f2(f[1])}</b> dengan z₂ = ${p[1][0]}r + ${p[1][1]}w + ${p[1][2]}.`},
+   check:()=>{if(!near(num(body,"z1"),z[0],.06)||!near(num(body,"z2"),z[1],.06))return {ok:false,msg:{en:"Recheck z₁ and z₂.",bm:"Semak semula z₁ dan z₂."}};return near(num(body,"y"),y,.06)?{ok:true}:{ok:false,msg:{en:"z values right; recheck the weighted average.",bm:"Nilai z betul; semak semula purata berpemberat."}}},
+   answer:()=>`z₁=${f2(z[0])}, z₂=${f2(z[1])}, y=${f2(y)}`,reveal:()=>{body.querySelector(".z1").value=f2(z[0]);body.querySelector(".z2").value=f2(z[1]);body.querySelector(".y").value=f2(y)},
+   sol:()=>`<div class="eq">z₁ = ${p[0][0]}·${r} + ${p[0][1]}·${w} + ${p[0][2]} = ${f2(z[0])} · z₂ = ${f2(z[1])}</div><div class="eq">y = (${f2(f[0])}·${f2(z[0])} + ${f2(f[1])}·${f2(z[1])})/(${f2(f[0]+f[1])}) = <b>${f2(y)}</b></div>`}}};
+
+/* 10 IT2 definitions — link terms to definitions */
+byT("Interval Type-2: the definitions").ch={id:"fm-defs",verbs:["link"],title:{en:"Match each term to its meaning",bm:"Padankan setiap istilah dengan maksudnya"},
+ hints:[{en:"Two of them are curves, one is a region, one is an interval at a single x, one is any curve inside the region.",bm:"Dua daripadanya lengkung, satu kawasan, satu selang pada satu x, satu ialah sebarang lengkung dalam kawasan."}],
+ build(body,R){const D=[["fou","FOU",{en:"the whole shaded region between the bounds",bm:"keseluruhan kawasan berlorek antara batas"}],["umf","UMF μ̄",{en:"the outer (upper) bounding curve",bm:"lengkung batas luar (atas)"}],["lmf","LMF μ̲",{en:"the inner (lower) bounding curve",bm:"lengkung batas dalam (bawah)"}],["jx","J<sub>x</sub>",{en:"the interval of possible grades at one x",bm:"selang gred yang mungkin pada satu x"}],["emb",tx("embedded set","set terbenam"),{en:"any Type-1 curve lying inside the FOU",bm:"sebarang lengkung Jenis-1 di dalam FOU"}]];
+  const ord=R.shuffle(D);body.innerHTML=`<div class="pool" data-drop data-p="pool">${R.shuffle(D).map(d=>chipHTML(d[0],d[1])).join("")}</div>${ord.map(d=>`<div style="display:flex;align-items:center;gap:8px;margin:4px 0"><div class="slot" data-drop data-p="${d[0]}"></div><span class="small">${LL(d[2])}</span></div>`).join("")}`;
+  dnd(body,(ch,d)=>{const t=d.closest("[data-drop]");if(t.dataset.p!=="pool"){const ex=t.querySelector("[data-chip]");if(ex)body.querySelector('[data-p="pool"]').appendChild(ex)}t.appendChild(ch)});
+  return {task:{en:"Drag each term onto its definition.",bm:"Seret setiap istilah ke takrifnya."},check:()=>[...body.querySelectorAll('.slot[data-p]')].every(s=>{const c=s.querySelector("[data-chip]");return c&&c.dataset.id===s.dataset.p})?{ok:true}:{ok:false},
+   answer:()=>ord.map(d=>d[1]).join(" → "),reveal:()=>body.querySelectorAll('.slot[data-p]').forEach(s=>s.appendChild(body.querySelector(`[data-chip][data-id="${s.dataset.p}"]`))),sol:()=>`<p class="small">${D.map(d=>`<b>${d[1]}</b>: ${LL(d[2])}`).join("<br>")}</p>`}}};
+
+/* 11 firing interval — drag interval ends */
+byT("Firing-interval calculator").ch={id:"fm-fire",verbs:["drag"],title:{en:"Drag the firing interval",bm:"Seret selang nyalaan"},
+ hints:[{en:"The lower firing uses only the lower grades; the upper firing only the upper grades.",bm:"Nyalaan bawah hanya menggunakan gred bawah; nyalaan atas hanya gred atas."}],
+ build(body,R){const a=[R.step(.1,.6,.05)],b=[R.step(.1,.6,.05)];a.push(Math.min(1,+(a[0]+R.step(.1,.4,.05)).toFixed(2)));b.push(Math.min(1,+(b[0]+R.step(.1,.4,.05)).toFixed(2)));const prod=R()<.5,T=prod?(x,y)=>x*y:Math.min,lo=T(a[0],b[0]),hi=T(a[1],b[1]);const H=[.02,.98];
+  body.innerHTML=`<svg class="dragsvg" viewBox="0 0 560 120"></svg>`;const svg=body.querySelector("svg"),c=C(),P=plot(svg,{x0:0,x1:1,y0:0,y1:1,w:560,h:120,pad:{l:20,r:20,t:10,b:28}});
+  const draw=()=>{P.clear();P.axes("f","",[0,.25,.5,.75,1],[]);P.el("rect",{x:P.X(Math.min(...H)),width:Math.abs(P.X(H[1])-P.X(H[0])),y:P.Y(.75),height:P.Y(.25)-P.Y(.75),fill:c.a2,"fill-opacity":.45,rx:8});H.forEach(h=>{P.el("circle",{cx:P.X(h),cy:P.Y(.5),r:11,fill:"#fff",stroke:c.a2,"stroke-width":3});P.el("text",{x:P.X(h),y:P.Y(.85),"text-anchor":"middle","font-size":12,"font-weight":700}).textContent=h.toFixed(2)})};
+  svgDrag(svg,()=>H.map((h,i)=>({id:i,x:P.X(h),y:P.Y(.5)})),(id,x)=>{H[id]=Math.max(0,Math.min(1,Math.round(P.iX(x)*100)/100));draw()});draw();
+  return {task:{en:`μ₁ ∈ [${f2(a[0])}, ${f2(a[1])}], μ₂ ∈ [${f2(b[0])}, ${f2(b[1])}], T = <b>${prod?"product":"min"}</b>. Drag the bar's ends to [f̲, f̄].`,bm:`μ₁ ∈ [${f2(a[0])}, ${f2(a[1])}], μ₂ ∈ [${f2(b[0])}, ${f2(b[1])}], T = <b>${prod?"hasil darab":"min"}</b>. Seret hujung bar ke [f̲, f̄].`},
+   check:()=>near(Math.min(...H),lo,.02)&&near(Math.max(...H),hi,.02)?{ok:true}:{ok:false},answer:()=>`[${f3(lo)}, ${f3(hi)}]`,reveal:()=>{H[0]=lo;H[1]=hi;draw()},
+   sol:()=>`<div class="eq">f̲ = ${prod?"":"min"}(${f2(a[0])}${prod?" × ":", "}${f2(b[0])}) = <b>${f3(lo)}</b> · f̄ = ${prod?"":"min"}(${f2(a[1])}${prod?" × ":", "}${f2(b[1])}) = <b>${f3(hi)}</b></div>`}}};
+
+/* 12 KM — drag switch lines + type */
+byT("Karnik–Mendel, iteration by iteration").ch={id:"fm-km",verbs:["drag","type"],title:{en:"Place the switch points",bm:"Letakkan titik suis"},
+ hints:[{en:"For y_l, rules LEFT of the switch use f̄ (upper) and rules to the RIGHT use f̲. For y_r, the reverse.",bm:"Untuk y_l, peraturan di KIRI suis menggunakan f̄ (atas) dan di KANAN menggunakan f̲. Untuk y_r, sebaliknya."},{en:"Try each gap; the switch that gives the smallest average is y_l, the largest is y_r. The value always lies between its neighbouring centres.",bm:"Cuba setiap ruang; suis yang memberi purata terkecil ialah y_l, terbesar ialah y_r. Nilai sentiasa terletak antara pusat jirannya."}],
+ build(body,R){let ys=[];while(ys.length<4){const v=R.step(15,90,5);if(!ys.includes(v))ys.push(v)}ys.sort((a,b)=>a-b);const fl=ys.map(()=>R.step(0,.6,.05)),fu=fl.map(v=>Math.min(1,+(v+R.step(.05,.4,.05)).toFixed(2)));
+  const avg=w=>{const s=w.reduce((a,b)=>a+b,0);return s?w.reduce((a,v,i)=>a+v*ys[i],0)/s:NaN};const yl=k=>avg(ys.map((_,i)=>i<k?fu[i]:fl[i])),yr=k=>avg(ys.map((_,i)=>i<k?fl[i]:fu[i]));
+  const K=[0,1,2,3,4],YL=Math.min(...K.map(yl).filter(isFinite)),YR=Math.max(...K.map(yr).filter(isFinite));const H={l:10,r:95};
+  body.innerHTML=`<table class="mtx small"><tr><th>i</th>${ys.map((_,i)=>`<th>${i+1}</th>`).join("")}</tr><tr><th>y</th>${ys.map(v=>`<td>${v}</td>`).join("")}</tr><tr><th>f̲</th>${fl.map(v=>`<td>${f2(v)}</td>`).join("")}</tr><tr><th>f̄</th>${fu.map(v=>`<td>${f2(v)}</td>`).join("")}</tr></table>
+   <svg class="dragsvg" viewBox="0 0 560 150"></svg><div style="display:flex;gap:14px;flex-wrap:wrap"><label>y<sub>l</sub> = ${ni("yl",5)}</label><label>y<sub>r</sub> = ${ni("yr",5)}</label></div>`;
+  const svg=body.querySelector("svg"),c=C(),P=plot(svg,{x0:0,x1:100,y0:0,y1:1,w:560,h:150,pad:{l:20,r:20,t:10,b:28}});const kOf=x=>ys.filter(v=>v<x).length;
+  const draw=()=>{P.clear();P.axes("y","",[0,25,50,75,100],[]);ys.forEach((v,i)=>{P.el("circle",{cx:P.X(v),cy:P.Y(.5),r:9,fill:c.a1});P.el("text",{x:P.X(v),y:P.Y(.5)+4,"text-anchor":"middle","font-size":10,fill:"#fff","font-weight":700}).textContent=i+1});
+   [["l",c.a2,"y_l"],["r",c.bad,"y_r"]].forEach(([k,col,lab],j)=>{P.el("line",{x1:P.X(H[k]),x2:P.X(H[k]),y1:P.Y(.95),y2:P.Y(.05),stroke:col,"stroke-width":3});P.el("rect",{x:P.X(H[k])-16,y:j?P.Y(.25):P.Y(.98),width:32,height:18,rx:6,fill:col});P.el("text",{x:P.X(H[k]),y:(j?P.Y(.25):P.Y(.98))+13,"text-anchor":"middle","font-size":11,fill:"#fff","font-weight":700}).textContent=lab})};
+  svgDrag(svg,()=>[{id:"l",x:P.X(H.l),y:P.Y(.9)},{id:"r",x:P.X(H.r),y:P.Y(.15)}],(id,x)=>{H[id]=Math.max(0,Math.min(100,P.iX(x)));draw()});draw();
+  return {task:{en:"Drag the green line to the y<sub>l</sub> switch point and the red line to the y<sub>r</sub> switch point, then type both end points.",bm:"Seret garis hijau ke titik suis y<sub>l</sub> dan garis merah ke titik suis y<sub>r</sub>, kemudian taip kedua-dua titik hujung."},
+   check:()=>{const okL=Math.abs(yl(kOf(H.l))-YL)<.01,okR=Math.abs(yr(kOf(H.r))-YR)<.01;if(!okL||!okR)return {ok:false,msg:{en:(okL?"":"Green switch is in the wrong gap. ")+(okR?"":"Red switch is in the wrong gap."),bm:(okL?"":"Suis hijau berada di ruang yang salah. ")+(okR?"":"Suis merah berada di ruang yang salah.")}};
+    return near(num(body,"yl"),YL,.1)&&near(num(body,"yr"),YR,.1)?{ok:true}:{ok:false,msg:{en:"Switches right; recheck the typed values.",bm:"Suis betul; semak semula nilai yang ditaip."}}},
+   answer:()=>`[${f2(YL)}, ${f2(YR)}]`,reveal:()=>{const kl=K.find(k=>Math.abs(yl(k)-YL)<.01),kr=K.find(k=>Math.abs(yr(k)-YR)<.01);H.l=kl===0?ys[0]-3:kl===4?ys[3]+3:(ys[kl-1]+ys[kl])/2;H.r=kr===0?ys[0]-3:kr===4?ys[3]+3:(ys[kr-1]+ys[kr])/2;draw();body.querySelector(".yl").value=f2(YL);body.querySelector(".yr").value=f2(YR)},
+   sol:()=>`<div class="eq" style="white-space:normal">${K.map(k=>`k=${k}: y<sub>l</sub>=${isFinite(yl(k))?f2(yl(k)):"—"} · y<sub>r</sub>=${isFinite(yr(k))?f2(yr(k)):"—"}`).join("<br>")}<br>→ <b>[${f2(YL)}, ${f2(YR)}]</b></div>`}}};
+
+/* 13 Nie–Tan — type */
+byT("Closed-form alternatives to KM").ch={id:"fm-nt",verbs:["type"],title:{en:"Compute the Nie–Tan output",bm:"Kira output Nie–Tan"},
+ hints:[{en:"Weight each rule by (f̲ + f̄).",bm:"Beri pemberat setiap peraturan dengan (f̲ + f̄)."}],
+ build(body,R){const ys=[R.step(10,35,5),R.step(40,60,5),R.step(65,90,5)],fl=ys.map(()=>R.step(0,.5,.05)),fu=fl.map(v=>+(v+R.step(.1,.4,.05)).toFixed(2));const w=fl.map((v,i)=>v+fu[i]),nt=w.reduce((a,v,i)=>a+v*ys[i],0)/w.reduce((a,b)=>a+b,0);
+  body.innerHTML=`<table class="mtx small"><tr><th>y</th>${ys.map(v=>`<td>${v}</td>`).join("")}</tr><tr><th>[f̲, f̄]</th>${ys.map((_,i)=>`<td>[${f2(fl[i])}, ${f2(fu[i])}]</td>`).join("")}</tr></table><label>y<sub>NT</sub> = ${ni("nt",5)}</label>`;
+  return {task:{en:"Type the Nie–Tan crisp output for these three rules.",bm:"Taip output rangup Nie–Tan bagi tiga peraturan ini."},check:()=>near(num(body,"nt"),nt,.1)?{ok:true}:{ok:false},answer:()=>f2(nt),reveal:()=>body.querySelector(".nt").value=f2(nt),
+   sol:()=>`<div class="eq" style="white-space:normal">(${ys.map((y,i)=>`${y}·${f2(w[i])}`).join(" + ")}) / (${w.map(f2).join(" + ")}) = <b>${f2(nt)}</b></div>`}}};
+
+/* ===== Capstone: smart cooling for an FTSM lecture hall ===== */
+let TT,OO,WB,capMF,CAP;const OUT={low:[0,20,20,40],medium:[30,50,50,70],high:[60,80,80,100]};
+function recap(){const CR=mkR("cap-air");WB=CR.pick([26,27,28]);TT=+CR.step(28.6,WB+3.4,.1).toFixed(1);OO=CR.int(110,200);
+capMF={cool:[16,16,22,26],warm:[WB-4,WB,WB,WB+4],hot:[28,32,40,40],hotB:[30,34,40,40],few:[0,0,40,100],many:[60,140,250,250]};
+CAP={mw:trap(TT,...capMF.warm),mh:trap(TT,...capMF.hot),mhB:trap(TT,...capMF.hotB),mm:trap(OO,...capMF.many),mf:trap(OO,...capMF.few)};
+CAP.f1=Math.min(CAP.mw,CAP.mm);CAP.f2=Math.min(CAP.mh,CAP.mm);CAP.fl2=Math.min(CAP.mhB,CAP.mm);
+CAP.agg=y=>Math.max(Math.min(CAP.f1,trap(y,...OUT.medium)),Math.min(CAP.f2,trap(y,...OUT.high)));CAP.coa=cent(CAP.agg,0,100,.1);CAP.wa=(CAP.f1*50+CAP.f2*80)/(CAP.f1+CAP.f2);
+CAP.yl=(CAP.f1*50+CAP.fl2*80)/(CAP.f1+CAP.fl2);CAP.yr=(CAP.f1*50+CAP.f2*80)/(CAP.f1+CAP.f2);
+document.querySelectorAll(".capcard").forEach(el=>el.innerHTML=capCardHTML(el.dataset.n))}
+const POLICY=[["cool","few","low"],["cool","many","low"],["warm","few","low"],["warm","many","medium"],["hot","few","medium"],["hot","many","high"]];
+const CN={cool:["Cool","Sejuk"],warm:["Warm","Suam"],hot:["Hot","Panas"],few:["Few","Sedikit"],many:["Many","Ramai"],low:["Low","Rendah"],medium:["Medium","Sederhana"],high:["High","Tinggi"]};const cn=k=>tx(CN[k][0],CN[k][1]);
+const capCard=n=>`<div class="capcard" data-n="${n}"></div>`;const capCardHTML=(n)=>`<div class="readout"><span class="r"><b>${tx("Stage","Peringkat")}</b>${n}/6</span><span class="r"><b>🌡️</b>${TT} °C</span><span class="r"><b>👥</b>${OO}</span><span class="r"><b>${tx("Warm peak","Puncak suam")}</b>${WB} °C</span></div>`;
+const capSlides=[];const capAdd=s=>capSlides.push(Object.assign({sec:SC,chOnly:true},s));
+
+capSlides.push({sec:SC,show:()=>recap(),t:{en:"Capstone: the brief",bm:"Projek akhir: taklimat"},html:`
+<div class="kicker rv">🏛️ ${L("Real-world capstone · ~20 min","Projek akhir dunia sebenar · ~20 minit")}</div><h2 class="rv">${L("Smart cooling for an FTSM lecture hall","Penyejukan pintar untuk dewan kuliah FTSM")}</h2>
+<div class="cols c2"><div class="rv"><p class="lead">${L("Facilities wants the air-conditioning to react to how hot the hall is and how many people are in it — without wasting energy on a near-empty room.","Pihak fasiliti mahu penyaman udara bertindak balas terhadap suhu dewan dan bilangan orang di dalamnya — tanpa membazir tenaga untuk bilik yang hampir kosong.")}</p>
+<ol class="tight"><li>${L("Design a membership function from the manager's words","Reka fungsi keahlian daripada kata-kata pengurus")}</li><li>${L("Turn written policy into a rule table","Tukar dasar bertulis kepada jadual peraturan")}</li><li>${L("Fire the rules for a 2 pm reading","Nyalakan peraturan bagi bacaan jam 2 petang")}</li><li>${L("Defuzzify two ways (centre of area vs weighted average)","Nyahkabur dua cara (pusat luas lwn purata berpemberat)")}</li><li>${L("Two managers disagree → interval Type-2","Dua pengurus tidak sepakat → Jenis-2 selang")}</li><li>${L("Decide and justify","Putuskan dan wajarkan")}</li></ol></div>
+<div class="card rv"><h3>${L("Your 2 pm reading","Bacaan jam 2 petang anda")}</h3>${capCard("—")}<table class="t small" style="margin-top:8px"><tr><th>${L("Variable","Pemboleh ubah")}</th><th>${L("Sets","Set")}</th></tr>
+<tr><td>${L("Temperature (°C)","Suhu (°C)")}</td><td>${cn("cool")} trap(16,16,22,26) · ${cn("warm")} ${L("— you design it","— anda reka")} · ${cn("hot")} trap(28,32,40,40)</td></tr>
+<tr><td>${L("Occupancy (people)","Penghuni (orang)")}</td><td>${cn("few")} trap(0,0,40,100) · ${cn("many")} trap(60,140,250,250)</td></tr>
+<tr><td>${L("Cooling power (%)","Kuasa penyejukan (%)")}</td><td>${cn("low")} tri(0,20,40) · ${cn("medium")} tri(30,50,70) · ${cn("high")} tri(60,80,100)</td></tr></table>
+<p class="small muted">${L("Numbers come from your challenge code, so classmates get different readings.","Nombor datang daripada kod cabaran anda, jadi rakan sekelas mendapat bacaan berbeza.")}</p></div></div>`});
+
+capAdd({t:{en:"Capstone 1: design “Warm”",bm:"Projek akhir 1: reka “Suam”"},html:`<div class="kicker">🏛️ ${L("Capstone","Projek akhir")} 1/6</div><h2>${L("From words to a membership function","Daripada kata kepada fungsi keahlian")}</h2>${capCard(1)}`,
+ ch:{id:"cap-a1",verbs:["drag"],title:{en:"Shape the Warm set",bm:"Bentukkan set Suam"},hints:[{en:"Fully warm = the peak (μ = 1). ‘Not at all’ = the feet (μ = 0).",bm:"Suam sepenuhnya = puncak (μ = 1). ‘Langsung tidak’ = kaki (μ = 0)."}],
+  build(body){recap();const H=[18,24,36];body.innerHTML=`<svg class="dragsvg" viewBox="0 0 560 230"></svg>`;const svg=body.querySelector("svg"),c=C(),P=plot(svg,{x0:16,x1:40,y0:0,y1:1.08,w:560,h:230});
+   const draw=()=>{const [a,b,cc]=H;P.clear();P.axes("°C","μ",[16,20,24,28,32,36,40],[0,.5,1]);P.el("path",{d:P.path(x=>trap(x,...capMF.cool)),fill:"none",stroke:c.acc,"stroke-width":2,"stroke-dasharray":"4 3"});P.el("path",{d:P.path(x=>trap(x,...capMF.hot)),fill:"none",stroke:c.bad,"stroke-width":2,"stroke-dasharray":"4 3"});
+    P.el("path",{d:P.path(x=>tri(x,a,b,cc),300),fill:c.a2,"fill-opacity":.2,stroke:c.a2,"stroke-width":3});[[a,0],[b,1],[cc,0]].forEach(([x,y])=>{P.el("circle",{cx:P.X(x),cy:P.Y(y),r:10,fill:"#fff",stroke:c.a2,"stroke-width":3});P.el("text",{x:P.X(x),y:P.Y(y)+(y?-14:24),"text-anchor":"middle","font-size":11,"font-weight":700}).textContent=x.toFixed(1)})};
+   svgDrag(svg,()=>[{id:0,x:P.X(H[0]),y:P.Y(0)},{id:1,x:P.X(H[1]),y:P.Y(1)},{id:2,x:P.X(H[2]),y:P.Y(0)}],(id,x)=>{let v=Math.round(P.iX(x)*2)/2;v=Math.max(id?H[id-1]+.5:16,Math.min(id<2?H[id+1]-.5:40,v));H[id]=v;draw()});draw();
+   return {task:{en:`The facilities manager says: “The hall feels <b>fully warm at ${WB} °C</b>, and <b>not warm at all below ${WB-4} °C or above ${WB+4} °C</b>.” Drag the three points of the Warm set.`,bm:`Pengurus fasiliti berkata: “Dewan terasa <b>suam sepenuhnya pada ${WB} °C</b>, dan <b>langsung tidak suam di bawah ${WB-4} °C atau di atas ${WB+4} °C</b>.” Seret tiga titik set Suam.`},
+    check:()=>near(H[0],WB-4,.26)&&near(H[1],WB,.26)&&near(H[2],WB+4,.26)?{ok:true}:{ok:false},answer:()=>`tri(${WB-4}, ${WB}, ${WB+4})`,reveal:()=>{H[0]=WB-4;H[1]=WB;H[2]=WB+4;draw()},sol:()=>`<div class="eq">${cn("warm")} = tri(${WB-4}, ${WB}, ${WB+4})</div>`}}}});
+
+capAdd({t:{en:"Capstone 2: policy → rules",bm:"Projek akhir 2: dasar → peraturan"},html:`<div class="kicker">🏛️ ${L("Capstone","Projek akhir")} 2/6</div><h2>${L("Translate written policy into a rule table","Terjemahkan dasar bertulis kepada jadual peraturan")}</h2>${capCard(2)}`,
+ ch:{id:"cap-a2",verbs:["drag"],title:{en:"Fill the rule table",bm:"Isi jadual peraturan"},hints:[{en:"Read each policy line and find the cells it governs. Every cell is covered by exactly one line.",bm:"Baca setiap baris dasar dan cari sel yang dikawalnya. Setiap sel diliputi tepat satu baris."}],
+  build(body){recap();body.innerHTML=`<ol class="small"><li>${L("When the hall is cool, keep cooling low.","Apabila dewan sejuk, kekalkan penyejukan rendah.")}</li><li>${L("A warm hall needs medium cooling only when it is crowded; otherwise low.","Dewan suam memerlukan penyejukan sederhana hanya apabila ramai; jika tidak, rendah.")}</li><li>${L("A hot hall needs high cooling when crowded and medium when nearly empty.","Dewan panas memerlukan penyejukan tinggi apabila ramai dan sederhana apabila hampir kosong.")}</li></ol>
+   <div class="pool" data-drop data-p="pool">${[..."LLLMMH"].map((k,i)=>chipHTML({L:"low",M:"medium",H:"high"}[k],cn({L:"low",M:"medium",H:"high"}[k]))).join("")}</div>
+   <table class="mtx"><tr><th>${L("Temp ↓ / People →","Suhu ↓ / Orang →")}</th><th>${cn("few")}</th><th>${cn("many")}</th></tr>${["cool","warm","hot"].map(t=>`<tr><th>${cn(t)}</th>${["few","many"].map(o=>`<td><div class="slot" data-drop data-p="${t}-${o}"></div></td>`).join("")}</tr>`).join("")}</table>`;
+   dnd(body,(ch,d)=>{const t=d.closest("[data-drop]");if(t.dataset.p!=="pool"){const ex=t.querySelector("[data-chip]");if(ex)body.querySelector('[data-p="pool"]').appendChild(ex)}t.appendChild(ch)});
+   const ans=Object.fromEntries(POLICY.map(([t,o,k])=>[`${t}-${o}`,k]));
+   return {task:{en:"Drag the six consequents into the table so it matches the written policy.",bm:"Seret enam akibat ke dalam jadual supaya sepadan dengan dasar bertulis."},
+    check:()=>{const bad=Object.keys(ans).filter(k=>{const c=body.querySelector(`[data-p="${k}"] [data-chip]`);return !c||c.dataset.id!==ans[k]});return bad.length?{ok:false,msg:{en:bad.length+" cell(s) don't match the policy.",bm:bad.length+" sel tidak sepadan dengan dasar."}}:{ok:true}},
+    answer:()=>POLICY.map(([t,o,k])=>`${cn(t)}∧${cn(o)}→${cn(k)}`).join("; "),reveal:()=>{Object.entries(ans).forEach(([cell,k])=>{const c=[...body.querySelectorAll(`[data-chip][data-id="${k}"]`)].find(x=>!x.parentElement.dataset.p||x.parentElement.dataset.p==="pool"||ans[x.parentElement.dataset.p]!==k);if(c)body.querySelector(`[data-p="${cell}"]`).appendChild(c)})},
+    sol:()=>`<div class="eq" style="white-space:normal">${POLICY.map(([t,o,k])=>`IF ${cn(t)} AND ${cn(o)} THEN ${cn(k)}`).join("<br>")}</div>`}}}});
+
+capAdd({t:{en:"Capstone 3: fire the rules",bm:"Projek akhir 3: nyalakan peraturan"},html:`<div class="kicker">🏛️ ${L("Capstone","Projek akhir")} 3/6</div><h2>${L("2 pm: fuzzify and fire","2 petang: kaburkan dan nyalakan")}</h2>${capCard(3)}`,
+ ch:{id:"cap-a3",verbs:["type"],title:{en:"Memberships and firing strengths",bm:"Keahlian dan kekuatan nyalaan"},hints:[{en:"At this temperature only two temperature sets are non-zero; at this occupancy only one occupancy set is.",bm:"Pada suhu ini hanya dua set suhu bukan sifar; pada bilangan penghuni ini hanya satu set penghuni."},{en:"Firing = min(temperature grade, occupancy grade). Zero cells are allowed — type 0.",bm:"Nyalaan = min(gred suhu, gred penghuni). Sel sifar dibenarkan — taip 0."}],
+  build(body){recap();const G={cool:trap(TT,...capMF.cool),warm:CAP.mw,hot:CAP.mh},O={few:CAP.mf,many:CAP.mm};
+   body.innerHTML=`<div style="display:flex;gap:12px;flex-wrap:wrap">${["warm","hot"].map(k=>`<label>μ<sub>${cn(k)}</sub>(${TT}) = ${ni("g"+k,4)}</label>`).join("")}${["few","many"].map(k=>`<label>μ<sub>${cn(k)}</sub>(${OO}) = ${ni("g"+k,4)}</label>`).join("")}</div>
+   <table class="mtx" style="margin-top:8px"><tr><th>f</th><th>${cn("few")}</th><th>${cn("many")}</th></tr>${["cool","warm","hot"].map(t=>`<tr><th>${cn(t)}</th>${["few","many"].map(o=>`<td>${ni(`f-${t}-${o}`,3.6)}</td>`).join("")}</tr>`).join("")}</table>`;
+   const all={warm:G.warm,hot:G.hot,few:O.few,many:O.many};
+   return {task:{en:`Reading: <b>${TT} °C</b>, <b>${OO} people</b>. Type the four memberships, then all six firing strengths (min).`,bm:`Bacaan: <b>${TT} °C</b>, <b>${OO} orang</b>. Taip empat keahlian, kemudian keenam-enam kekuatan nyalaan (min).`},
+    check:()=>{const bm=Object.keys(all).filter(k=>!near(num(body,"g"+k),all[k],.011));if(bm.length)return {ok:false,msg:{en:"Recheck μ for "+bm.map(cn).join(", "),bm:"Semak semula μ bagi "+bm.map(cn).join(", ")}};
+     const bf=[];["cool","warm","hot"].forEach(t=>["few","many"].forEach(o=>{if(!near(num(body,`f-${t}-${o}`),Math.min(G[t],O[o]),.011))bf.push(`${cn(t)}∧${cn(o)}`)}));return bf.length?{ok:false,msg:{en:"Memberships right; recheck firing for "+bf.join(", "),bm:"Keahlian betul; semak semula nyalaan bagi "+bf.join(", ")}}:{ok:true}},
+    answer:()=>`${Object.entries(all).map(([k,v])=>`${cn(k)} ${f2(v)}`).join(", ")} · f(${cn("warm")}∧${cn("many")})=${f2(CAP.f1)}, f(${cn("hot")}∧${cn("many")})=${f2(CAP.f2)}`,
+    reveal:()=>{Object.entries(all).forEach(([k,v])=>body.querySelector(".g"+k).value=f2(v));["cool","warm","hot"].forEach(t=>["few","many"].forEach(o=>body.querySelector(`.f-${t}-${o}`).value=f2(Math.min(G[t],O[o]))))},
+    sol:()=>`<div class="eq" style="white-space:normal">μ<sub>${cn("warm")}</sub> = (${WB+4}−${TT})/4 = ${f3(CAP.mw)} · μ<sub>${cn("hot")}</sub> = (${TT}−28)/4 = ${f3(CAP.mh)}<br>μ<sub>${cn("many")}</sub> = min(1, (${OO}−60)/80) = ${f3(CAP.mm)} · μ<sub>${cn("few")}</sub> = 0<br>${cn("warm")}∧${cn("many")} → ${cn("medium")}: <b>${f3(CAP.f1)}</b> · ${cn("hot")}∧${cn("many")} → ${cn("high")}: <b>${f3(CAP.f2)}</b> · ${tx("others 0","lain-lain 0")}</div>`}}}});
+
+capAdd({t:{en:"Capstone 4: defuzzify two ways",bm:"Projek akhir 4: nyahkabur dua cara"},html:`<div class="kicker">🏛️ ${L("Capstone","Projek akhir")} 4/6</div><h2>${L("Centre of area vs weighted average","Pusat luas lwn purata berpemberat")}</h2>${capCard(4)}`,
+ ch:{id:"cap-a4",verbs:["type","drag"],title:{en:"Two answers from one shape",bm:"Dua jawapan daripada satu bentuk"},hints:[{en:"Weighted average uses each output set's centre (Medium 50, High 80) weighted by its clip level.",bm:"Purata berpemberat menggunakan pusat setiap set output (Sederhana 50, Tinggi 80) berpemberat aras potongnya."},{en:"Centre of area balances the whole clipped shape, including the overlap between 60 and 70.",bm:"Pusat luas mengimbangi seluruh bentuk terpotong, termasuk pertindihan antara 60 dan 70."}],
+  build(body){recap();let line=50;body.innerHTML=`<label>${tx("Weighted average","Purata berpemberat")} y<sub>WA</sub> = ${ni("wa",5)}</label><svg class="dragsvg" viewBox="0 0 560 220" style="margin-top:6px"></svg><p class="small muted">${L("Drag the red line to the centre of area (balance point).","Seret garis merah ke pusat luas (titik imbang).")}</p>`;
+   const svg=body.querySelector("svg"),c=C(),P=plot(svg,{x0:0,x1:100,y0:0,y1:1.08,w:560,h:220});
+   const draw=()=>{P.clear();P.axes(tx("cooling %","penyejukan %"),"μ",[0,20,50,80,100],[0,.5,1]);Object.values(OUT).forEach(p=>P.el("path",{d:P.path(y=>trap(y,...p)),fill:"none",stroke:c.ink,"stroke-dasharray":"3 3"}));P.el("path",{d:P.area(CAP.agg,300),fill:c.a1,"fill-opacity":.35,stroke:c.a1,"stroke-width":2});P.el("line",{x1:P.X(line),x2:P.X(line),y1:P.Y(0),y2:P.Y(1.05),stroke:c.bad,"stroke-width":3});P.el("text",{x:P.X(line)+6,y:P.Y(1)+4,"font-size":12,"font-weight":700,fill:c.bad}).textContent=line.toFixed(1)};
+   svgDrag(svg,()=>[{id:0,x:P.X(line)}],(id,x)=>{line=Math.max(0,Math.min(100,Math.round(P.iX(x)*2)/2));draw()});draw();
+   return {task:{en:`Clips: ${cn("medium")} <b>${f2(CAP.f1)}</b>, ${cn("high")} <b>${f2(CAP.f2)}</b>. Type the weighted-average output, then drag the line to the centre of area.`,bm:`Aras potong: ${cn("medium")} <b>${f2(CAP.f1)}</b>, ${cn("high")} <b>${f2(CAP.f2)}</b>. Taip output purata berpemberat, kemudian seret garis ke pusat luas.`},
+    check:()=>{if(!near(num(body,"wa"),CAP.wa,.15))return {ok:false,msg:{en:"Recheck the weighted average first.",bm:"Semak semula purata berpemberat dahulu."}};return near(line,CAP.coa,1.5)?{ok:true,msg:{en:`Both right. COA ${f2(CAP.coa)} vs WA ${f2(CAP.wa)} — note the gap.`,bm:`Kedua-duanya betul. COA ${f2(CAP.coa)} lwn WA ${f2(CAP.wa)} — perhatikan jurangnya.`}}:{ok:false,msg:{en:"Weighted average right; the balance line is off.",bm:"Purata berpemberat betul; garis imbang tersasar."}}},
+    answer:()=>`WA ${f2(CAP.wa)} · COA ${f2(CAP.coa)}`,reveal:()=>{body.querySelector(".wa").value=f2(CAP.wa);line=Math.round(CAP.coa*2)/2;draw()},
+    sol:()=>`<div class="eq">y<sub>WA</sub> = (${f3(CAP.f1)}·50 + ${f3(CAP.f2)}·80)/(${f3(CAP.f1)} + ${f3(CAP.f2)}) = <b>${f2(CAP.wa)}</b></div><div class="eq">y<sub>COA</sub> = ∫yμ(y)dy / ∫μ(y)dy = <b>${f2(CAP.coa)}</b></div><p class="small">${L("WA needs two multiplications per rule — far cheaper on a building controller — but ignores the shapes' widths and overlap.","WA memerlukan dua pendaraban setiap peraturan — jauh lebih murah pada pengawal bangunan — tetapi mengabaikan lebar dan pertindihan bentuk.")}</p>`}}}});
+
+capAdd({t:{en:"Capstone 5: managers disagree",bm:"Projek akhir 5: pengurus tidak sepakat"},html:`<div class="kicker">🏛️ ${L("Capstone","Projek akhir")} 5/6</div><h2>${L("Two meanings of “hot” → interval Type-2","Dua maksud “panas” → Jenis-2 selang")}</h2>${capCard(5)}`,
+ ch:{id:"cap-a5",verbs:["drag","type"],title:{en:"Firing interval and type-reduced output",bm:"Selang nyalaan dan output terturun jenis"},hints:[{en:"Manager A's Hot (from 28 °C) is the upper MF; manager B's (from 30 °C) is the lower MF.",bm:"Panas pengurus A (dari 28 °C) ialah FK atas; pengurus B (dari 30 °C) ialah FK bawah."},{en:"Two rules (centres 50 and 80): y_l = (f₁·50 + f̲₂·80)/(f₁ + f̲₂), y_r = (f₁·50 + f̄₂·80)/(f₁ + f̄₂).",bm:"Dua peraturan (pusat 50 dan 80): y_l = (f₁·50 + f̲₂·80)/(f₁ + f̲₂), y_r = (f₁·50 + f̄₂·80)/(f₁ + f̄₂)."}],
+  build(body){recap();const H=[.02,.98];body.innerHTML=`<p class="small">${L("Manager A: “Hot starts at 28 °C, fully hot by 32 °C.” Manager B: “Hot starts at 30 °C, fully hot by 34 °C.” Warm and occupancy are certain.","Pengurus A: “Panas bermula pada 28 °C, panas sepenuhnya pada 32 °C.” Pengurus B: “Panas bermula pada 30 °C, panas sepenuhnya pada 34 °C.” Suam dan bilangan penghuni adalah pasti.")}</p><svg class="dragsvg" viewBox="0 0 560 110"></svg><div style="display:flex;gap:12px;flex-wrap:wrap"><label>y<sub>l</sub> = ${ni("yl",5)}</label><label>y<sub>r</sub> = ${ni("yr",5)}</label></div>`;
+   const svg=body.querySelector("svg"),c=C(),P=plot(svg,{x0:0,x1:1,y0:0,y1:1,w:560,h:110,pad:{l:20,r:20,t:10,b:28}});
+   const draw=()=>{P.clear();P.axes(tx("firing of Hot∧Many → High","nyalaan Panas∧Ramai → Tinggi"),"",[0,.25,.5,.75,1],[]);P.el("rect",{x:P.X(Math.min(...H)),width:Math.abs(P.X(H[1])-P.X(H[0])),y:P.Y(.75),height:P.Y(.25)-P.Y(.75),fill:c.a2,"fill-opacity":.45,rx:8});H.forEach(h=>{P.el("circle",{cx:P.X(h),cy:P.Y(.5),r:11,fill:"#fff",stroke:c.a2,"stroke-width":3});P.el("text",{x:P.X(h),y:P.Y(.88),"text-anchor":"middle","font-size":12,"font-weight":700}).textContent=h.toFixed(2)})};
+   svgDrag(svg,()=>H.map((h,i)=>({id:i,x:P.X(h),y:P.Y(.5)})),(id,x)=>{H[id]=Math.max(0,Math.min(1,Math.round(P.iX(x)*100)/100));draw()});draw();
+   return {task:{en:"Drag the firing interval [f̲₂, f̄₂] of the Hot∧Many rule, then type the type-reduced interval [y<sub>l</sub>, y<sub>r</sub>] (Warm∧Many stays crisp).",bm:"Seret selang nyalaan [f̲₂, f̄₂] bagi peraturan Panas∧Ramai, kemudian taip selang terturun jenis [y<sub>l</sub>, y<sub>r</sub>] (Suam∧Ramai kekal rangup)."},
+    check:()=>{if(!(near(Math.min(...H),CAP.fl2,.02)&&near(Math.max(...H),CAP.f2,.02)))return {ok:false,msg:{en:"Recheck the firing interval.",bm:"Semak semula selang nyalaan."}};return near(num(body,"yl"),CAP.yl,.15)&&near(num(body,"yr"),CAP.yr,.15)?{ok:true}:{ok:false,msg:{en:"Interval right; recheck y_l and y_r.",bm:"Selang betul; semak semula y_l dan y_r."}}},
+    answer:()=>`[${f3(CAP.fl2)}, ${f3(CAP.f2)}] → [${f2(CAP.yl)}, ${f2(CAP.yr)}]`,reveal:()=>{H[0]=CAP.fl2;H[1]=CAP.f2;draw();body.querySelector(".yl").value=f2(CAP.yl);body.querySelector(".yr").value=f2(CAP.yr)},
+    sol:()=>`<div class="eq" style="white-space:normal">μ̲<sub>${cn("hot")}</sub> = max(0, (${TT}−30)/4) = ${f3(CAP.mhB)} · μ̄<sub>${cn("hot")}</sub> = ${f3(CAP.mh)}<br>f₂ ∈ [min(${f3(CAP.mhB)}, ${f3(CAP.mm)}), min(${f3(CAP.mh)}, ${f3(CAP.mm)})] = [${f3(CAP.fl2)}, ${f3(CAP.f2)}]<br>y<sub>l</sub> = (${f3(CAP.f1)}·50 + ${f3(CAP.fl2)}·80)/(${f3(CAP.f1+CAP.fl2)}) = <b>${f2(CAP.yl)}</b><br>y<sub>r</sub> = (${f3(CAP.f1)}·50 + ${f3(CAP.f2)}·80)/(${f3(CAP.f1+CAP.f2)}) = <b>${f2(CAP.yr)}</b></div>`}}}});
+
+capAdd({t:{en:"Capstone 6: decide and justify",bm:"Projek akhir 6: putuskan dan wajarkan"},html:`<div class="kicker">🏛️ ${L("Capstone","Projek akhir")} 6/6</div><h2>${L("Recommend a setting to Facilities","Cadangkan tetapan kepada pihak Fasiliti")}</h2>${capCard(6)}`,
+ ch:{id:"cap-a6",verbs:["choose","write"],title:{en:"Your recommendation",bm:"Cadangan anda"},hints:[{en:"There is no single right setting — marks come from the reasoning: method, uncertainty, trade-off, accountability.",bm:"Tiada satu tetapan yang betul — markah datang daripada penaakulan: kaedah, ketidakpastian, pertukaran, akauntabiliti."}],
+  build(body){recap();const opts=[["coa",`COA ${f2(CAP.coa)}%`],["wa",`WA ${f2(CAP.wa)}%`],["mid",`IT2 ${tx("midpoint","titik tengah")} ${f2((CAP.yl+CAP.yr)/2)}%`],["yr",`IT2 ${tx("cautious","berhati-hati")} y<sub>r</sub> ${f2(CAP.yr)}%`]];
+   const rub=[{en:"I compared at least two defuzzified values and explained why they differ",bm:"Saya membandingkan sekurang-kurangnya dua nilai nyahkabur dan menerangkan sebab perbezaannya"},{en:"I interpreted the Type-2 interval (what its width says)",bm:"Saya mentafsir selang Jenis-2 (apa maksud lebarnya)"},{en:"I weighed comfort against energy cost",bm:"Saya menimbang keselesaan berbanding kos tenaga"},{en:"I named who stays accountable and how the setting can be overridden",bm:"Saya menamakan siapa yang bertanggungjawab dan cara tetapan boleh diatasi"}];
+   body.innerHTML=`<p class="small">${L("Choose the cooling setting you would send to the building controller:","Pilih tetapan penyejukan yang akan anda hantar kepada pengawal bangunan:")}</p><div>${opts.map(o=>`<label style="display:inline-flex;gap:6px;margin:4px 10px 4px 0"><input type="radio" name="capd" value="${o[0]}"> ${o[1]}</label>`).join("")}</div>
+   <textarea class="jt" rows="6" style="width:100%;margin-top:8px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:8px;font:inherit" placeholder="${tx("Justify in 60–120 words…","Wajarkan dalam 60–120 perkataan…")}"></textarea><div class="small muted wc">0 ${tx("words","perkataan")}</div>
+   <div class="small" style="margin-top:6px"><b>${L("Self-check rubric (tick when true)","Rubrik semakan kendiri (tanda apabila benar)")}</b>${rub.map((r,i)=>`<div><label><input type="checkbox" class="rb${i}"> ${LL(r)}</label></div>`).join("")}</div>`;
+   const ta=body.querySelector(".jt"),wc=()=>ta.value.trim().split(/\s+/).filter(Boolean).length;ta.oninput=()=>body.querySelector(".wc").textContent=wc()+" "+tx("words","perkataan");
+   return {task:{en:"Choose a setting, justify it in 60–120 words, and tick the rubric items your answer meets.",bm:"Pilih satu tetapan, wajarkan dalam 60–120 perkataan, dan tandakan item rubrik yang dipenuhi jawapan anda."},
+    check:()=>{const ch=body.querySelector("input[name=capd]:checked");if(!ch)return {ok:false,msg:{en:"Choose a setting first.",bm:"Pilih satu tetapan dahulu."}};if(wc()<60)return {ok:false,msg:{en:`Write at least 60 words (now ${wc()}).`,bm:`Tulis sekurang-kurangnya 60 perkataan (kini ${wc()}).`}};
+     if(!rub.every((_,i)=>body.querySelector(".rb"+i).checked))return {ok:false,msg:{en:"Revise until your answer meets every rubric item, then tick them.",bm:"Semak semula sehingga jawapan anda memenuhi setiap item rubrik, kemudian tandakannya."}};
+     return {ok:true,msg:{en:"Recorded. Your justification is included in the completion summary for your facilitator.",bm:"Direkodkan. Justifikasi anda dimasukkan dalam ringkasan penyelesaian untuk fasilitator."},text:`[${ch.value}] ${ta.value.trim()}`}},
+    answer:()=>tx("Open-ended — mark with the rubric. Reference values: ","Terbuka — nilai dengan rubrik. Nilai rujukan: ")+`COA ${f2(CAP.coa)}, WA ${f2(CAP.wa)}, IT2 [${f2(CAP.yl)}, ${f2(CAP.yr)}]`,
+    sol:()=>`<p class="small">${L(`A strong answer: COA (${f2(CAP.coa)}) and WA (${f2(CAP.wa)}) differ because WA ignores set widths; the IT2 interval [${f2(CAP.yl)}, ${f2(CAP.yr)}] shows how much the managers' disagreement matters at this reading. Many would choose the midpoint for normal days and y<sub>r</sub> during exams or heat waves, with the facilities officer able to override and every change logged.`,`Jawapan yang kukuh: COA (${f2(CAP.coa)}) dan WA (${f2(CAP.wa)}) berbeza kerana WA mengabaikan lebar set; selang IT2 [${f2(CAP.yl)}, ${f2(CAP.yr)}] menunjukkan sejauh mana percanggahan pengurus penting pada bacaan ini. Ramai akan memilih titik tengah untuk hari biasa dan y<sub>r</sub> semasa peperiksaan atau gelombang haba, dengan pegawai fasiliti boleh mengatasi dan setiap perubahan direkodkan.`)}</p>`}}}});
+
+capSlides.push({sec:SC,t:{en:"Your results",bm:"Keputusan anda"},summary:true,html:`<div class="kicker rv">🏅 ${L("Completion summary","Ringkasan penyelesaian")}</div><h2 class="rv">${L("Your challenges in this deck","Cabaran anda dalam dek ini")}</h2><div class="summary-box rv"></div>`});
+{const fi=slides.findIndex(s=>s.t.en==="Formula sheet");slides.splice(fi,0,...capSlides)}
+
+T6544.start({key:"fuzzymath",title:{en:"Module A-M · Maths of fuzzy logic",bm:"Modul A-M · Matematik logik kabur"},hub:"index.html",twin:{href:"deck-fuzzy.html",label:{en:"📘 Main deck",bm:"📘 Dek utama"}},slides});
+})();
+
+</script>
 </body></html>

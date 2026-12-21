@@ -6,7 +6,7 @@ import { usePathname } from 'next/navigation'
 import { s } from '@/lib/style'
 import Glyph from '@/components/Glyph'
 
-// Kept to five links (Nov 2026 simplification): Playground is linked from
+// Kept short (Nov 2026 simplification; Creator added Dec 2026): Playground is linked from
 // Research, and Contact is the Connect button.
 // Postgraduate is intentionally NOT in the nav — it stays a quiet page reachable
 // from Teaching and the Research CTA. Add a link by appending one entry here.
@@ -16,6 +16,7 @@ const NAV = [
   { href: '/research', label: 'Researcher' },   // papers, grants, students and the programme, on one page
   { href: '/teaching', label: 'Educator' },
   { href: '/cv', label: 'Collaborator' },
+  { href: '/creator', label: 'Creator' },       // games and other things I make (content/creations.yml)
 ]
 
 // Routes that open on a dark banner. The nav rides transparent over them until
@@ -25,7 +26,7 @@ const NAV = [
 const DARK_TOP = new Set([
   '', '/about', '/research', '/publications', '/playground',
   '/teaching', '/cv', '/cv/industry', '/cv/custom', '/contact', '/postgraduate-guide', '/toolkit',
-  '/generative-optimization',
+  '/generative-optimization', '/creator',
 ])
 
 export default function SiteNav({ shortName }: { shortName: string }) {

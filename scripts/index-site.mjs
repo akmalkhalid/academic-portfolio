@@ -28,6 +28,12 @@ const SKIP = [
   /^_next\//,
 ]
 
+// Public pages that stay indexed but do not get the floating widget: full-screen games, where the
+// bubble would sit on the play area.
+const NO_WIDGET = [
+  /^games\//,
+]
+
 const ENT = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', middot: '·', rarr: '→', larr: '←', ndash: '–', mdash: '—', times: '×', copy: '©', hellip: '…', rsquo: '’', lsquo: '‘', ldquo: '“', rdquo: '”' }
 const decode = (s) => s
   .replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16)))
@@ -96,6 +102,7 @@ try {
   for (const file of walk(OUT)) {
     const html = fs.readFileSync(file, 'utf8')
     if (hiddenDirs.some((d) => file.startsWith(d))) continue                    // slides and handouts of an unlisted kit
+    if (NO_WIDGET.some((r) => r.test(path.relative(OUT, file).split(path.sep).join('/')))) continue
     if (html.includes('/_next/static/') || html.includes('/assistant/widget.js')) continue
     if (/<meta[^>]+name=["']robots["'][^>]*noindex/i.test(html) || !/<\/body>/i.test(html)) continue
     fs.writeFileSync(file, html.replace(/<\/body>(?![\s\S]*<\/body>)/i, TAG + '\n</body>'))

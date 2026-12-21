@@ -1,0 +1,60 @@
+# Creator page (/creator) — things I make, games first.
+#
+# To add a creation, append an entry under `items`. Fields:
+#   id        short slug, unique (used as the card's anchor)
+#   kind      must be one of the `kinds` ids below; groups the cards
+#   title     the creation's name
+#   tagline   one line under the title
+#   blurb     two or three sentences: what you do in it and what it teaches
+#   href      where Play/Open goes — a self-contained page under public/ (e.g. /games/x.html)
+#   cover     optional 16:9-ish image under public/ (falls back to the emoji)
+#   emoji     shown when there is no cover
+#   topics    a few short concept tags
+#   facts     optional short facts shown as a row (length, languages, …)
+#   course    optional { label, href } — the course page it was built for
+#   cta       optional button text (default: "Play" for games, "Open" otherwise)
+#
+# Self-contained game files live in public/games/. Their <meta name="tttc-hub">
+# points back to the course hub so their deck links keep working.
+
+kinds:
+  - id: games
+    title: Games
+    lede: Short browser games that turn one idea from AI into something you play with your hands. No install, no sign-in; progress stays in your own browser.
+  - id: simulations
+    title: Simulations
+    lede: Interactive models you can poke at to see how an algorithm behaves.
+  - id: tools
+    title: Tools
+    lede: Small utilities I built for my own work and kept because others asked for them.
+
+items:
+  - id: kopi-kabur
+    kind: games
+    title: Kopi Kabur
+    tagline: A fuzzy logic game at Pak Mat's kopitiam
+    blurb: >-
+      Every order is vague: "kurang manis", "agak pekat", "tak terlalu manis", and never a number.
+      Pour by hand for three nights to learn what each word means to each customer, then write the
+      fuzzy rules that let the machine serve everyone.
+    href: /games/kopi-kabur.html
+    cover: /games/kopi-kabur-cover.webp
+    emoji: "☕"
+    topics: [Fuzzy sets, Membership functions, Rule bases]
+    facts: [8 nights, BM / EN]
+    course: { label: "TTTC6544 · Module A", href: /courses/tttc6544-l12-fuzzy-ann/ }
+
+  - id: gred-mangga
+    kind: games
+    title: Gred Mangga
+    tagline: A neural network game at Kak Ros's mango stall
+    blurb: >-
+      Buyers at the pasar tani want only Grade A, and checking hundreds of mangoes by hand is slow.
+      Place a neuron's line yourself for four mornings, then press Learn and watch the sorting machine
+      train itself on colour and firmness.
+    href: /games/gred-mangga.html
+    cover: /games/gred-mangga-cover.webp
+    emoji: "🥭"
+    topics: [Neurons, Decision boundaries, Learning from data]
+    facts: [8 mornings, BM / EN]
+    course: { label: "TTTC6544 · Module B", href: /courses/tttc6544-l12-fuzzy-ann/ }
