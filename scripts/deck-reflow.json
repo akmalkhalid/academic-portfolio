@@ -10,6 +10,9 @@
     "talks/intelligence-unpacked/index.html": {},
     "talks/scientific-communication-ai/index.html": {},
     "courses/genai-society/index.html": {},
+    "workshops/ai-research-accelerator/index.html": {
+      "css": ".s-cover{display:block!important} .s-cover .body{position:static!important;width:auto!important} .s-cover .artbox{position:static!important;width:100%!important;height:auto!important;inset:auto!important;margin:16px 0 0!important} .s-cover .artbox img{position:static!important;width:100%!important;height:auto!important} .s-cover::before,.s-cover::after,.s-cover .artbox::before,.s-cover .artbox::after{display:none!important} .op-out{display:block!important} .op-out>li{width:auto!important;margin:0 0 12px!important}"
+    },
     "workshops/ollama-hermes/index.html": {},
     "workshops/pemurnian-artikel/index.html": {}
   },
