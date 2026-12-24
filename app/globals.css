@@ -659,14 +659,37 @@ main { background-image: linear-gradient(var(--grid) 1px, transparent 1px), line
 @media (max-width: 820px) { .ploop-grid { grid-template-columns: 1fr; gap: 28px; } }
 
 /* ---- Simplified home ---- */
-.home-stages { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 30px; }
-.home-stage { display: block; text-decoration: none; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 20px 22px; transition: transform .2s, box-shadow .2s; }
-.home-stage:hover { transform: translateY(-2px); box-shadow: 0 14px 34px -22px rgba(28,25,23,.45); }
 .home-pubs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin-top: 26px; }
-@media (max-width: 860px) { .home-stages, .home-pubs { grid-template-columns: 1fr; } }
+@media (max-width: 860px) { .home-pubs { grid-template-columns: 1fr; } }
 
-/* the record on each stage card: a papers-per-year sparkline and three figures */
-.home-stages .home-stage { display: flex; flex-direction: column; }   /* so the three records line up along the bottom */
+/* the three research pillars (components/PillarLoop.tsx): one dark stage across all three,
+   with each pillar's definition under its own scene. --c is the pillar colour. */
+.pl { margin-top: 30px; }
+.pl-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: var(--panel); box-shadow: var(--shadow); }
+.pl-col { display: flex; flex-direction: column; min-width: 0; }
+.pl-scene { background: radial-gradient(75% 65% at 50% 52%, color-mix(in srgb, var(--c) 17%, #0e0d14), #0e0d14 100%); }
+.pl-scene canvas { display: block; width: 100%; height: 300px; cursor: pointer; }
+.pl-read { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 44px; padding: 6px 22px 14px; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #b9b4c9; }
+.pl-read button, .pl-pause { flex: none; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; font-weight: 600; padding: 7px 11px; border-radius: 7px; cursor: pointer; transition: background .2s, border-color .2s; }
+.pl-read button { color: #f1eff8; background: color-mix(in srgb, var(--c) 20%, transparent); border: 1px solid color-mix(in srgb, var(--c) 60%, transparent); }
+.pl-read button:hover { background: color-mix(in srgb, var(--c) 42%, transparent); }
+.pl-pause { margin-top: 14px; color: var(--ink); background: transparent; border: 1px solid var(--line-2); }
+.pl-pause:hover { border-color: var(--ink); }
+.pl-def { flex: 1; display: flex; flex-direction: column; padding: 22px; text-decoration: none; color: var(--body); }
+.pl-def h3 { display: flex; align-items: baseline; gap: 10px; margin: 0 0 12px; font-family: 'Space Grotesk', system-ui, sans-serif; font-weight: 600; font-size: 32px; line-height: 1; letter-spacing: -.02em; color: var(--pl-ink); }
+.pl-def h3 span { font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0; color: var(--muted); }
+.pl-col { --pl-ink: color-mix(in srgb, var(--c) 82%, var(--ink)); }
+[data-theme='light'] .pl-col { --pl-ink: color-mix(in srgb, var(--c) 62%, #16142e); }
+.pl-title { font-family: 'Space Grotesk', system-ui, sans-serif; font-weight: 600; font-size: 18px; line-height: 1.22; color: var(--ink); }
+.pl-def:hover .pl-title { text-decoration: underline; text-decoration-color: var(--c); text-underline-offset: 4px; }
+.pl-q { font-family: 'Space Grotesk', system-ui, sans-serif; font-weight: 500; font-size: 15px; color: var(--pl-ink); margin: 8px 0; }
+.pl-line { font-size: 14px; line-height: 1.6; margin-bottom: 10px; }
+.pl-impact { align-self: flex-start; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; font-weight: 600; padding: 4px 9px; border-radius: 6px; margin-bottom: 20px; background: color-mix(in srgb, var(--c) 13%, transparent); color: var(--pl-ink); }
+.pl-read button:focus-visible, .pl-pause:focus-visible { outline: 2px solid #8b7bf0; outline-offset: 2px; }
+.pl-def:focus-visible { outline: 2px solid #8b7bf0; outline-offset: -4px; }
+@media (max-width: 860px) { .pl-cols { grid-template-columns: 1fr; } }
+
+/* the record under each pillar: a papers-per-year sparkline and three figures */
 .home-spark { display: flex; align-items: flex-end; gap: 2px; flex: 0 0 44px; margin: auto 0 5px; }
 .home-spark i { flex: 1; border-radius: 2px 2px 0 0; min-width: 0; }
 .home-spark-axis { display: flex; justify-content: space-between; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; letter-spacing: .06em; color: var(--faint); }
@@ -920,7 +943,7 @@ main { background-image: linear-gradient(var(--grid) 1px, transparent 1px), line
    components/PanelFX.tsx writes --rx / --ry / --mx / --my while the pointer is over a
    panel; the CSS turns those four numbers into the tilt and the moving highlight.
    Touch screens and reduced-motion visitors get the flat panel (no tilt), same content. */
-main [style*='var(--panel)'], .fx-panel, .pillar-card, .home-stage, .bt-tile, .tk-row {
+main [style*='var(--panel)'], .fx-panel, .pillar-card, .bt-tile, .tk-row {
   background-image: var(--sheen) !important;
   box-shadow: var(--shadow), inset 0 1px 0 rgba(255,255,255,.06);
   transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateZ(0);

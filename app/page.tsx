@@ -56,7 +56,7 @@ export default function Page() {
     firstYear,
   }
 
-  // The record behind each research pillar, shown on the three stage cards:
+  // The record behind each research pillar, shown under the three pillars:
   // papers (and papers per year), grants and their value, and students.
   const lastYear = pubs.length ? Math.max(...pubs.map((p) => p.year)) : firstYear
   const span = Array.from({ length: lastYear - firstYear + 1 }, (_, i) => firstYear + i)
