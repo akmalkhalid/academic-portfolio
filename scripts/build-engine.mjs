@@ -70,11 +70,12 @@ function build() {
   const keep = {}
   for (const k of ['profile', 'education', 'employment', 'awards', 'teaching', 'ip', 'membership', 'service', 'skills', 'selectedPapers']) keep[k] = cv[k]
   keep.meta = Object.fromEntries(['name', 'credential', 'title', 'subtitle', 'affiliation'].map((k) => [k, cv.meta[k]]))
+  keep.meta.contacts = (cv.meta.contacts || []).map((c) => ({ label: c.label, value: c.value }))   // the contact chips on the CV
   // For the CV engine (/cv): training delivered and scheduled, what he teaches, certifications,
   // training appointments, and the trainer-first title used by the Industry reader.
   const tr = cv.training || {}
   keep.training = {
-    rows: (tr.delivered || []).map((r) => ({ date: String(r.date), when: r.when, kind: r.kind, title: r.title, client: r.client, audience: r.audience || '' })),
+    rows: (tr.delivered || []).map((r) => ({ date: String(r.date), when: r.when, kind: r.kind, title: r.title, client: r.client, audience: r.audience || '', sector: r.sector || '', days: Number(r.days) || 0 })),
     expertise: (tr.expertise || []).map((e) => ({ title: e.title, text: e.text })),
     development: (tr.development || []).map((e) => ({ year: String(e.year), title: e.title, provider: e.provider })),
     appointments: tr.appointments || [],

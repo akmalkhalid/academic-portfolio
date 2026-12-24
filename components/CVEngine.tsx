@@ -8,8 +8,8 @@
 //     pages      1 to 5, or the full record
 //     focus      all three pillars, or one of them
 //     sections   switch any section off
-//     template   Classic, Modern, Compact or Tech, plus an accent colour, headline numbers, photo
-// The choices are kept in the address (for example /cv/?reader=industry&pages=2&template=modern),
+//     look       a template, a generated artwork and a palette, plus headline numbers, charts, photo
+// The choices are kept in the address (for example /cv/?reader=industry&pages=2&template=latent),
 // so a particular CV can be bookmarked or sent to someone.
 //
 // HOW THE CONTENT IS CHOSEN, in four steps
@@ -22,9 +22,14 @@
 //   3. SCORE    value = section weight x base value x pillar focus.
 //   4. PACK     Sort by value per line and keep adding entries until the page budget is full
 //               (the greedy answer to the knapsack problem). "Full record" skips this step.
+//               The sheet is then measured at true A4 size and the budget is corrected until
+//               the CV fills the pages asked for without spilling onto another.
 //
-// HOW IT LOOKS is separate from what it says: a template is only a CSS class on the sheet
-// (t-classic, t-modern, t-compact, t-tech). The same sections go into every template.
+// HOW IT LOOKS is separate from what it says, and lives in components/cv/:
+//     looks.ts    templates, palettes and evolve(), which generates new looks
+//     Art.tsx     the algorithms that draw the publication list as artwork
+//     Sheet.tsx   the sheet itself; the same sections go into every template
+//     styles.ts   all CSS, including print
 //
 // DOWNLOADS: Save as PDF (the browser's print dialog, with print styles that keep only the
 // sheet), Word (.doc), Markdown (.md), and the two designed PDFs built on every deploy by
@@ -34,7 +39,10 @@
 // That file is rebuilt from content/ on every deploy (scripts/build-engine.mjs), so the CV
 // cannot drift from the rest of the site.
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import Sheet, { LookThumb, type Entry, type Rich } from "./cv/Sheet";
+import { ARTS, GENERATED, OLD_TEMPLATES, PALETTES, TEMPLATES, evolve, isAccent, paletteOf, type ArtKind, type Look } from "./cv/looks";
+import { CSS, pageCss } from "./cv/styles";
 
 /* ---------- the three research pillars (same wording as the engine page) ---------- */
 const PILLARS: Record<string, { verb: string; name: string; line: string }> = {
@@ -52,9 +60,6 @@ const TITLE: Record<string, string> = {
   ip: "Registered training modules", roles: "Training appointments", development: "Certifications and courses",
   membership: "Memberships", skills: "Skills",
 };
-// In the Modern template these short sections go in the side column.
-const SIDE = ["education", "skills", "membership", "awards", "development"];
-
 type Preset = { name: string; hint: string; pages: number; order: string[]; weight: Record<string, number>; lead: (d: any) => string };
 
 /* ---------- step 2: the readers. `weight` says how much each section matters to them.
@@ -98,82 +103,70 @@ const PRESETS: Record<string, Preset> = {
   },
 };
 
-/* ---------- the templates: how the sheet looks. `lines` = lines of text that fit one A4 page ---------- */
-// `side` (Modern only) = lines that fit one page of the side column. The side column sits beside
-// the main column, so it has its own budget: filling it does not push anything off the page.
-// `head` = extra lines the template's header takes on page 1 (Modern has a colour band and a stats bar).
-const TEMPLATES: Record<string, { name: string; hint: string; lines: number; side?: number; head?: number }> = {
-  classic: { name: "Classic", hint: "One column, navy and gold", lines: 54 },
-  modern: { name: "Modern", hint: "Colour header, side column", lines: 40, side: 40, head: 5 },   // fewer: the main column is narrower, so entries wrap more
-  compact: { name: "Compact", hint: "Plain, dense, black and white", lines: 66 },
-  tech: { name: "Tech", hint: "Monospace labels, numbered sections", lines: 52 },
-};
-const ACCENTS: Record<string, string> = { navy: "#1b2a5c", violet: "#5b4bd6", teal: "#0f766e", coral: "#c2410c", slate: "#334155" };
-
 const CHARS_PER_LINE = 84;   // characters that fit on one line of an entry
 const CONTACT = "akmal@ukm.edu.my · akmal.app · ORCID 0000-0002-7909-8869";
 
-type Entry = { sec: string; when: string; text: string; base: number; pillar: string; i: number; cost: number };
 
 /* ---------- step 1: turn the whole record into one pool of scored entries ---------- */
 function buildPool(d: any, today: string): Entry[] {
   const cv = d.cv;
   const pool: Entry[] = [];
-  const add = (sec: string, when: string, text: string, base: number, pillar = "") =>
-    pool.push({ sec, when, text, base, pillar, i: pool.length, cost: Math.max(1, Math.ceil(text.length / CHARS_PER_LINE)) });
+  const add = (sec: string, when: string, text: string, base: number, pillar = "", x?: Rich, cost = Math.max(1, Math.ceil(text.length / CHARS_PER_LINE))) =>
+    pool.push({ sec, when, text, base, pillar, i: pool.length, cost, x });
+  const strip = (t: string) => t.replace(/\.\s*$/, "");
 
   const latest = Math.max(...d.pubs.map((p: any) => +p.y || 0));
   const recency = (y: number) => 1 / (1 + 0.12 * Math.max(0, latest - (+y || latest)));   // newer work counts more
   const isPI = (role: string) => /^princip/i.test(role);
 
-  PILLAR_ORDER.forEach((k) => add("focus", PILLARS[k].verb, `${PILLARS[k].name}. ${PILLARS[k].line}`, 1.2, k));
-  cv.employment.forEach((e: any, i: number) => add("employment", e.period, `${e.role}, ${e.place}`, 1.3 - i * 0.15));
-  cv.education.forEach((e: any, i: number) => add("education", e.period, `${e.degree}, ${e.place}. ${e.detail}`, 1.2 - i * 0.15));
+  PILLAR_ORDER.forEach((k) => add("focus", PILLARS[k].verb, `${PILLARS[k].name}. ${PILLARS[k].line}`, 1.2, k, { b: PILLARS[k].name, s: PILLARS[k].line }, 1));   // cost 1: the three are one set of cards, kept or dropped together
+  cv.employment.forEach((e: any, i: number) => add("employment", e.period, `${e.role}, ${e.place}`, 1.3 - i * 0.15, "", { b: e.role, s: strip(e.place) }, 1));   // cost 1: a CV without its appointments or degrees is not a CV
+  cv.education.forEach((e: any, i: number) => add("education", e.period, `${e.degree}, ${e.place}. ${e.detail}`, 1.2 - i * 0.15, "", { b: e.degree, s: `${e.place}. ${e.detail}` }, 1));
 
+  const topGrant = Math.max(...d.grants.map((g: any) => g.amt || 0), 1);
   // grants: led beats joined, larger beats smaller, active gets a small lift
   [...d.grants].sort((a: any, b: any) => +isPI(b.role) - +isPI(a.role) || b.amt - a.amt).forEach((g: any) =>
     add("grants", `${g.s}–${g.e}`, `${isPI(g.role) ? "PI" : "Co-I"}. ${g.t}. ${g.ag}${g.amt ? ", RM " + g.amt.toLocaleString("en-US") : ""}.`,
-      (isPI(g.role) ? 1.5 : 0.8) * (0.6 + Math.log10(Math.max(g.amt, 1e3)) / 6) * (g.st === "Active" ? 1.15 : 1), g.p));
+      (isPI(g.role) ? 1.5 : 0.8) * (0.6 + Math.log10(Math.max(g.amt, 1e3)) / 6) * (g.st === "Active" ? 1.15 : 1), g.p,
+      { b: g.t, s: g.ag, badge: isPI(g.role) ? "PI" : "Co-I", bar: (g.amt || 0) / topGrant, amt: g.amt ? "RM " + g.amt.toLocaleString("en-US") : "" }));
 
   // publications: recency, selected (s), first author (f), JCR quartile (q), journal over conference (c)
   [...d.pubs].sort((a: any, b: any) => b.y - a.y).forEach((p: any) =>
     add("pubs", String(p.y), `${p.a.length > 3 ? p.a[0] + " et al." : p.a.join(", ")} ${p.t}. ${p.v}.${p.q && p.q !== "Sc" ? " [" + p.q + "]" : ""}`,
-      (0.45 + recency(p.y) * 0.6) * (p.s ? 1.7 : 1) * (p.f ? 1.35 : 1) * (({ Q1: 1.5, Q2: 1.25 } as any)[p.q] || 1) * (p.c === "J" ? 1.1 : 0.85), p.p));
+      (0.45 + recency(p.y) * 0.6) * (p.s ? 1.7 : 1) * (p.f ? 1.35 : 1) * (({ Q1: 1.5, Q2: 1.25 } as any)[p.q] || 1) * (p.c === "J" ? 1.1 : 0.85), p.p,
+      { b: strip(p.t), s: `${p.a.length > 3 ? p.a[0] + " et al." : p.a.join(", ")} · ${p.v}`, badge: p.q && p.q !== "Sc" ? p.q : "" }));
 
   const main = (s: any) => s.r.startsWith("Main");
   [...d.students].sort((a: any, b: any) => +main(b) - +main(a) || b.y - a.y).forEach((s: any) =>
     add("supervision", `${s.d} ${s.y || ""}`.trim(), `${s.n} (${s.r.replace("-Supervisor", "").replace(" Supervisor", "")} supervisor, ${s.st.toLowerCase()}). ${s.t}.`,
-      (main(s) ? 1.3 : 0.85) * (s.st === "Ongoing" ? 1 : 1.1), s.p));
+      (main(s) ? 1.3 : 0.85) * (s.st === "Ongoing" ? 1 : 1.1), s.p,
+      { b: s.n, s: `${strip(s.t)} · ${main(s) ? "main supervisor" : "co-supervisor"}, ${s.st.toLowerCase()}`, badge: /^ph/i.test(s.d) ? "PhD" : "MSc" }));
 
   // training: newest first; sessions dated after the build date are marked "scheduled"
   const tr = cv.training || { rows: [], expertise: [], development: [], appointments: [] };
   [...tr.rows].sort((a: any, b: any) => String(b.date).localeCompare(String(a.date))).forEach((r: any, i: number) =>
-    add("training", r.when, `${r.title}. ${r.client}${r.audience ? " · " + r.audience : ""}${r.date > today ? " (scheduled)" : ""}`, Math.max(0.5, 1.35 - i * 0.012)));
-  tr.expertise.forEach((e: any, i: number) => add("expertise", "", `${e.title}. ${e.text}.`, 1.3 - i * 0.05));
+    add("training", r.when, `${r.title}. ${r.client}${r.audience ? " · " + r.audience : ""}${r.date > today ? " (scheduled)" : ""}`, Math.max(0.5, 1.35 - i * 0.012), "",
+      { b: r.title, s: `${r.client}${r.audience ? " · " + r.audience : ""}${r.date > today ? " · scheduled" : ""}`, badge: r.kind[0].toUpperCase() + r.kind.slice(1), tone: r.kind }, 1));   // cost 1: chosen newest first, not shortest first
+  tr.expertise.forEach((e: any, i: number) => add("expertise", "", `${e.title}. ${e.text}.`, 1.3 - i * 0.05, "", { b: e.title, s: e.text }, 1));
   tr.appointments.forEach((t: string, i: number) => add("roles", "", t, 1.15 - i * 0.05));
-  tr.development.forEach((e: any, i: number) => add("development", e.year, `${e.title}. ${e.provider}`, 1.05 - i * 0.03));
+  tr.development.forEach((e: any, i: number) => add("development", e.year, `${e.title}. ${e.provider}`, 1.05 - i * 0.03, "", { b: e.title, s: e.provider }));
 
   cv.awards.forEach((a: string, i: number) => add("awards", "", a, 1.1 - i * 0.1));
   cv.service.forEach((a: string, i: number) => add("service", "", a, 1.1 - i * 0.08));
   cv.teaching.forEach((t: any, i: number) => add("teaching", t.when, t.text, 1.1 - i * 0.1));
-  cv.ip.forEach((t: any, i: number) => add("ip", t.year, `${t.title} (${t.place})`, 1.1 - i * 0.05));
+  cv.ip.forEach((t: any, i: number) => add("ip", t.year, `${t.title} (${t.place})`, 1.1 - i * 0.05, "", { b: t.title, s: t.place }));
   cv.membership.forEach((t: string, i: number) => add("membership", "", t, 1 - i * 0.1));
-  Object.entries(cv.skills).forEach(([k, v]) => add("skills", k, String(v), 1));
+  Object.entries(cv.skills).forEach(([k, v]) => add("skills", k, String(v), 1, "", { tags: String(v).split("·").map((x) => x.trim()) }));
   return pool;
 }
 
 /* ---------- steps 3 and 4: score for this reader, then pack greedily by value per line ---------- */
-function assemble(d: any, pool: Entry[], presetKey: string, pages: number, focus: string, hidden: string[], linesPerPage: number, sideLines = 0, headLines = 0) {
+function assemble(d: any, pool: Entry[], presetKey: string, pages: number, focus: string, hidden: string[], linesPerPage: number, scale: number) {
   const preset = PRESETS[presetKey];
   const lead = preset.lead(d);
   const full = pages === 0;
-  const budget = full ? Infinity : pages * linesPerPage - headLines - (8 + Math.ceil(lead.length / 95));   // the header and lead take space too
-  // Two columns (Modern): side sections are packed against the side column's own budget.
-  // An entry there wraps more (the column is a third of the page) and its date takes a line of its own.
-  const twoCol = sideLines > 0;
-  const sideBudget = full ? Infinity : pages * sideLines - headLines - (8 + Math.ceil(lead.length / 95));
-  const sideCost = (e: Entry) => Math.ceil(e.text.length / 34) + (e.when ? 1 : 0);
-  let used = 0, usedSide = 0;
+  const budget = full ? Infinity : pages * linesPerPage * scale - (8 + Math.ceil(lead.length / 95));   // the header and lead take space too
+  let used = 0;
   const count: Record<string, number> = {};
   const kept: Entry[] = [];
 
@@ -182,20 +175,22 @@ function assemble(d: any, pool: Entry[], presetKey: string, pages: number, focus
     .filter((x) => x.value > 0)
     .sort((a, b) => b.value / b.e.cost - a.value / a.e.cost);
 
+  // A section opens with its best three entries together or not at all: one stray award under a
+  // heading of its own says less than the space it takes. After that, entries join one by one.
+  const OPEN = 3, HEADING = 2;
+  const take = (es: Entry[]) => es.forEach((e) => { used += e.cost; count[e.sec] = (count[e.sec] || 0) + 1; kept.push(e); });
   for (const { e } of scored) {
-    const heading = count[e.sec] ? 0 : 2;                                          // a new section costs a heading
-    if (twoCol && SIDE.includes(e.sec)) {                                          // side column: its own budget
-      const c = sideCost(e) + heading;
-      if (usedSide + c > sideBudget) continue;
-      usedSide += c; count[e.sec] = (count[e.sec] || 0) + 1; kept.push(e);
+    if (kept.includes(e)) continue;
+    if (!count[e.sec]) {
+      const first = scored.filter((x) => x.e.sec === e.sec).slice(0, OPEN).map((x) => x.e);
+      if (used + HEADING + first.reduce((a, x) => a + x.cost, 0) > budget) continue;
+      used += HEADING; take(first);
       continue;
     }
-    if (used + e.cost + heading > budget) continue;                                // does not fit: try a smaller entry
-    if (!full && pages < 3 && e.sec === "pubs" && (count.pubs || 0) >= pages * 9) continue;        // short CVs must not be all papers
-    if (!full && pages < 3 && e.sec === "training" && (count.training || 0) >= pages * 8) continue; // nor all training rows
-    used += e.cost + heading;
-    count[e.sec] = (count[e.sec] || 0) + 1;
-    kept.push(e);
+    if (used + e.cost > budget) continue;                                          // does not fit: try a smaller entry
+    if (!full && pages < 3 && e.sec === "pubs" && count.pubs >= pages * 9) continue;        // short CVs must not be all papers
+    if (!full && pages < 3 && e.sec === "training" && count.training >= pages * 8) continue; // nor all training rows
+    take([e]);
   }
 
   const order = [...preset.order, ...Object.keys(TITLE).filter((k) => !preset.order.includes(k))].filter((k) => count[k]);
@@ -205,7 +200,7 @@ function assemble(d: any, pool: Entry[], presetKey: string, pages: number, focus
     const all = items.length === total(k);
     return { key: k, title: k === "pubs" ? (all ? "Publications" : "Selected publications") : k === "training" && !all ? "Selected training delivered" : TITLE[k], items };
   });
-  const leftOut = Object.keys(TITLE).filter((k) => !count[k] && total(k)).map((k) => TITLE[k].toLowerCase());
+  const leftOut = Object.keys(TITLE).filter((k) => !count[k] && total(k)).map((k) => TITLE[k].toLowerCase().replace(" i ", " I "));
   return { lead, sections, kept: kept.length, pubs: count.pubs || 0, lines: used + 8, leftOut, full };
 }
 type Built = ReturnType<typeof assemble>;
@@ -241,18 +236,42 @@ function saveFile(name: string, text: string, type: string) {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
+/* ---------- the length of the printed CV, in A4 pages ----------
+   Walks down the laid-out sheet as the printer will: whatever may not be split (an entry, a heading
+   with its first entry, the charts) moves whole to the next page when it does not fit on this one.
+   Page one has 272 mm of height, or 284 mm when the header bleeds to the top edge. */
+const MM = 96 / 25.4;
+function pagesUsed(sheet: Element, bleed: boolean) {
+  const later = 272 * MM - 6, top = sheet.getBoundingClientRect().top;   // 6 px in hand for rounding
+  const blocks = Array.from(sheet.querySelectorAll(".cve-head,.cve-stats,.cve-lead,.cve-charts,h3,li,.cve-foot"), (el) => {
+    const r = el.getBoundingClientRect(), first = el.tagName === "H3" ? el.parentElement?.querySelector("li") : null;
+    return { from: r.top - top, to: Math.max(r.bottom, first ? first.getBoundingClientRect().bottom : 0) - top };
+  }).sort((a, b) => a.from - b.from);
+  let start = 0, end = (bleed ? 284 : 272) * MM - 6, moved = 0, page = 1, last = 0;
+  for (const b of blocks) {
+    if (b.to + moved > end) { moved += end - (b.from + moved); start = end; end += later; page++; }
+    last = Math.max(last, b.to + moved);
+  }
+  return page - 1 + Math.min(1, (last - start) / (end - start));
+}
+const useBeforePaint = typeof window === "undefined" ? useEffect : useLayoutEffect;   // layout effects do not run on the server
+const FIT_STEPS = 8;
+
 export default function CVEngine({ data, today }: { data: any; today: string }) {
   // ---- the parameters ----
   const [reader, setReader] = useState("academic");
   const [pages, setPages] = useState(PRESETS.academic.pages);     // 0 = full record
   const [focus, setFocus] = useState("");
   const [hidden, setHidden] = useState<string[]>([]);
-  const [template, setTemplate] = useState("classic");
-  const [accent, setAccent] = useState("navy");
+  const [look, setLook] = useState<Look>({ template: "signature", art: "flow", seed: 2026, accent: "navy" });
   const [numbers, setNumbers] = useState(true);
-  const [photo, setPhoto] = useState(false);
+  const [charts, setCharts] = useState(true);
+  const [artwork, setArtwork] = useState(true);
+  const [photo, setPhoto] = useState(true);
+  const [brood, setBrood] = useState<{ looks: Look[]; rejected: number; id: number } | null>(null);   // the last generated looks
   const [copied, setCopied] = useState("");
   const [ready, setReady] = useState(false);
+  const T = TEMPLATES[look.template];
 
   // Read the parameters from the address once, then keep the address in step with them.
   useEffect(() => {
@@ -261,11 +280,14 @@ export default function CVEngine({ data, today }: { data: any; today: string }) 
     setReader(rOk);
     const p = q.get("pages"); setPages(p === "full" ? 0 : p && +p >= 1 && +p <= 5 ? +p : PRESETS[rOk].pages);
     const f = q.get("focus"); if (f && PILLARS[f]) setFocus(f);
-    const t = q.get("template"); if (t && TEMPLATES[t]) setTemplate(t);
-    const a = q.get("accent"); if (a && ACCENTS[a]) setAccent(a);
+    const t = q.get("template") || "", tOk = TEMPLATES[t] ? t : OLD_TEMPLATES[t] || "signature";
+    const art = q.get("art") || "", seed = parseInt(q.get("seed") || "", 10), accent = q.get("accent") || "";
+    setLook({ template: tOk, art: art in ARTS ? (art as ArtKind) : TEMPLATES[tOk].art, seed: seed >= 0 && seed < 65536 ? seed : 2026, accent: isAccent(accent) ? accent : "navy" });
     const h = q.get("hide"); if (h) setHidden(h.split(",").filter((k) => TITLE[k]));
     if (q.get("numbers") === "0") setNumbers(false);
-    if (q.get("photo") === "1") setPhoto(true);
+    if (q.get("charts") === "0") setCharts(false);
+    if (q.get("artwork") === "0") setArtwork(false);
+    if (q.get("photo") === "0") setPhoto(false);
     setReady(true);
   }, []);
   useEffect(() => {
@@ -274,52 +296,100 @@ export default function CVEngine({ data, today }: { data: any; today: string }) 
     if (reader !== "academic") q.set("reader", reader);
     if (pages !== PRESETS[reader].pages) q.set("pages", pages === 0 ? "full" : String(pages));
     if (focus) q.set("focus", focus);
-    if (template !== "classic") q.set("template", template);
-    if (accent !== "navy") q.set("accent", accent);
+    if (look.template !== "signature") q.set("template", look.template);
+    if (look.art !== TEMPLATES[look.template].art) q.set("art", look.art);
+    if (look.seed !== 2026) q.set("seed", String(look.seed));
+    if (look.accent !== "navy") q.set("accent", look.accent);
     if (hidden.length) q.set("hide", hidden.join(","));
     if (!numbers) q.set("numbers", "0");
-    if (photo) q.set("photo", "1");
+    if (!charts) q.set("charts", "0");
+    if (!artwork) q.set("artwork", "0");
+    if (!photo) q.set("photo", "0");
     const s = q.toString();
     history.replaceState(null, "", location.pathname + (s ? "?" + s : ""));
-  }, [ready, reader, pages, focus, template, accent, hidden, numbers, photo]);
+  }, [ready, reader, pages, focus, look, hidden, numbers, charts, artwork, photo]);
+
+  // ---- fitting: lay the sheet out at A4 size out of sight, measure it, correct the budget, repeat ----
+  const [fontsIn, setFontsIn] = useState(0);
+  useEffect(() => { document.fonts?.ready.then(() => setFontsIn((n) => n + 1)); }, [look.template]);   // text changes width once its font arrives
+  const showCharts = charts && T.rich && pages !== 1;   // on a single page the entries need the room
+  const key = JSON.stringify([ready, reader, pages, focus, hidden, look.template, numbers, showCharts, artwork, photo, fontsIn]);
+  const [fit, setFit] = useState({ key: "", lo: 0.2, hi: 3, step: 0, scale: 1, length: 0 });
+  const measure = useRef<HTMLDivElement>(null);
+  useBeforePaint(() => {
+    const el = measure.current?.firstElementChild;
+    if (!ready || !el) return;
+    const length = pagesUsed(el, !!T.bleed);
+    if (fit.key !== key) { setFit({ key, lo: 0.2, hi: 3, step: pages ? 1 : FIT_STEPS + 1, scale: 1, length }); return; }
+    if (fit.step > FIT_STEPS) { if (Math.abs(fit.length - length) > 0.001) setFit({ ...fit, length }); return; }
+    // Bisection: too long lowers the ceiling, short enough raises the floor. The last step settles on the floor.
+    const lo = length <= pages ? fit.scale : fit.lo, hi = length <= pages ? fit.hi : fit.scale;
+    setFit({ key, lo, hi, step: fit.step + 1, scale: fit.step === FIT_STEPS ? lo : (lo + hi) / 2, length });
+  }, [ready, key, fit, pages, T.bleed]);
+
+  // ---- the sheet is enlarged to fill a wide column; a narrow one reflows instead (see styles.ts) ----
+  const stage = useRef<HTMLDivElement>(null);
+  const [zoom, setZoom] = useState(1);
+  useEffect(() => {
+    if (!stage.current) return;
+    const ro = new ResizeObserver(([e]) => { const w = e.contentRect.width; setZoom(w > 640 ? w / (210 * MM) : 1); });
+    ro.observe(stage.current);
+    return () => ro.disconnect();
+  }, []);
 
   const pool = useMemo(() => buildPool(data, today), [data, today]);
-  const cv = useMemo(() => assemble(data, pool, reader, pages, focus, hidden, TEMPLATES[template].lines, TEMPLATES[template].side || 0, TEMPLATES[template].head || 0), [data, pool, reader, pages, focus, hidden, template]);
+  const cv = useMemo(() => assemble(data, pool, reader, pages, focus, hidden, T.lines, fit.scale), [data, pool, reader, pages, focus, hidden, T.lines, fit.scale]);
 
   const chooseReader = (k: string) => { setReader(k); setPages(PRESETS[k].pages); };   // each reader starts at a sensible length
   const toggleSection = (k: string) => setHidden((h) => (h.includes(k) ? h.filter((x) => x !== k) : [...h, k]));
+  const generate = () => { const id = Date.now(); setBrood({ ...evolve(look, id), id }); };
+  const same = (x: Look) => x.template === look.template && x.art === look.art && x.seed === look.seed && x.accent === look.accent;
   const flash = (msg: string) => { setCopied(msg); setTimeout(() => setCopied(""), 2200); };
   const copy = async () => {
     try { await navigator.clipboard.writeText(toMarkdown(data, cv, reader)); flash("Copied"); }
     catch { flash("Copy was blocked"); }
   };
   const fileBase = `Akmal_CV_${reader}${pages ? "_" + pages + "p" : "_full"}`;
-  const acc = template === "compact" ? "#111827" : ACCENTS[accent];
-  const m = data.cv.meta;
-
-  const grantTotal = data.grants.reduce((a: number, g: any) => a + (g.amt || 0), 0);
-  const trained = (data.cv.training?.rows || []).filter((r: any) => r.date <= today).length;
-  const stats = reader === "industry"
-    ? [[String(trained), "sessions delivered"], [String(data.cv.ip.length), "registered modules"], [String(data.pubs.length), "publications"], ["RM " + (grantTotal / 1e6).toFixed(2) + "M", "research grants"]]
-    : [[String(data.pubs.length), "publications"], [data.metrics.citations.toLocaleString("en-US"), "citations"], [String(data.metrics.hIndex), "h-index"], ["RM " + (grantTotal / 1e6).toFixed(2) + "M", "research grants"], [String(data.students.length), "students supervised"]];
-
-  const side = template === "modern" ? cv.sections.filter((s) => SIDE.includes(s.key)) : [];
-  const mainSecs = template === "modern" ? cv.sections.filter((s) => !SIDE.includes(s.key)) : cv.sections;
-  const renderSec = (s: Built["sections"][number], n: number) => (
-    <section key={s.key}>
-      <h3>{template === "tech" ? <i>{String(n + 1).padStart(2, "0")} /</i> : null}{s.title}</h3>
-      <ul>{s.items.map((e) => (<li key={e.i}><span>{e.when}</span><span>{e.text}</span></li>))}</ul>
-    </section>
-  );
+  const acc = look.template === "compact" ? "#111827" : paletteOf(look.accent).a;
+  const sheet = <Sheet data={data} today={today} look={look} sections={cv.sections} lead={cv.lead} job={jobTitle(data, reader)} industry={reader === "industry"}
+    numbers={numbers} photo={photo} artwork={artwork && ready} charts={showCharts} />;
+  const sheetClass = `cve-sheet t-${look.template}${T.bleed ? " bleed" : ""}`;
 
   return (
     <>
-      <style dangerouslySetInnerHTML={{ __html: CSS }} />
+      <style dangerouslySetInnerHTML={{ __html: CSS + pageCss(look.template, data.cv.meta.name) }} />
       <div className="cve">
+        {/* ---------------- the look ---------------- */}
+        <div className="cve-looks">
+          <p className="cve-label">Choose a look</p>
+          <div className="lk-row" role="group" aria-label="Template">
+            {Object.entries(TEMPLATES).map(([k, t]) => (
+              <button key={k} type="button" className="lk" aria-pressed={k === look.template} onClick={() => setLook({ ...look, template: k, art: t.art })}>
+                <LookThumb look={{ ...look, template: k, art: t.art }} pubs={data.pubs} />{t.name}<small>{t.hint}</small>
+              </button>
+            ))}
+          </div>
+          <div className="lk-evo">
+            <button type="button" className="cve-evolve" onClick={generate}>{brood ? "Evolve six more" : "Generate new looks"}</button>
+            <p aria-live="polite">{brood
+              ? `${GENERATED} looks generated, ${brood.rejected} rejected for weak contrast, the 6 most different shown. Pick one, then evolve again from it.`
+              : "Runs my research loop on the design itself: generate candidates, evaluate their legibility, search for the most distinct."}</p>
+          </div>
+          {brood ? (
+            <div className="lk-row" role="group" aria-label="Generated looks">
+              {brood.looks.map((x, i) => (
+                <button key={brood.id + "-" + i} type="button" className="lk lk-new" style={{ ["--i" as string]: i }} aria-pressed={same(x)} onClick={() => setLook(x)}>
+                  <LookThumb look={x} pubs={data.pubs} />{TEMPLATES[x.template].name}<small>{ARTS[x.art].name}</small>
+                </button>
+              ))}
+            </div>
+          ) : null}
+        </div>
+
         {/* ---------------- the parameters ---------------- */}
         <div className="cve-ctrl">
           <div>
-            <p className="cve-label">1 · Who is reading?</p>
+            <p className="cve-label">Who is reading?</p>
             <div className="cve-presets" role="group" aria-label="Reader">
               {Object.entries(PRESETS).map(([k, p]) => (
                 <button key={k} type="button" aria-pressed={k === reader} onClick={() => chooseReader(k)}>{p.name}<small>{p.hint}</small></button>
@@ -327,13 +397,13 @@ export default function CVEngine({ data, today }: { data: any; today: string }) 
             </div>
           </div>
           <div>
-            <p className="cve-label">2 · Length: {pages === 0 ? "full record" : `${pages} page${pages > 1 ? "s" : ""}`}</p>
+            <p className="cve-label">Length: {pages === 0 ? "full record" : `${pages} page${pages > 1 ? "s" : ""}`}</p>
             <div className="cve-seg" role="group" aria-label="Length">
               {[1, 2, 3, 4, 5, 0].map((n) => (<button key={n} type="button" aria-pressed={pages === n} onClick={() => setPages(n)}>{n === 0 ? "Full" : n}</button>))}
             </div>
           </div>
           <label>
-            <p className="cve-label">3 · Research focus</p>
+            <p className="cve-label">Research focus</p>
             <select value={focus} onChange={(e) => setFocus(e.target.value)}>
               <option value="">All three pillars</option>
               <option value="gen">Generate: generative and agentic AI</option>
@@ -342,202 +412,53 @@ export default function CVEngine({ data, today }: { data: any; today: string }) 
             </select>
           </label>
           <div>
-            <p className="cve-label">4 · Sections</p>
+            <p className="cve-label">Artwork</p>
+            <div className="cve-seg four" role="group" aria-label="Artwork">
+              {(Object.keys(ARTS) as ArtKind[]).map((k) => (<button key={k} type="button" disabled={!T.rich || !artwork} aria-pressed={k === look.art} onClick={() => setLook({ ...look, art: k })}>{ARTS[k].name}</button>))}
+            </div>
+            <div className="cve-row">
+              <span className="cve-swatches" role="group" aria-label="Palette">
+                {Object.entries(PALETTES).map(([k, c]) => (<button key={k} type="button" aria-pressed={k === look.accent} aria-label={k} title={k} disabled={look.template === "compact"} onClick={() => setLook({ ...look, accent: k })} style={{ background: `linear-gradient(135deg,${c.a} 50%,${c.b} 50%)` }} />))}
+              </span>
+            </div>
+            <div className="cve-row">
+              <label className="cve-check"><input type="checkbox" checked={artwork} disabled={!T.rich} onChange={(e) => setArtwork(e.target.checked)} /> Artwork</label>
+              <label className="cve-check"><input type="checkbox" checked={numbers} onChange={(e) => setNumbers(e.target.checked)} /> Headline numbers</label>
+              <label className="cve-check"><input type="checkbox" checked={photo} disabled={look.template === "compact"} onChange={(e) => setPhoto(e.target.checked)} /> Photo</label>
+              <label className="cve-check"><input type="checkbox" checked={charts} disabled={!T.rich || pages === 1} onChange={(e) => setCharts(e.target.checked)} /> Charts (2 pages or more)</label>
+            </div>
+          </div>
+          <div>
+            <p className="cve-label">Sections</p>
             <div className="cve-chips" role="group" aria-label="Sections to include">
               {Object.keys(TITLE).filter((k) => (PRESETS[reader].weight[k] || 0) > 0).map((k) => (
                 <button key={k} type="button" aria-pressed={!hidden.includes(k)} onClick={() => toggleSection(k)}>{TITLE[k]}</button>
               ))}
             </div>
           </div>
-          <div>
-            <p className="cve-label">5 · Template</p>
-            <div className="cve-tpl" role="group" aria-label="Template">
-              {Object.entries(TEMPLATES).map(([k, t]) => (
-                <button key={k} type="button" aria-pressed={k === template} onClick={() => setTemplate(k)}>
-                  <span className={"cve-thumb th-" + k} aria-hidden="true"><i /><i /><i /></span>{t.name}<small>{t.hint}</small>
-                </button>
-              ))}
-            </div>
-            <div className="cve-row">
-              <span className="cve-swatches" role="group" aria-label="Accent colour">
-                {Object.entries(ACCENTS).map(([k, c]) => (<button key={k} type="button" aria-pressed={k === accent} aria-label={k} title={k} disabled={template === "compact"} onClick={() => setAccent(k)} style={{ background: c }} />))}
-              </span>
-              <label className="cve-check"><input type="checkbox" checked={numbers} onChange={(e) => setNumbers(e.target.checked)} /> Headline numbers</label>
-              <label className="cve-check"><input type="checkbox" checked={photo} onChange={(e) => setPhoto(e.target.checked)} /> Photo</label>
-            </div>
-          </div>
           <div className="cve-fit" aria-live="polite">
-            <b>{cv.kept}</b> of {pool.length} entries · <b>{cv.pubs}</b> of {data.pubs.length} publications<br />
-            {cv.full ? <>full record, as many pages as it needs</> : <>about <b>{cv.lines}</b> of {pages * TEMPLATES[template].lines} lines used</>}<br />
-            left out: {cv.leftOut.join(", ") || "nothing"}
+            <b>{cv.kept}</b> of {pool.length} entries, <b>{cv.pubs}</b> of {data.pubs.length} publications<br />
+            {cv.full ? <>about <b>{Math.ceil(fit.length) || "…"}</b> pages when printed</> : <>measured to fit <b>{pages}</b> A4 page{pages > 1 ? "s" : ""}</>}<br />
+            Left out: {cv.leftOut.join(", ") || "nothing"}
           </div>
           <div>
-            <p className="cve-label">6 · Download</p>
+            <p className="cve-label">Download</p>
             <div className="cve-actions">
               <button type="button" onClick={() => window.print()}>Save as PDF</button>
               <button type="button" className="alt" onClick={() => saveFile(fileBase + ".doc", toWordHtml(data, cv, reader, acc), "application/msword")}>Word</button>
               <button type="button" className="alt" onClick={() => saveFile(fileBase + ".md", toMarkdown(data, cv, reader), "text/markdown")}>Markdown</button>
               <button type="button" className="alt" onClick={copy}>{copied || "Copy text"}</button>
             </div>
-            <p className="cve-note">“Save as PDF” opens the print dialog: choose <b>Save as PDF</b>. Ready-made designed PDFs: <a href="/cv/Akmal_CV_2026_Academic.pdf" download>Academic</a> · <a href="/cv/Akmal_CV_2026_Industry.pdf" download>Industry</a>.</p>
+            <p className="cve-note">“Save as PDF” opens the print dialog: choose <b>Save as PDF</b>, A4, and turn on <b>Background graphics</b> if the colours are missing. Word and Markdown carry the text without the artwork. Ready-made PDFs: <a href="/cv/Akmal_CV_2026_Academic.pdf" download>Academic</a>, <a href="/cv/Akmal_CV_2026_Industry.pdf" download>Industry</a>.</p>
           </div>
         </div>
 
         {/* ---------------- the sheet (always paper-white, in both site themes) ---------------- */}
-        <div className={"cve-sheet t-" + template} id="cv-sheet" data-theme="light" style={{ ["--acc" as string]: acc }}>
-          <header className="cve-head">
-            {photo ? <img src="/cv/portrait-cv.jpg" alt="" className="cve-photo" /> : null}
-            <div>
-              <h2>{m.name}, {m.credential}</h2>
-              <p className="cve-sub">{jobTitle(data, reader)} · {m.affiliation}</p>
-              <p className="cve-sub">{CONTACT}</p>
-            </div>
-          </header>
-          {numbers ? <div className="cve-stats">{stats.map(([v, l]) => (<div key={l}><b>{v}</b><span>{l}</span></div>))}</div> : null}
-          <p className="cve-lead">{cv.lead}</p>
-          {/* Modern has two columns only when a side section was kept. Without this class the
-              main column would fall into the narrow first grid track and leave the page half empty. */}
-          <div className={"cve-body" + (template === "modern" && !side.length ? " no-side" : "")}>
-            {template === "modern" && side.length ? <aside>{side.map((s, n) => renderSec(s, n))}</aside> : null}
-            <div>{mainSecs.map((s, n) => renderSec(s, n))}</div>
-          </div>
-          <p className="cve-foot">Built at akmal.app/cv from the live record · {today}</p>
+        <div className="cve-stage" ref={stage}>
+          <div className={sheetClass} id="cv-sheet" data-theme="light" style={{ ["--zoom" as string]: zoom }}>{sheet}</div>
         </div>
+        {ready ? <div className={sheetClass + " cve-measure"} ref={measure} aria-hidden="true">{sheet}</div> : null}
       </div>
     </>
   );
 }
-
-/* ---------- styles. The control panel follows the site theme (var(--...)); the sheet is paper.
-   Each template is a small block of overrides on top of the Classic rules. ---------- */
-const CSS = `
-.cve{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:22px;align-items:start;font-family:'Inter',-apple-system,'Segoe UI',Arial,sans-serif}
-@media(max-width:940px){.cve{grid-template-columns:1fr}}
-.cve-ctrl{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:16px;color:var(--body)}
-.cve-label{font-family:'JetBrains Mono',monospace;font-size:11.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
-.cve-ctrl button{font-family:inherit;cursor:pointer}
-.cve-presets{display:flex;flex-direction:column;gap:5px}
-.cve-presets button{text-align:left;padding:9px 12px;border-radius:9px;border:1px solid var(--line);background:transparent;font-weight:600;font-size:13.5px;line-height:1.3;color:var(--ink)}
-.cve-presets small,.cve-tpl small{display:block;font-weight:400;font-size:12px;color:var(--muted);margin-top:2px}
-.cve-presets button:hover,.cve-tpl button:hover,.cve-seg button:hover{border-color:var(--line-2)}
-.cve-presets button[aria-pressed="true"],.cve-tpl button[aria-pressed="true"],.cve-seg button[aria-pressed="true"]{border-color:#8b7bf0;background:rgba(139,123,240,.16);box-shadow:0 0 0 1px #8b7bf0}
-.cve-seg{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}
-.cve-seg button{padding:8px 0;border-radius:8px;border:1px solid var(--line);background:transparent;font-weight:600;font-size:13px;color:var(--ink)}
-.cve-ctrl select{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel-2);font-size:13.5px;color:var(--ink)}
-.cve-chips{display:flex;flex-wrap:wrap;gap:5px}
-.cve-chips button{padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:transparent;font-size:12px;color:var(--faint);text-decoration:line-through}
-.cve-chips button[aria-pressed="true"]{color:var(--ink);text-decoration:none;border-color:var(--line-2);background:var(--panel-2)}
-.cve-tpl{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-.cve-tpl button{text-align:left;padding:9px 10px;border-radius:9px;border:1px solid var(--line);background:transparent;font-weight:600;font-size:13px;color:var(--ink)}
-.cve-thumb{display:block;height:34px;border-radius:4px;background:#fff;margin-bottom:7px;padding:5px;position:relative;overflow:hidden}
-.cve-thumb i{display:block;height:3px;border-radius:2px;background:#cbd5e1;margin-bottom:4px}
-.cve-thumb i:first-child{width:55%;background:#1b2a5c;height:5px}
-.th-modern{background:linear-gradient(#5b4bd6 0 12px,#fff 12px)}.th-modern i:first-child{background:#fff}.th-modern i{margin-left:30%}
-.th-compact i{background:#6b7280;height:2px;margin-bottom:3px}.th-compact i:first-child{background:#111827}
-.th-tech{background:#fff;border-left:4px solid #0f766e}.th-tech i:first-child{background:#0f766e;width:40%}
-.cve-row{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-top:10px}
-.cve-swatches{display:inline-flex;gap:6px}
-.cve-swatches button{width:22px;height:22px;border-radius:50%;border:2px solid transparent;padding:0}
-.cve-swatches button[aria-pressed="true"]{border-color:var(--ink);box-shadow:0 0 0 2px var(--panel)}
-.cve-swatches button:disabled{opacity:.3;cursor:not-allowed}
-.cve-check{font-size:12.5px;color:var(--body);display:inline-flex;gap:6px;align-items:center;cursor:pointer}
-.cve-check input{accent-color:#8b7bf0}
-.cve-fit{font-size:12.5px;line-height:1.7;color:var(--body);background:var(--panel-2);border-left:3px solid #8b7bf0;border-radius:5px;padding:9px 12px}
-.cve-fit b{color:var(--ink)}
-.cve-actions{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-.cve-actions button{padding:10px 8px;border-radius:8px;border:1px solid #8b7bf0;background:#6d5cf0;color:#fff;font-weight:600;font-size:13px}
-.cve-actions button.alt{background:transparent;color:var(--ink);border-color:var(--line-2)}
-.cve-note{font-size:12px;color:var(--muted);line-height:1.55;margin:10px 0 0}
-.cve-note a{color:var(--ink);font-weight:600}
-.cve-ctrl button:focus-visible,.cve-ctrl select:focus-visible{outline:2px solid #8b7bf0;outline-offset:2px}
-
-/* the sheet: Classic */
-.cve-sheet{--gold:#d8a72a;background:#fff;color:#26303f;box-shadow:0 18px 50px rgba(0,0,0,.35);border-radius:10px;padding:44px 48px;font-size:13.5px;line-height:1.5;min-height:420px}
-@media(max-width:560px){.cve-sheet{padding:26px 20px}}
-.cve-head{display:flex;gap:18px;align-items:center}
-.cve-photo{width:84px;height:84px;border-radius:50%;object-fit:cover;flex-shrink:0;border:3px solid var(--acc)}
-.cve-sheet h2{font-size:26px;font-weight:800;letter-spacing:-.02em;color:var(--acc);margin:0;line-height:1.15}
-.cve-sub{color:#6b7280;margin:4px 0 0}
-.cve-stats{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
-.cve-stats div{flex:1;min-width:92px;border-radius:8px;padding:8px 10px;background:var(--acc);color:#fff}
-.cve-stats b{display:block;font-size:17px;font-weight:800;line-height:1.1}
-.cve-stats span{display:block;font-size:11.5px;letter-spacing:.04em;text-transform:uppercase;opacity:.85;margin-top:2px}
-.cve-lead{margin:14px 0 0;padding-bottom:14px;border-bottom:3px solid var(--gold)}
-.cve-sheet h3{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);margin:20px 0 7px;padding-bottom:4px;border-bottom:1px solid #e5e7eb;break-after:avoid}
-.cve-sheet h3 i{font-style:normal}
-.cve-sheet ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px}
-.cve-sheet li{display:grid;grid-template-columns:92px 1fr;gap:10px;break-inside:avoid}
-.cve-sheet li>span:first-child{font-size:11.5px;font-weight:700;color:var(--acc);padding-top:2px}
-@media(max-width:560px){.cve-sheet li{grid-template-columns:1fr;gap:0}}
-.cve-foot{margin:22px 0 0;font-size:11.5px;color:#6d7687}
-
-/* Modern: colour header band, short sections in a tinted side column */
-.t-modern{padding:0;overflow:hidden}
-.t-modern .cve-head{background:var(--acc);padding:34px 40px 26px}
-.t-modern h2{color:#fff}.t-modern .cve-sub{color:rgba(255,255,255,.82)}
-.t-modern .cve-photo{border-color:#fff}
-.t-modern .cve-stats{margin:0;padding:12px 40px;background:color-mix(in srgb,var(--acc) 12%,#fff);gap:18px}
-.t-modern .cve-stats div{background:transparent;color:var(--acc);padding:0;min-width:0;flex:0 1 auto}
-.t-modern .cve-stats span{color:#6b7280;opacity:1}
-.t-modern .cve-lead{margin:0;padding:18px 40px;border-bottom:none;font-size:14px}
-.t-modern .cve-body{display:grid;grid-template-columns:32% 1fr;gap:0}
-.t-modern .cve-body>aside{background:color-mix(in srgb,var(--acc) 7%,#fff);padding:4px 22px 24px 40px}
-.t-modern .cve-body>div{padding:4px 40px 24px 26px}
-.t-modern .cve-body.no-side{grid-template-columns:1fr}
-.t-modern .cve-body.no-side>div{padding-left:40px}
-.t-modern .cve-body>aside li{grid-template-columns:1fr;gap:0}
-.t-modern h3{border-bottom:2px solid var(--acc)}
-.t-modern .cve-foot{padding:0 40px 22px;margin-top:6px}
-@media(max-width:700px){.t-modern .cve-body{grid-template-columns:1fr}.t-modern .cve-body>aside,.t-modern .cve-body>div{padding:4px 22px 18px}.t-modern .cve-head,.t-modern .cve-lead,.t-modern .cve-stats,.t-modern .cve-foot{padding-left:22px;padding-right:22px}}
-
-/* Compact: plain and dense, no colour; reads well in applicant-tracking systems */
-.t-compact{font-size:12.5px;line-height:1.4;color:#111827;padding:36px 42px}
-.t-compact h2{font-size:21px;font-weight:700;letter-spacing:0}
-.t-compact .cve-sub{color:#374151;margin-top:2px}
-.t-compact .cve-stats{gap:0 18px;margin-top:8px}
-.t-compact .cve-stats div{background:none;color:#111827;padding:0;min-width:0;flex:0 1 auto;display:flex;gap:5px;align-items:baseline}
-.t-compact .cve-stats b{font-size:12.5px;display:inline}.t-compact .cve-stats span{display:inline;font-size:11.5px;text-transform:none;letter-spacing:0;opacity:1;color:#374151}
-.t-compact .cve-lead{border-bottom:1px solid #111827;margin-top:8px;padding-bottom:8px}
-.t-compact h3{font-size:11.5px;margin:13px 0 4px;border-bottom:1px solid #6d7687;padding-bottom:2px}
-.t-compact ul{gap:2px}
-.t-compact li{grid-template-columns:80px 1fr;gap:8px}
-.t-compact li>span:first-child{font-weight:600;font-size:11.5px}
-
-/* Tech: monospace labels, numbered sections, an accent rule down the left */
-.t-tech{border-left:6px solid var(--acc);border-radius:4px 10px 10px 4px}
-.t-tech h2{font-family:'Space Grotesk','Inter',sans-serif;font-weight:700;color:#0f172a}
-.t-tech .cve-sub{font-family:'JetBrains Mono',monospace;font-size:11.5px}
-.t-tech .cve-stats div{background:#0f172a;border-radius:4px;border-bottom:3px solid var(--acc)}
-.t-tech .cve-stats b{font-family:'JetBrains Mono',monospace}
-.t-tech .cve-lead{border-bottom:1px dashed var(--acc)}
-.t-tech h3{font-family:'JetBrains Mono',monospace;font-weight:600;font-size:11.5px;color:#0f172a;border-bottom:none;display:flex;align-items:center;gap:8px}
-.t-tech h3 i{color:var(--acc)}
-.t-tech h3::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(--acc),transparent)}
-.t-tech li>span:first-child{font-family:'JetBrains Mono',monospace;font-weight:500;font-size:11.5px}
-
-@media print{
-  header:not(.cve-head),footer,.dark-band,.cve-ctrl,.cve-intro,#akmal-assistant,.pt-root{display:none!important}
-  html,body,main,.cve-page{background:#fff!important;background-image:none!important;padding:0!important;margin:0!important;min-height:0!important}
-  .cve{display:block;max-width:none}
-  /* sized so that a "2 page" CV really prints on 2 A4 pages */
-  .cve-sheet{box-shadow:none!important;border-radius:0;padding:0;font-size:9pt;line-height:1.36;min-height:0;transform:none!important;background-image:none!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  .cve-sheet h2{font-size:19pt}
-  .cve-sheet h3{margin:10px 0 4px;font-size:8pt}
-  .cve-sheet ul{gap:2px}
-  .cve-sheet li{grid-template-columns:78px 1fr}
-  .cve-lead{margin-top:8px;padding-bottom:8px}
-  .cve-stats{margin-top:8px}.cve-stats div{padding:5px 8px}.cve-stats b{font-size:11pt}.cve-stats span{font-size:6.5pt}
-  .cve-photo{width:60px;height:60px}
-  .cve-foot{margin-top:12px}
-  .t-modern .cve-head{padding:14px 16px 12px}.t-modern .cve-stats{padding:7px 16px}.t-modern .cve-lead{padding:9px 16px;font-size:9pt}
-  /* a grid cannot break across pages, so in print the side column is a float beside the main column */
-  .t-modern .cve-body{display:block}
-  .t-modern .cve-body>aside{float:left;width:31%;padding:0 10px 10px 16px;box-sizing:border-box;border-radius:0 0 6px 0}
-  .t-modern .cve-body>div{margin-left:33%;padding:0 16px 12px 0}
-  .t-modern .cve-body.no-side>div{margin-left:0;padding-left:16px}
-  .t-modern .cve-body::after{content:'';display:block;clear:both}
-  .t-modern .cve-foot{padding:0 16px}
-  .t-compact{font-size:8.3pt;line-height:1.3}.t-compact h2{font-size:15pt}.t-compact li{grid-template-columns:66px 1fr}
-  .t-tech{border-left:none;padding-left:0}
-  @page{size:A4;margin:12mm}
-}`;

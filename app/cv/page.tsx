@@ -24,11 +24,13 @@ export default function CVPage() {
   const today = new Date().toISOString().slice(0, 10);   // build date: splits training into delivered / scheduled
   return (
     <>
+      {/* Weights and the serif that only the CV sheet uses. */}
+      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Young+Serif&display=swap" />
       <PageBanner
         eyebrow="/ curriculum vitae"
         title="One CV, built for the reader"
         kicker="Dr. Mohd Nor Akmal Khalid · Senior Lecturer, FTSM, Universiti Kebangsaan Malaysia"
-        lede="Choose who is reading, how long it should be, which sections to keep and how it should look. The CV is assembled in your browser from the same record as the rest of this site, and downloads as PDF, Word or Markdown."
+        lede="Choose who is reading, how long it should be, which sections to keep and how it should look. The page can also generate new looks, with artwork drawn from the publication record. Everything is assembled in your browser and downloads as PDF, Word or Markdown."
       >
         <a href="/cv/Akmal_CV_2026_Academic.pdf" className="btn-lume" download>Academic PDF <span aria-hidden="true">↓</span></a>
         <a href="/cv/Akmal_CV_2026_Industry.pdf" className="btn-ghost" download>Industry PDF <span aria-hidden="true">↓</span></a>
