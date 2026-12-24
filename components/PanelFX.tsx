@@ -13,7 +13,7 @@
 
 import { useEffect } from 'react'
 
-const PANEL = "main [style*='var(--panel)'], .fx-panel, .pillar-card, .home-stage, .bt-tile, .tk-row"
+const PANEL = "main [style*='var(--panel)'], .fx-panel, .pillar-card, .bt-tile, .tk-row"
 const FLAT = ['INPUT', 'TEXTAREA', 'SELECT', 'BUTTON', 'SPAN']   // fields and chips stay flat
 const MAX_TILT = 5
 

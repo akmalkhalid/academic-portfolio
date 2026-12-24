@@ -6,18 +6,19 @@
 //     ebook, released 6 Dec 2026, see lib/launch.ts;
 //     then research books on Amazon/Etsy, free Prompt Cookbook, and AutoWriterAI coming soon)
 //   → the signature demo (the loop, running on two problems: Sudoku puzzles and game levels)
-//   → the three research pillars (one per stage of the loop, each with its record) + horizon
+//   → the three research pillars (components/PillarLoop.tsx: each one acts out its name on a shared
+//     stage, with its definition and record underneath) + horizon
 //   → selected work → contact.
 // The former standalone /engine/ page was folded in here: its live level search is the second
-// face of the demo, and its pillar figures sit on the three stage cards.
+// face of the demo, and its pillar figures sit under the three pillars.
 // Everything else lives one click away: grants on /research, demos on
 // /playground, the full record on /publications.
 
-import Glyph from '@/components/Glyph'
 import { s } from '@/lib/style'
 import { PCOL } from '@/lib/view'
 import LatentField from '@/components/LatentField'
 import DemoDeck from '@/components/DemoDeck'
+import PillarLoop from '@/components/PillarLoop'
 import { STORE_BOOKS } from '@/lib/books'
 import { useMasterclassPhase, useLaunchPhase, BUILT_TO_THINK_LAUNCH } from '@/lib/launch'
 
@@ -36,9 +37,9 @@ const eyebrow = (dark: boolean) => s(`font-family:'JetBrains Mono',monospace;fon
 const h2 = (dark: boolean) => s(`font-family:${stack};font-weight:600;font-size:clamp(28px,3.6vw,40px);line-height:1.08;letter-spacing:-.02em;margin:0;color:${dark ? '#ECEAF3' : '#1c1917'}`)
 
 const STAGES = [
-  { n: '01', key: 'gen' as const, q: 'What could exist?', stage: 'Generate', accent: PCOL.gen, title: 'Generative & Agentic AI', line: 'Generative models, LLMs and agent teams propose candidate designs.', glyph: 'generate' as const, impact: 'Ludogenist' },
-  { n: '02', key: 'eva' as const, q: 'Is it any good, for people?', stage: 'Evaluate', accent: PCOL.gam, title: 'Games Informatics & Engagement Modelling', line: 'Game refinement theory scores each design by how engaging it is to people.', glyph: 'evaluate' as const, impact: 'Explainability' },
-  { n: '03', key: 'sea' as const, q: 'How do we find better ones?', stage: 'Search', accent: PCOL.evo, title: 'Computational Intelligence & Optimization', line: 'Metaheuristics and quality-diversity search decide what to generate next.', glyph: 'search' as const, impact: 'Sustainability' },
+  { n: '01', key: 'gen' as const, q: 'What could exist?', stage: 'Generate', accent: PCOL.gen, title: 'Generative & Agentic AI', line: 'Generative models, LLMs and agent teams propose candidate designs.', impact: 'Ludogenist' },
+  { n: '02', key: 'eva' as const, q: 'Is it any good, for people?', stage: 'Evaluate', accent: PCOL.gam, title: 'Games Informatics & Engagement Modelling', line: 'Game refinement theory scores each design by how engaging it is to people.', impact: 'Explainability' },
+  { n: '03', key: 'sea' as const, q: 'How do we find better ones?', stage: 'Search', accent: PCOL.evo, title: 'Computational Intelligence & Optimization', line: 'Metaheuristics and quality-diversity search decide what to generate next.', impact: 'Sustainability' },
 ]
 
 export default function HomeClient({
@@ -248,33 +249,24 @@ export default function HomeClient({
       <section id="research" style={s('max-width:1120px;margin:0 auto;padding:70px 28px 30px')}>
         <p style={eyebrow(false)}>/ research programme</p>
         <h2 style={h2(false)}>Generative optimization: one loop, three stages.</h2>
-        <div className="home-stages">
-          {STAGES.map((st) => (
-            <a key={st.n} href="/research/#ideas" className="home-stage" style={s(`border-top:3px solid ${st.accent}`)}>
-              <span style={s('display:flex;align-items:center;justify-content:space-between;gap:10px')}>
-                <span style={s(`font-family:'JetBrains Mono',monospace;font-size:11.5px;font-weight:600;letter-spacing:.08em;color:${st.accent}`)}>{st.n} · {st.stage.toUpperCase()}</span>
-                <Glyph name={st.glyph} size={34} color={st.accent} />
-              </span>
-              <span style={s(`display:block;font-family:${stack};font-weight:600;font-size:18px;line-height:1.22;margin:10px 0 8px;color:#1c1917`)}>{st.title}</span>
-              <span style={s(`display:block;font-family:${stack};font-weight:500;font-size:15px;color:${st.accent};margin:0 0 8px`)}>{st.q}</span>
-              <span style={s('display:block;font-size:14px;line-height:1.6;color:#57514b;margin-bottom:10px')}>{st.line}</span>
-              {/* what this stage is aimed at (the full story is on /about/#impact) */}
-              <span style={s(`display:table;font-family:'JetBrains Mono',monospace;font-size:11.5px;font-weight:600;padding:4px 9px;border-radius:6px;margin-bottom:16px;background:${st.accent}1f;color:${st.accent}`)}>→ {st.impact}</span>
-              {/* the record behind this stage: papers per year, then papers, funding and students */}
-              <span className="home-spark" role="img" aria-label={`Publications per year, ${years[0]} to ${years[1]}`}>
-                {pillars[st.key].perYear.map((n, i) => (
-                  <i key={i} style={{ height: `${Math.max(4, (n / Math.max(...pillars[st.key].perYear, 1)) * 100)}%`, background: st.accent, opacity: n ? 1 : 0.18 }} />
-                ))}
-              </span>
-              <span className="home-spark-axis"><span>{years[0]}</span><span>papers per year</span><span>{years[1]}</span></span>
-              <span className="home-nums">
-                <span><b>{pillars[st.key].papers}</b>papers</span>
-                <span><b>{fmtMYR(pillars[st.key].amount)}</b>{pillars[st.key].grants} grant{pillars[st.key].grants === 1 ? '' : 's'}</span>
-                {pillars[st.key].students > 0 ? <span><b>{pillars[st.key].students}</b>student{pillars[st.key].students === 1 ? '' : 's'}</span> : null}
-              </span>
-            </a>
-          ))}
-        </div>
+        {/* each pillar acts out its name on one shared stage; the definition and record sit under it */}
+        <PillarLoop href="/research/#ideas" items={STAGES.map((st) => ({
+          n: st.n, verb: st.stage, accent: st.accent, title: st.title, question: st.q, line: st.line, impact: st.impact,
+          // the record behind this stage: papers per year, then papers, funding and students
+          record: (<>
+            <span className="home-spark" role="img" aria-label={`Publications per year, ${years[0]} to ${years[1]}`}>
+              {pillars[st.key].perYear.map((n, i) => (
+                <i key={i} style={{ height: `${Math.max(4, (n / Math.max(...pillars[st.key].perYear, 1)) * 100)}%`, background: st.accent, opacity: n ? 1 : 0.18 }} />
+              ))}
+            </span>
+            <span className="home-spark-axis"><span>{years[0]}</span><span>papers per year</span><span>{years[1]}</span></span>
+            <span className="home-nums">
+              <span><b>{pillars[st.key].papers}</b>papers</span>
+              <span><b>{fmtMYR(pillars[st.key].amount)}</b>{pillars[st.key].grants} grant{pillars[st.key].grants === 1 ? '' : 's'}</span>
+              {pillars[st.key].students > 0 ? <span><b>{pillars[st.key].students}</b>student{pillars[st.key].students === 1 ? '' : 's'}</span> : null}
+            </span>
+          </>),
+        }))} />
         <p style={s('font-size:14px;line-height:1.6;color:#57514b;margin:18px 0 0;max-width:820px')}>
           <b style={s('color:#1c1917')}>Simulation is the test bench.</b> {simCount} of {stats.pubs} publications use agent-based, self-play or Monte
           Carlo simulation to run the loop before anything reaches real players, patients or factory floors.
