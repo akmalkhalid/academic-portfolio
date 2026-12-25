@@ -8,7 +8,8 @@
 // to EXPECTED impact: what the work is aimed at, with the existing projects it grows from
 // listed as "grounded in". Edit the ROWS table to change any text. The optional `stats`
 // prop adds "since 2012 · 28 papers" under each pillar, computed from the publication
-// record by the page that uses this component (About and Research both do).
+// record by the page that uses this component (Research does; /about shows the same
+// ROWS as live scenes, see components/ImpactStage.tsx).
 //
 // No hooks and no browser code, so it renders on the server and works without JavaScript.
 
@@ -18,9 +19,10 @@ import type { Pillar } from '@/lib/pillars'
 
 export type PillarStats = Record<Pillar, { since: number; papers: number }>
 
-const ROWS: {
+export const ROWS: {
   key: Pillar; col: string; verb: string; glyph: GlyphName; field: string; does: string
-  impact: string; impactGlyph: GlyphName; value: string; promise: string; expected: string; grounded: string[]
+  impact: string; impactGlyph: GlyphName; value: string; promise: string; expected: string; grounded: [label: string, href?: string][]
+  steps: [name: string, what: string][]   // how the pillar gets to the impact; shown on /about
 }[] = [
   {
     key: 'gen', col: '#8b7bf0', verb: 'Generate', glyph: 'generate', field: 'Generative & Agentic AI',
@@ -28,7 +30,12 @@ const ROWS: {
     impact: 'Ludogenist', impactGlyph: 'design', value: 'Desirable',
     promise: 'A ludogenist innovates through play. Generation makes trying an idea cheap, so designing becomes a playful loop of propose, test, discard and try again, and new ideas come from playing with possibilities instead of starting from a blank page.',
     expected: 'People and teams who innovate by playing with machine-generated possibilities, in games, learning and product design, with the human still deciding.',
-    grounded: ['Ludogenic innovation (2025)', 'AI–human co-design of Sudoku puzzles', 'Agentic quest generation', 'GAN + MAP-Elites creativity framework (FRGS)'],
+    steps: [
+      ['Propose', 'The machine offers more starting points than one person would think of, so nobody begins with a blank page.'],
+      ['Play', 'Change one thing and see what comes back. A failed idea costs seconds, so people can afford bolder ones.'],
+      ['Decide', 'The person keeps what feels worth keeping. Every kept idea is the starting point of the next round.'],
+    ],
+    grounded: [['Ludogenic innovation (2025)', '/publications/2025-Khalid2025/'], ['AI–human co-design of Sudoku puzzles', '/publications/2025-Khalid2025a/'], ['Agentic quest generation', '/demos/quest-generation/'], ['GAN + MAP-Elites creativity framework (FRGS)']],
   },
   {
     key: 'eva', col: '#f2683f', verb: 'Evaluate', glyph: 'evaluate', field: 'Games Informatics & Engagement Modelling',
@@ -36,7 +43,12 @@ const ROWS: {
     impact: 'Explainability', impactGlyph: 'explain', value: 'Trustworthy',
     promise: 'A score with a reason attached. Game refinement and motion-in-mind measures say whether a design is too hard, too easy or compelling in terms a designer can read and argue with.',
     expected: 'AI-assisted decisions that people can inspect, question and trust, rather than accept on faith.',
-    grounded: ['Game refinement theory', 'Motion-in-mind model', 'Explainable AI in supervised theses'],
+    steps: [
+      ['Score', 'A design is played and placed on a known scale, from too hard to too easy.'],
+      ['Trace', 'The number is taken apart into the moments that produced it: forced steps, real choices and wrong turns.'],
+      ['Question', 'Change one part and play it again. If the reason was right, the score moves the way it said.'],
+    ],
+    grounded: [['Game refinement theory', '/demos/game-refinement/'], ['Motion-in-mind model', '/publications/2024-Numan2024a/'], ['Explainable AI in supervised theses']],
   },
   {
     key: 'sea', col: '#21b3a0', verb: 'Search', glyph: 'search', field: 'Computational Intelligence & Optimization',
@@ -44,7 +56,12 @@ const ROWS: {
     impact: 'Sustainability', impactGlyph: 'sustain', value: 'Sustainable',
     promise: 'Optimization is the discipline of doing more with less. The same search that balances an assembly line or a schedule cuts idle machines, waiting time, waste and energy.',
     expected: 'Resource-efficient operations in manufacturing, healthcare scheduling and city services.',
-    grounded: ['Assembly-line balancing', 'Production and job-shop scheduling', 'Emergency evacuation planning'],
+    steps: [
+      ['Measure', 'Idle machines, waiting and detours are counted as cost, next to speed.'],
+      ['Rebalance', 'The search moves work around until no station waits longer than it has to.'],
+      ['Switch off', 'What is no longer needed is turned off, while the work gets done in the same time.'],
+    ],
+    grounded: [['Assembly-line balancing', '/demos/assembly-line-balancing/'], ['Production and job-shop scheduling', '/demos/production-scheduling/'], ['Emergency evacuation planning', '/demos/crowd-evacuation/']],
   },
 ]
 
@@ -80,7 +97,7 @@ export default function ImpactBridge({ stats, compact = false }: { stats?: Pilla
                   <p style={s('font-size:13px;line-height:1.5;color:#3f3a34;margin:8px 0 0')}><strong style={s('font-weight:600')}>Aim:</strong> {r.expected}</p>
                   <div style={s('display:flex;flex-wrap:wrap;gap:5px;margin-top:10px;align-items:center')}>
                     <span style={s(`${MONO}font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:#a39a8f;margin-right:2px`)}>grounded in</span>
-                    {r.grounded.map((g) => (<span key={g} style={s(`${MONO}font-size:11.5px;padding:3px 8px;border-radius:5px;background:${r.col}1f;color:${r.col}`)}>{g}</span>))}
+                    {r.grounded.map(([g]) => (<span key={g} style={s(`${MONO}font-size:11.5px;padding:3px 8px;border-radius:5px;background:${r.col}1f;color:${r.col}`)}>{g}</span>))}
                   </div>
                 </>)}
               </div>
@@ -88,10 +105,16 @@ export default function ImpactBridge({ stats, compact = false }: { stats?: Pilla
           </div>
         ))}
       </div>
-      {/* the continuity: the three impacts are one requirement seen from three sides */}
-      <p style={s('font-size:14.5px;line-height:1.65;color:#57514b;margin:18px 0 0;max-width:860px')}>
-        The three are one loop, so the impacts arrive together: a design worth adopting has to be <strong style={s('font-weight:600;color:#8b7bf0')}>desirable</strong> to the people who shape it, <strong style={s('font-weight:600;color:#f2683f')}>trustworthy</strong> because its reasons can be checked, and <strong style={s('font-weight:600;color:#21b3a0')}>sustainable</strong> in what it costs to run. Each pass of generate, evaluate and search moves a design along all three.
-      </p>
+      <Continuity />
     </div>
+  )
+}
+
+/** The three impacts are one requirement seen from three sides. Also shown on /about. */
+export function Continuity() {
+  return (
+    <p style={s('font-size:14.5px;line-height:1.65;color:#57514b;margin:18px 0 0;max-width:860px')}>
+      The three are one loop, so the impacts arrive together: a design worth adopting has to be <strong style={s('font-weight:600;color:#8b7bf0')}>desirable</strong> to the people who shape it, <strong style={s('font-weight:600;color:#f2683f')}>trustworthy</strong> because its reasons can be checked, and <strong style={s('font-weight:600;color:#21b3a0')}>sustainable</strong> in what it costs to run. Each pass of generate, evaluate and search moves a design along all three.
+    </p>
   )
 }
