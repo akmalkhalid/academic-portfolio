@@ -213,7 +213,7 @@ export default function HomeClient({
             </a>
             <a href="/autowriter/" className="bt-tile bt-auto">
               <div className="bt-stage">
-                <span className="bt-chip">Desktop · EN / BM</span>
+                <span className="bt-chip">Browser · EN / BM</span>
                 <div className="bt-win" aria-hidden="true">
                   <div className="bt-win-bar"><i /><i /><i /><b>AutoWriterAI</b></div>
                   <div className="bt-canvas">
@@ -228,7 +228,7 @@ export default function HomeClient({
               <div className="bt-body">
                 <span className="bt-tag">App · Coming soon</span>
                 <h3>AutoWriterAI</h3>
-                <p>A private desktop workspace for scientific writing, from first idea to published paper, with a built-in pen that runs on your own computer.</p>
+                <p>A private workspace for scientific writing that opens in your browser, from first idea to published paper, with a built-in pen that runs on your own computer.</p>
                 <span className="bt-cta">Join the waitlist →</span>
               </div>
             </a>

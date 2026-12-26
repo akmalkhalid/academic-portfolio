@@ -207,7 +207,7 @@ sections:
         url: "/autowriter/"
         own: true
         price: "Coming soon"
-        why: "A desktop workspace for the whole paper, from research question to cover letter. Its built-in pen, Qalam, runs on your own computer and never invents a reference."
+        why: "A workspace for the whole paper that opens in your browser and shows which source backs which sentence. Its built-in pen, Qalam, runs on your own computer and flags any citation you did not give it."
         usedIn: []
       - name: "Delegate Tasks, Never Judgment (book)"
         url: "https://www.amazon.com/dp/B0HRFQDL74"
