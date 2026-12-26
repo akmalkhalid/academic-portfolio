@@ -290,7 +290,7 @@ function brain(D,SITE){
       L.push(`<li><a href="https://www.amazon.com/dp/B0HRFGWH55" target="_blank" rel="noopener">From Idea to Proposal</a>: a 108-page thesis and research proposal workbook for Master's and PhD students. Paperback on Amazon, or as a <a href="https://www.etsy.com/listing/4627503337/thesis-and-research-proposal-workbook" target="_blank" rel="noopener">printable on Etsy</a>.</li>`);
       if(has('/cookbook/'))L.push(`<li><a href="${BASE}/cookbook/">Prompt Cookbook</a>: an 88-page guide to prompting for research and academic writing. Free download.</li>`);
       if(has('/masterclass/'))L.push(`<li><a href="${BASE}/masterclass/">Prompt Culinary Masterclass</a>: his new ebook (PDF, 88 pages, 47 recipes) on turning prompts into assistants, tools and agent briefs. Buy and download it on the page.</li>`);
-      if(has('/autowriter/'))L.push(`<li><a href="${BASE}/autowriter/">AutoWriterAI</a>: a private desktop workspace for scientific writing. Coming soon.</li>`);
+      if(has('/autowriter/'))L.push(`<li><a href="${BASE}/autowriter/">AutoWriterAI</a>: a private workspace for scientific writing that opens in your browser. Coming soon.</li>`);
       if(has('/toolkit/'))L.push(`<li><a href="${BASE}/toolkit/">Toolkit</a>: the AI tools he uses and recommends.</li>`);
       if(L.length)return{h:'Books and tools:<ul>'+L.join('')+'</ul>',src:'site pages'}}
     if(is(/how long|years? of experience|since when|experience|work(ed|ing|s)? (history|at|for|in|as)|career|employ|\bjob\b|position|appointment|berapa lama|pengalaman/)){
