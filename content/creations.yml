@@ -20,7 +20,7 @@
 kinds:
   - id: games
     title: Games
-    lede: Short browser games that turn one idea from AI into something you play with your hands. No install, no sign-in; progress stays in your own browser.
+    lede: Short browser games that turn one idea from computing into something you play with your hands. No install, no sign-in; progress stays in your own browser.
   - id: simulations
     title: Simulations
     lede: Interactive models you can poke at to see how an algorithm behaves.
@@ -29,6 +29,21 @@ kinds:
     lede: Small utilities I built for my own work and kept because others asked for them.
 
 items:
+  - id: reboot-in-orbit
+    kind: games
+    title: Reboot in Orbit
+    tagline: A computer architecture game aboard a silent satellite
+    blurb: >-
+      A satellite has gone quiet above Malaysia, and remote places have lost their connection.
+      Repair its computer one bay at a time, from the CPU and memory to caches and multicore, then
+      watch it wake up in a short film and read a report on what to revise.
+    href: /games/reboot-in-orbit.html
+    cover: /games/reboot-in-orbit-cover.webp
+    emoji: "🛰️"
+    topics: [CPU and memory, Pipelining, Caches and multicore]
+    facts: [5 levels, About 45 minutes, EN]
+    course: { label: "TTTK1153", href: /teaching/ }
+
   - id: kopi-kabur
     kind: games
     title: Kopi Kabur
