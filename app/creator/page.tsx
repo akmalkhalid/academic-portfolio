@@ -11,7 +11,7 @@ import PageBanner from '@/components/PageBanner'
 export const metadata: Metadata = {
   title: 'Creator — Mohd Nor Akmal Khalid',
   description:
-    'Games and interactive pieces I build to make ideas from AI playable: Kopi Kabur, a fuzzy logic game at a Malaysian kopitiam, and Gred Mangga, a neural network game at a mango stall.',
+    'Games and interactive pieces I build to make ideas from computing playable: Reboot in Orbit, a computer architecture game aboard a silent satellite, Kopi Kabur, a fuzzy logic game at a Malaysian kopitiam, and Gred Mangga, a neural network game at a mango stall.',
 }
 
 const stack = "'Space Grotesk', system-ui, sans-serif"
@@ -73,7 +73,7 @@ export default function CreatorPage() {
       <PageBanner
         eyebrow="/ creator · things I make"
         title="Ideas you can play with."
-        lede="Games and interactive pieces I build so that an idea from AI can be felt before it is formalised. Each one runs in the browser, works in Malay and English, and keeps your progress on your own device."
+        lede="Games and interactive pieces I build so that an idea from computing can be felt before it is formalised. Each one runs in the browser and keeps your progress on your own device."
       >
         {groups.length > 1 &&
           groups.map((g) => (
