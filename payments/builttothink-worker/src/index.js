@@ -33,7 +33,7 @@ const DEFAULTS = {
   PDF_FILENAME: 'Built_to_Think.pdf',
   EPUB_FILENAME: 'Built_to_Think.epub',
   MAX_DOWNLOADS: '10',
-  EMAIL_FROM: 'Akmal <books@akmal.app>',
+  EMAIL_FROM: 'Dr. Akmal Khalid <buku@akmal.app>',
   EMAIL_REPLY_TO: 'akmal@ukm.edu.my',
 };
 
@@ -41,6 +41,8 @@ const SESSION_ID_RE = /^cs_(test|live)_[A-Za-z0-9]{10,200}$/;
 // Tags sessions in the Stripe Dashboard so this checkout flow can be told apart from others.
 const INTEGRATION_ID = 'akmal-built-to-think-ebook';
 const PRODUCT = 'built-to-think-ebook';
+// The two-book bundle is sold by the masterclass Worker; a paid bundle session unlocks this book too.
+const BUNDLE = 'akmal-ebook-bundle';
 const FORMATS = {
   pdf: { type: 'application/pdf', name: 'PDF_FILENAME' },
   epub: { type: 'application/epub+zip', name: 'EPUB_FILENAME' },
@@ -168,7 +170,8 @@ function page(env, title, message, status = 400) {
  */
 export async function fulfill(env, session) {
   if (session.payment_status === 'unpaid') return null;
-  if (session.metadata?.product !== PRODUCT) return null;
+  const product = session.metadata?.product;
+  if (product !== PRODUCT && product !== BUNDLE) return null;
 
   const key = `order:${session.id}`;
   const existing = await env.ORDERS.get(key, 'json');

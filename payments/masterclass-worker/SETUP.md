@@ -80,6 +80,29 @@ del pdf.b64
 
 Buyers who download again get the new edition.
 
+## Two-book bundle (Masterclass + Built to Think)
+
+The page hides the bundle until all of this is done, so the order matters:
+1. Deploy `payments/builttothink-worker` first (it now accepts a paid bundle), then this Worker.
+2. In Stripe (live), add a product "Prompt Culinary Masterclass + Built to Think (ebook bundle)" with a one-time MYR price.
+3. Set the variable `BUNDLE_PRICE_ID` on the `masterclass-pay` Worker to that `price_...`. Check `/bundle` shows the amount.
+4. Make a test purchase with a 100% off code: the thank-you page should offer both books.
+
+The saving on the page is worked out from the live single prices, so it changes by itself when Built to Think goes to RM49.
+
+## Visits and Buy clicks (free)
+
+The page sends anonymous `view` and `sample` counts to `/hit`; the Worker adds `buy` and `buy-bundle`. They go to
+Workers Analytics Engine (dataset `masterclass_stats`, binding `STATS`), which the free plan includes. Nothing is
+counted until the binding exists. Query, for the last 30 days:
+`SELECT blob1 AS event, SUM(_sample_interval) AS n FROM masterclass_stats WHERE timestamp > NOW() - INTERVAL '30' DAY GROUP BY event`
+
+## Reader comments (free)
+
+Send readers to https://akmal.app/masterclass/review/ (unlisted). Comments arrive by email through Web3Forms.
+Use only those marked `may_publish: YES`, say so where `free_copy: YES`, and add them to `QUOTES` in `public/masterclass/index.html`.
+For free copies, make a 100% off promotion code in Stripe limited to this product, with a redemption limit.
+
 ## Day-to-day
 
 - **Change the price:** add a new Price in Stripe and set the Worker variable `PRICE_ID`. The page updates within 5 minutes.

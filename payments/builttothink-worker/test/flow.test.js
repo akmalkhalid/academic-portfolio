@@ -191,3 +191,9 @@ test('with BREVO_API_KEY, a paid order emails the download link through Brevo', 
     assert.equal(o.emailed, true);
   } finally { globalThis.fetch = prev; }
 });
+
+test('a paid two-book bundle session unlocks this book too', async () => {
+  sessionState = { ...sessionState, payment_status: 'paid', metadata: { product: 'akmal-ebook-bundle' } };
+  const o = await (await call('GET', `/order?session_id=${SID}`)).json();
+  assert.equal(o.status, 'paid');
+});
