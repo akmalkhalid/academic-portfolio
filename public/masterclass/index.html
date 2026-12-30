@@ -483,7 +483,7 @@ body{padding-bottom:0}}
         <div>
           <p class="b-t">Get both books · <span id="b-price"></span></p>
           <p class="b-s">Add <a href="/built-to-think/">Built to Think</a>, twelve questions for teaching well when AI can do the homework (326 pages, PDF and EPUB).<span id="b-save"></span></p>
-          <p class="b-d" id="b-date" hidden>Built to Think on its own goes from RM 39 to RM 49 after 31 January 2027.</p>
+          <p class="b-d" id="b-date" hidden>Both books at this price until 31 January 2027. On 1 February the bundle goes up, and so does Built to Think on its own, from RM 39 to RM 49.</p>
           <form id="bundle-form" method="post" action="#"><button class="btn" type="submit" id="bundle-btn">Buy both books</button></form>
         </div>
       </div>
@@ -662,8 +662,10 @@ body{padding-bottom:0}}
     });
   }
 
-  // A real date, set on the Built to Think page. The line removes itself when the date passes.
-  $('b-date').hidden=Date.now()>=Date.parse('2027-02-01T00:00:00+08:00');
+  // The bundle's launch price ends with Built to Think's. After that the date line goes, and the bundle stays
+  // hidden until its Stripe price is really higher than RM 79, so the promise above is kept.
+  var over=Date.now()>=Date.parse('2027-02-01T00:00:00+08:00');
+  $('b-date').hidden=over;
 
   // Second offer: both books. Shown only while the Worker has a bundle price, so nobody sees a price that cannot be paid.
   function rm(sen){return 'RM '+(sen%100?(sen/100).toFixed(2):sen/100)}
@@ -671,7 +673,7 @@ body{padding-bottom:0}}
   if(ready&&!prelaunch()){
     var base=api.replace(/\/$/,'');
     getJson(base+'/bundle').then(function(b){
-      if(!b.active||typeof b.amount!=='number'||b.currency!=='myr')return;
+      if(!b.active||typeof b.amount!=='number'||b.currency!=='myr'||(over&&b.amount<=7900))return;
       $('b-price').textContent=rm(b.amount);$('bundle-btn').textContent='Buy both books · '+rm(b.amount);
       $('bundle-form').action=base+'/checkout-bundle';$('bundle').hidden=false;
       $('bundle-form').addEventListener('submit',function(){
