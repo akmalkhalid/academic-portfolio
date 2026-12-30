@@ -13,11 +13,17 @@ compatibility_date = "2026-11-27"
 # Plain settings have defaults in src/index.js (DEFAULTS). Override any of them here, e.g.:
 # [vars]
 # PRICE_ID = "price_live_..."
+# BUNDLE_PRICE_ID = "price_live_..."   # Masterclass + Built to Think; the page hides the bundle until this is set
 
 # Orders and the PDF (key "file:pdf", base64) live here.
 [[kv_namespaces]]
 binding = "ORDERS"
 id = "cfc7f782896a48d2a5467288fc164fec"
+
+# Anonymous counts of page views, sample downloads and Buy clicks (free plan).
+[[analytics_engine_datasets]]
+binding = "STATS"
+dataset = "masterclass_stats"
 
 [observability]
 enabled = true

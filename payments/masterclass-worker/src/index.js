@@ -1,8 +1,11 @@
 // Prompt Culinary Masterclass — payment and delivery Worker (Cloudflare Workers)
 //
 // akmal.app is a static site on GitHub Pages, so it cannot hold a Stripe key.
-// This Worker is the small backend that can. It has five routes:
+// This Worker is the small backend that can. Its routes:
 //
+//   GET  /bundle     → the live price of the two-book bundle, or {active:false} while BUNDLE_PRICE_ID is not set
+//   POST /checkout-bundle → same as /checkout, for the bundle (this book + Built to Think)
+//   POST /hit        → anonymous page counts (view, sample) in Analytics Engine; no cookies, no personal data
 //   GET  /price      → the live price from Stripe, so the landing page never shows a stale number
 //   POST /checkout   → creates a Stripe Checkout Session and redirects (303) to Stripe's hosted page
 //   POST /webhook    → Stripe tells us a payment succeeded; we record the order (fulfillment)
@@ -26,6 +29,7 @@ const SIGNATURE_TOLERANCE_SECONDS = 300;
 const DEFAULTS = {
   SITE_ORIGIN: 'https://akmal.app',
   PRICE_ID: 'price_1UiloB1Ov7GvMm30Uo5TsGKl', // LIVE price, RM69 (Cloudflare variable PRICE_ID overrides this)
+  BUNDLE_PRICE_ID: '', // Stripe price for Masterclass + Built to Think; empty = the page hides the bundle
   PDF_KEY: 'prompt-culinary-masterclass.pdf',
   PDF_FILENAME: 'Prompt_Culinary_Masterclass.pdf',
   MAX_DOWNLOADS: '10',
@@ -36,6 +40,11 @@ const DEFAULTS = {
 const SESSION_ID_RE = /^cs_(test|live)_[A-Za-z0-9]{10,200}$/;
 // Tags sessions in the Stripe Dashboard so this checkout flow can be told apart from others.
 const INTEGRATION_ID = 'akmal-masterclass-ebook-qrvkzmtw';
+const PRODUCT = 'masterclass-ebook';
+// A bundle session is paid once and unlocks both books: the Built to Think Worker
+// (same Stripe account) accepts this product name too. Keep the two in step.
+const BUNDLE = 'akmal-ebook-bundle';
+const HITS = new Set(['view', 'sample']);
 
 /** Encode nested params the way Stripe expects: a[b][0][c]=d */
 function formEncode(obj, prefix, out = []) {
@@ -159,7 +168,8 @@ function page(env, title, message, status = 400) {
  */
 export async function fulfill(env, session) {
   if (session.payment_status === 'unpaid') return null;
-  if (session.metadata?.product !== 'masterclass-ebook') return null;
+  const product = session.metadata?.product;
+  if (product !== PRODUCT && product !== BUNDLE) return null;
 
   const key = `order:${session.id}`;
   const existing = await env.ORDERS.get(key, 'json');
@@ -167,6 +177,7 @@ export async function fulfill(env, session) {
 
   const order = {
     session: session.id,
+    product,
     email: session.customer_details?.email || session.customer_email || null,
     name: session.customer_details?.name || null,
     amount: session.amount_total,
@@ -211,13 +222,14 @@ async function sendDownloadEmail(env, order) {
 
 // ---------------------------------------------------------------- routes
 
-async function getPrice(env, ctx) {
+async function getPrice(env, ctx, priceId) {
+  if (!priceId) return json(env, { active: false });
   const cache = caches.default;
-  const cacheKey = new Request(`https://price-cache.internal/${env.PRICE_ID}`);
+  const cacheKey = new Request(`https://price-cache.internal/${priceId}`);
   const hit = await cache.match(cacheKey);
   if (hit) return json(env, await hit.json());
 
-  const price = await stripeClient(env).prices.retrieve(env.PRICE_ID);
+  const price = await stripeClient(env).prices.retrieve(priceId);
   const data = { amount: price.unit_amount, currency: price.currency, active: price.active };
   ctx.waitUntil(
     cache.put(cacheKey, new Response(JSON.stringify(data), { headers: { 'Cache-Control': 'max-age=300' } })),
@@ -225,21 +237,43 @@ async function getPrice(env, ctx) {
   return json(env, data);
 }
 
-async function createCheckout(env) {
+/** Count one event. Does nothing until the STATS binding exists, and never blocks a sale. */
+function count(env, event) {
+  try {
+    env.STATS?.writeDataPoint({ indexes: [event], blobs: [event], doubles: [1] });
+  } catch (err) {
+    console.warn('Count failed:', err?.message);
+  }
+}
+
+async function hit(request, env) {
+  const event = (await request.text()).slice(0, 20);
+  if (HITS.has(event)) count(env, event);
+  return new Response(null, { status: 204, headers: cors(env) });
+}
+
+async function createCheckout(env, bundle = false) {
+  if (bundle && !env.BUNDLE_PRICE_ID) return Response.redirect(`${env.SITE_ORIGIN}/masterclass/#buy`, 303);
+  count(env, bundle ? 'buy-bundle' : 'buy');
+  const product = bundle ? BUNDLE : PRODUCT;
   const site = env.SITE_ORIGIN;
   const session = await stripeClient(env).checkout.sessions.create({
     mode: 'payment',
-    line_items: [{ price: env.PRICE_ID, quantity: 1 }],
+    line_items: [{ price: bundle ? env.BUNDLE_PRICE_ID : env.PRICE_ID, quantity: 1 }],
     // No payment_method_types: Stripe shows the methods enabled in the Dashboard
     // (cards, FPX, GrabPay, ...) that suit each buyer.
     customer_creation: 'if_required',
     billing_address_collection: 'auto',
     allow_promotion_codes: true,
     submit_type: 'pay',
-    metadata: { product: 'masterclass-ebook' },
-    payment_intent_data: { metadata: { product: 'masterclass-ebook' } },
+    metadata: { product },
+    payment_intent_data: { metadata: { product } },
     custom_text: {
-      submit: { message: 'You will get the PDF straight after payment, and a receipt by email.' },
+      submit: {
+        message: bundle
+          ? 'You will get both books straight after payment, and a receipt by email.'
+          : 'You will get the PDF straight after payment, and a receipt by email.',
+      },
     },
     integration_identifier: INTEGRATION_ID,
     success_url: `${site}/masterclass/thanks/?session_id={CHECKOUT_SESSION_ID}`,
@@ -320,6 +354,7 @@ async function getOrder(url, env) {
     name: order.name,
     remaining: Math.max(0, max - order.downloads),
     emailed: order.emailed,
+    bundle: order.product === BUNDLE,
   });
 }
 
@@ -382,8 +417,11 @@ export default {
     try {
       if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors(env) });
       switch (route) {
-        case 'GET /price': return await getPrice(env, ctx);
+        case 'GET /price': return await getPrice(env, ctx, env.PRICE_ID);
+        case 'GET /bundle': return await getPrice(env, ctx, env.BUNDLE_PRICE_ID);
         case 'POST /checkout': return await createCheckout(env);
+        case 'POST /checkout-bundle': return await createCheckout(env, true);
+        case 'POST /hit': return await hit(request, env);
         case 'POST /webhook': return await handleWebhook(request, env);
         case 'GET /order': return await getOrder(url, env);
         case 'GET /download': return await download(url, env);
@@ -393,7 +431,7 @@ export default {
     } catch (err) {
       // Never echo the error itself: it can contain request details.
       console.error(route, 'failed:', err?.type || err?.name, err?.message);
-      if (route === 'POST /checkout') {
+      if (route.startsWith('POST /checkout')) {
         return page(env, 'Checkout is not available right now', `Please try again in a moment. If it keeps failing, email ${env.EMAIL_REPLY_TO}.`, 502);
       }
       return json(env, { status: 'error' }, 502);

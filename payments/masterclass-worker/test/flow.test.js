@@ -29,6 +29,7 @@ globalThis.fetch = async (input, init = {}) => {
   stripeCalls.push({ method: init.method || 'GET', path: u.pathname, body: init.body ? String(init.body) : '' });
   const ok = (o) => new Response(JSON.stringify(o), { status: 200, headers: { 'Content-Type': 'application/json', 'request-id': 'req_x' } });
   if (u.pathname === '/v1/prices/price_test_ebook') return ok({ id: 'price_test_ebook', object: 'price', unit_amount: 4900, currency: 'myr', active: true });
+  if (u.pathname === '/v1/prices/price_test_bundle') return ok({ id: 'price_test_bundle', object: 'price', unit_amount: 7900, currency: 'myr', active: true });
   if (u.pathname === '/v1/checkout/sessions' && init.method === 'POST') return ok({ id: SID, object: 'checkout.session', url: 'https://checkout.stripe.com/c/pay/' + SID });
   if (u.pathname === `/v1/checkout/sessions/${SID}`) return ok(sessionState);
   if (u.pathname.startsWith('/v1/checkout/sessions/')) return new Response(JSON.stringify({ error: { type: 'invalid_request_error', code: 'resource_missing', message: 'No such session' } }), { status: 404, headers: { 'Content-Type': 'application/json' } });
@@ -151,4 +152,37 @@ test('a session for a different product never unlocks the ebook', async () => {
   await signedEvent('checkout.session.completed', sessionState);
   assert.equal(env.ORDERS.m.size, 0);
   assert.equal((await call('GET', `/download?session_id=${SID}`)).status, 409);
+});
+
+test('bundle: hidden until BUNDLE_PRICE_ID is set, then sold with its own price and product', async () => {
+  assert.deepEqual(await (await call('GET', '/bundle')).json(), { active: false });
+  assert.equal((await call('POST', '/checkout-bundle')).headers.get('location'), 'https://akmal.app/masterclass/#buy');
+  assert.equal(stripeCalls.length, 0, 'no Stripe call without a bundle price');
+
+  env.BUNDLE_PRICE_ID = 'price_test_bundle';
+  assert.equal((await (await call('GET', '/bundle')).json()).amount, 7900);
+  stripeCalls = [];
+  assert.match((await call('POST', '/checkout-bundle')).headers.get('location'), /^https:\/\/checkout\.stripe\.com\//);
+  const body = decodeURIComponent(stripeCalls[0].body);
+  assert.match(body, /line_items\[0\]\[price\]=price_test_bundle/);
+  assert.match(body, /metadata\[product\]=akmal-ebook-bundle/);
+});
+
+test('a paid bundle unlocks this book and tells the thank-you page', async () => {
+  sessionState = { ...sessionState, payment_status: 'paid', metadata: { product: 'akmal-ebook-bundle' } };
+  await signedEvent('checkout.session.completed', sessionState);
+  const o = await (await call('GET', `/order?session_id=${SID}`)).json();
+  assert.equal(o.status, 'paid');
+  assert.equal(o.bundle, true);
+  assert.equal((await call('GET', `/download?session_id=${SID}`)).status, 200);
+});
+
+test('counts views and Buy clicks, ignores unknown events, and works without the binding', async () => {
+  assert.equal((await call('POST', '/hit', { body: 'view' })).status, 204);
+  const seen = [];
+  env.STATS = { writeDataPoint: (d) => seen.push(d.blobs[0]) };
+  await call('POST', '/hit', { body: 'view' });
+  await call('POST', '/hit', { body: 'anything else' });
+  await call('POST', '/checkout');
+  assert.deepEqual(seen, ['view', 'buy']);
 });

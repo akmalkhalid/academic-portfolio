@@ -150,30 +150,70 @@ details p{margin:8px 0 0;font-size:14px;color:var(--mute)}
 input:focus-visible,.btn:focus-visible,a:focus-visible,summary:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 footer{padding:36px 0 60px;border-top:1px solid var(--line);color:var(--mute);font-size:13px;display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between}
 @media(max-width:860px){.hero{grid-template-columns:1fr;gap:34px;padding-top:18px}.cover{order:-1;width:min(240px,60vw)}.ladder{grid-template-columns:1fr}.rung{padding-bottom:14px!important}.story,.buy{grid-template-columns:1fr}.menu{columns:1}.peek{grid-template-columns:1fr 1fr}.peek figure:last-child{display:none}#notify{grid-template-columns:1fr}.author{grid-template-columns:1fr}}
+/* sales sections */
+h3{font:600 20px/1.3 'Space Grotesk',sans-serif;margin:44px 0 0}
+.pains,.gains{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 32px;margin:30px 0 0;padding:0;list-style:none}
+.pains>div,.gains li{border-top:1px solid rgba(212,169,78,.5);padding-top:16px}
+.pains b,.gains b{display:block;font:600 18px/1.3 'Space Grotesk',sans-serif;color:#fff}
+.pains p,.gains span{display:block;margin:8px 0 0;font-size:15px;color:rgba(214,208,240,.84)}
+.gains small{display:block;margin-top:10px;font:500 12px 'JetBrains Mono',monospace;color:var(--gold)}
+.turn{margin-top:32px;font-size:18px;color:#fff}
+.try{align-self:stretch;display:flex;flex-direction:column}.try .btn{margin-top:auto}
+.fit{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:26px}
+.fit b{font:600 18px 'Space Grotesk',sans-serif}
+.fit ul{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:12px}
+.fit li{padding-left:28px;position:relative;color:rgba(228,224,245,.9)}
+.fit li::before{position:absolute;left:0;top:0;font-weight:600}
+.fit .yes li::before{content:'✓';color:var(--gold)}.fit .no li::before{content:'✕';color:var(--mute)}
+.quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px;margin-top:28px}
+.quotes figure{margin:0;border-top:1px solid rgba(212,169,78,.5);padding-top:16px}
+.quotes blockquote{margin:0;font:italic 400 19px/1.5 Fraunces,Georgia,serif}
+.quotes figcaption{margin-top:12px;font-size:14px;color:var(--mute)}
+.bundle{display:grid;grid-template-columns:92px minmax(0,1fr);gap:18px;align-items:start;margin-top:22px;padding-top:22px;border-top:1px solid rgba(212,169,78,.35)}
+.bundle[hidden]{display:none}
+.bundle img{width:92px;height:auto;border-radius:4px}
+.bundle p{margin:0}.b-t{font:600 19px/1.3 'Space Grotesk',sans-serif;color:#fff}
+.b-s{font-size:14.5px;color:rgba(228,224,245,.86);margin:6px 0 14px!important}
+.bar-buy{display:none}
+@media(max-width:860px){.pains,.gains,.fit{grid-template-columns:1fr}
+.bar-buy:not([hidden]){position:fixed;z-index:5;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:#0d0b18;border-top:1px solid rgba(212,169,78,.45)}
+.bar-buy b{display:block;font:600 14px/1.3 'Space Grotesk',sans-serif}.bar-buy span span{font-size:13px;color:var(--mute)}.bar-buy .btn{flex:none;padding:11px 16px}
+body{padding-bottom:0}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 <div class="wrap">
-<nav><a href="/">← akmal.app</a><a href="/autowriter/">AutoWriterAI</a></nav>
+<nav><a href="/">← akmal.app</a><a href="#sample">Read Chapter 1 free</a></nav>
 
 <header class="hero">
   <div>
     <span class="tag" id="tag">NEW · EBOOK</span>
     <p class="kicker">Prompt Culinary</p>
     <h1>Masterclass</h1>
-    <p class="sub">The Craft and Science of Building with AI</p>
-    <p class="lede">Good wording is only the first rung. Follow one lecturer through a semester of real problems as she climbs the next four: preparing context, saving what works as a reusable assistant, describing a tool until it exists, and briefing AI that acts on her behalf.</p>
-    <div class="row"><a class="btn pri" href="#buy" id="hero-cta">Get the ebook<span class="js-price-inline"></span></a><a class="btn" href="#inside">Look inside</a></div>
+    <p class="sub">Stop rewriting the same prompt. Start building things that last.</p>
+    <p class="lede">47 plain-language recipes that turn the AI jobs you repeat every week into saved assistants, small tools and safe agent briefs. Written by a UKM lecturer for people who teach, research and write.</p>
+    <div class="row"><a class="btn pri" href="#buy" id="hero-cta">Get the ebook<span class="js-price-inline"></span></a><a class="btn" href="#sample">Read Chapter 1 free</a></div>
     <div class="facts"><span><b>47</b> recipes</span><span><b>10</b> chapters</span><span><b>88</b> pages · PDF</span><span>No programming needed</span><span>eISBN <b>978-629-94258-1-6</b></span></div>
   </div>
   <img class="cover" src="cover.jpg" width="720" height="1018" alt="Cover of Prompt Culinary Masterclass: gold italic title on a night sky, above a gold-rimmed plate holding five rising bars labelled prompt, context, assistant, tool and agent">
 </header>
 
 <section>
-  <p class="eyebrow">/ the idea</p>
-  <h2>Five rungs. Each keeps what is below <em>and adds one thing.</em></h2>
-  <p class="intro">Most frustration with AI comes from standing on the wrong rung: trying to fix a missing-context problem by rewording, or rebuilding the same preparation every week when an assistant could hold it for you.</p>
+  <p class="eyebrow">/ sound familiar?</p>
+  <h2>Three AI tabs open. <em>Still starting from zero.</em></h2>
+  <div class="pains">
+    <div><b>You lost last week's good prompt</b><p>It worked on Tuesday. On Thursday you need the same help again, so you write a worse one from memory.</p></div>
+    <div><b>The answer is accurate and useless</b><p>The summary tells you what the paper did. It does not tell you whether the method suits your study.</p></div>
+    <div><b>Long jobs fall apart halfway</b><p>The first three sections are good. By the tenth it repeats itself, or cites a figure that is not in your data.</p></div>
+  </div>
+  <p class="intro turn">None of these is a wording problem, so more adjectives will not fix them. The model was missing material, memory, or a way to repeat the work.</p>
+</section>
+
+<section>
+  <p class="eyebrow">/ the way out</p>
+  <h2>Climb one rung. <em>Keep what you built.</em></h2>
+  <p class="intro">The book is a ladder with five rungs. Each keeps what is below it and adds one thing, so the effort you put in this week is still working for you next month.</p>
   <div class="ladder">
     <div class="rung"><i>01</i><b>Prompt</b><span>One good request</span><small>Ch 1, 3</small></div>
     <div class="rung"><i>02</i><b>Context</b><span>What the model needs to know</span><small>Ch 2, 3</small></div>
@@ -181,24 +221,53 @@ footer{padding:36px 0 60px;border-top:1px solid var(--line);color:var(--mute);fo
     <div class="rung"><i>04</i><b>Tool</b><span>Something others can use without you</span><small>Ch 6, 7</small></div>
     <div class="rung"><i>05</i><b>Agent</b><span>Steps taken on your behalf</span><small>Ch 8</small></div>
   </div>
+  <h3>One rung higher, same essay</h3>
+  <div class="ba">
+    <div class="tabs" role="tablist" aria-label="Before and after">
+      <button role="tab" id="t-weak" aria-selected="true" aria-controls="ba-panel">Weak</button>
+      <button role="tab" id="t-strong" aria-selected="false" aria-controls="ba-panel">Strong</button>
+    </div>
+    <div class="term" id="ba-panel" role="tabpanel" aria-live="polite">
+      <div class="bar"><span class="dots"><i style="background:var(--coral)"></i><i style="background:var(--gold)"></i><i style="background:var(--teal)"></i></span><span>PROMPT · COPY &amp; ADAPT</span></div>
+      <div id="ba-weak">Give specific, constructive, concise feedback on this essay using the rubric.<br><br><span class="ph">[essay pasted]</span></div>
+      <div id="ba-strong" hidden>Rubric attached. Students are first-year, writing in their second language. For each criterion, quote the sentence that best shows the level, then give one change that would raise it. Three criteria maximum, 120 words.<br><br><span class="ph">[essay pasted]</span></div>
+    </div>
+    <p class="why"><b>WHAT CHANGED</b><span id="ba-why">Press <em>Strong</em> to see the same request one rung higher.</span></p>
+  </div>
 </section>
 
 <section>
-  <p class="eyebrow">/ the story</p>
-  <h2>Meet Aina. <em>Too many tabs open.</em></h2>
-  <p class="intro">Every chapter opens with a scene from one working week and closes with what she did about it. The methods stay tied to real work, and you can see each recipe fail before it succeeds.</p>
+  <p class="eyebrow">/ what you walk away with</p>
+  <h2>Things you keep, <em>not tips you forget.</em></h2>
+  <ul class="gains">
+    <li><b>A context file about your work</b><span>Attach it once and stop explaining yourself in every chat.</span><small>Recipe 4</small></li>
+    <li><b>Four ready-made assistants</b><span>A second reviewer, a thesis coach, a minutes taker and a two-language drafter.</span><small>Chapter 5</small></li>
+    <li><b>Prompts that have been tested</b><span>Let the model write, criticise and shorten your prompts, then try them on hard cases.</span><small>Chapter 4</small></li>
+    <li><b>A small tool of your own</b><span>Describe it on one page, build it as one file, test it and fix it. No code to write.</span><small>Chapter 6</small></li>
+    <li><b>A safe way to hand over a task</b><span>Brief an AI agent, and make it stop and ask before it does something you cannot undo.</span><small>Chapter 8</small></li>
+    <li><b>A check for every recipe</b><span>Each one ends with a taste test, so you know whether it worked before you rely on it.</span><small>Every chapter</small></li>
+  </ul>
+</section>
+
+<section id="sample">
+  <p class="eyebrow">/ try it first</p>
+  <h2>Read Chapter 1 <em>before you pay anything.</em></h2>
   <div class="story">
     <div class="page">
       <p class="lbl">FROM THE KITCHEN · CHAPTER 1</p>
       <p class="dc">It is Tuesday evening, and Aina is writing feedback on forty-two reflective essays. She opens a chat and types what she typed last semester, or something like it: <em>Give feedback on this essay using the rubric.</em> The feedback is polite, long and vague. It praises the “clear structure” of an essay that has none.</p>
       <p>None of this is a failure of wording. Aina writes clearly. She is standing on the wrong rung.</p>
     </div>
-    <ul class="arc">
-      <li><i>2</i><div><b>The summary that missed the point</b><span>Context files, and why the goal does most of the work.</span></div></li>
-      <li><i>4</i><div><b>The prompt that argued with itself</b><span>Letting the model critique, test and halve her own prompt.</span></div></li>
-      <li><i>6</i><div><b>A reference checker, built without code</b><span>Spec, build, test, fix, and the faculty asks to use it.</span></div></li>
-      <li><i>8</i><div><b>The agent that signed her up</b><span>Prompt injection, and where an agent must stop and ask.</span></div></li>
-    </ul>
+    <div class="offer try">
+      <p class="eyebrow" style="margin:0">Free sample · PDF · 16 pages</p>
+      <ul>
+        <li>All of Chapter 1, with Aina's story and the ladder</li>
+        <li>The context brief from Chapter 2, a recipe you can use today</li>
+        <li>The full table of contents</li>
+      </ul>
+      <a class="btn pri" id="sample-dl" href="Masterclass_Free_Sample.pdf" download>Download the free sample</a>
+      <p class="secure">No email needed.</p>
+    </div>
   </div>
 </section>
 
@@ -212,19 +281,6 @@ footer{padding:36px 0 60px;border-top:1px solid var(--line);color:var(--mute);fo
     <figure><button type="button" data-full="inside-3.jpg" aria-label="Enlarge: recipe card page"><img src="inside-3.jpg" width="640" height="906" loading="lazy" alt="A recipe card for the context brief with a dark prompt box, followed by a before-and-after comparison"></button><figcaption><b>Recipe cards and before &amp; after</b> comparisons.</figcaption></figure>
   </div>
   <dialog id="zoom"><form method="dialog"><button class="btn">Close ✕</button></form><img alt="" id="zoom-img"></dialog>
-
-  <div class="ba">
-    <div class="tabs" role="tablist" aria-label="Before and after">
-      <button role="tab" id="t-weak" aria-selected="true" aria-controls="ba-panel">Weak</button>
-      <button role="tab" id="t-strong" aria-selected="false" aria-controls="ba-panel">Strong</button>
-    </div>
-    <div class="term" id="ba-panel" role="tabpanel" aria-live="polite">
-      <div class="bar"><span class="dots"><i style="background:var(--coral)"></i><i style="background:var(--gold)"></i><i style="background:var(--teal)"></i></span><span>PROMPT · COPY &amp; ADAPT</span></div>
-      <div id="ba-weak">Give specific, constructive, concise feedback on this essay using the rubric.<br><br><span class="ph">[essay pasted]</span></div>
-      <div id="ba-strong" hidden>Rubric attached. Students are first-year, writing in their second language. For each criterion, quote the sentence that best shows the level, then give one change that would raise it. Three criteria maximum, 120 words.<br><br><span class="ph">[essay pasted]</span></div>
-    </div>
-    <p class="why"><b>WHAT CHANGED</b><span id="ba-why">Press <em>Strong</em> to see the same request one rung higher.</span></p>
-  </div>
 </section>
 
 <section>
@@ -245,9 +301,45 @@ footer{padding:36px 0 60px;border-top:1px solid var(--line);color:var(--mute);fo
   <div class="extras"><span>4 ready-made assistants</span><span>Before &amp; after examples</span><span>Kitchen notes per chapter</span><span>A seven-day starter menu</span><span>Glossary</span></div>
 </section>
 
+<section>
+  <p class="eyebrow">/ is it for you?</p>
+  <h2>Buy it if you <em>repeat yourself to AI.</em></h2>
+  <div class="fit">
+    <div><b>A good fit</b><ul class="yes">
+      <li>You teach, supervise, research, write or run committees</li>
+      <li>You already use ChatGPT, Gemini, Claude or Copilot, and want more from it</li>
+      <li>You want to build a small tool but do not program</li>
+    </ul></div>
+    <div><b>Probably not for you</b><ul class="no">
+      <li>You want a list of a thousand prompts to copy</li>
+      <li>You already build agents in code for a living</li>
+      <li>You are new to prompting: start with the free <a href="/cookbook/">Prompt Cookbook</a></li>
+    </ul></div>
+  </div>
+</section>
+
+<!-- Reader quotes. Stays hidden until QUOTES (in the script below) has real, permitted quotes. -->
+<section id="readers" hidden>
+  <p class="eyebrow">/ from readers</p>
+  <h2>What readers <em>cooked with it.</em></h2>
+  <div class="quotes" id="quotes"></div>
+</section>
+
+<section>
+  <p class="eyebrow">/ the chef</p>
+  <div class="author">
+    <div class="mono" aria-hidden="true">A</div>
+    <div>
+      <h2 style="font-size:clamp(24px,3vw,32px)">Mohd Nor Akmal Khalid</h2>
+      <p>Senior Lecturer at the Center for Artificial Intelligence Technology, Faculty of Information Science and Technology, Universiti Kebangsaan Malaysia, and a Google AI Champion at UKM. He teaches AI and agentic AI, writes the weekly <a href="/newsletter/kopi-prompt/">Kopi &amp; Prompt</a> newsletter, and is the author of the <em>Prompt Cookbook</em>.</p>
+      <p>The recipes come from workshops, supervision meetings and committee rooms: requests that hold up on real tasks, not only in a demonstration.</p>
+    </div>
+  </div>
+</section>
+
 <section id="buy">
   <p class="eyebrow">/ get your copy</p>
-  <h2 id="buy-h">Download it today.</h2>
+  <h2 id="buy-h">Start with one job you repeat. <em>Use it this week.</em></h2>
   <div class="buy">
     <div class="offer">
       <p class="eyebrow" style="margin:0">Prompt Culinary Masterclass · ebook</p>
@@ -265,6 +357,14 @@ footer{padding:36px 0 60px;border-top:1px solid var(--line);color:var(--mute);fo
         <button class="btn pri" type="submit" id="buy-btn">Buy the ebook</button>
       </form>
       <p id="st" role="status" aria-live="polite"></p>
+      <div class="bundle" id="bundle" hidden>
+        <img src="/built-to-think/img/cover.jpg" width="768" height="960" alt="Cover of Built to Think" loading="lazy">
+        <div>
+          <p class="b-t">Get both books · <span id="b-price"></span></p>
+          <p class="b-s">Add <a href="/built-to-think/">Built to Think</a>, twelve questions for teaching well when AI can do the homework (326 pages, PDF and EPUB).<span id="b-save"></span></p>
+          <form id="bundle-form" method="post" action="#"><button class="btn" type="submit" id="bundle-btn">Buy both books</button></form>
+        </div>
+      </div>
       <p class="secure" id="secure">Secure checkout by Stripe: cards, Apple Pay, Google Pay and GrabPay. Card details never touch this site.</p>
 
       <form id="notify" novalidate hidden data-key="23f2a62f-3654-4a8e-83a5-8e2634920f17">
@@ -278,6 +378,7 @@ footer{padding:36px 0 60px;border-top:1px solid var(--line);color:var(--mute);fo
     </div>
     <div class="faq">
       <details><summary>How do I receive the book?</summary><p>After payment Stripe sends you straight to a download page. Bookmark that page: its link lets you download again later on another device (up to 10 downloads). Stripe also emails you a receipt; if you lose the link, email <a href="mailto:akmal@ukm.edu.my">akmal@ukm.edu.my</a> with your receipt number and I will send it again.</p></details>
+      <details><summary>Will it go out of date?</summary><p>Menu names in AI products will change, and the book says so. The recipes are plain language and do not depend on one product, so you can take them to whichever assistant you use next.</p></details>
       <details><summary>Do I need to know how to program?</summary><p>No. Every recipe is plain language you paste into the assistant you already use. The chapters on building tools show how to describe, test and fix a tool without writing code yourself.</p></details>
       <details><summary>Which payment methods can I use?</summary><p>Visa, Mastercard and other cards, Apple Pay, Google Pay and GrabPay. FPX online banking is not available yet. Prices are in Malaysian ringgit; overseas cards are converted by your bank.</p></details>
       <details><summary>I need an invoice for my university or company.</summary><p>Stripe emails a receipt automatically. If your finance office needs a formal invoice or purchase-order process, email <a href="mailto:akmal@ukm.edu.my">akmal@ukm.edu.my</a>.</p></details>
@@ -288,23 +389,22 @@ footer{padding:36px 0 60px;border-top:1px solid var(--line);color:var(--mute);fo
   </div>
 </section>
 
-<section>
-  <p class="eyebrow">/ the chef</p>
-  <div class="author">
-    <div class="mono" aria-hidden="true">A</div>
-    <div>
-      <h2 style="font-size:clamp(24px,3vw,32px)">Mohd Nor Akmal Khalid</h2>
-      <p>Senior Lecturer at the Center for Artificial Intelligence Technology, Faculty of Information Science and Technology, Universiti Kebangsaan Malaysia, and a Google AI Champion at UKM. He teaches AI and agentic AI, writes the weekly <a href="/newsletter/kopi-prompt/">Kopi &amp; Prompt</a> newsletter, and is the author of the <em>Prompt Cookbook</em>.</p>
-      <p>The recipes come from workshops, supervision meetings and committee rooms: requests that hold up on real tasks, not only in a demonstration.</p>
-    </div>
-  </div>
-</section>
-
 <footer><span>© Mohd Nor Akmal Khalid · FTSM, UKM</span><span><a href="/">akmal.app</a> · <a href="/autowriter/">AutoWriterAI</a> · <a href="/newsletter/kopi-prompt/">Kopi &amp; Prompt</a></span></footer>
 </div>
+<div class="bar-buy" id="bar" hidden><span><b>Prompt Culinary Masterclass</b><span id="bar-price">47 recipes · PDF</span></span><a class="btn pri" href="#buy">Get the ebook</a></div>
 <script>
 (function(){
+  // Real quotes only, from people who said yes on /masterclass/review/. Example: {q:'What they wrote.',n:'Name',r:'Role, place'}
+  var QUOTES=[];
   var $=function(x){return document.getElementById(x)};
+
+  if(QUOTES.length){
+    QUOTES.forEach(function(x){
+      var f=document.createElement('figure'),b=document.createElement('blockquote'),c=document.createElement('figcaption');
+      b.textContent=x.q;c.textContent=x.n+(x.r?' · '+x.r:'');f.append(b,c);$('quotes').append(f);
+    });
+    $('readers').hidden=false;
+  }
 
   // Look inside: enlarge a page.
   var dlg=$('zoom'),zi=$('zoom-img');
@@ -379,8 +479,42 @@ footer{padding:36px 0 60px;border-top:1px solid var(--line);color:var(--mute);fo
     // Price comes from Stripe, so changing it in the Stripe Dashboard updates this page.
     fetchPrice(function(txt){
       priceEl.innerHTML=txt+'<small>one-time · instant PDF</small>';
-      inline.textContent=' · '+txt;btn.textContent='Buy the ebook · '+txt;
+      inline.textContent=' · '+txt;$('bar-price').textContent=txt+' · instant PDF';btn.textContent='Buy the ebook · '+txt;
     });
+  }
+
+  // Second offer: both books. Shown only while the Worker has a bundle price, so nobody sees a price that cannot be paid.
+  function rm(sen){return 'RM '+(sen%100?(sen/100).toFixed(2):sen/100)}
+  function getJson(u){return fetch(u).then(function(r){if(!r.ok)throw 0;return r.json()})}
+  if(ready&&!prelaunch()){
+    var base=api.replace(/\/$/,'');
+    getJson(base+'/bundle').then(function(b){
+      if(!b.active||typeof b.amount!=='number'||b.currency!=='myr')return;
+      $('b-price').textContent=rm(b.amount);$('bundle-btn').textContent='Buy both books · '+rm(b.amount);
+      $('bundle-form').action=base+'/checkout-bundle';$('bundle').hidden=false;
+      $('bundle-form').addEventListener('submit',function(){
+        var bb=$('bundle-btn'),t=bb.textContent;bb.disabled=true;bb.textContent='Opening secure checkout…';
+        window.addEventListener('pageshow',function(){bb.disabled=false;bb.textContent=t},{once:true});
+      });
+      // The saving is worked out from the two live single prices, never typed in.
+      return Promise.all([getJson(base+'/price'),getJson('https://builttothink-pay.akmal104041.workers.dev/price')]).then(function(p){
+        var sum=p[0].amount+p[1].amount;
+        if(sum>b.amount)$('b-save').textContent=' Bought separately: '+rm(sum)+', so you save '+rm(sum-b.amount)+'.';
+      });
+    }).catch(function(){});
+  }
+
+  // Anonymous counts: no cookies, nothing about the visitor. Honours Do Not Track and Global Privacy Control.
+  var quiet=navigator.doNotTrack==='1'||navigator.globalPrivacyControl===true||location.hostname!=='akmal.app';
+  function hit(e){if(ready&&!quiet&&navigator.sendBeacon)navigator.sendBeacon(api.replace(/\/$/,'')+'/hit',e)}
+  hit('view');
+  $('sample-dl').addEventListener('click',function(){hit('sample')});
+
+  // Phone buy bar: appears after the hero, leaves when the buy box is on screen.
+  if('IntersectionObserver' in window){
+    var pastHero=false,atBuy=false,sync=function(){$('bar').hidden=!pastHero||atBuy};
+    new IntersectionObserver(function(e){pastHero=!e[0].isIntersecting&&e[0].boundingClientRect.top<0;sync()}).observe(document.querySelector('.hero .row'));
+    new IntersectionObserver(function(e){atBuy=e[0].isIntersecting||e[0].boundingClientRect.top<0;sync()}).observe($('buy'));
   }
 
   // Notify form (used only while checkout is not connected).

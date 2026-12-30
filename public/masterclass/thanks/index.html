@@ -46,7 +46,9 @@ a{color:var(--gold)}
       <h1 id="hello">Your book is ready.</h1>
       <p>Thank you for buying <strong>Prompt Culinary Masterclass</strong>. A receipt is on its way to <strong id="email">your email</strong>.</p>
       <p><a class="btn" id="dl" href="#">Download the PDF</a></p>
+      <div id="second" hidden><p>Your bundle also includes <strong>Built to Think</strong>:</p><p><a class="btn" id="b-pdf" href="#">Built to Think, PDF</a> <a class="btn" id="b-epub" href="#">Built to Think, EPUB</a></p></div>
       <p class="note"><strong>Bookmark this page.</strong> Its link is your key to the book: you can download again later or on another device (<span id="left">10</span> downloads left). Please keep it to yourself.</p>
+      <p class="note">Once you have tried a recipe, <a href="/masterclass/review/">tell me how it went</a>. One line is enough, and it helps the next reader decide.</p>
     </div>
 
     <div id="pending" hidden>
@@ -79,6 +81,10 @@ a{color:var(--gold)}
         if(o.email)$('email').textContent=o.email;
         $('left').textContent=o.remaining;
         $('dl').href=api+'/download?session_id='+encodeURIComponent(id);
+        if(o.bundle){
+          var two='https://builttothink-pay.akmal104041.workers.dev/download?session_id='+encodeURIComponent(id)+'&format=';
+          $('b-pdf').href=two+'pdf';$('b-epub').href=two+'epub';$('second').hidden=false;
+        }
         if(o.remaining<=0){$('dl').removeAttribute('href');$('dl').textContent='Download limit reached';$('left').textContent='0'}
         show('paid');
       }else if(o.status==='pending'){
