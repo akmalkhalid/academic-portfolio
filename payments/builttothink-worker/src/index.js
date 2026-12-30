@@ -33,7 +33,7 @@ const DEFAULTS = {
   PDF_FILENAME: 'Built_to_Think.pdf',
   EPUB_FILENAME: 'Built_to_Think.epub',
   MAX_DOWNLOADS: '10',
-  EMAIL_FROM: 'Akmal <books@akmal.app>',
+  EMAIL_FROM: 'Dr. Akmal Khalid <buku@akmal.app>',
   EMAIL_REPLY_TO: 'akmal@ukm.edu.my',
 };
 

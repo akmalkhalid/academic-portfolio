@@ -5,7 +5,7 @@
 #   STRIPE_WEBHOOK_SECRET  whsec_... from the Stripe webhook "builttothink-pay worker"
 #   BREVO_API_KEY          optional, emails buyers their download link (Brevo transactional)
 #   RESEND_API_KEY         optional alternative to Brevo
-# EMAIL_FROM defaults to "Akmal <books@akmal.app>"; set [vars] EMAIL_FROM to a Brevo-verified sender if different.
+# EMAIL_FROM defaults to "Dr. Akmal Khalid <buku@akmal.app>"; set [vars] EMAIL_FROM to a Brevo-verified sender if different.
 name = "builttothink-pay"
 main = "src/index.js"
 compatibility_date = "2026-12-14"

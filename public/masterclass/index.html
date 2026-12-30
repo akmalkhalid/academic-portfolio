@@ -65,7 +65,7 @@ section{padding:72px 0;border-top:1px solid var(--line)}
 .rung span{font-size:13.5px;color:var(--mute)}
 .rung i{font:600 11px 'JetBrains Mono',monospace;font-style:normal;color:var(--gold)}
 .rung small{display:block;margin-top:8px;font:500 11.5px 'JetBrains Mono',monospace;color:rgba(214,208,240,.55)}
-.rung:nth-child(1){padding-bottom:14px}.rung:nth-child(2){padding-bottom:30px}.rung:nth-child(3){padding-bottom:46px}.rung:nth-child(4){padding-bottom:62px}.rung:nth-child(5){padding-bottom:78px}
+@media(min-width:861px){.rung{display:flex;flex-direction:column;justify-content:flex-start;min-height:calc(136px + var(--s)*20px)}.rung:nth-child(1){--s:0}.rung:nth-child(2){--s:1}.rung:nth-child(3){--s:2}.rung:nth-child(4){--s:3}.rung:nth-child(5){--s:4}}
 /* story */
 .story{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px;align-items:start;margin-top:30px}
 .page{background:var(--cream);color:#23233a;border-radius:14px;padding:30px 32px 26px;position:relative;box-shadow:0 30px 70px -40px rgba(0,0,0,.9)}
@@ -92,18 +92,6 @@ dialog::backdrop{background:rgba(4,3,10,.85)}
 dialog img{display:block;width:100%;height:auto;border-radius:8px}
 dialog form{text-align:right;margin-bottom:8px}
 dialog .btn{padding:8px 14px}
-/* before & after */
-.ba{margin-top:28px;background:rgba(20,18,28,.7);border:1px solid var(--line);border-radius:16px;padding:22px}
-.tabs{display:inline-flex;background:rgba(255,255,255,.06);border-radius:99px;padding:4px;gap:4px}
-.tabs button{font:600 13px 'Space Grotesk',sans-serif;letter-spacing:.06em;border:0;border-radius:99px;padding:8px 18px;background:transparent;color:var(--mute);cursor:pointer}
-.tabs button[aria-selected=true]{background:var(--gold);color:#0a0812}
-.term{margin-top:16px;background:var(--navy);border-radius:12px;padding:16px 18px;font:400 14px/1.7 'JetBrains Mono',monospace;color:#ece6d6;min-height:170px}
-.term .bar{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.12);padding-bottom:10px;margin-bottom:12px}
-.term .dots i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
-.term .bar span{font:600 10px 'Space Grotesk',sans-serif;letter-spacing:.18em;color:var(--gold)}
-.ph{color:var(--gold)}
-.why{margin:14px 0 0;font-size:14.5px;color:rgba(214,208,240,.86)}
-.why b{font:600 11px 'Space Grotesk',sans-serif;letter-spacing:.16em;color:var(--gold);margin-right:8px}
 /* menu */
 .menu{list-style:none;margin:30px 0 0;padding:0;columns:2;column-gap:40px}
 .menu li{break-inside:avoid;display:grid;grid-template-columns:52px 1fr auto;gap:12px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--line)}
@@ -179,6 +167,84 @@ h3{font:600 20px/1.3 'Space Grotesk',sans-serif;margin:44px 0 0}
 .bar-buy:not([hidden]){position:fixed;z-index:5;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:#0d0b18;border-top:1px solid rgba(212,169,78,.45)}
 .bar-buy b{display:block;font:600 14px/1.3 'Space Grotesk',sans-serif}.bar-buy span span{font-size:13px;color:var(--mute)}.bar-buy .btn{flex:none;padding:11px 16px}
 body{padding-bottom:0}}
+/* cost of repeating */
+.cost{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;margin-top:40px;padding:30px;border-radius:16px;background:linear-gradient(120deg,rgba(224,96,58,.13),rgba(20,18,28,.7) 60%)}
+.cost h3{margin:0 0 18px}
+.cost label{display:flex;justify-content:space-between;gap:16px;font-size:15px;color:rgba(228,224,245,.9);margin-top:16px}
+.cost output{font:600 18px/1.3 'Space Grotesk',sans-serif;color:#fff;font-variant-numeric:tabular-nums}
+.cost input{width:100%;height:28px;margin:4px 0 0;accent-color:var(--gold);cursor:pointer}
+.cost input:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.cost-out p{margin:0;color:rgba(228,224,245,.9)}
+.cost-n span{font:600 22px 'Space Grotesk',sans-serif;color:#fff}
+.cost-n b{font:600 clamp(56px,8vw,88px)/1 Fraunces,Georgia,serif;color:#ff9672;font-variant-numeric:tabular-nums}
+.cells{display:grid;grid-template-columns:repeat(18,1fr);gap:4px;margin:16px 0 10px}
+.cells i{aspect-ratio:1;border-radius:3px;background:rgba(255,255,255,.08);position:relative;overflow:hidden}
+.cells i::after{content:'';position:absolute;inset:0;background:#ff9672;transform:scaleX(var(--f,0));transform-origin:left;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.cost small{font-size:13px;color:#bdb8d0}
+/* the ladder scenes */
+.rung{font:inherit;color:inherit;text-align:left;cursor:pointer;border-color:var(--line);transition:background .3s,transform .3s}
+.rung:hover{background:rgba(212,169,78,.1)}
+.rung.below{background:rgba(212,169,78,.12)}
+.rung[aria-selected=true]{background:var(--gold);color:#0a0812}
+.rung[aria-selected=true] :is(i,span,small){color:#2c2108}
+.stage{margin-top:14px;background:var(--navy);border-radius:16px;padding:26px 28px 16px;display:grid}
+.scene{grid-area:1/1;display:grid;grid-template-columns:1fr 1fr;gap:20px 32px;align-content:start;visibility:hidden;opacity:0;transition:opacity .3s}
+.scene.on{visibility:visible;opacity:1}
+.scene p{margin:0}
+.cap{font:500 13px Inter,sans-serif;color:#b9b6d3;margin:0 0 10px!important}
+.say{background:rgba(255,255,255,.09);border-radius:14px 14px 14px 4px;padding:13px 16px;font-size:15px}
+.chip{display:inline-block;margin-top:10px!important;font-size:13px;color:#b9b6d3}
+.file{background:rgba(212,169,78,.15);color:var(--goldl);border-radius:8px;padding:9px 13px;font-size:14.5px}
+.file+.file{margin-top:8px}.say+.file{margin-top:10px}
+.saved{border:1px dashed rgba(212,169,78,.6);border-radius:12px;padding:12px;margin-bottom:12px;display:flex;flex-wrap:wrap;gap:8px}
+.saved .cap{width:100%;margin:0!important}.saved .file{margin:0}
+.sheet{background:var(--cream);color:#23233a;border-radius:10px;padding:16px 18px;min-height:190px;display:grid;gap:12px;align-content:start;font-size:15px}
+.ln{display:block;height:9px;border-radius:5px;background:#d5cfc0}
+.sheet mark{background:#f6dc9c;color:inherit;padding:1px 5px;border-radius:3px}
+.fix{padding-left:20px!important;color:#0b6156;position:relative}.fix::before{content:'→';position:absolute;left:0}
+.row3,.chk{display:flex;justify-content:space-between;align-items:center;gap:16px;border-bottom:1px solid #e4ddcb;padding-bottom:9px}
+.row3 span,.chk span{font-weight:600;font-size:14px;color:#0b6156;text-align:right}
+.chk .ln{flex:0 1 55%}.chk.bad span{color:#a33a18}
+.chk.stop{background:#23233a;color:#fff;border:0;border-radius:8px;padding:10px 12px;margin:0 -8px}.chk.stop span{color:#f1c869}
+.app{background:rgba(255,255,255,.09);border-radius:12px;padding:16px;display:grid;gap:10px}
+.app .ln{background:rgba(255,255,255,.22)}.app-t{font:600 16px 'Space Grotesk',sans-serif}
+.press{justify-self:start;background:var(--gold);color:#0a0812;border-radius:8px;padding:8px 14px;font-weight:600;font-size:14px}
+.says{grid-column:1/-1;font-size:16px;color:rgba(228,224,245,.92)}.says b{color:#fff}
+.ctl{display:flex;align-items:center;gap:14px;margin-top:18px;font-size:13px;color:#b9b6d3}
+.ctl button{font:600 13px Inter,sans-serif;color:#fff;background:rgba(255,255,255,.1);border:0;border-radius:8px;padding:9px 14px;cursor:pointer;min-width:68px}
+.gains svg{width:44px;height:44px;display:block;margin-bottom:14px;fill:none;stroke:var(--gold);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* three-times test */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.test{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin:28px 0 48px;align-items:stretch}
+.test fieldset{border:0;margin:0;padding:0;display:grid;gap:8px}
+.test label{display:flex;align-items:center;gap:14px;padding:13px 16px;border-radius:10px;background:rgba(255,255,255,.06);cursor:pointer;transition:background .2s}
+.test label:hover{background:rgba(255,255,255,.1)}
+.test label:has(:checked){background:rgba(212,169,78,.2)}
+.test input{width:20px;height:20px;flex:none;accent-color:var(--gold)}
+.test label:focus-within{outline:2px solid var(--gold);outline-offset:2px}
+.verdict{background:var(--cream);color:#23233a;border-radius:14px;padding:26px 28px}
+.verdict p{margin:0 0 12px}.verdict .v-h{font:600 26px/1.2 Fraunces,Georgia,serif}
+.verdict ul{margin:0 0 20px;padding:0;list-style:none;display:grid;gap:8px;font-size:15px}
+.verdict .btn:not(.pri){color:#23233a;border-color:#8d8774}
+.per{margin:0 0 4px;font-size:14.5px;color:var(--goldl)}
+.b-d{font-size:14px;color:var(--goldl);margin:-6px 0 14px!important}
+@media(max-width:860px){.cost,.scene,.test{grid-template-columns:1fr}.cost{padding:22px 18px;gap:26px}
+.ladder{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}.rung{padding:10px 4px!important;text-align:center}.rung span,.rung small{display:none}.rung b{font-size:12.5px}
+.stage{padding:20px 16px 14px}.sheet{min-height:0}.verdict{padding:22px 20px}}
+@media(prefers-reduced-motion:no-preference){
+.scene.on .a{animation:in .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*.28s)}
+.scene.on mark{animation:hl .8s 2.2s ease-out both;background:linear-gradient(#f6dc9c,#f6dc9c) no-repeat 0 0/100% 100%}
+.scene.on .fades{animation:lost 1.6s 4s ease-in both}
+.scene.on .stop span{animation:wait 1.6s 3.2s ease-in-out 2}
+.gains svg *{stroke-dasharray:1;transition:stroke-dashoffset 1.1s cubic-bezier(.3,.7,.2,1)}
+.gains.wait svg *{stroke-dashoffset:1}
+.cover{animation:float 7s ease-in-out infinite}
+@keyframes in{from{opacity:0;transform:translateY(12px)}}
+@keyframes hl{from{background-size:0 100%}}
+@keyframes lost{to{opacity:.35;filter:blur(2px)}}
+@keyframes wait{50%{opacity:.35}}
+@keyframes float{50%{translate:0 -10px}}
+}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -207,6 +273,21 @@ body{padding-bottom:0}}
     <div><b>The answer is accurate and useless</b><p>The summary tells you what the paper did. It does not tell you whether the method suits your study.</p></div>
     <div><b>Long jobs fall apart halfway</b><p>The first three sections are good. By the tenth it repeats itself, or cites a figure that is not in your data.</p></div>
   </div>
+  <div class="cost" id="cost">
+    <div class="cost-in">
+      <h3>What does the repeating cost you?</h3>
+      <label for="c-n"><span>Times a week you retype a similar request</span><output id="c-n-o" for="c-n">4</output></label>
+      <input type="range" id="c-n" min="1" max="10" value="4">
+      <label for="c-t"><span>Minutes to write and fix it each time</span><output id="c-t-o" for="c-t">10</output></label>
+      <input type="range" id="c-t" min="2" max="15" value="10">
+    </div>
+    <div class="cost-out">
+      <p class="cost-n"><b id="cost-h">9</b> <span id="cost-u">hours</span></p>
+      <p>gone by the end of a 14-week semester, with nothing saved to show for it.</p>
+      <div class="cells" id="cells" aria-hidden="true"></div>
+      <small>Each square is one hour. These are your numbers, so be honest with them.</small>
+    </div>
+  </div>
   <p class="intro turn">None of these is a wording problem, so more adjectives will not fix them. The model was missing material, memory, or a way to repeat the work.</p>
 </section>
 
@@ -214,25 +295,56 @@ body{padding-bottom:0}}
   <p class="eyebrow">/ the way out</p>
   <h2>Climb one rung. <em>Keep what you built.</em></h2>
   <p class="intro">The book is a ladder with five rungs. Each keeps what is below it and adds one thing, so the effort you put in this week is still working for you next month.</p>
-  <div class="ladder">
-    <div class="rung"><i>01</i><b>Prompt</b><span>One good request</span><small>Ch 1, 3</small></div>
-    <div class="rung"><i>02</i><b>Context</b><span>What the model needs to know</span><small>Ch 2, 3</small></div>
-    <div class="rung"><i>03</i><b>Assistant</b><span>Memory of how you work</span><small>Ch 4, 5</small></div>
-    <div class="rung"><i>04</i><b>Tool</b><span>Something others can use without you</span><small>Ch 6, 7</small></div>
-    <div class="rung"><i>05</i><b>Agent</b><span>Steps taken on your behalf</span><small>Ch 8</small></div>
+  <div class="ladder" role="tablist" aria-label="The five rungs">
+    <button class="rung" role="tab" id="r-1" aria-controls="s-1" aria-selected="true"><i>01</i><b>Prompt</b><span>One good request</span><small>Ch 1, 3</small></button>
+    <button class="rung" role="tab" id="r-2" aria-controls="s-2" aria-selected="false" tabindex="-1"><i>02</i><b>Context</b><span>What the model needs to know</span><small>Ch 2, 3</small></button>
+    <button class="rung" role="tab" id="r-3" aria-controls="s-3" aria-selected="false" tabindex="-1"><i>03</i><b>Assistant</b><span>Memory of how you work</span><small>Ch 4, 5</small></button>
+    <button class="rung" role="tab" id="r-4" aria-controls="s-4" aria-selected="false" tabindex="-1"><i>04</i><b>Tool</b><span>Something others can use without you</span><small>Ch 6, 7</small></button>
+    <button class="rung" role="tab" id="r-5" aria-controls="s-5" aria-selected="false" tabindex="-1"><i>05</i><b>Agent</b><span>Steps taken on your behalf</span><small>Ch 8</small></button>
   </div>
-  <h3>One rung higher, same essay</h3>
-  <div class="ba">
-    <div class="tabs" role="tablist" aria-label="Before and after">
-      <button role="tab" id="t-weak" aria-selected="true" aria-controls="ba-panel">Weak</button>
-      <button role="tab" id="t-strong" aria-selected="false" aria-controls="ba-panel">Strong</button>
+  <div class="stage" id="stage">
+    <div class="scene on" id="s-1" role="tabpanel" aria-labelledby="r-1">
+      <div class="you"><p class="cap">Tuesday, 9.40 pm</p>
+        <p class="say">Give specific, constructive, concise feedback on this essay using the rubric.</p>
+        <p class="chip a" style="--i:1">essay 1 of 42</p></div>
+      <div class="get"><p class="cap">What comes back</p>
+        <div class="sheet fades"><p class="a" style="--i:2">“Clear structure. Good effort. Consider adding more detail.”</p><i class="ln a" style="--i:3"></i><i class="ln a" style="--i:4;width:72%"></i><i class="ln a" style="--i:5;width:54%"></i></div></div>
+      <p class="says"><b>Polite, long and vague.</b> The essay has no structure. By Thursday the prompt is lost too.</p>
     </div>
-    <div class="term" id="ba-panel" role="tabpanel" aria-live="polite">
-      <div class="bar"><span class="dots"><i style="background:var(--coral)"></i><i style="background:var(--gold)"></i><i style="background:var(--teal)"></i></span><span>PROMPT · COPY &amp; ADAPT</span></div>
-      <div id="ba-weak">Give specific, constructive, concise feedback on this essay using the rubric.<br><br><span class="ph">[essay pasted]</span></div>
-      <div id="ba-strong" hidden>Rubric attached. Students are first-year, writing in their second language. For each criterion, quote the sentence that best shows the level, then give one change that would raise it. Three criteria maximum, 120 words.<br><br><span class="ph">[essay pasted]</span></div>
+    <div class="scene" id="s-2" role="tabpanel" aria-labelledby="r-2">
+      <div class="you"><p class="cap">Same essay, more to go on</p>
+        <p class="file a" style="--i:1">Rubric attached</p>
+        <p class="file a" style="--i:2">First-year, writing in a second language</p>
+        <p class="file a" style="--i:3">Quote one sentence per criterion</p>
+        <p class="file a" style="--i:4">One change that would raise it. 120 words.</p></div>
+      <div class="get"><p class="cap">What comes back</p>
+        <div class="sheet"><p class="a" style="--i:6"><b>Structure.</b> <mark>The sentence that shows it</mark></p><p class="fix a" style="--i:8">One change that would raise it</p><p class="a" style="--i:9"><b>Evidence.</b> <mark>The sentence that shows it</mark></p><p class="fix a" style="--i:10">One change that would raise it</p></div></div>
+      <p class="says"><b>Feedback a student can act on.</b> None of the new words are adjectives.</p>
     </div>
-    <p class="why"><b>WHAT CHANGED</b><span id="ba-why">Press <em>Strong</em> to see the same request one rung higher.</span></p>
+    <div class="scene" id="s-3" role="tabpanel" aria-labelledby="r-3">
+      <div class="you"><p class="cap">Thursday, a different course</p>
+        <div class="saved"><p class="cap">Saved once</p><p class="file">About me</p><p class="file">House rules</p><p class="file">Rubric</p></div>
+        <p class="say a" style="--i:2">Feedback for the Thursday class, please.</p></div>
+      <div class="get"><p class="cap">What comes back</p>
+        <div class="sheet"><p class="row3 a" style="--i:4"><b>Essay 1</b><span>done your way</span></p><p class="row3 a" style="--i:5"><b>Essay 2</b><span>done your way</span></p><p class="row3 a" style="--i:6"><b>Essay 3</b><span>done your way</span></p><p class="row3 a" style="--i:7"><b>Next week</b><span>still remembers</span></p></div></div>
+      <p class="says"><b>One line replaces the whole explanation.</b> The book includes four assistants, ready to set up.</p>
+    </div>
+    <div class="scene" id="s-4" role="tabpanel" aria-labelledby="r-4">
+      <div class="you"><p class="cap">A page your students open</p>
+        <div class="app"><p class="app-t">Reference checker</p><i class="ln"></i><i class="ln" style="width:84%"></i><i class="ln" style="width:66%"></i><p class="press a" style="--i:1">Check my list</p></div></div>
+      <div class="get"><p class="cap">What they see</p>
+        <div class="sheet"><p class="chk ok a" style="--i:3"><i class="ln"></i><span>Complete</span></p><p class="chk bad a" style="--i:4"><i class="ln"></i><span>No year</span></p><p class="chk ok a" style="--i:5"><i class="ln"></i><span>Complete</span></p><p class="chk bad a" style="--i:6"><i class="ln"></i><span>No title</span></p></div></div>
+      <p class="says"><b>It works while you are asleep.</b> You describe it on one page. The AI writes the code.</p>
+    </div>
+    <div class="scene" id="s-5" role="tabpanel" aria-labelledby="r-5">
+      <div class="you"><p class="cap">You hand over a task</p>
+        <p class="say">Find conferences for our paper, check the deadlines and draft an email to my co-authors.</p>
+        <p class="file a" style="--i:1">Stop and ask before sending anything</p></div>
+      <div class="get"><p class="cap">What it does</p>
+        <div class="sheet"><p class="chk ok a" style="--i:3"><b>Finds conferences</b><span>Done</span></p><p class="chk ok a" style="--i:5"><b>Checks deadlines</b><span>Done</span></p><p class="chk ok a" style="--i:7"><b>Drafts the email</b><span>Done</span></p><p class="chk stop a" style="--i:9"><b>Sends the email</b><span>Waiting for your yes</span></p></div></div>
+      <p class="says"><b>It does the legwork and you keep the decision.</b> Nothing leaves your outbox by surprise.</p>
+    </div>
+    <div class="ctl"><button type="button" id="play" hidden>Pause</button><span>Illustration based on Aina, the lecturer the book follows. She is fictional.</span></div>
   </div>
 </section>
 
@@ -240,12 +352,12 @@ body{padding-bottom:0}}
   <p class="eyebrow">/ what you walk away with</p>
   <h2>Things you keep, <em>not tips you forget.</em></h2>
   <ul class="gains">
-    <li><b>A context file about your work</b><span>Attach it once and stop explaining yourself in every chat.</span><small>Recipe 4</small></li>
-    <li><b>Four ready-made assistants</b><span>A second reviewer, a thesis coach, a minutes taker and a two-language drafter.</span><small>Chapter 5</small></li>
-    <li><b>Prompts that have been tested</b><span>Let the model write, criticise and shorten your prompts, then try them on hard cases.</span><small>Chapter 4</small></li>
-    <li><b>A small tool of your own</b><span>Describe it on one page, build it as one file, test it and fix it. No code to write.</span><small>Chapter 6</small></li>
-    <li><b>A safe way to hand over a task</b><span>Brief an AI agent, and make it stop and ask before it does something you cannot undo.</span><small>Chapter 8</small></li>
-    <li><b>A check for every recipe</b><span>Each one ends with a taste test, so you know whether it worked before you rely on it.</span><small>Every chapter</small></li>
+    <li><svg viewBox="0 0 48 48" aria-hidden="true"><path pathLength="1" d="M12 5h17l8 8v30H12zM29 5v8h8M18 21h13M18 28h13M18 35h8"/></svg><b>A context file about your work</b><span>Attach it once and stop explaining yourself in every chat.</span><small>Recipe 4</small></li>
+    <li><svg viewBox="0 0 48 48" aria-hidden="true"><circle pathLength="1" cx="16" cy="16" r="6"/><circle pathLength="1" cx="33" cy="16" r="6"/><path pathLength="1" d="M6 40c0-8 4-13 10-13s9 4 9 13M25 40c0-9 3-13 8-13 6 0 10 5 10 13"/></svg><b>Four ready-made assistants</b><span>A second reviewer, a thesis coach, a minutes taker and a two-language drafter.</span><small>Chapter 5</small></li>
+    <li><svg viewBox="0 0 48 48" aria-hidden="true"><path pathLength="1" d="M19 6h11M21 6v13L10 38c-1 3 0 5 3 5h23c3 0 4-2 3-5L28 19V6M15 31h19"/></svg><b>Prompts that have been tested</b><span>Let the model write, criticise and shorten your prompts, then try them on hard cases.</span><small>Chapter 4</small></li>
+    <li><svg viewBox="0 0 48 48" aria-hidden="true"><path pathLength="1" d="M6 9h36v30H6zM6 17h36M11 13h1M16 13h1M19 24l-5 5 5 5M29 24l5 5-5 5"/></svg><b>A small tool of your own</b><span>Describe it on one page, build it as one file, test it and fix it. No code to write.</span><small>Chapter 6</small></li>
+    <li><svg viewBox="0 0 48 48" aria-hidden="true"><path pathLength="1" d="M16 5h16l11 11v16L32 43H16L5 32V16zM18 16v16M30 16v16"/></svg><b>A safe way to hand over a task</b><span>Brief an AI agent, and make it stop and ask before it does something you cannot undo.</span><small>Chapter 8</small></li>
+    <li><svg viewBox="0 0 48 48" aria-hidden="true"><path pathLength="1" d="M7 25l10 10L41 11"/></svg><b>A check for every recipe</b><span>Each one ends with a taste test, so you know whether it worked before you rely on it.</span><small>Every chapter</small></li>
   </ul>
 </section>
 
@@ -303,7 +415,15 @@ body{padding-bottom:0}}
 
 <section>
   <p class="eyebrow">/ is it for you?</p>
-  <h2>Buy it if you <em>repeat yourself to AI.</em></h2>
+  <h2>Please don’t buy this book <em>until you take this test.</em></h2>
+  <p class="intro">Tick every job you have done with AI more than three times in the last month.</p>
+  <div class="test" id="test">
+    <fieldset><legend class="sr">Jobs done with AI more than three times last month</legend><label><input type="checkbox" data-r="Recipe 25, The minutes taker." data-w="Your template, every time."><span>Meeting notes into minutes</span></label><label><input type="checkbox" data-r="Recipe 4, Write my context file for me." data-w="Answer once, attach it from then on."><span>Explaining who I am and how I work</span></label><label><input type="checkbox" data-r="Recipe 26, The two-language drafter." data-w="Both versions in one go."><span>The same message in Malay and English</span></label><label><input type="checkbox" data-r="Recipe 24, The thesis coach." data-w="It asks questions and leaves the writing to them."><span>Guiding students on their thesis</span></label><label><input type="checkbox" data-r="Recipe 8, Plan, pause, cook." data-w="Approve the plan before it writes."><span>Long reports that drift halfway</span></label><label><input type="checkbox" data-r="Recipe 27, The one-page spec." data-w="The start of a small tool that does it."><span>A checking job I do by hand</span></label></fieldset>
+    <div class="verdict" id="test-out" aria-live="polite">
+      <div id="v-none"><p class="v-h">Nothing ticked? Keep your money.</p><p>You don’t need this book yet. The <a href="/cookbook/">Prompt Cookbook</a> is free and will serve you better.</p></div>
+      <div id="v-some" hidden><p class="v-h" id="v-h"></p><p>You are standing one rung too low. Start here:</p><ul id="v-list"></ul><div class="row"><a class="btn pri" href="#buy">Get the ebook</a><a class="btn" href="#sample">Read Chapter 1 free</a></div></div>
+    </div>
+  </div>
   <div class="fit">
     <div><b>A good fit</b><ul class="yes">
       <li>You teach, supervise, research, write or run committees</li>
@@ -345,6 +465,7 @@ body{padding-bottom:0}}
       <p class="eyebrow" style="margin:0">Prompt Culinary Masterclass · ebook</p>
       <p class="price" id="price" aria-live="polite"></p>
       <div class="count" id="count" hidden aria-hidden="true"><div><b id="c-d">0</b><span>DAYS</span></div><div><b id="c-h">00</b><span>HOURS</span></div><div><b id="c-m">00</b><span>MIN</span></div><div><b id="c-s">00</b><span>SEC</span></div></div>
+      <p class="per" id="per" hidden></p>
       <p class="when" id="when" hidden>Out on Monday, 14 December 2026. Leave your email and I will send one note when it is ready to download.</p>
       <ul>
         <li>The full book as a PDF: 10 chapters, 47 copy-ready recipes, 88 pages</li>
@@ -362,6 +483,7 @@ body{padding-bottom:0}}
         <div>
           <p class="b-t">Get both books · <span id="b-price"></span></p>
           <p class="b-s">Add <a href="/built-to-think/">Built to Think</a>, twelve questions for teaching well when AI can do the homework (326 pages, PDF and EPUB).<span id="b-save"></span></p>
+          <p class="b-d" id="b-date" hidden>Built to Think on its own goes from RM 39 to RM 49 after 31 January 2027.</p>
           <form id="bundle-form" method="post" action="#"><button class="btn" type="submit" id="bundle-btn">Buy both books</button></form>
         </div>
       </div>
@@ -416,15 +538,70 @@ body{padding-bottom:0}}
   });
   dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close()});
 
-  // Before & after tabs.
-  var why={weak:'Press <em>Strong</em> to see the same request one rung higher.',
-    strong:'It names the reader, hands over the rubric, defines “specific” as a quoted sentence and sets a limit. None of the new words are adjectives.'};
-  function pick(k){
-    $('t-weak').setAttribute('aria-selected',k==='weak');$('t-strong').setAttribute('aria-selected',k==='strong');
-    $('ba-weak').hidden=k!=='weak';$('ba-strong').hidden=k!=='strong';$('ba-why').innerHTML=why[k];
+  var calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+  // The ladder: each rung plays its scene. Runs by itself while on screen until the visitor pauses or picks a rung.
+  (function(){
+    var tabs=[].slice.call(document.querySelectorAll('.rung')),scenes=[].slice.call(document.querySelectorAll('.scene')),
+      play=$('play'),at=0,timer=0,seen=false,auto=!calm&&'IntersectionObserver' in window;
+    function show(n,focus){
+      at=(n+tabs.length)%tabs.length;
+      tabs.forEach(function(t,i){t.setAttribute('aria-selected',i===at);t.tabIndex=i===at?0:-1;t.classList.toggle('below',i<at)});
+      scenes.forEach(function(x,i){x.classList.toggle('on',i===at)});
+      if(focus)tabs[at].focus();
+    }
+    function run(){clearInterval(timer);timer=auto&&seen?setInterval(function(){show(at+1)},6500):0;play.textContent=auto?'Pause':'Play'}
+    function take(n,focus){auto=false;run();show(n,focus)}
+    tabs.forEach(function(t,i){
+      t.addEventListener('click',function(){take(i)});
+      t.addEventListener('keydown',function(e){
+        var k={ArrowRight:at+1,ArrowDown:at+1,ArrowLeft:at-1,ArrowUp:at-1,Home:0,End:tabs.length-1}[e.key];
+        if(k!==undefined){e.preventDefault();take(k,true)}
+      });
+    });
+    play.addEventListener('click',function(){auto=!auto;run();if(auto)show(at+1)});
+    if(auto){
+      play.hidden=false;
+      new IntersectionObserver(function(e){
+        var v=e[0].isIntersecting;if(v===seen)return;seen=v;
+        if(v&&auto){scenes[at].classList.remove('on');void scenes[at].offsetWidth;show(at)}
+        run();
+      },{threshold:.35}).observe($('stage'));
+    }
+  })();
+
+  // Cost of repeating: only the visitor's own two numbers.
+  (function(){
+    var cells=$('cells'),n=$('c-n'),t=$('c-t');
+    for(var i=0;i<35;i++)cells.appendChild(document.createElement('i'));
+    function draw(){
+      var h=n.value*t.value*14/60,r=h<10?Math.round(h*2)/2:Math.round(h);
+      $('c-n-o').textContent=n.value;$('c-t-o').textContent=t.value;
+      $('cost-h').textContent=r;$('cost-u').textContent=r===1?'hour':'hours';
+      [].forEach.call(cells.children,function(c,i){c.style.setProperty('--f',Math.max(0,Math.min(1,h-i)))});
+    }
+    n.addEventListener('input',draw);t.addEventListener('input',draw);draw();
+  })();
+
+  // The three-times test: tells people who do not need the book not to buy it.
+  (function(){
+    var box=$('test');
+    function draw(){
+      var on=[].slice.call(box.querySelectorAll('input:checked'));
+      $('v-none').hidden=on.length>0;$('v-some').hidden=!on.length;
+      if(!on.length)return;
+      $('v-h').textContent=on.length===1?'One job is ready to climb.':on.length+' jobs are ready to climb.';
+      $('v-list').textContent='';
+      on.forEach(function(c){var li=document.createElement('li'),b=document.createElement('b');b.textContent=c.dataset.r;li.append(b,' '+c.dataset.w);$('v-list').append(li)});
+    }
+    box.addEventListener('change',draw);draw();
+  })();
+
+  // Icons draw themselves once when they come into view.
+  if(!calm&&'IntersectionObserver' in window){
+    var g=document.querySelector('.gains');g.classList.add('wait');
+    new IntersectionObserver(function(e,o){if(e[0].isIntersecting){g.classList.remove('wait');o.disconnect()}},{threshold:.2}).observe(g);
   }
-  $('t-weak').addEventListener('click',function(){pick('weak')});
-  $('t-strong').addEventListener('click',function(){pick('strong')});
 
   // Buy box. The form posts to the Worker, which redirects to Stripe Checkout.
   var api=(document.querySelector('meta[name="pay-api"]')||{}).content||'';
@@ -480,8 +657,13 @@ body{padding-bottom:0}}
     fetchPrice(function(txt){
       priceEl.innerHTML=txt+'<small>one-time · instant PDF</small>';
       inline.textContent=' · '+txt;$('bar-price').textContent=txt+' · instant PDF';btn.textContent='Buy the ebook · '+txt;
+      var each=parseFloat(txt.replace(/[^\d.]/g,''))/47;
+      if(each){$('per').textContent='47 recipes, about RM '+each.toFixed(2)+' each. Pay once, use them every semester.';$('per').hidden=false}
     });
   }
+
+  // A real date, set on the Built to Think page. The line removes itself when the date passes.
+  $('b-date').hidden=Date.now()>=Date.parse('2027-02-01T00:00:00+08:00');
 
   // Second offer: both books. Shown only while the Worker has a bundle price, so nobody sees a price that cannot be paid.
   function rm(sen){return 'RM '+(sen%100?(sen/100).toFixed(2):sen/100)}
