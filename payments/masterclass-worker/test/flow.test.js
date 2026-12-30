@@ -44,7 +44,7 @@ beforeEach(() => {
     STRIPE_SECRET_KEY: 'rk_test_fake', STRIPE_WEBHOOK_SECRET: WHSEC, PRICE_ID: 'price_test_ebook',
     SITE_ORIGIN: 'https://akmal.app', PDF_KEY: 'book.pdf', PDF_FILENAME: 'Book.pdf', MAX_DOWNLOADS: '3',
     EMAIL_FROM: 'a@b', EMAIL_REPLY_TO: 'akmal@ukm.edu.my',
-    ORDERS: kv(), BOOKS: r2({ 'book.pdf': '%PDF-1.7 fake' }),
+    BUNDLE_PRICE_ID: '', ORDERS: kv(), BOOKS: r2({ 'book.pdf': '%PDF-1.7 fake' }),
   };
 });
 

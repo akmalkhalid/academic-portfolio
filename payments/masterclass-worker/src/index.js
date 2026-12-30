@@ -29,7 +29,7 @@ const SIGNATURE_TOLERANCE_SECONDS = 300;
 const DEFAULTS = {
   SITE_ORIGIN: 'https://akmal.app',
   PRICE_ID: 'price_1UiloB1Ov7GvMm30Uo5TsGKl', // LIVE price, RM69 (Cloudflare variable PRICE_ID overrides this)
-  BUNDLE_PRICE_ID: '', // Stripe price for Masterclass + Built to Think; empty = the page hides the bundle
+  BUNDLE_PRICE_ID: 'price_1UsCBc1Ov7GvMm303eoMraC5', // LIVE price, RM79 for Masterclass + Built to Think; empty = the page hides the bundle
   PDF_KEY: 'prompt-culinary-masterclass.pdf',
   PDF_FILENAME: 'Prompt_Culinary_Masterclass.pdf',
   MAX_DOWNLOADS: '10',
